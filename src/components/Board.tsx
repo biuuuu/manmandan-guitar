@@ -22,8 +22,8 @@ import {
 const displayModes = ['指法', '音名', '唱名', '简谱'] as const
 export type Display = (typeof displayModes)[number]
 
-const syllableFor = (note: Position, chord?: ShapeName) =>
-  chord ? sungName(stringName(chord, note)) : pitch(note).syllable
+const syllableFor = (note: Position, chord?: ShapeName, capo = 0) =>
+  chord && !capo ? sungName(stringName(chord, note)) : pitch(note, capo).syllable
 export function Tabs<T extends string>({
   items,
   value,
@@ -97,8 +97,8 @@ const Wood = memo(function Wood() {
   return <canvas aria-hidden="true" width="1700" height="370" ref={ref} />
 })
 
-export function NumberNote({ note }: { note: Position }) {
-  const t = pitch(note)
+export function NumberNote({ note, capo }: { note: Position; capo?: number }) {
+  const t = pitch(note, capo)
   return (
     <span className="numbered">
       {t.number}
@@ -120,6 +120,7 @@ type Props = {
   kept?: Position[]
   maxFret?: number
   capo?: number
+  showFrets?: boolean
 }
 export function Board({
   notes,
@@ -135,91 +136,107 @@ export function Board({
   kept = [],
   maxFret = 5,
   capo,
+  showFrets,
 }: Props) {
   const [hands, showHands] = useState(false)
   const high = notes[0]
   const low = notes.length === 2 ? notes[1] : undefined
-  const tone = pitch(high)
+  const tone = high && pitch(high, capo)
   // 和弦中的空弦只代表这一根不用按，已经摆好的其他手指仍然留在原位。
   const chordTones = chord && shapes[chord]
   const rootNotes = chord ? catalog[chord].rootNotes : []
-  const inShape = chordTones?.some((p) => equal(p, high))
+  const inShape = high && chordTones?.some((p) => equal(p, high))
   const info =
-    notes.length > 2
+    !tone || showFrets
       ? [
-          { label: '位置', value: high.string + ' 弦到 1 弦', suffix: '', icon: <AudioLines /> },
-          { label: '左手', value: '保持手形', suffix: '', icon: <Hand /> },
-          { label: '右手', value: '依次拨响', suffix: '', icon: <Hand className="mirror" /> },
           {
-            label: mode === '唱名' ? '唱名' : '组成音',
-            value: [
-              ...new Set(
-                notes.map((p) =>
-                  mode === '唱名' ? syllableFor(p, chord) : chord ? stringName(chord, p) : pitch(p).name,
-                ),
-              ),
-            ].join(' '),
+            label: '弦位',
+            value: high ? notes.map(loc).join('、') : '休止',
             suffix: '',
-            icon: <Music2 />,
+            icon: <AudioLines />,
           },
         ]
-      : [
-          { label: '位置', value: loc(high), suffix: low ? '＋' + loc(low) : '', icon: <AudioLines /> },
-          {
-            label: '左手',
-            value:
-              low?.fret && high.fret
-                ? left[fingerOf(high)] + '＋' + left[fingerOf(low)]
-                : high.fret
-                  ? left[fingerOf(high)]
-                  : low?.fret
-                    ? left[fingerOf(low)]
-                    : inShape || kept.length
-                      ? '保持手形'
-                      : '不按弦',
-            suffix: high.fret && !low?.fret ? '(' + fingerOf(high) + ')' : '',
-            icon: <Hand />,
-          },
-          {
-            label: '右手',
-            value: hold ? '延音' : right[high.string] + (low ? '＋拇指' : ''),
-            suffix: hold ? '' : '(' + rightCode[high.string] + (low ? '+p' : '') + ')',
-            icon: <Hand className="mirror" />,
-          },
-          {
-            label: mode === '唱名' ? '唱名' : rootNotes.some((n) => equal(n, high)) ? '根音' : '音名',
-            value:
-              mode === '唱名'
-                ? syllableFor(high, chord) + (low ? '＋' + syllableFor(low, chord) : '')
-                : (chord && inShape ? stringName(chord, high) + tone.octave : tone.full) +
-                  (low ? '＋' + pitch(low).full : ''),
-            suffix: low
-              ? ''
-              : mode === '唱名'
-                ? chord && inShape
-                  ? stringName(chord, high) + tone.octave
-                  : tone.full
-                : syllableFor(high, chord),
-            icon: <Music2 />,
-          },
-        ]
+      : notes.length > 2
+        ? [
+            { label: '位置', value: high.string + ' 弦到 1 弦', suffix: '', icon: <AudioLines /> },
+            { label: '左手', value: '保持手形', suffix: '', icon: <Hand /> },
+            { label: '右手', value: '依次拨响', suffix: '', icon: <Hand className="mirror" /> },
+            {
+              label: mode === '唱名' ? '唱名' : '组成音',
+              value: [
+                ...new Set(
+                  notes.map((p) =>
+                    mode === '唱名'
+                      ? syllableFor(p, chord, capo)
+                      : chord && !capo
+                        ? stringName(chord, p)
+                        : pitch(p, capo).name,
+                  ),
+                ),
+              ].join(' '),
+              suffix: '',
+              icon: <Music2 />,
+            },
+          ]
+        : [
+            { label: '位置', value: loc(high), suffix: low ? '＋' + loc(low) : '', icon: <AudioLines /> },
+            {
+              label: '左手',
+              value:
+                low?.fret && high.fret
+                  ? left[fingerOf(high)] + '＋' + left[fingerOf(low)]
+                  : high.fret
+                    ? left[fingerOf(high)]
+                    : low?.fret
+                      ? left[fingerOf(low)]
+                      : inShape || kept.length
+                        ? '保持手形'
+                        : '不按弦',
+              suffix: high.fret && !low?.fret ? '(' + fingerOf(high) + ')' : '',
+              icon: <Hand />,
+            },
+            {
+              label: '右手',
+              value: hold ? '延音' : right[high.string] + (low ? '＋拇指' : ''),
+              suffix: hold ? '' : '(' + rightCode[high.string] + (low ? '+p' : '') + ')',
+              icon: <Hand className="mirror" />,
+            },
+            {
+              label: mode === '唱名' ? '唱名' : rootNotes.some((n) => equal(n, high)) ? '根音' : '音名',
+              value:
+                mode === '唱名'
+                  ? syllableFor(high, chord, capo) + (low ? '＋' + syllableFor(low, chord, capo) : '')
+                  : (chord && inShape && !capo ? stringName(chord, high) + tone.octave : tone.full) +
+                    (low ? '＋' + pitch(low, capo).full : ''),
+              suffix: low
+                ? ''
+                : mode === '唱名'
+                  ? chord && inShape && !capo
+                    ? stringName(chord, high) + tone.octave
+                    : tone.full
+                  : syllableFor(high, chord, capo),
+              icon: <Music2 />,
+            },
+          ]
   return (
     <section className="card board-card">
       <div className="card-heading">
         <h2>
           <Guitar />
           互动指板{chord && <span className="chord-tag">{chord}</span>}
-          {!!capo && <span className="chord-tag">Capo {capo}</span>}
+          {!!capo && <span className="chord-tag">夹第 {capo} 品</span>}
         </h2>
-        <button
-          className="text-action hand-switch"
-          aria-label="双手指法"
-          aria-expanded={hands}
-          onClick={() => showHands(!hands)}
-        >
-          <Hand />
-          <span>双手指法</span>
-        </button>
+        {!showFrets && (
+          <button
+            className="text-action hand-switch"
+            aria-label="双手指法"
+            aria-expanded={hands}
+            onClick={() => showHands(!hands)}
+          >
+            <Hand />
+            <span>双手指法</span>
+          </button>
+        )}
         {resetPeek && (
           <button className="text-action reset-peek" onClick={resetPeek}>
             <CornerUpLeft />
@@ -238,6 +255,8 @@ export function Board({
         startNote={startNote}
         onPluck={onPluck}
         maxFret={maxFret}
+        showFrets={showFrets}
+        pitchOffset={capo}
       />
       <div className="note-readout">
         {info.map((item) => (
@@ -249,7 +268,7 @@ export function Board({
           </div>
         ))}
       </div>
-      {hands && <Hands notes={notes} chord={chord} hold={hold} kept={kept} />}
+      {hands && high && !showFrets && <Hands notes={notes} chord={chord} hold={hold} kept={kept} />}
     </section>
   )
 }
@@ -257,9 +276,10 @@ export function Board({
 // 练习页和所有课程共用同一块指板。盲练时同时隐藏圆点、悬停提示和无障碍名称里的答案。
 type FretboardProps = Pick<
   Props,
-  'notes' | 'marks' | 'chord' | 'kept' | 'all' | 'startNote' | 'onPluck' | 'maxFret'
+  'notes' | 'marks' | 'chord' | 'kept' | 'all' | 'startNote' | 'onPluck' | 'maxFret' | 'showFrets'
 > & {
   mode: Display | '隐藏'
+  pitchOffset?: number
 }
 export function Fretboard({
   notes,
@@ -271,6 +291,8 @@ export function Fretboard({
   onPluck,
   mode,
   maxFret = 5,
+  showFrets,
+  pitchOffset = 0,
 }: FretboardProps) {
   const frets = fretRange(maxFret)
   const extended = maxFret > 5
@@ -288,7 +310,9 @@ export function Fretboard({
       <div className="instrument-inner" style={boardStyle}>
         <div className="fret-numbers" aria-hidden="true">
           {frets.map((f) => (
-            <span key={f}>{f ? f + ' 品' : '空弦'}</span>
+            <span key={f} className={!f && pitchOffset ? 'capo-zero' : undefined}>
+              {f ? f + ' 品' : pitchOffset ? '0 · 夹' + pitchOffset : '空弦'}
+            </span>
           ))}
         </div>
         <div className="board">
@@ -297,24 +321,32 @@ export function Fretboard({
             <div className="finish" />
           </div>
           <div className="wires" aria-hidden="true">
-            {frets.map((f) => (
-              <span
-                className={
-                  'fret fret-' + f + (f === maxFret ? ' fret-end' : '') + (f === 12 ? ' double-dot' : '')
-                }
-                key={f}
-              >
-                {inlays.includes(f) &&
-                  (f === 12 ? (
-                    <>
+            {frets.map((f) => {
+              // 指板从夹子开始数品，琴颈镶点仍落在真实品位上。
+              const physicalFret = f + pitchOffset
+              return (
+                <span
+                  className={
+                    'fret fret-' +
+                    f +
+                    (f === maxFret ? ' fret-end' : '') +
+                    (physicalFret === 12 ? ' double-dot' : '')
+                  }
+                  key={f}
+                >
+                  {f > 0 &&
+                    inlays.includes(physicalFret) &&
+                    (physicalFret === 12 ? (
+                      <>
+                        <i />
+                        <i />
+                      </>
+                    ) : (
                       <i />
-                      <i />
-                    </>
-                  ) : (
-                    <i />
-                  ))}
-              </span>
-            ))}
+                    ))}
+                </span>
+              )
+            })}
           </div>
           <div className="strings">
             {strings.map((s) => (
@@ -335,9 +367,11 @@ export function Fretboard({
                   const mark =
                     keep ?? root ?? (start ? startNote : undefined) ?? marks.find((v) => equal(v, p))
                   const pos = active ?? mark ?? p
-                  const tone = pitch(p)
+                  const tone = pitch(p, pitchOffset)
                   const noteName =
-                    chord && chordTones?.some((n) => equal(n, p)) ? stringName(chord, p) : tone.name
+                    chord && !pitchOffset && chordTones?.some((n) => equal(n, p))
+                      ? stringName(chord, p)
+                      : tone.name
                   const syllable = sungName(noteName)
                   const open = f === 0
                   const shown =
@@ -389,6 +423,7 @@ export function Fretboard({
                               tone.octave +
                               ' · ' +
                               syllable +
+                              (pitchOffset ? ' · 琴颈第 ' + (f + pitchOffset) + ' 品' : '') +
                               (root ? ' · 根音' : '') +
                               (start ? ' · 起拨' : '')
                       }
@@ -407,7 +442,10 @@ export function Fretboard({
                         ) : mode === '音名' ? (
                           noteName
                         ) : mode === '简谱' ? (
-                          <NumberNote note={pos} />
+                          <NumberNote note={p} capo={pitchOffset} />
+                        ) : // 原谱只给出品位时，显示品号，避免把高把位误标为小指。
+                        showFrets ? (
+                          f
                         ) : (
                           fingerOf(pos)
                         )}

@@ -564,6 +564,18 @@
   left: auto;
   right: calc(100% - var(--center) - var(--stem-width));
 }
+.tab-beam.tertiary {
+  bottom: calc(0px - var(--depth) + 12px);
+  height: 3px;
+}
+.tab-beam.tertiary.stub-right {
+  width: min(11px, 50%);
+}
+.tab-beam.tertiary.stub-left {
+  width: min(11px, 50%);
+  left: auto;
+  right: calc(100% - var(--center) - var(--stem-width));
+}
 .tab-flag {
   width: 12px;
   height: 19px;
@@ -729,4 +741,117 @@
   .rhythm-key {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* 原谱一行一小节。上下为和弦图、三连音括号和歌词各留一行，窄屏只横向滚动谱面。 */
+.study-layout .score-grid.rhythmic.original-tab,
+.study-layout .score-grid.rhythmic.original-tab:has(> .bar:nth-child(3)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 154px;
+  overflow-x: auto;
+  margin-top: 8px;
+  margin-bottom: 14px;
+  padding-top: 88px;
+  padding-bottom: 68px;
+}
+.study-layout .score-grid.rhythmic.original-tab .tab-label {
+  display: flex;
+}
+.study-layout .score-grid.rhythmic.original-tab.captioned.with-lyrics {
+  row-gap: 176px;
+  padding-bottom: 78px;
+}
+.original-tab .bar .staff {
+  min-width: calc(var(--event-count) * 32px);
+}
+.original-tab .beat {
+  outline-offset: 3px !important;
+}
+.original-tab .tab-chord {
+  top: auto;
+  bottom: calc(100% + 28px);
+  display: grid;
+  justify-items: center;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.05;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tab-chord svg {
+  width: 36px;
+  height: 38px;
+  margin-top: 2px;
+}
+.tab-chord svg path,
+.tab-chord svg circle {
+  stroke: currentColor;
+  stroke-width: 0.6px;
+}
+.tab-chord svg path {
+  fill: none;
+}
+.tab-chord svg path.nut {
+  stroke-width: 1.7px;
+}
+.tab-chord svg path.barre {
+  stroke-width: 4.8px;
+  stroke-linecap: round;
+}
+.tab-chord svg text {
+  fill: currentColor;
+  font-size: 7px;
+}
+.original-tab .tab-strum,
+.original-tab .tab-arp {
+  left: calc(var(--center) - 14px);
+  width: 8px;
+}
+.tab-connection {
+  position: absolute;
+  left: calc(var(--center) + 5px);
+  top: calc((100% - 1px) * (var(--string) - 1) / 5 - 12px);
+  width: calc(100% - 10px);
+  height: 8px;
+  fill: none;
+  stroke: var(--ink);
+  pointer-events: none;
+}
+.tab-connection.is-slide {
+  top: calc((100% - 1px) * (var(--string) - 1) / 5 - 3px);
+  height: 6px;
+}
+.tab-tuplet {
+  position: absolute;
+  bottom: calc(0px - var(--depth) - 10px);
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-bottom: 1px solid currentColor;
+  pointer-events: none;
+}
+.tab-tuplet.start {
+  left: var(--center);
+  border-left: 1px solid currentColor;
+}
+.tab-tuplet.end {
+  right: calc(100% - var(--center));
+  border-right: 1px solid currentColor;
+}
+.tab-tuplet b {
+  position: absolute;
+  left: var(--center);
+  bottom: -6px;
+  translate: -50%;
+  padding: 0 2px;
+  background: white;
+  font-size: 10px;
+}
+.original-tab .bar:has(.tab-tuplet) .tab-lyric,
+.original-tab.captioned .bar:has(.tab-tuplet) .beat-label {
+  margin-top: 14px;
+}
+.original-tab.tab-without-stems {
+  --depth: 8px;
 }

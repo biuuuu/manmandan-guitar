@@ -26,18 +26,22 @@ import {
   songs,
   layers,
   transitionHint,
+  type Song,
   type StrumPattern,
 } from '../../lib/repertoire'
 import { Diagram } from '../../components/ChordDiagram'
 import { catalog } from '../../lib/chords'
-import { shapes, type Lesson, type ShapeName, type Position } from '../../lib/music'
+import { equal, shapes, type Lesson, type ShapeName, type Position } from '../../lib/music'
 import { tabPageSizes, type TabPageSize } from '../../lib/notation'
+import { measureRanges } from '../../lib/tablature'
+import { localSongs } from './localLibrary'
 
 export const chordModes = ['逐弦检查', '分解和弦', '扫弦练习', '和弦转换'] as const
 export const initialStudy = {
   song: 0,
   layer: 0,
   done: [] as string[],
+  practiceWithoutCapo: [] as string[],
   drill: 0,
   favorites: [] as ShapeName[],
   chord: 'Am' as ShapeName,
@@ -174,10 +178,14 @@ function Cover({ id }: { id: string }) {
     </svg>
   )
 }
+const librarySongs = [...songs, ...localSongs]
+
 export function Library(props: StudyProps) {
   const { study, change } = props
-  const song = songs[study.song] ?? songs[0]
-  const lesson = useMemo(() => arrange(song, study.layer), [song, study.layer])
+  const selected = librarySongs[study.song] ? study.song : 0
+  const song = librarySongs[selected]
+  const layer = song.score ? 0 : study.layer
+  const lesson = useMemo(() => arrange(song, layer), [song, layer])
   return (
     <main className="study-layout">
       <aside className="card song-list">
@@ -185,45 +193,62 @@ export function Library(props: StudyProps) {
           <Music4 />
           新手练习曲库
         </h2>
-        {songs.map((s, i) => (
+        {librarySongs.map((s, i) => (
           <button
             key={s.id}
             className="song-option"
-            aria-pressed={study.song === i}
-            onClick={() => change({ song: i, layer: study.song === i ? study.layer : (s.defaultLayer ?? 0) })}
+            aria-pressed={selected === i}
+            onClick={() =>
+              change({ song: i, layer: s.score ? 0 : selected === i ? layer : (s.defaultLayer ?? 0) })
+            }
           >
             <Cover id={s.id} />
             <span>
               <b>{s.name}</b>
               <small>{s.detail}</small>
-              <span
-                className="mini-progress"
-                aria-label={
-                  '掌握 ' +
-                  (s.layerLabels ?? layers).filter((_, l) => study.done.includes(s.id + '-' + l)).length +
-                  ' 层'
-                }
-              >
-                {(s.layerLabels ?? layers).map((level, l) => (
-                  <i key={level} className={study.done.includes(s.id + '-' + l) ? 'filled' : ''} />
-                ))}
-              </span>
+              {!s.score && (
+                <span
+                  className="mini-progress"
+                  aria-label={
+                    '掌握 ' +
+                    (s.layerLabels ?? layers).filter((_, l) => study.done.includes(s.id + '-' + l)).length +
+                    ' 层'
+                  }
+                >
+                  {(s.layerLabels ?? layers).map((level, l) => (
+                    <i key={level} className={study.done.includes(s.id + '-' + l) ? 'filled' : ''} />
+                  ))}
+                </span>
+              )}
             </span>
           </button>
         ))}
         <p>每层独立记录。先拿下最喜欢的一句，再往下练。</p>
       </aside>
-      <Deck key={song.id} {...props} lesson={lesson} songMode />
+      <Deck key={song.id} {...props} lesson={lesson} song={song} />
     </main>
   )
 }
 
-function sliceLesson(lesson: Lesson, start: number, count: number, perBar: number): Lesson {
-  const startBar = start / perBar
-  const endBar = (start + count) / perBar
+function sliceLesson(
+  lesson: Lesson,
+  measures: ReturnType<typeof measureRanges>,
+  startBar: number,
+  endBar: number,
+): Lesson {
+  // 拍号可以逐小节变化，按小节边界截取音符，同时把拍号和歌词对齐到片内位置。
   return {
     ...lesson,
-    steps: lesson.steps.slice(start, start + count),
+    steps: lesson.steps.slice(
+      measures[startBar]?.start ?? 0,
+      measures[Math.min(endBar, measures.length) - 1]?.end ?? 0,
+    ),
+    ...(lesson.barBeats
+      ? {
+          beatsPerBar: lesson.barBeats[startBar] ?? lesson.beatsPerBar,
+          barBeats: lesson.barBeats.slice(startBar, endBar),
+        }
+      : {}),
     ...(lesson.vocalLyrics
       ? {
           vocalLyrics: lesson.vocalLyrics
@@ -236,83 +261,101 @@ function sliceLesson(lesson: Lesson, start: number, count: number, perBar: numbe
 
 // 曲库、基本功和和弦共用一个跟练组件。和弦详情使用这里的播放器，试听和跟谱可互相停止。
 export function Deck(
-  props: StudyProps & { lesson: Lesson; songMode?: boolean; chordHeader?: (player: Player) => ReactNode },
+  props: StudyProps & { lesson: Lesson; song?: Song; chordHeader?: (player: Player) => ReactNode },
 ) {
-  const {
-    lesson,
-    songMode,
-    chordHeader,
-    study,
-    change,
-    mode,
-    setMode,
-    prefs,
-    setPrefs,
-    touch,
-    report,
-    help,
-  } = props
+  const { lesson, song, chordHeader, study, change, mode, setMode, prefs, setPrefs, touch, report, help } =
+    props
   const isChord = !!chordHeader
-  const song = songs[study.song] ?? songs[0]
-  const [repeatAt, repeat] = useState<number | null>(null)
-  const perBar = lesson.division * (lesson.beatsPerBar ?? 4)
-  const pageSize = perBar * (songMode ? prefs.tabPageSize : 2)
-  const isolated = repeatAt !== null
-  const actual = useMemo(
-    () => (repeatAt === null ? lesson : sliceLesson(lesson, repeatAt, pageSize, perBar)),
-    [lesson, repeatAt, pageSize, perBar],
+  const originalCapo = lesson.capo ?? 0
+  const usesCapo = originalCapo > 0 && !study.practiceWithoutCapo.includes(song?.id ?? '')
+  // 原谱的品号始终以琴枕或变调夹为起点。练习设置只改变发声与识别的音高。
+  const practiceLesson = useMemo(
+    () => (originalCapo && !usesCapo ? { ...lesson, capo: undefined } : lesson),
+    [lesson, originalCapo, usesCapo],
   )
-  const speedKey = songMode ? song.id : lesson.id
+  const [repeatBar, repeat] = useState<number | null>(null)
+  const measures = useMemo(() => measureRanges(lesson), [lesson])
+  const pageBars = song ? prefs.tabPageSize : 2
+  const isolated = repeatBar !== null
+  const actual = useMemo(
+    () =>
+      repeatBar === null
+        ? practiceLesson
+        : sliceLesson(practiceLesson, measures, repeatBar, repeatBar + pageBars),
+    [practiceLesson, measures, repeatBar, pageBars],
+  )
+  const speedKey = song?.id ?? lesson.id
   const tempo = props.tempos[speedKey] ?? lesson.tempo
   const options = isolated ? { ...prefs, loop: true } : prefs
   const player = usePlayer(actual, tempo, options, report)
   useActivity(player, props)
   const { cursor, peek, seek, pause, jump } = player
-  const absoluteCursor = cursor + (repeatAt ?? 0)
-  const phrase = Math.floor(absoluteCursor / pageSize)
-  const total = Math.ceil(lesson.steps.length / pageSize)
-  const pageStart = phrase * pageSize
-  const pageEnd = Math.min(pageStart + pageSize, lesson.steps.length)
-  const startBar = pageStart / perBar + 1
-  const endBar = Math.ceil(pageEnd / perBar)
-  const barCount = endBar - startBar + 1
+  const absoluteCursor = cursor + (isolated ? measures[repeatBar].start : 0)
+  const currentBar = Math.max(
+    0,
+    measures.findIndex(({ end }) => absoluteCursor < end),
+  )
+  const phrase = Math.floor(currentBar / pageBars)
+  const total = Math.ceil(measures.length / pageBars)
+  const firstBar = phrase * pageBars
+  const pageStart = measures[firstBar]?.start ?? 0
+  const startBar = firstBar + 1
+  const endBar = Math.min(firstBar + pageBars, measures.length)
+  const barCount = endBar - firstBar
   const offset = isolated ? 0 : pageStart
-  const visible = sliceLesson(actual, offset, pageSize, perBar)
-  const maxFret = Math.max(5, ...visible.steps.flatMap((s) => s.notes.map((p) => p.fret)))
+  const visible = useMemo(
+    () => (isolated ? actual : sliceLesson(practiceLesson, measures, firstBar, endBar)),
+    [actual, endBar, firstBar, isolated, practiceLesson, measures],
+  )
+  const { pageMarks, maxFret } = useMemo(() => {
+    // 原谱会将长音拆成多个播放格。每个弦位只标一次，并忽略休止格。
+    const positions = new Map<string, Position>()
+    let maxFret = 5
+    for (const step of visible.steps) {
+      if (step.rest) continue
+      for (const pos of step.notes) {
+        const key = pos.string + ':' + pos.fret
+        if (!positions.has(key)) positions.set(key, pos)
+        maxFret = Math.max(maxFret, pos.fret)
+      }
+    }
+    return { pageMarks: [...positions.values()], maxFret }
+  }, [visible])
   const step = actual.steps[cursor]
-  const shape = step.chord
+  const shape = step?.rest ? undefined : step?.chord
   // 试听只借用逐弦谱的高亮，不移动跟练进度。分解和弦的顺序不同，试听时暂时取消选中。
   const preview = player.preview
   const scoreCursor =
     preview && isChord
       ? study.chordMode === '分解和弦'
         ? -1
-        : visible.steps.findIndex((s) => !s.hold && s.notes[0].string === preview.pos.string)
+        : visible.steps.findIndex((s) => !s.hold && s.notes[0]?.string === preview.pos.string)
       : cursor - offset
   // 整曲播放时谱面跟随游标翻页。局部循环用当前页的切片，游标改用切片内的位置。
   function focus(on: boolean) {
     pause()
     jump(on ? absoluteCursor - pageStart : absoluteCursor)
-    repeat(on ? pageStart : null)
+    repeat(on ? firstBar : null)
   }
   function resizePage(tabPageSize: TabPageSize) {
     if (tabPageSize === prefs.tabPageSize) return
     if (isolated) {
       // 先用整曲位置确定新循环区间，再换算成片内游标，缩小范围也不会跳回开头。
-      const nextPageSize = tabPageSize * perBar
-      const nextStart = Math.floor(absoluteCursor / nextPageSize) * nextPageSize
+      const nextFirstBar = Math.floor(currentBar / tabPageSize) * tabPageSize
+      const nextStart = measures[nextFirstBar].start
       pause()
       jump(absoluteCursor - nextStart)
-      repeat(nextStart)
+      repeat(nextFirstBar)
     }
     setPrefs({ ...prefs, tabPageSize })
   }
   function go(n: number) {
+    const bar = n * pageBars
     pause()
     if (isolated) {
-      repeat(n * pageSize)
+      repeat(bar)
       jump(0)
-    } else jump(n * pageSize)
+    } else jump(measures[bar].start)
   }
   function selectLayer(n: number) {
     if (n === study.layer) return
@@ -320,12 +363,21 @@ export function Deck(
     jump(cursor)
     change({ layer: n })
   }
+  function selectCapo(on: boolean) {
+    if (!song || on === usesCapo) return
+    pause()
+    const withoutCapo = study.practiceWithoutCapo
+    change({
+      practiceWithoutCapo: on ? withoutCapo.filter((id) => id !== song.id) : [...withoutCapo, song.id],
+    })
+  }
   function move(i: number, listen = true) {
     touch()
     seek(i + offset, listen)
   }
   // 方向键和逐音按钮跨过延音格，点谱仍可从任意半拍开始。
   function advance(delta: number) {
+    if (!actual.steps.length) return
     let i = cursor
     do {
       i = (i + delta + actual.steps.length) % actual.steps.length
@@ -333,6 +385,16 @@ export function Deck(
     move(i - offset)
   }
   function hand(pos: Position) {
+    if (song?.score) {
+      // 同一弦位可能出现多次，从当前谱面位置向后寻找，再回到本页开头。
+      const matches = (step: Lesson['steps'][number]) => !step.hold && step.notes.some((p) => equal(p, pos))
+      const next = visible.steps.findIndex((step, i) => i >= scoreCursor && matches(step))
+      const target = next >= 0 ? next : visible.steps.findIndex(matches)
+      if (target >= 0) {
+        move(target)
+        return
+      }
+    }
     touch()
     player.explore(pos)
   }
@@ -369,12 +431,12 @@ export function Deck(
         <div className="deck-title">
           <div>
             <h1>{lesson.title}</h1>
-            <p>{songMode ? song.focus : lesson.intro}</p>
+            <p>{song?.focus ?? lesson.intro}</p>
           </div>
           <Stamp {...props} id={lesson.id} />
         </div>
       )}
-      {songMode && (
+      {song && !song.score && (
         <div className="layer-strip">
           <div role="group" aria-label="指弹分层">
             {(song.layerLabels ?? layers).map((label, n) => (
@@ -387,24 +449,65 @@ export function Deck(
           <span>{(song.layerTips ?? (song.fullTab ? fullTips : tips))[study.layer]}</span>
         </div>
       )}
+      {song && originalCapo > 0 && (
+        <section className="capo-guide" aria-label="变调夹">
+          <div className="capo-heading">
+            <h2>变调夹 · 本谱推荐夹第 {originalCapo} 品</h2>
+            <div role="group" aria-label="变调夹练习方式" className="capo-options">
+              <ToggleButton
+                size="sm"
+                variant="ghost"
+                className="pill"
+                isSelected={usesCapo}
+                aria-pressed={usesCapo}
+                onChange={() => selectCapo(true)}
+              >
+                夹第 {originalCapo} 品
+              </ToggleButton>
+              <ToggleButton
+                size="sm"
+                variant="ghost"
+                className="pill"
+                isSelected={!usesCapo}
+                aria-pressed={!usesCapo}
+                onChange={() => selectCapo(false)}
+              >
+                不夹练习
+              </ToggleButton>
+            </div>
+          </div>
+          {usesCapo ? (
+            <p>
+              先取下夹子做标准调弦。从琴头数第 {originalCapo} 格，在格内靠近琴身一侧的金属品丝旁，压住六根弦。
+              <b>把夹子当作 0 品</b>，谱上写 0 就直接拨，写 1 就按琴颈实际第 {originalCapo + 1} 品。
+            </p>
+          ) : (
+            <p>
+              取下变调夹，从琴头数品。<b>谱上写 1 就按第 1 品</b>，试听和跟练音高会比原谱低 {originalCapo}{' '}
+              个半音。
+            </p>
+          )}
+        </section>
+      )}
       <Board
         mode={mode}
         setMode={setMode}
-        notes={player.preview ? [player.preview.pos] : peek ? [peek] : step.notes}
-        marks={shape ? shapes[shape].filter((p) => p.fret) : visible.steps.flatMap((s) => s.notes)}
+        notes={player.preview ? [player.preview.pos] : peek ? [peek] : step && !step.rest ? step.notes : []}
+        marks={shape ? shapes[shape].filter((p) => p.fret) : pageMarks}
         chord={shape}
-        startNote={step.startNote}
+        startNote={step?.startNote}
         onPluck={hand}
         resetPeek={peek ? () => seek(cursor, false) : undefined}
-        hold={!player.preview && !peek && step.hold}
-        kept={peek ? undefined : step.kept}
+        hold={!player.preview && !peek && step?.hold}
+        kept={peek || step?.rest ? undefined : step?.kept}
         maxFret={maxFret}
-        capo={lesson.capo}
+        capo={practiceLesson.capo}
+        showFrets={!!song?.score}
       />
       <Score
-        transportAbove={songMode && barCount > 2}
+        transportAbove={!!song && barCount > 2}
         extra={
-          songMode && (
+          song && (
             <div className="phrase-controls">
               <div className="score-modes">
                 <div className="tabs" role="group" aria-label="每页显示小节数">
@@ -433,7 +536,7 @@ export function Deck(
                 </button>
                 <b>
                   第 {startBar === endBar ? startBar : startBar + '–' + endBar} 小节{' '}
-                  <small>/ {song.bars.length}</small>
+                  <small>/ {measures.length}</small>
                 </b>
                 <button
                   className="tool"
@@ -473,13 +576,13 @@ export function Deck(
       />
       {(!isChord || study.chordMode === '分解和弦') && <WaitBar lesson={actual} player={player} />}
       <div className="study-note">
-        {songMode ? song.source + '　·　' + (song.subtitle ?? 'C 大调入门改编') : lesson.target}　
-        {songMode || isChord
+        {song ? song.source + '　·　' + (song.subtitle ?? 'C 大调入门改编') : lesson.target}　
+        {song || isChord
           ? prefs.tabStyle === '入门'
             ? '「–」延音，不用再拨。'
             : '点「怎么看谱」对照时值图例。'
           : '打开循环，慢速练稳再加速。'}
-        {!songMode && '　已循环 ' + player.laps + ' 次'}
+        {!song && '　已循环 ' + player.laps + ' 次'}
       </div>
     </div>
   )

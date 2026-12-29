@@ -1,10 +1,14 @@
 export type Position = { string: number; fret: number; finger?: number }
 export type ShapeName = keyof typeof shapes
-export type Technique = 'arp' | 'strum' | 'slide' | 'hammer'
+export type Technique = 'arp' | 'strum' | 'slide' | 'hammer' | 'pull' | 'roll'
+export type WrittenLength = '1' | '2' | '4' | '8' | '16' | '32' | 'd2' | 'd4' | 'd8' | 't8'
 export type Step = {
   notes: Position[]
   chord?: ShapeName
   chordLabel?: string
+  chordShape?: string
+  chordBarre?: { fret: number; from: number; to: number }
+  writtenLength?: WrittenLength
   hold?: boolean
   rest?: boolean
   lyric?: string
@@ -23,8 +27,9 @@ export type Lesson = {
   guide: string[]
   target: string
   steps: Step[]
-  division: 1 | 2 | 4
+  division: 1 | 2 | 4 | 24
   beatsPerBar?: 2 | 4
+  barBeats?: (2 | 4)[]
   tempo: number
   tip: string
   capo?: number
@@ -49,8 +54,8 @@ export function sungName(name: string) {
 const solfege = names.map(sungName)
 
 // 标准调弦，按从最细的 1 弦到最粗的 6 弦排列。C 大调简谱以 C4 为 1。
-export function pitch({ string, fret }: Position) {
-  const midi = [0, 64, 59, 55, 50, 45, 40][string] + fret
+export function pitch({ string, fret }: Position, capo = 0) {
+  const midi = [0, 64, 59, 55, 50, 45, 40][string] + fret + capo
   return nameOf(midi)
 }
 export function nameOf(midi: number) {

@@ -96,7 +96,7 @@ class GuitarAudio {
     return this.ctx?.currentTime ?? 0
   }
   private sample(pos?: Position, accent = false, sub = false, capo = 0) {
-    const tone = pos && pitch({ string: pos.string, fret: pos.fret + capo })
+    const tone = pos && pitch(pos, capo)
     const id = tone?.midi ?? (sub ? -3 : accent ? -2 : -1)
     const cached = this.cache.get(id)
     if (cached) return cached
@@ -175,7 +175,7 @@ class GuitarAudio {
   private realPluck(note: Position, time: number, stroke?: Step['stroke'], capo = 0) {
     const sampler = this.sampler!
     const velocity = stroke === 'up' ? 68 : stroke === 'down' ? 96 : 112
-    const midi = pitch({ string: note.string, fret: note.fret + capo }).midi
+    const midi = pitch(note, capo).midi
     const handle = sampler.start({
       note: midi,
       time,

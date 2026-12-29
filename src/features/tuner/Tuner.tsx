@@ -32,7 +32,7 @@ export function WaitBar({ lesson, player }: { lesson: Lesson; player: Player }) 
   const { mic, follow, cursor, completed } = player
   if (lesson.steps.some((s) => !s.hold && s.notes.length !== 1)) return null
   const pos = lesson.steps[cursor].notes[0]
-  const target = pitch(pos),
+  const target = pitch(pos, lesson.capo),
     hz = mic.value.hz
   const dev = hz ? centsBetween(hz, target.frequency) : 0
   const same = Math.abs(dev) <= 40

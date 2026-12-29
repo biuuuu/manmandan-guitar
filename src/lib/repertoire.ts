@@ -1,4 +1,5 @@
 import { catalog } from './chords.ts'
+import { scoreDivision, scoreSteps, type ScoreMeasure } from './tablature.ts'
 import {
   arpeggio,
   fingerOf,
@@ -37,6 +38,7 @@ export type Song = {
   vocalLyrics?: VocalLyric[]
   layerLabels?: readonly [string, string, string]
   layerTips?: readonly [string, string, string]
+  score?: ScoreMeasure[]
 }
 const starA = ['1-1-5-5-', '6-6-5---', '4-4-3-3-', '2-2-1---']
 const starB = ['5-5-4-4-', '3-3-2---']
@@ -771,6 +773,22 @@ function parseFullBar(barText: string, layer: number, section?: string): Step[] 
 }
 
 export function arrange(song: Song, layer: number): Lesson {
+  if (song.score) {
+    return {
+      id: song.id + '-0',
+      title: song.name,
+      intro: song.focus,
+      guide: [],
+      tip: song.source,
+      target: '熟悉每句的旋律和换把，再连接相邻小节。',
+      tempo: song.bpm,
+      capo: song.capo,
+      division: scoreDivision,
+      beatsPerBar: song.score[0].beats,
+      barBeats: song.score.map((measure) => measure.beats),
+      steps: scoreSteps(song.score),
+    }
+  }
   if (song.simpleTab) {
     const steps = song.bars.flatMap((bar, b) => parseHgsSimpleBar(bar, layer, song.sections?.[b]))
     return {

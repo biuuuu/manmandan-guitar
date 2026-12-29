@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { noteGate } from '../lib/listening'
+import { measureRanges } from '../lib/tablature'
 import { useInput } from './useInput'
 import { pitch, duration, type Lesson, type Position, type Step } from '../lib/music.ts'
 
@@ -40,17 +41,23 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
   const state = useRef({ index: 0, finished: false, seq: 0, lead: false })
   const prefsRef = useRef(prefs)
   prefsRef.current = prefs
-  const steps = lesson.steps
+  const { steps, division, barBeats } = lesson
   const beatsPerBar = lesson.beatsPerBar ?? 4
-  const perBar = beatsPerBar * lesson.division
+  const perBar = beatsPerBar * division
+  // 变拍谱用真实小节边界标记重音，固定拍号课程继续沿用等长小节。
+  const barStarts = useMemo(
+    () =>
+      barBeats ? new Set(measureRanges({ steps, division, barBeats }).map(({ start }) => start)) : undefined,
+    [steps, division, barBeats],
+  )
   const capo = lesson.capo ?? 0
   const gate = useRef(noteGate())
   const [completed, setCompleted] = useState(false)
   const mic = useInput((input) => {
     const i = state.current.index
-    if (!steps[i]) return
-    const target = steps[i].notes[0]
-    if (!gate.current(input, pitch({ string: target.string, fret: target.fret + capo }).frequency)) return
+    const target = steps[i]?.notes[0]
+    if (!target || steps[i].rest) return
+    if (!gate.current(input, pitch(target, capo).frequency)) return
     let next = i + 1
     while (steps[next]?.hold) next++
     if (next === steps.length) {
@@ -64,6 +71,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       mic.stop()
       return
     }
+    if (!steps.length) return
     pause()
     gate.current = noteGate()
     let i = state.current.finished ? 0 : state.current.index
@@ -138,12 +146,16 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     stroke?: Step['stroke'],
     technique?: Step['technique'],
   ) {
-    if (technique === 'arp') {
+    if (technique === 'arp' || technique === 'roll') {
       const ordered = [...notes].sort((a, b) => b.string - a.string)
-      audio.pluck(ordered, time, undefined, 0.025, capo)
+      audio.pluck(ordered, time, undefined, technique === 'roll' ? 0.035 : 0.025, capo)
     } else if (technique === 'strum') {
       const ordered = [...notes].sort((a, b) => b.string - a.string)
       audio.pluck(ordered, time, 'down', 0.015, capo)
+    } else if (barStarts && stroke) {
+      // 原谱指定了准确的扫弦范围和方向。按弦号排序后，按照谱上的全部弦发声。
+      const ordered = [...notes].sort((a, b) => (stroke === 'up' ? a.string - b.string : b.string - a.string))
+      audio.pluck(ordered, time, stroke, undefined, capo)
     } else if (stroke === 'up' && notes.length > 1 && notes[0].string > notes.at(-1)!.string) {
       const ordered = [...notes].filter((p) => p.string <= 4).reverse()
       audio.pluck(ordered, time, 'up', 0.018, capo)
@@ -162,6 +174,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
   }
   function seek(index: number, listen = true) {
     pause()
+    if (!steps.length) return
     const next = (index + steps.length) % steps.length
     jump(next)
     if (listen && !steps[next].hold && !steps[next].rest)
@@ -177,6 +190,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       pause()
       return
     }
+    if (!steps.length) return
     pause()
     const seq = ++state.current.seq
     if (state.current.finished) jump(0)
@@ -192,7 +206,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
   }
 
   useEffect(() => {
-    if (!running) return
+    if (!running || !steps.length) return
     const clock = state.current
     let i = clock.index
     let round = laps
@@ -205,7 +219,8 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     function tick() {
       const now = audio.now
       if (next < now - 0.15) next = now + 0.025
-      if (!end && next <= now + 0.09) {
+      // 每拍 24 格时，一帧可以排多个时间点，否则快于刷新率的细分会被拖慢。
+      while (!end && next <= now + 0.09) {
         const options = prefsRef.current
         if (beats > 0) {
           audio.click(beats === 4, next)
@@ -220,11 +235,11 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
             } else end = true
           }
           if (!end) {
-            if (options.click && i % lesson.division === 0) audio.click(i % perBar === 0, next)
+            if (options.click && i % division === 0) audio.click(barStarts?.has(i) ?? i % perBar === 0, next)
             if (!options.muteNotes && !steps[i].hold && !steps[i].rest)
               playStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
             queue.push({ at: next, index: i++, count: 0, round })
-            next += duration(bpm, lesson.division)
+            next += duration(bpm, division)
           }
         }
       }
@@ -248,7 +263,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       cancelAnimationFrame(frame)
       if (!clock.finished) audio.stop()
     }
-  }, [running, steps, bpm, lesson.division, perBar, capo])
+  }, [running, steps, bpm, division, perBar, barStarts, capo])
   useEffect(() => {
     function visibility() {
       if (document.hidden) pause()

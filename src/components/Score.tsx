@@ -46,6 +46,8 @@ export function Score({
 }: ScoreProps) {
   const { running, cursor, count, seek, toggle, peek } = player
   const [popup, setPopup] = useState<'bpm' | 'volume' | null>(null)
+  // 播放器会随谱页长度变换位置。歌词开关放在外层，避免翻页时重新开启。
+  const [showLyrics, setShowLyrics] = useState(true)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const close = (e: PointerEvent) => {
@@ -64,7 +66,7 @@ export function Score({
   const speed = (n: number) => setTempo(clampBpm(n))
   const style = tabStyleFor(lesson, prefs.tabStyle)
   const tab =
-    style === '入门' ? (
+    style === '入门' && !lesson.barBeats ? (
       <Tablature lesson={lesson} cursor={cursor} peek={peek} seek={seek} />
     ) : (
       <RhythmicTab
@@ -74,6 +76,8 @@ export function Score({
         seek={seek}
         prefs={prefs}
         setPrefs={setPrefs}
+        showLyrics={showLyrics}
+        onShowLyrics={setShowLyrics}
       />
     )
   return (
@@ -84,10 +88,11 @@ export function Score({
             <Music4 />
             六线谱
             {style === '入门' &&
+              !lesson.barBeats &&
               lesson.steps.length % ((lesson.beatsPerBar ?? 4) * lesson.division) === 0 && (
                 <span className="meter">{lesson.beatsPerBar ?? 4}/4</span>
               )}
-            {!!lesson.capo && <span className="meter capo-pill">Capo {lesson.capo}</span>}
+            {!!lesson.capo && <span className="meter capo-pill">夹第 {lesson.capo} 品</span>}
           </h2>
           <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
         </div>

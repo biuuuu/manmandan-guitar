@@ -1,4 +1,5 @@
 import { equal, shapes, type Lesson } from './music.ts'
+import { measureRanges, scoreLengths } from './tablature.ts'
 
 export type TabStyle = '入门' | '进阶' | '和弦 × 谱'
 export const tabPageSizes = [2, 4, 6] as const
@@ -21,8 +22,11 @@ export function tabStyleFor(lesson: Lesson, style: TabStyle): TabStyle {
 }
 
 // 统一用八分音符作时值单位（十六分音符记为 0.5），原始 step 仍按原课的拍或细分格计。
+const tripletDuration = 0.6666666666666666
 export const values = {
+  0.25: { name: '三十二分音符', beats: '八分之一拍' },
   0.5: { name: '十六分音符', beats: '四分之一拍' },
+  [tripletDuration]: { name: '八分三连音', beats: '三分之一拍' },
   1: { name: '八分音符', beats: '半拍' },
   1.5: { name: '附点八分音符', beats: '四分之三拍' },
   2: { name: '四分音符', beats: '1 拍' },
@@ -42,6 +46,8 @@ export type NotatedNote = {
   toTie: boolean
   beam?: Beam
   beam16?: 'start' | 'end' | 'left' | 'right' | 'flag'
+  beam32?: NotatedNote['beam16']
+  tuplet?: 'start' | 'middle' | 'end'
 }
 
 // 内部用十六分音符（每拍 4 格、每小节 16 格）对齐，兼容 1、2、4 细分。
@@ -57,7 +63,62 @@ function sixteenthsAt(offset: number, remaining: number): number {
   return remaining >= 2 ? 2 : 1
 }
 
-export function notate(lesson: Pick<Lesson, 'division' | 'steps' | 'beatsPerBar'>) {
+type Timing = Pick<Lesson, 'division' | 'steps' | 'beatsPerBar' | 'barBeats'>
+
+function notateScore(lesson: Timing) {
+  const { steps, division } = lesson
+  let attack = 0
+  return measureRanges(lesson).map(({ start, end }) => {
+    const notes: NotatedNote[] = []
+    for (let index = start; index < end;) {
+      const step = steps[index]
+      const length = step.writtenLength
+      if (!length) throw new Error('每个原谱事件都需要标记符号时值。')
+      const span = scoreLengths[length]
+      if (!step.hold || index === 0) attack = index
+      notes.push({
+        index,
+        attack,
+        span,
+        duration: length === 't8' ? tripletDuration : ((span / 12) as Duration),
+        fromTie: !!step.hold,
+        toTie: !!steps[index + span]?.hold && !!steps[index + span]?.writtenLength,
+      })
+      index += span
+    }
+    // 只把同拍内相邻的短音连梁。三连音沿用八分符梁，并额外标出三音一组。
+    const beatOf = (note: NotatedNote) => Math.floor((note.index - start) / division)
+    const short = (note?: NotatedNote) => !!note && note.duration <= 1 && !steps[note.index].rest
+    for (const [i, note] of notes.entries()) {
+      if (!short(note)) continue
+      const prev = notes[i - 1]
+      const next = notes[i + 1]
+      const left = short(prev) && beatOf(prev) === beatOf(note)
+      const right = short(next) && beatOf(next) === beatOf(note)
+      note.beam = left ? (right ? 'middle' : 'end') : right ? 'start' : 'flag'
+      if (note.duration === tripletDuration)
+        note.tuplet =
+          (note.index - start) % division === 0
+            ? 'start'
+            : (note.index - start + note.span) % division === 0
+              ? 'end'
+              : 'middle'
+      for (const [limit, level] of [
+        [0.5, 'beam16'],
+        [0.25, 'beam32'],
+      ] as const) {
+        if (note.duration > limit) continue
+        if (right && next.duration <= limit) note[level] = 'start'
+        else if (left && prev.duration <= limit) note[level] = 'end'
+        else note[level] = !left && !right ? 'flag' : left ? 'left' : 'right'
+      }
+    }
+    return notes
+  })
+}
+
+export function notate(lesson: Timing) {
+  if (lesson.barBeats) return notateScore(lesson)
   const { steps, division } = lesson
   const perBar = (lesson.beatsPerBar ?? 4) * division
   const sixteenthUnit = 4 / division
