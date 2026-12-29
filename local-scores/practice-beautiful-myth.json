@@ -1,0 +1,4561 @@
+{
+  "id": "local-beautiful-myth-beginner",
+  "name": "美丽的神话（新手指弹）",
+  "detail": "新手指弹 · 三层 · 79 小节",
+  "focus": "先弹单音，再加拇指低音，最后加入分解伴奏。三层共用小节与歌词，可随时切换。",
+  "source": "据本地孙楠、韩红录音、歌词与钟亚谱面编配",
+  "subtitle": "标准调弦 · 推荐夹第 2 品 · 0–5 品 · 录音约 65 BPM",
+  "bpm": 56,
+  "capo": 2,
+  "defaultLayer": 0,
+  "bars": [],
+  "bass": [],
+  "layerLabels": ["单音旋律", "旋律＋低音", "完整指弹"],
+  "layerTips": [
+    "只弹主旋律。高音段按乐句移低八度，先唱一句再跟谱弹一句。",
+    "保留相同的主旋律，拇指在小节开头和部分换和弦处补低音。",
+    "在旋律的空隙加入分解伴奏。低音用拇指，旋律弹得比伴奏稍响。"
+  ],
+  "scoreLayers": [
+    [
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 1, "fret": 2 }], "section": "前奏" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 1, "fret": 2 }] },
+          { "length": "4", "notes": [{ "string": 1, "fret": 2 }] },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }] },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }] },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] }
+        ]
+      },
+      { "beats": 2, "events": [{ "length": "2", "notes": [{ "string": 3, "fret": 2 }] }] },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "梦", "section": "主歌一" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "中" },
+          { "length": "2", "notes": [{ "string": 4, "fret": 4 }], "lyric": "人" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "熟" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "悉" },
+          { "length": "d8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "脸" },
+          { "length": "2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "孔" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "是" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "我" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "守" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "候" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "温" },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "柔" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "就" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "算" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "泪" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "淹" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "没" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "天" },
+          { "length": "2", "notes": [{ "string": 3, "fret": 0 }], "lyric": "地" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "我" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "不" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "会" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "放" }
+        ]
+      },
+      { "beats": 4, "events": [{ "length": "1", "notes": [{ "string": 4, "fret": 2 }], "lyric": "手" }] },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "每", "section": "主歌二" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "一" },
+          { "length": "2", "notes": [{ "string": 4, "fret": 4 }], "lyric": "刻" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "孤" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "独" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "承" },
+          { "length": "2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "受" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "只" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "因" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "我" },
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "曾" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "许" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "承" },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "诺" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "我" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "之" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "间" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "熟" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "悉" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "的" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "感" },
+          { "length": "2", "notes": [{ "string": 3, "fret": 0 }], "lyric": "动" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "爱" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "就" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "要" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "苏" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d2", "notes": [{ "string": 4, "fret": 2 }], "lyric": "醒" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "万" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "沧", "section": "副歌一" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "桑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "有" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "爱" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "永" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "神" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "话" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 4 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "起" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "落" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "始" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "终" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "不" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "毁" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "真" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "相" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }], "lyric": "约" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "几" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "番" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "苦" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "痛" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "纠" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "缠" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "多" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "少" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "黑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "夜" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "挣" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "扎" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "紧" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "握" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "双" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "手" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "让" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "我" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "和" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "你" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "再" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "也" },
+          { "length": "d8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "不" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "离" },
+          { "length": "2", "notes": [{ "string": 3, "fret": 0 }], "lyric": "分" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }], "section": "间奏" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          { "length": "d4", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "d4", "notes": [{ "string": 4, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      { "beats": 4, "events": [{ "length": "1", "notes": [{ "string": 4, "fret": 3 }] }] },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "枕", "section": "主歌三" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "上" },
+          { "length": "2", "notes": [{ "string": 4, "fret": 4 }], "lyric": "雪" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "冰" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "封" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          { "length": "2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "恋" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "真" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "心" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "相" },
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "拥" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "才" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "能" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 1 }], "lyric": "融" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [], "rest": true },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "解" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "风" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "中" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "摇" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "曳" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "炉" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "上" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "的" },
+          { "length": "2", "notes": [{ "string": 3, "fret": 0 }], "lyric": "火" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "不" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "灭" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "亦" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "不" }
+        ]
+      },
+      { "beats": 4, "events": [{ "length": "1", "notes": [{ "string": 4, "fret": 2 }], "lyric": "休" }] },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "等", "section": "主歌四" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "待" },
+          { "length": "d4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "花" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }], "lyric": "开" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "春" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "去" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "春" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "又" },
+          { "length": "2", "notes": [{ "string": 3, "fret": 4 }], "lyric": "来" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "无" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "情" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "岁" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 0 }], "lyric": "月" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "笑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "我" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "痴" },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "狂" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "心" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "如" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "钢" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "铁" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "任" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "界" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "荒" },
+          { "length": "2", "notes": [{ "string": 3, "fret": 0 }], "lyric": "芜" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 4, "fret": 2 }], "lyric": "思" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "念" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "永" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "相" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d2", "notes": [{ "string": 4, "fret": 2 }], "lyric": "随" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "万" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "沧", "section": "副歌二" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "桑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "有" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "爱" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "永" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "神" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "话" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 4 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "起" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "落" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "始" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "终" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "不" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "毁" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "真" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "相" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }], "lyric": "约" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "几" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "番" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "苦" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "痛" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "纠" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "缠" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "多" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "少" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "黑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "夜" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "挣" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "扎" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "紧" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "握" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "双" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "手" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "让" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "我" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 4 }], "lyric": "和" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "你" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "再" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "也" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "不" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "离" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }], "lyric": "分" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "悲" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "欢" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "岁", "section": "尾副歌" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "月" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "有" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "爱" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "永" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "神" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "话" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "谁" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "都" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "没" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "有" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "遗" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "忘" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "古" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "古" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "誓" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "言" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "泪" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "化" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "为" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "漫" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "天" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d8", "notes": [{ "string": 1, "fret": 3 }], "lyric": "飞" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 2 }], "lyric": "舞" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "彩" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "蝶" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "翼" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "之" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "风" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "两" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "心" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "相" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "随" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "自" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "在" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "飞" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "悲" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "欢" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "岁", "section": "尾副歌重复" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "月" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "有" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "爱" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "永" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "神" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "话" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "谁" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "都" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "没" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "有" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "遗" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "忘" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "古" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "古" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "誓" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "言" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "泪" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "化" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "为" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "漫" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "天" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "d8", "notes": [{ "string": 1, "fret": 3 }], "lyric": "飞" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 2 }], "lyric": "舞" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "彩" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "蝶" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "翼" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "之" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "风" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "两" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "心" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "相" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "随" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "自" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "在" },
+          { "length": "2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "飞" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      { "beats": 2, "events": [{ "length": "2", "notes": [{ "string": 1, "fret": 3 }] }] },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 1, "fret": 3 }], "lyric": "你", "section": "结束句" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 3 }], "lyric": "是" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 5 }], "lyric": "我" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 5 }], "lyric": "心" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 3 }], "lyric": "中" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 2 }], "lyric": "唯" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "一" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 1, "fret": 3 }], "lyric": "美" },
+          { "length": "4", "notes": [{ "string": 1, "fret": 2 }], "lyric": "丽" },
+          { "length": "2", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 2,
+        "events": [
+          { "length": "d4", "notes": [], "rest": true },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "神" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "2", "notes": [{ "string": 1, "fret": 0 }], "lyric": "话" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "hold": true },
+          { "length": "4", "notes": [{ "string": 1, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "hold": true, "section": "尾奏" },
+          { "length": "d2", "notes": [{ "string": 1, "fret": 0 }] }
+        ]
+      }
+    ],
+    [
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em",
+            "section": "前奏"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 1, "fret": 2 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 5, "fret": 3 }
+            ],
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "Bm7/D"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 5, "fret": 0 }
+            ],
+            "chordLabel": "Am7"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "D5"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 2,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "D5"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "梦",
+            "chordLabel": "Em",
+            "section": "主歌一"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "中" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "人",
+            "chordLabel": "D(no5)"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "熟",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "悉" },
+          { "length": "d8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "脸" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "孔",
+            "chordLabel": "G"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "你",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "是" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "我",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "守" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "候" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "温",
+            "chordLabel": "G"
+          },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "柔" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "就",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "算" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "泪",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "淹" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "没" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "天",
+            "chordLabel": "G"
+          },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "地",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "我",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "不" },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "会",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "放" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "1",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "手",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "每",
+            "chordLabel": "Em",
+            "section": "主歌二"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "一" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "刻",
+            "chordLabel": "D(no5)"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "孤",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "独" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "承" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "受" },
+          { "length": "2", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "只",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "因" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "我",
+            "chordLabel": "D/F#"
+          },
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "曾" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "许" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "承",
+            "chordLabel": "G"
+          },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "诺" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "你",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "我" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "之",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "间" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "熟" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "悉" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "的",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "感" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "动",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "就" },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "要",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "苏" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d2",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "醒",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "万" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "沧",
+            "chordLabel": "Em",
+            "section": "副歌一"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "桑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "有" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 4 }], "lyric": "话" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "起" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "潮",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "落" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "始" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "终" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "不",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "毁" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "真",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "相" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "约" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "几" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "番" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "苦",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "痛" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "纠",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "缠" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "多",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "少" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "黑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "夜" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "挣" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "扎",
+            "chordLabel": "G"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "紧" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "握" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "双",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "手" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "让" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "我" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "和",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "你" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "再",
+            "chordLabel": "C"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "也" },
+          { "length": "d8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "不" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "离" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "分" },
+          { "length": "2", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em",
+            "section": "间奏"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "d4", "notes": [{ "string": 4, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "1",
+            "notes": [
+              { "string": 4, "fret": 3 },
+              { "string": 6, "fret": 1 }
+            ],
+            "chordLabel": "F"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "枕",
+            "chordLabel": "Em",
+            "section": "主歌三"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "上" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "雪",
+            "chordLabel": "D(no5)"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "冰",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "封" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "恋",
+            "chordLabel": "G"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "真",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "心" },
+          {
+            "length": "16",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "相",
+            "chordLabel": "D/F#"
+          },
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "拥" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "才" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "能" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 1 }], "lyric": "融" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "解" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "风",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "中" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "摇",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "曳" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "炉" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "上" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "的",
+            "chordLabel": "G"
+          },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "火",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "不",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "灭" },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "亦",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "不" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "1",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "休",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "等",
+            "chordLabel": "Em",
+            "section": "主歌四"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "待" },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "花",
+            "chordLabel": "D(no5)"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }], "lyric": "开" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "春",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "去" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "春" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "又" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 4 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "来",
+            "chordLabel": "G"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "无",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "情" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "岁",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 0 }], "lyric": "月" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "笑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "我" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "痴",
+            "chordLabel": "G"
+          },
+          { "length": "d2", "notes": [{ "string": 2, "fret": 0 }], "lyric": "狂" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "hold": true }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "心",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 0 }], "lyric": "如" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "钢",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "铁" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "任" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "界",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "荒" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "芜",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "思",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "念" },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "永",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "相" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d2",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "随",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "万" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "沧",
+            "chordLabel": "Em",
+            "section": "副歌二"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "桑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "有" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 4 }], "lyric": "话" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "起" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "潮",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "落" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "始" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "终" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "不",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "毁" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "真",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "相" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "约" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "几" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "番" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "苦",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "痛" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "纠",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "缠" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "多",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "少" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "黑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "夜" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "挣" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "扎",
+            "chordLabel": "G"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "紧" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "握" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "双",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "手" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "让" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "我" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "和",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "你" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "再",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "也" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "不" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "离" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "分" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "悲" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "欢" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "岁",
+            "chordLabel": "Em",
+            "section": "尾副歌"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "月" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "有" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "话" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "谁" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "都" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "没",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "有" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "遗" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "忘" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "誓" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "言" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "泪",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "化" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "为" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "漫",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "天" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "飞",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 2 }], "lyric": "舞" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "彩" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "蝶" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "翼",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "之" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "风" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "两",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "心" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "相",
+            "chordLabel": "C/E"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "随" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "自" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "在" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "飞" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "chordLabel": "D" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "悲" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "欢" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "岁",
+            "chordLabel": "Em",
+            "section": "尾副歌重复"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "月" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "有" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "话" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "谁" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "都" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "没",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "有" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "遗" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "忘" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "誓" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "言" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "泪",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "化" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "为" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "漫",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "天" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "飞",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 2 }], "lyric": "舞" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "彩" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "蝶" },
+          { "length": "4", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "翼",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "之" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "风" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "两",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "心" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "相",
+            "chordLabel": "C/E"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "随" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "自" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "在" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "飞" },
+          { "length": "2", "notes": [{ "string": 4, "fret": 0 }], "chordLabel": "D" }
+        ]
+      },
+      {
+        "beats": 2,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 6, "fret": 3 }
+            ],
+            "chordLabel": "G"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "你",
+            "chordLabel": "Em",
+            "section": "结束句"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 3 }], "lyric": "是" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 5 }], "lyric": "我" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 5 }], "lyric": "心" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 3 }], "lyric": "中" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "唯",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "lyric": "一" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "美",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 2 }], "lyric": "丽" },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "的",
+            "chordLabel": "D"
+          }
+        ]
+      },
+      {
+        "beats": 2,
+        "events": [
+          { "length": "d4", "notes": [], "rest": true },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "神" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "话",
+            "chordLabel": "Em"
+          },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "hold": true
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "hold": true, "section": "尾奏" },
+          {
+            "length": "d2",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 2 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em",
+            "section": "前奏"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 1, "fret": 2 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 5, "fret": 3 }
+            ],
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "Bm7/D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 0 }
+            ],
+            "chordLabel": "Am7"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "D5"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 2,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "chordLabel": "D5"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "梦",
+            "chordLabel": "Em",
+            "section": "主歌一"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 4 }], "lyric": "中" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "人",
+            "chordLabel": "D(no5)"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "熟",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "悉" },
+          { "length": "d8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "脸" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "孔",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "你",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "是" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "我",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "守" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "候" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "温",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "柔" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "就",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "算" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "泪",
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "淹" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "没" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "天",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "地",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "我",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "不" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "会",
+            "chordLabel": "D/F#"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "放" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "手",
+            "chordLabel": "Em"
+          },
+          { "length": "2", "notes": [{ "string": 6, "fret": 0 }], "chordLabel": "Em" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "每",
+            "chordLabel": "Em",
+            "section": "主歌二"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 4 }], "lyric": "一" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "刻",
+            "chordLabel": "D(no5)"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "孤",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "独" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "承" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "受" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "只",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "因" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "我",
+            "chordLabel": "D/F#"
+          },
+          { "length": "d8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "曾" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "许" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "承",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "诺" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "你",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "我" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "之",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "间" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "熟" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "悉" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "的",
+            "chordLabel": "G"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "感" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "动",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "就" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "要",
+            "chordLabel": "D/F#"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "苏" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "醒",
+            "chordLabel": "Em"
+          },
+          { "length": "4", "notes": [{ "string": 6, "fret": 0 }], "chordLabel": "Em" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "万" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "沧",
+            "chordLabel": "Em",
+            "section": "副歌一"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "桑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "有" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 4 }], "lyric": "话" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "起" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "潮",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "落" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "始" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "终" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "不",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "毁" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "真",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "相" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "约" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "几" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "番" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "苦",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "痛" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "纠",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "缠" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "多",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "少" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "黑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "夜" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "挣" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "扎",
+            "chordLabel": "G"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "紧" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "握" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "双",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "手" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "让" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "我" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "和",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "你" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "再",
+            "chordLabel": "C"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "也" },
+          { "length": "d8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "不" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "离" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "分" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em",
+            "section": "间奏"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "chordLabel": "D/F#"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 3 },
+              { "string": 6, "fret": 1 }
+            ],
+            "chordLabel": "F"
+          },
+          { "length": "2", "notes": [{ "string": 6, "fret": 1 }], "chordLabel": "F" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "枕",
+            "chordLabel": "Em",
+            "section": "主歌三"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 4 }], "lyric": "上" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "雪",
+            "chordLabel": "D(no5)"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "冰",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "封" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "恋",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "真",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "心" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "16",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "相",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 0 }], "lyric": "拥" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "才" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "能" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 1 }], "lyric": "融" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "解" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "风",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "中" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "摇",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "曳" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "炉" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "上" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "的",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "火",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "不",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "灭" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "亦",
+            "chordLabel": "D/F#"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "不" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "休",
+            "chordLabel": "Em"
+          },
+          { "length": "2", "notes": [{ "string": 6, "fret": 0 }], "chordLabel": "Em" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "等",
+            "chordLabel": "Em",
+            "section": "主歌四"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "待" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "d4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "花",
+            "chordLabel": "D(no5)"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }], "lyric": "开" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "春",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "去" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "春" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "又" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 4 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "来",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "无",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "情" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "岁",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 0 }], "lyric": "月" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "笑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "我" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "痴",
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 2, "fret": 0 }], "lyric": "狂" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "d4", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "心",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "如" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "钢",
+            "chordLabel": "D/F#"
+          },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "铁" },
+          { "length": "d8", "notes": [{ "string": 2, "fret": 0 }], "lyric": "任" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 1 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "界",
+            "chordLabel": "G"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "荒" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "芜",
+            "chordLabel": "Em"
+          }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "思",
+            "chordLabel": "C"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 4 }], "lyric": "念" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 2 },
+              { "string": 4, "fret": 0 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "永",
+            "chordLabel": "D/F#"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "相" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "随",
+            "chordLabel": "Em"
+          },
+          { "length": "4", "notes": [{ "string": 6, "fret": 0 }], "chordLabel": "Em" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "万" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "世" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "沧",
+            "chordLabel": "Em",
+            "section": "副歌二"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "桑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "有" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 4 }], "lyric": "话" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "潮" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "起" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "潮",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "落" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "始" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "终" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "不",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "毁" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "真",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "相" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "约" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "几" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "番" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "苦",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "痛" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "的" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }] },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "纠",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "缠" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "多",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "少" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 2 }], "lyric": "黑" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "夜" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "挣" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 2, "fret": 0 },
+              { "string": 6, "fret": 3 }
+            ],
+            "lyric": "扎",
+            "chordLabel": "G"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "紧" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "握" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "双",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "手" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "让" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "我" },
+          {
+            "length": "4",
+            "notes": [
+              { "string": 4, "fret": 4 },
+              { "string": 6, "fret": 2 }
+            ],
+            "lyric": "和",
+            "chordLabel": "D"
+          },
+          { "length": "4", "notes": [{ "string": 4, "fret": 0 }], "lyric": "你" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 4, "fret": 2 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "再",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }], "lyric": "也" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "不" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "离" },
+          { "length": "16", "notes": [{ "string": 3, "fret": 0 }], "lyric": "分" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "悲" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "欢" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "岁",
+            "chordLabel": "Em",
+            "section": "尾副歌"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "月" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "有" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "是" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "话" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "谁" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "都" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "没",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "有" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "遗" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "忘" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "誓" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "言" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "泪",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "化" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "为" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "漫",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "天" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "飞",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 2 }], "lyric": "舞" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "彩" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "蝶" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "翼",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "之" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "风" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "两",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "心" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "相",
+            "chordLabel": "C/E"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "随" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "自" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "在" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "飞" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }], "chordLabel": "D" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "悲" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "欢" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "岁",
+            "chordLabel": "Em",
+            "section": "尾副歌重复"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "月" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "唯" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "有" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "爱",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "是" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "永",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "远" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "神" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "话" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "谁" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "都" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "没",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "有" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "遗" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "忘" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "古",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "老" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "誓" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "言" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "你" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "的" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "泪",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "水" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "化" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "为" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "漫",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "天" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "d8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "飞",
+            "chordLabel": "C/E"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 2 }], "lyric": "舞" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "的" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 3 }], "lyric": "彩" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "蝶" },
+          { "length": "8", "notes": [{ "string": 6, "fret": 3 }], "chordLabel": "G(no5)" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 4, "fret": 2 }], "lyric": "爱" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 4 }], "lyric": "是" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 3, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "翼",
+            "chordLabel": "Em"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "下" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }], "lyric": "之" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "风" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "两",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "心" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "相",
+            "chordLabel": "C/E"
+          },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "随" },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "自" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 1 }], "lyric": "在" },
+          { "length": "16", "notes": [{ "string": 2, "fret": 0 }], "lyric": "飞" },
+          { "length": "8", "notes": [{ "string": 4, "fret": 0 }], "chordLabel": "D" },
+          { "length": "4", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 2,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 6, "fret": 3 }
+            ],
+            "chordLabel": "G"
+          },
+          { "length": "4", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "你",
+            "chordLabel": "Em",
+            "section": "结束句"
+          },
+          { "length": "16", "notes": [{ "string": 1, "fret": 3 }], "lyric": "是" },
+          { "length": "16", "notes": [{ "string": 1, "fret": 5 }], "lyric": "我" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 5 }], "lyric": "心" },
+          { "length": "8", "notes": [{ "string": 1, "fret": 3 }], "lyric": "中" },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 2 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "唯",
+            "chordLabel": "D"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }], "lyric": "一" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 2 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 3 },
+              { "string": 3, "fret": 0 },
+              { "string": 5, "fret": 3 }
+            ],
+            "lyric": "美",
+            "chordLabel": "C"
+          },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          { "length": "8", "notes": [{ "string": 1, "fret": 2 }], "lyric": "丽" },
+          { "length": "8", "notes": [{ "string": 3, "fret": 0 }] },
+          {
+            "length": "2",
+            "notes": [
+              { "string": 2, "fret": 3 },
+              { "string": 4, "fret": 0 }
+            ],
+            "lyric": "的",
+            "chordLabel": "D"
+          }
+        ]
+      },
+      {
+        "beats": 2,
+        "events": [
+          { "length": "d4", "notes": [], "rest": true },
+          { "length": "8", "notes": [{ "string": 1, "fret": 0 }], "lyric": "神" }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          {
+            "length": "2",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "lyric": "话",
+            "chordLabel": "Em"
+          },
+          {
+            "length": "8",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 6, "fret": 0 }
+            ],
+            "hold": true
+          },
+          { "length": "4", "notes": [{ "string": 1, "fret": 3 }] },
+          { "length": "8", "notes": [{ "string": 2, "fret": 3 }] }
+        ]
+      },
+      {
+        "beats": 4,
+        "events": [
+          { "length": "4", "notes": [{ "string": 2, "fret": 3 }], "hold": true, "section": "尾奏" },
+          {
+            "length": "d2",
+            "notes": [
+              { "string": 1, "fret": 0 },
+              { "string": 4, "fret": 2 },
+              { "string": 6, "fret": 0 }
+            ],
+            "chordLabel": "Em"
+          }
+        ]
+      }
+    ]
+  ]
+}
