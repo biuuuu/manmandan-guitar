@@ -1,12 +1,79 @@
+import { CacheStorage, Soundfont, type NoteHandle } from 'smplr'
 import { pitch, type Position, type Step } from './music.ts'
 
+export type TimbreStatus = 'idle' | 'loading' | 'ready' | 'error'
+
+// 民谣吉他常用音域（6 弦空弦 E2 到 1 弦高把位），按需加载加快首屏采样准备。
+const GUITAR_MIDI_RANGE = Array.from({ length: 37 }, (_, i) => 40 + i)
+
+const isWebOrigin = () => typeof location !== 'undefined' && /^https?:$/.test(location.protocol)
+
 // 用音频时钟调度每次拨弦。界面重绘即使稍晚，也不会改变音与音之间的距离。
+// 在线访问时懒加载 smplr 钢弦木吉他采样并通过 Cache API 缓存；离线或未就绪时无缝回退内置合成音色。
 class GuitarAudio {
   ctx?: AudioContext
   output?: GainNode
   volume = 0.78
+  realGuitar = isWebOrigin()
+  timbreStatus: TimbreStatus = 'idle'
+  private sampler?: Soundfont
+  private loadPromise?: Promise<void>
+  private listeners = new Set<(status: TimbreStatus) => void>()
   cache = new Map<number, AudioBuffer>()
   voices = new Map<number, { node: AudioBufferSourceNode; gain: GainNode; start: number }[]>()
+  sampleVoices = new Map<number, { handle: NoteHandle; start: number }[]>()
+
+  private setStatus(status: TimbreStatus) {
+    if (this.timbreStatus === status) return
+    this.timbreStatus = status
+    for (const fn of this.listeners) fn(status)
+  }
+  getTimbreStatus(): TimbreStatus {
+    return this.timbreStatus
+  }
+  subscribeTimbre(listener: (status: TimbreStatus) => void) {
+    this.listeners.add(listener)
+    return () => {
+      this.listeners.delete(listener)
+    }
+  }
+  setRealGuitar(enabled: boolean) {
+    this.realGuitar = enabled
+    if (enabled && this.ctx && this.timbreStatus === 'idle') {
+      void this.ensureSampler()
+    }
+  }
+  private ensureSampler(): Promise<void> {
+    if (!this.realGuitar || !this.ctx || !this.output) return Promise.resolve()
+    if (this.timbreStatus === 'ready') return Promise.resolve()
+    if (this.loadPromise) return this.loadPromise
+    this.setStatus('loading')
+    const storage =
+      typeof caches !== 'undefined' && typeof window !== 'undefined' && window.isSecureContext
+        ? CacheStorage()
+        : undefined
+    const inst = Soundfont(this.ctx, {
+      instrument: 'acoustic_guitar_steel',
+      kit: 'MusyngKite',
+      destination: this.output,
+      ...(storage ? { storage } : {}),
+      notesToLoad: {
+        notes: GUITAR_MIDI_RANGE,
+        fallback: 'nearest',
+      },
+    })
+    this.sampler = inst
+    this.loadPromise = inst.ready
+      .then(() => {
+        this.setStatus('ready')
+      })
+      .catch(() => {
+        this.sampler = undefined
+        this.loadPromise = undefined
+        this.setStatus('error')
+      })
+    return this.loadPromise
+  }
 
   enable() {
     if (!this.ctx) {
@@ -15,8 +82,11 @@ class GuitarAudio {
       this.output.gain.value = this.volume
       this.output.connect(this.ctx.destination)
     }
-    if (this.ctx.state !== 'running') return this.ctx.resume()
-    return Promise.resolve()
+    const resumed = this.ctx.state !== 'running' ? this.ctx.resume() : Promise.resolve()
+    if (this.realGuitar && this.timbreStatus === 'idle') {
+      void this.ensureSampler()
+    }
+    return resumed
   }
   setVolume(n: number) {
     this.volume = n
@@ -79,6 +149,11 @@ class GuitarAudio {
       gain.gain.setTargetAtTime(0, time, 0.008)
       node.stop(time + 0.04)
     }
+    for (const { handle, start } of this.sampleVoices.get(key) ?? []) {
+      if (start >= time) handle.stop(time)
+      else handle.fadeTo(-100, 0.04, time)
+    }
+    this.sampleVoices.delete(key)
   }
   private sound(key: number, buffer: AudioBuffer, time: number, level = 1) {
     const ctx = this.ctx!
@@ -97,21 +172,44 @@ class GuitarAudio {
     }
     node.start(time)
   }
+  private realPluck(note: Position, time: number, stroke?: Step['stroke']) {
+    const sampler = this.sampler!
+    const velocity = stroke === 'up' ? 68 : stroke === 'down' ? 96 : 112
+    const midi = pitch(note).midi
+    const handle = sampler.start({
+      note: midi,
+      time,
+      velocity,
+      duration: 3.3,
+      onEnded: () => {
+        const list = this.sampleVoices.get(note.string)
+        if (!list) return
+        const idx = list.findIndex((v) => v.handle === handle)
+        if (idx >= 0) list.splice(idx, 1)
+      },
+    })
+    const list = this.sampleVoices.get(note.string) ?? []
+    list.push({ handle, start: time })
+    this.sampleVoices.set(note.string, list)
+  }
   pluck(notes: Position[], time = this.now, stroke?: Step['stroke'], gap = stroke ? 0.018 : 0) {
     // 扫弦按右手经过琴弦的顺序依次发声，上扫更轻。指弹双音仍在同一时刻响起。
     const level = stroke === 'up' ? 0.5 : stroke === 'down' ? 0.8 : 1
+    const useSampler = this.realGuitar && this.timbreStatus === 'ready' && !!this.sampler
     notes.forEach((n, i) => {
       const at = time + i * gap
       // 一根弦重新拨响时消掉之前的余音，其他弦保留共鸣。
       this.damp(n.string, at)
-      this.sound(n.string, this.sample(n), at, level)
+      if (useSampler) this.realPluck(n, at, stroke)
+      else this.sound(n.string, this.sample(n), at, level)
     })
   }
   click(accent: boolean, time: number, sub = false) {
     this.sound(0, this.sample(undefined, accent, sub), time)
   }
   stop() {
-    for (const key of this.voices.keys()) this.damp(key, this.now)
+    const keys = new Set([...this.voices.keys(), ...this.sampleVoices.keys()])
+    for (const key of keys) this.damp(key, this.now)
   }
 }
 export const audio = new GuitarAudio()

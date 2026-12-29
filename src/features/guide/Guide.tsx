@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X, Check, Lightbulb, BookOpen, Target, ChevronRight } from 'lucide-react'
+import { audio, type TimbreStatus } from '../../lib/audio'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
 import { type Prefs } from '../../hooks/player'
 import { TheoryQuiz, useExamples } from './Quiz'
@@ -79,7 +80,15 @@ export function Switch({
     </button>
   )
 }
+const timbreHints: Record<TimbreStatus, string> = {
+  idle: '首次在线播放时自动下载并缓存采样，未就绪前先用内置音色。',
+  loading: '正在加载钢弦木吉他采样，当前先用内置音色发声。',
+  ready: '钢弦木吉他采样已就绪（已本地缓存）。',
+  error: '采样加载失败或当前离线，已自动回退为内置音色。',
+}
 export function Settings({ prefs, setPrefs }: { prefs: Prefs; setPrefs: (v: Prefs) => void }) {
+  const [timbreStatus, setTimbreStatus] = useState<TimbreStatus>(() => audio.getTimbreStatus())
+  useEffect(() => audio.subscribeTimbre(setTimbreStatus), [])
   return (
     <>
       <Switch
@@ -99,6 +108,14 @@ export function Settings({ prefs, setPrefs }: { prefs: Prefs; setPrefs: (v: Pref
         subtitle="播放时关掉示范琴声，保留指板提示和节拍器设置。"
         value={prefs.muteNotes}
         update={(muteNotes) => setPrefs({ ...prefs, muteNotes })}
+      />
+      <Switch
+        title="真钢弦吉他采样"
+        subtitle={
+          prefs.realGuitar ? timbreHints[timbreStatus] : '当前使用内置离线合成音色，打开后在线加载采样。'
+        }
+        value={prefs.realGuitar}
+        update={(realGuitar) => setPrefs({ ...prefs, realGuitar })}
       />
       <div className="volume-setting">
         练习音量

@@ -50,7 +50,7 @@ test('练习有完整拍数、和弦分解避开禁用弦、转换保留固定�
   }
   assert.match(transitionHint('Am', 'C'), /食指、中指不动。无名指移到5 弦 3 品/)
 })
-test('YIN 识别六根弦和前五品，兼容多种采样率、±22 音分、泛音和衰减', () => {
+test('MPM（pitchy）识别六根弦和前五品，兼容多种采样率、±22 音分、泛音和衰减', () => {
   let worst = 0
   for (const rate of [44100, 48000, 96000]) {
     for (const { frequency, string } of tuning) {

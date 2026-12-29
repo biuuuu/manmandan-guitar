@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLocation } from 'wouter'
 import {
   ArrowRight,
   AudioLines,
@@ -36,37 +37,67 @@ import { Tuner, WaitBar } from '../features/tuner/Tuner'
 import { Fundamentals, initialStudy, Library } from '../features/workshop/Workshop'
 import { usePlayer, type Prefs } from '../hooks/player'
 import { equal, groups, lessons, shapes, type Position } from '../lib/music'
-import { day, fmt, load, STORAGE_KEY, type Saved } from './storage'
+import { day, fmt } from './storage'
+import { usePracticeStore } from './store'
 
 const pages = [
-  { id: 'practice', title: '练习室', icon: Guitar },
-  { id: 'library', title: '练习曲库', icon: LibraryBig },
-  { id: 'training', title: '基本功练习', icon: Target },
-  { id: 'chords', title: '和弦库', icon: BookMarked },
-  { id: 'tuner', title: '调音器', icon: Radio },
-  { id: 'metronome', title: '节拍器', icon: MetronomeIcon },
-  { id: 'solfege', title: 'Do Re Mi', icon: Music2 },
-  { id: 'explore', title: '指板探索', icon: Grid2X2 },
-  { id: 'guide', title: '乐理手册', icon: BookOpen },
-  { id: 'clips', title: '我的片段', icon: ListMusic },
+  { id: 'practice', path: '/', title: '练习室', icon: Guitar },
+  { id: 'library', path: '/library', title: '练习曲库', icon: LibraryBig },
+  { id: 'training', path: '/training', title: '基本功练习', icon: Target },
+  { id: 'chords', path: '/chords', title: '和弦库', icon: BookMarked },
+  { id: 'tuner', path: '/tuner', title: '调音器', icon: Radio },
+  { id: 'metronome', path: '/metronome', title: '节拍器', icon: MetronomeIcon },
+  { id: 'solfege', path: '/solfege', title: 'Do Re Mi', icon: Music2 },
+  { id: 'explore', path: '/explore', title: '指板探索', icon: Grid2X2 },
+  { id: 'guide', path: '/guide', title: '乐理手册', icon: BookOpen },
+  { id: 'clips', path: '/clips', title: '我的片段', icon: ListMusic },
 ] as const
 
 type Page = (typeof pages)[number]['id']
 type Dialog = 'settings' | 'help' | 'lesson' | 'achieved' | 'route' | null
 
+const pathByPage = Object.fromEntries(pages.map((p) => [p.id, p.path])) as Record<Page, string>
+const pageFromLocation = (location: string): Page => pages.find((p) => p.path === location)?.id ?? 'practice'
+
+// 单独订阅今日计时，每秒更新只重渲染这一小块数字，不触发整棵页面重渲染。
+function PracticeClock() {
+  const clock = usePracticeStore((s) => s.saved.times[day()] ?? 0)
+  return (
+    <span className="time" title="播放和手动跟练的活跃时间">
+      <Flame />
+      今日练习{' '}
+      <b>
+        {fmt(Math.floor(clock / 60))}:{fmt(clock % 60)}
+      </b>
+    </span>
+  )
+}
+
 export function App() {
-  const [saved, set] = useState(load)
-  const [page, setPage] = useState<Page>('practice')
+  const [location, navigate] = useLocation()
+  const page = pageFromLocation(location)
+  const index = usePracticeStore((s) => s.saved.index)
+  const done = usePracticeStore((s) => s.saved.done)
+  const prefs = usePracticeStore((s) => s.saved.prefs)
+  const mode = usePracticeStore((s) => s.saved.mode)
+  const tempos = usePracticeStore((s) => s.saved.tempos)
+  const clips = usePracticeStore((s) => s.saved.clips)
+  const clipIndex = usePracticeStore((s) => s.saved.clipIndex)
+  const study = usePracticeStore((s) => s.saved.study)
+  const singing = usePracticeStore((s) => s.saved.singing)
+  const metronome = usePracticeStore((s) => s.saved.metronome)
+  const blocked = usePracticeStore((s) => s.storageBlocked)
+  const save = usePracticeStore((s) => s.patch)
+  const updateSaved = usePracticeStore((s) => s.update)
+  const tickClock = usePracticeStore((s) => s.tickClock)
+
   const [metroRunning, setMetroRunning] = useState(false)
   const [studying, setStudying] = useState(false)
   const [modal, show] = useState<Dialog>(null)
   const [notice, report] = useState('')
-  const [blocked, setBlocked] = useState(false)
-  const { index, done, prefs, mode, times, tempos, clips, clipIndex } = saved
   const lesson = page === 'clips' ? clipLesson(clips[clipIndex]) : lessons[index]
   const tempo = tempos[lesson.id] ?? lesson.tempo
   const doneHere = done.includes(lesson.id)
-  const clock = times[day()] ?? 0
   const activeUntil = useRef(0)
   const tabFocus = useRef(false)
   const player = usePlayer(lesson, tempo, prefs, report)
@@ -78,19 +109,23 @@ export function App() {
     pause()
     show(what)
   }
-  const save = (part: Partial<Saved>) => set((prev) => ({ ...prev, ...part }))
-  const changePrefs = (prefs: Prefs) => save({ prefs })
+  const changePrefs = (next: Prefs) => save({ prefs: next })
   const touch = () => {
     activeUntil.current = Date.now() + 4500
   }
 
+  // 浏览器前进/后退切换 hash 路由时，也要停止播放和节拍并关闭弹层。
+  const prevPage = useRef(page)
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
-    } catch {
-      setBlocked(true)
-    }
-  }, [saved])
+    if (prevPage.current === page) return
+    prevPage.current = page
+    setMetroRunning(false)
+    pause()
+    jump(0)
+    show(null)
+    window.scrollTo(0, 0)
+  }, [page, pause, jump])
+
   useEffect(() => {
     if (!notice) return
     const id = setTimeout(() => report(''), 2600)
@@ -100,17 +135,16 @@ export function App() {
     // 只累计实际播放或刚进行过拨弦操作的时间，切后台或阅读说明时暂停。
     const id = setInterval(() => {
       if (document.hidden || modal || (!active && Date.now() > activeUntil.current)) return
-      const d = day()
-      set((s) => ({ ...s, times: { ...s.times, [d]: (s.times[d] ?? 0) + 1 } }))
+      tickClock()
     }, 1000)
     return () => clearInterval(id)
-  }, [active, modal])
+  }, [active, modal, tickClock])
 
   const select = (n: number) => {
     pause()
     jump(0)
     save({ index: n })
-    setPage('practice')
+    navigate(pathByPage.practice)
     show(null)
     window.scrollTo(0, 0)
   }
@@ -119,7 +153,7 @@ export function App() {
     setMetroRunning(false)
     pause()
     jump(0)
-    setPage(n)
+    navigate(pathByPage[n])
     show(null)
     window.scrollTo(0, 0)
   }
@@ -279,12 +313,13 @@ export function App() {
   }
 
   const studyProps = {
-    study: saved.study,
-    change: (patch: Partial<typeof initialStudy>) => set((v) => ({ ...v, study: { ...v.study, ...patch } })),
+    study,
+    change: (patch: Partial<typeof initialStudy>) =>
+      updateSaved((v) => ({ ...v, study: { ...v.study, ...patch } })),
     prefs,
     setPrefs: changePrefs,
     mode,
-    setMode: (mode: Display) => save({ mode }),
+    setMode: (next: Display) => save({ mode: next }),
     tempos,
     saveTempo: (key: string, n: number) => save({ tempos: { ...tempos, [key]: n } }),
     touch,
@@ -310,13 +345,7 @@ export function App() {
             ))}
           </nav>
           <div className="nav-end">
-            <span className="time" title="播放和手动跟练的活跃时间">
-              <Flame />
-              今日练习{' '}
-              <b>
-                {fmt(Math.floor(clock / 60))}:{fmt(clock % 60)}
-              </b>
-            </span>
+            <PracticeClock />
             <i />
             <button aria-label="练习设置" title="练习设置" className="tool" onClick={() => open('settings')}>
               <Settings2 />
@@ -369,7 +398,7 @@ export function App() {
                 step.chord ? shapes[step.chord].filter((p) => p.fret) : lesson.steps.flatMap((s) => s.notes)
               }
               mode={mode}
-              setMode={(mode) => save({ mode })}
+              setMode={(next) => save({ mode: next })}
               onPluck={tryPosition}
               chord={step.chord}
               startNote={step.startNote}
@@ -440,8 +469,8 @@ export function App() {
         <Tuner sound={player.sound} touch={touch} blocked={!!modal} />
       ) : page === 'metronome' ? (
         <Metronome
-          options={saved.metronome}
-          update={(metronome) => save({ metronome })}
+          options={metronome}
+          update={(next) => save({ metronome: next })}
           volume={prefs.volume}
           setVolume={(volume) => changePrefs({ ...prefs, volume })}
           running={metroRunning}
@@ -452,8 +481,8 @@ export function App() {
       ) : page === 'solfege' ? (
         <Solfege
           {...studyProps}
-          singing={saved.singing}
-          update={(patch) => set((s) => ({ ...s, singing: { ...s.singing, ...patch } }))}
+          singing={singing}
+          update={(patch) => updateSaved((s) => ({ ...s, singing: { ...s.singing, ...patch } }))}
         />
       ) : page === 'explore' ? (
         <Explore player={player} touch={touch} />
@@ -467,8 +496,8 @@ export function App() {
           index={clipIndex}
           touch={touch}
           mode={mode}
-          setMode={(mode) => save({ mode })}
-          replace={(clips, clipIndex) => save({ clips, clipIndex })}
+          setMode={(next) => save({ mode: next })}
+          replace={(nextClips, nextIndex) => save({ clips: nextClips, clipIndex: nextIndex })}
           prefs={prefs}
           setPrefs={changePrefs}
           tempo={tempo}

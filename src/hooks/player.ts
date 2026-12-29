@@ -12,8 +12,10 @@ export type Prefs = {
   click: boolean
   lead: boolean
   muteNotes: boolean
+  realGuitar: boolean
   volume: number
 }
+const isWebOrigin = typeof location !== 'undefined' && /^https?:$/.test(location.protocol)
 export const defaults: Prefs = {
   tabStyle: '入门',
   tabCounts: false,
@@ -21,6 +23,7 @@ export const defaults: Prefs = {
   click: false,
   lead: false,
   muteNotes: false,
+  realGuitar: isWebOrigin,
   volume: 78,
 }
 type ChordPreview = { kind: 'single' | 'down' | 'up' | 'slow'; pos: Position }
@@ -68,6 +71,9 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
   useEffect(() => {
     audio.setVolume(prefs.volume / 100)
   }, [prefs.volume])
+  useEffect(() => {
+    audio.setRealGuitar(prefs.realGuitar)
+  }, [prefs.realGuitar])
   function pause() {
     cancelAnimationFrame(previewFrame.current)
     setPreview(null)

@@ -1,3 +1,4 @@
+import { PitchDetector } from 'pitchy'
 import { frets, nameOf, pitch, strings } from './music.ts'
 
 export const tuning = [...strings].reverse().map((string) => ({ string, ...pitch({ string, fret: 0 }) }))
@@ -11,48 +12,33 @@ export const nearestNote = (hz: number) => nameOf(Math.round(69 + 12 * Math.log2
 export const locations = (midi: number) =>
   strings.flatMap((string) => frets.map((fret) => ({ string, fret }))).filter((p) => pitch(p).midi === midi)
 export type Reading = { hz: number; level: number }
-// 使用 YIN 的累计均值归一化差分。只比较与吉他单音有关的周期，取第一个足够深的谷，减少八度误判。
+
+const detectors = new Map<number, PitchDetector<Float32Array>>()
+function getDetector(length: number) {
+  let detector = detectors.get(length)
+  if (!detector) {
+    detector = PitchDetector.forFloat32Array(length)
+    detector.minVolumeAbsolute = 0.003
+    detectors.set(length, detector)
+  }
+  return detector
+}
+
+// 使用 pitchy 的 McLeod Pitch Method（MPM）估算基频并输出清晰度评分，减少弱音和泛音误判。
 export function detect(samples: Float32Array, rate: number): Reading {
-  const stride = Math.max(1, Math.round(rate / 12000))
-  const sr = rate / stride
-  const size = Math.floor(samples.length / stride)
-  const buf = new Float32Array(size)
+  const size = samples.length
   let sum = 0,
     squares = 0
   for (let i = 0; i < size; i++) {
-    let v = 0
-    for (let j = 0; j < stride; j++) v += samples[i * stride + j]
-    v /= stride
-    buf[i] = v
+    const v = samples[i]
     sum += v
     squares += v * v
   }
   const level = Math.sqrt(Math.max(0, squares / size - (sum / size) ** 2))
   const noPitch = { hz: 0, level }
-  const max = Math.min(Math.floor(sr / 62), Math.floor(size / 3))
-  if (level < 0.003 || max < 8) return noPitch
-  const diff = new Float32Array(max + 1)
-  const width = size - max
-  let acc = 0
-  for (let lag = 1; lag <= max; lag++) {
-    let d = 0
-    for (let j = 0; j < width; j++) {
-      const delta = buf[j] - buf[j + lag]
-      d += delta * delta
-    }
-    acc += d
-    diff[lag] = acc > 0 ? (d * lag) / acc : 1
-  }
-  for (let k = Math.floor(sr / 680); k < max; k++) {
-    const l = diff[k - 1],
-      v = diff[k],
-      r = diff[k + 1]
-    if (v > 0.16 || v > l || v >= r) continue
-    // 以相邻三个采样点拟合谷底，误差可小于一个采样间隔。
-    const hz = sr / (k + (0.5 * (l - r)) / (l + r - 2 * v))
-    return hz >= 64 && hz <= 660 ? { hz, level } : noPitch
-  }
-  return noPitch
+  if (level < 0.003 || size < 64) return noPitch
+  const [hz, clarity] = getDetector(size).findPitch(samples, rate)
+  return clarity >= 0.85 && hz >= 64 && hz <= 660 ? { hz, level } : noPitch
 }
 // 连续三帧稳定才推进。长音只算一次，同音需要先消音或出现一次清楚的新起音。
 export function noteGate() {
