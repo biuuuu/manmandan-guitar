@@ -141,7 +141,6 @@
 | 小星星 | 莫扎特 K.265 主题，Breitkopf & Härtel 1878 年《莫扎特全集》第 XXI 辑第 6 首。[版本目录](https://imslp.org/wiki/12_Variations_on_%22Ah%2C_vous_dirai-je_maman%22%2C_K.265/300e_%28Mozart%2C_Wolfgang_Amadeus%29) · [主题谱页](https://vmirror.imslp.org/files/imglnks/usimg/b/b3/IMSLP56885-PMLP55775-Mozart_Werke_Breitkopf_Serie_21_KV265.pdf#page=1) |
 | 欢乐颂 | 贝多芬《第九交响曲》Op.125 第四乐章主题前半，Breitkopf & Härtel 约 1864 年版，版号 B.9。[总谱目录](https://imslp.org/wiki/Symphony_No.9%2C_Op.125_%28Beethoven%2C_Ludwig_van%29) |
 | 两只老虎 | 法国轮唱曲 Frère Jacques，收录于 1811 年印本 La clé du Caveau。[主题出处](https://imslp.org/wiki/Fr%C3%A8re_Jacques_%28Rameau%2C_Jean-Philippe%29) · [曲集目录](https://imslp.org/wiki/La_cl%C3%A9_du_Caveau_%28Capelle%2C_Pierre%29) |
-| 自新大陆 | 德沃夏克《第九交响曲》Op.95 第二乐章 Largo 主题片段，N. Simrock 1894 年版，版号 10139。[分谱目录](https://imslp.org/wiki/Symphony_No.9%2C_Op.95_%28Dvo%C5%99%C3%A1k%2C_Anton%C3%ADn%29) |
 
 ## 开发和验证
 

@@ -208,6 +208,77 @@
 .beat.selected .tab-stroke-cell {
   color: #b44516;
 }
+.tab-rest {
+  position: absolute;
+  top: 50%;
+  left: var(--center, 50%);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  color: #465a50;
+  pointer-events: none;
+}
+.tab-rest.text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #829189;
+  background: white;
+  padding: 0 3px;
+}
+.tab-rest-svg {
+  width: 12px;
+  height: 24px;
+}
+.tab-rest-svg.half {
+  width: 16px;
+  height: 8px;
+}
+.score-grid.with-lyrics {
+  margin-bottom: 84px;
+}
+.score-card .score-grid.rhythmic.with-lyrics {
+  margin-bottom: 58px;
+}
+.score-card .score-grid.rhythmic.captioned.with-lyrics {
+  margin-bottom: 78px;
+}
+@media (min-width: 676px) {
+  .study-layout .score-grid.with-lyrics:has(> .bar:nth-child(3)) {
+    row-gap: 80px;
+  }
+  .study-layout .score-grid.rhythmic.captioned.with-lyrics:has(> .bar:nth-child(3)) {
+    row-gap: 96px;
+  }
+}
+.tab-lyric {
+  position: absolute;
+  left: var(--center, 50%);
+  translate: -50% 0;
+  top: calc(100% + 44px);
+  font-size: 13px;
+  font-weight: 500;
+  color: #364d42;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.score-grid.rhythmic .tab-lyric {
+  top: calc(100% + var(--depth) + 8px);
+}
+.score-grid.rhythmic.captioned .tab-lyric {
+  top: calc(100% + var(--depth) + 27px);
+}
+.tab-lyric.counting {
+  color: #b44516;
+  font-weight: 700;
+}
+.readout-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.readout-actions button {
+  margin-left: 0;
+}
 .score-grid.rhythmic.dense .tab-number {
   font-size: 14px;
   min-width: 14px;

@@ -31,6 +31,8 @@ export type Song = {
   sections?: Record<number, string>
   fullTab?: boolean
   strumTab?: boolean
+  simpleTab?: boolean
+  lyrics?: string
   layerLabels?: readonly [string, string, string]
   layerTips?: readonly [string, string, string]
 }
@@ -48,7 +50,7 @@ const huguangshengBars = [
   '5:0 4:2 3:0 2:1:10', // m.3
   '6:0 2:3 3:0 4:0 2:1:4 2:3:4', // m.4
   '5:0+1:0 4:2 3:2 2:1 2:3 /2:5 1:3 1:5', // m.5
-  '5:0+1:3 3:0 2:0 1:0 a4:0+3:2+2:2+1:1:8', // m.6
+  '5:0+1:3 3:0 2:0 1:0 a4:0+3:2+2:3+1:1:8', // m.6（原图 2:2 改为标准 Dm 的 2:3）
   '5:0+2:1 4:2 2:3 1:0 6:0+2:3 4:2 2:1 3:0', // m.7 主歌
   '5:0+3:2 4:2 2:0 3:2 5:0+4:2+3:2+2:1+1:0:8', // m.8
   '5:0+3:2 3:2 2:1 3:2 a5:3+3:0+2:0+1:3 1:3 1:0:4', // m.9
@@ -109,14 +111,14 @@ const huguangshengBars = [
   'a5:0+4:0+3:0+2:0+1:0 1:3 1:3 2:3 4:0+2:1 3:2:6', // m.62
   'a6:1+4:2+3:2+2:1 4:3 2:3 1:0 a5:3+3:0+2:3:4 2:3 /2:5', // m.63
   '5:0+3:2 4:2 2:0 3:2 3:2+2:1+1:0:8', // m.64
-  '5:1+3:3 4:3 2:2:4 5:3+2:0 4:2 3:0 2:2', // m.65 间奏2
+  '6:1+4:3 5:3 3:2:4 6:3+3:0 5:2 4:0 3:2', // m.65 间奏2（修正原图整小节上移 1 弦错误，恢复为 F → G(9)）
   '5:0+3:2 4:2 2:0 3:2 5:0+3:2 3:2:1 1:1:1 3:2 1:0', // m.66
   // Sheet 4 (m.67–72)
   '6:1+3:2+2:1 4:3 2:1 3:2 5:3+3:0+2:0 4:0 2:0 3:0', // m.67
   '5:0+3:2 4:2 1:0:4 3:2 2:1 2:1 2:1', // m.68
   'a6:1+3:2+2:1+1:0 2:3 3:2 2:1:6 1:0 1:3', // m.69 尾声（注意渐慢符号）
-  'a6:3+3:0+2:0+1:3 4:0+1:3 3:0+1:0 2:3 ~2:3:4! 1:0:4', // m.70（原谱第 3 拍连音线多印一次 (3)，整理为 1 拍延长音）
-  '6:3+1:3 5:0 2:0 3:0 ~3:0:4! 3:2:4!', // m.71
+  'a6:3+3:0+2:0+1:3 4:0+1:3 3:0+1:0 2:3 ~2:3:4! ~2:3:2 1:0', // m.70（还原原图：2:3 延至第 4 拍前半，1:0 在第 4 拍后半）
+  '6:3+1:3 4:0 2:0 3:0 ~3:0:4! 3:2:4!', // m.71（原图 5:0 修正为与前小节一致的 4:0，贴合 G 和弦）
   '5:3+2:1! 4:2 3:0 2:1 1:0:8', // m.72
 ]
 
@@ -316,6 +318,232 @@ function parseBreakupBar(spec: string, layer: number, section?: string): Step[] 
   return steps
 }
 
+// 胡广生弹唱简单版（酷音小伟编配 / 小虎哥制谱，72 小节，4/4 拍，85 BPM，不含歌词）。
+// 每小节 8 个八分音符格（division = 2）。
+const hgsSimpleBars = [
+  // 第 1 页（34 小节）
+  'I1', // 1 前奏 Am7
+  'I2', // 2 Em7 (020030)
+  'I1', // 3 Am7
+  'I2', // 4 Em7
+  'P:Fmaj7+G', // 5
+  'EAm', // 6 Em + Am(q) + rest
+  'P:Fmaj7+G', // 7
+  'Asus2R', // 8 Asus2 + arp↑Am(q) + rest
+  'P:Am+Em', // 9 主歌
+  'P:Am+Em', // 10
+  'P:Am+Em', // 11
+  'P:Fmaj7+G', // 12
+  'P:C+G', // 13
+  'P:Em+Am', // 14
+  'P:Fmaj7+G', // 15
+  'A1', // 16 Asus2 + 2:1(q) + rest
+  'P:Am+Em', // 17
+  'P:Am+Em', // 18
+  'P:Am+Em', // 19
+  'P:Fmaj7+G', // 20
+  'P:C+G', // 21
+  'P:Em+Am', // 22
+  'P:Fmaj7+G', // 23
+  'A1', // 24 Asus2
+  'P:Fmaj7+G', // 25 副歌
+  'P:Em+Am', // 26
+  'P:Fmaj7+G', // 27
+  'C1', // 28 C + 1:0(q) + rest
+  'P:Fmaj7+G', // 29
+  'P:Em+Am', // 30
+  'P:Fmaj7+G', // 31
+  'A1', // 32 Asus2
+  'P:Am+Em', // 33 间奏
+  'P:Am+Em', // 34
+  // 第 2 页（38 小节）
+  'P:Am+Em', // 35
+  'P:Fmaj7+G', // 36
+  'P:C+Em/B', // 37
+  'P:Em+Am', // 38
+  'P:Fmaj7+G', // 39
+  'A1', // 40 Asus2
+  'P:Am+Em', // 41 主歌再现
+  'P:Am+Em', // 42
+  'P:Am+Em', // 43
+  'P:Fmaj7+G', // 44
+  'P:C+G', // 45
+  'P:Em+Am', // 46
+  'P:Fmaj7+G', // 47
+  'Am1', // 48 Am + 1:0(q) + rest
+  'P:Fmaj7+G', // 49 副歌再现
+  'P:Em+Am', // 50
+  'P:Fmaj7+G', // 51
+  'C1', // 52 C
+  'P:Fmaj7+G', // 53
+  'P:Em+Am', // 54
+  'P:Fmaj7+G', // 55
+  'Am1', // 56 Am
+  'P:Fmaj7+G', // 57
+  'P:Em+Am', // 58
+  'P:Fmaj7+G', // 59
+  'A1', // 60 Asus2
+  'P:Fmaj7+G', // 61
+  'P:Em+Am', // 62
+  'P:Fmaj7+G', // 63
+  'Am1', // 64 Am
+  'P:Fmaj7+G', // 65
+  'P:Em+Am', // 66
+  'P:Fmaj7+G', // 67
+  'A1', // 68 Asus2（尾奏前）
+  'EndF', // 69 尾奏 Fmaj7
+  'EndG', // 70 G
+  'P:Em+G', // 71
+  'EndC', // 72 C
+]
+
+const hgsSimpleSections: Record<number, string> = {
+  0: '前奏',
+  8: '主歌',
+  24: '副歌',
+  32: '间奏',
+  40: '主歌再现',
+  48: '副歌再现',
+  68: '尾奏',
+}
+
+const em7AltShape: Position[] = [
+  { string: 6, fret: 0, finger: 0 },
+  { string: 5, fret: 2, finger: 2 },
+  { string: 4, fret: 0, finger: 0 },
+  { string: 3, fret: 0, finger: 0 },
+  { string: 2, fret: 3, finger: 4 },
+  { string: 1, fret: 0, finger: 0 },
+]
+const emOverBShape: Position[] = [
+  { string: 5, fret: 2, finger: 1 },
+  { string: 4, fret: 2, finger: 2 },
+  { string: 3, fret: 0, finger: 0 },
+  { string: 2, fret: 0, finger: 0 },
+  { string: 1, fret: 0, finger: 0 },
+]
+
+function simpleShapeOf(name: string): { notes: Position[]; meta: Partial<Step> } {
+  if (name === 'Em7') return { notes: em7AltShape, meta: { chordLabel: 'Em7' } }
+  if (name === 'Em/B') return { notes: emOverBShape, meta: { chordLabel: 'Em/B' } }
+  const chord = name as ShapeName
+  return { notes: shapes[chord], meta: { chord } }
+}
+
+function parseHgsSimpleBar(spec: string, layer: number, section?: string): Step[] {
+  const steps: Step[] = []
+  const push = (
+    notes: Position[],
+    len: number,
+    extra: Partial<Omit<Step, 'notes' | 'hold'>> = {},
+    holdAll = false,
+  ) => {
+    for (let k = 0; k < len; k++) {
+      steps.push({
+        notes,
+        hold: holdAll || k > 0,
+        ...(k === 0 && !holdAll ? extra : {}),
+        ...(steps.length === 0 && k === 0 && section ? { section } : {}),
+      })
+    }
+  }
+  const rest = (len: number) => push([{ string: 3, fret: 0 }], len, { rest: true })
+  const pickSeq = (name: string, order: string, lastLen = 1) => {
+    const { notes: src, meta } = simpleShapeOf(name)
+    if (layer === 0) {
+      push(src, order.length - 1 + lastLen, { ...meta, stroke: 'down' })
+      return
+    }
+    const seq = [...order].map((s) => src.find((p) => p.string === Number(s))!)
+    if (layer === 1) {
+      // 保留根音与高音，简化为两拍一组的稀疏骨架。
+      push([seq[0]], Math.min(2, order.length - 1 + lastLen), meta)
+      const rem = order.length - 1 + lastLen - 2
+      if (rem > 0) push([seq[2] ?? seq[1] ?? seq[0]], rem, meta)
+      return
+    }
+    seq.forEach((p, idx) => push([p], idx === seq.length - 1 ? lastLen : 1, meta))
+  }
+  const halfPattern = (name: string) => {
+    const root = name === 'Em' || name === 'G' ? '6' : name === 'Fmaj7' ? '4' : '5'
+    pickSeq(name, root + '323')
+  }
+
+  if (spec === 'I1') {
+    if (layer === 0) {
+      const { notes, meta } = simpleShapeOf('Am7')
+      push(notes, 6, { ...meta, stroke: 'down' })
+      rest(2)
+    } else {
+      pickSeq('Am7', '54', 1)
+      push([{ string: 2, fret: 0 }], 1, { chord: 'Am7' })
+      push([{ string: 2, fret: 1 }], 3, { chord: 'Am7' })
+      rest(2)
+    }
+  } else if (spec === 'I2') {
+    if (layer === 0) {
+      const { notes, meta } = simpleShapeOf('Em7')
+      push(notes, 6, { ...meta, stroke: 'down' })
+      rest(2)
+    } else {
+      pickSeq('Em7', '6234', 3)
+      rest(2)
+    }
+  } else if (spec.startsWith('P:')) {
+    const [a, b] = spec.slice(2).split('+')
+    halfPattern(a)
+    halfPattern(b)
+  } else if (spec === 'EAm') {
+    halfPattern('Em')
+    push([shapes.Am[0], shapes.Am[1], shapes.Am[2], shapes.Am[3]].filter(Boolean), 2, {
+      chord: 'Am',
+      ...(layer === 0 ? { stroke: 'down' as const } : {}),
+    })
+    rest(2)
+  } else if (spec === 'Asus2R') {
+    pickSeq('Asus2', '5423')
+    push(shapes.Am, 2, { chord: 'Am', technique: 'arp' })
+    rest(2)
+  } else if (spec === 'A1') {
+    if (layer === 0) {
+      push(shapes.Asus2, 6, { chord: 'Asus2', stroke: 'down' })
+      rest(2)
+    } else {
+      pickSeq('Asus2', '5423')
+      push([{ string: 2, fret: 1 }], 2, { chord: 'Asus2' })
+      rest(2)
+    }
+  } else if (spec === 'C1') {
+    if (layer === 0) {
+      push(shapes.C, 6, { chord: 'C', stroke: 'down' })
+      rest(2)
+    } else {
+      pickSeq('C', '5423')
+      push([{ string: 1, fret: 0 }], 2, { chord: 'C' })
+      rest(2)
+    }
+  } else if (spec === 'Am1') {
+    if (layer === 0) {
+      push(shapes.Am, 6, { chord: 'Am', stroke: 'down' })
+      rest(2)
+    } else {
+      pickSeq('Am', '5423')
+      push([{ string: 1, fret: 0 }], 2, { chord: 'Am' })
+      rest(2)
+    }
+  } else if (spec === 'EndF') {
+    pickSeq('Fmaj7', '4321', 3)
+    rest(2)
+  } else if (spec === 'EndG') {
+    pickSeq('G', '6421', 3)
+    rest(2)
+  } else if (spec === 'EndC') {
+    pickSeq('C', '54321', 2)
+    rest(2)
+  } else throw new Error('Invalid hgs simple bar: ' + spec)
+  return steps
+}
+
 export const songs: Song[] = [
   {
     id: 'star',
@@ -326,6 +554,7 @@ export const songs: Song[] = [
     bpm: 56,
     bars: [...starA, ...starB, ...starB, ...starA],
     bass: ['53', '50', '40', '40', '60', '53', '60', '53', '53', '50', '40', '40'],
+    lyrics: '一闪一闪亮晶晶满天都是小星星挂在天上放光明好像许多小眼睛一闪一闪亮晶晶满天都是小星星',
   },
   {
     id: 'joy',
@@ -346,16 +575,7 @@ export const songs: Song[] = [
     bpm: 48,
     bars: ['1-2-3-1-', '1-2-3-1-', '3-4-5---', '3-4-5---', '56543-1-', '56543-1-', '1-g-1---', '1-g-1---'],
     bass: ['53', '50', '53', '60', '60', '53', '50', '53'],
-  },
-  {
-    id: 'largo',
-    name: '自新大陆',
-    detail: '慢板片段 · 让音延长',
-    focus: '听清第一拍后的留白。长音时左手别急着松，最后一个音留足四拍。',
-    source: '德沃夏克第九交响曲 · 1894 年版',
-    bpm: 50,
-    bars: ['3--55---', '3--21---', '2--35--3', '2-------', '3--55---', '3--21---', '2--32--1', '1-------'],
-    bass: ['53', '50', '40', '40', '53', '50', '40', '53'],
+    lyrics: '两只老虎两只老虎跑得快跑得快一只没有眼睛一只没有尾巴真奇怪真奇怪',
   },
   {
     id: 'huguangsheng',
@@ -395,6 +615,29 @@ export const songs: Song[] = [
     bars: breakupBars,
     bass: [],
     sections: breakupSections,
+  },
+  {
+    id: 'huguangsheng-simple',
+    name: '胡广生（弹唱版）',
+    detail: '弹唱伴奏 · 简单版',
+    focus: '全部在 0–3 品开放把位、零横按；原调 D / 选调 C（Capo 2 为原调，谱面推荐男 5–7 / 女 0–2 品）。',
+    source: '任素汐《胡广生》 · 酷音小伟编配 / 小虎哥制谱【简单版】（不含歌词）',
+    subtitle: '4/4 拍 · 85 BPM · 0–3 品开放把位 · 72 小节',
+    bpm: 85,
+    capo: 2,
+    division: 2,
+    beatsPerBar: 4,
+    defaultLayer: 2,
+    simpleTab: true,
+    layerLabels: ['正拍换和弦', '根音＋分解', '完整弹唱谱'],
+    layerTips: [
+      '每次换和弦只下扫一下，先把 Am / Em / Fmaj7 / G / C / Asus2 转换练顺。',
+      '保留低音根音与中间音，先抓稳 4/4 的两拍一换和声律动。',
+      '忠实简单版分解伴奏；Em7 采用 020030 指法，Em/B 为 x22000，休止符处不拨弦。',
+    ],
+    bars: hgsSimpleBars,
+    bass: [],
+    sections: hgsSimpleSections,
   },
 ]
 // 每格占半拍，横线占时间但不重复触发琴声。三层共用格数，切换时能留在原小节。
@@ -459,6 +702,22 @@ function parseFullBar(barText: string, layer: number, section?: string): Step[] 
 }
 
 export function arrange(song: Song, layer: number): Lesson {
+  if (song.simpleTab) {
+    const steps = song.bars.flatMap((bar, b) => parseHgsSimpleBar(bar, layer, song.sections?.[b]))
+    return {
+      id: song.id + '-' + layer,
+      title: song.name,
+      tempo: song.bpm,
+      division: song.division ?? 2,
+      beatsPerBar: song.beatsPerBar ?? 4,
+      capo: song.capo,
+      steps,
+      guide: [],
+      intro: song.focus,
+      tip: song.source,
+      target: '跟着分解和弦把 72 小节稳定弹完。',
+    }
+  }
   if (song.strumTab) {
     const steps = song.bars.flatMap((bar, b) => parseBreakupBar(bar, layer, song.sections?.[b]))
     return {
@@ -491,6 +750,7 @@ export function arrange(song: Song, layer: number): Lesson {
     }
   }
   const steps: Step[] = []
+  let lyricIndex = 0
   song.bars.forEach((bar, b) => {
     let melody: Position
     let kept: Position[] = []
@@ -506,7 +766,8 @@ export function arrange(song: Song, layer: number): Lesson {
         }
         // 填入伴奏时仍让上一组音振动，指板需要保留它们的左手按法。
         kept = notes.filter((p) => p.fret)
-        steps.push({ notes })
+        const lyric = song.lyrics?.[lyricIndex++]
+        steps.push({ notes, ...(lyric ? { lyric } : {}) })
       } else if (layer === 2 && i % 2 && melody!.string !== 3 && !(b === song.bars.length - 1 && i > 4)) {
         steps.push({ notes: [{ string: 3, fret: 0 }], kept })
       } else steps.push({ notes: [melody!], hold: true, kept })

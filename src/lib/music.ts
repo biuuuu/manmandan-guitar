@@ -6,6 +6,8 @@ export type Step = {
   chord?: ShapeName
   chordLabel?: string
   hold?: boolean
+  rest?: boolean
+  lyric?: string
   kept?: Position[]
   startNote?: Position
   stroke?: 'down' | 'up'

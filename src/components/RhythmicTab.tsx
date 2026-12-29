@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Tabs } from './Board'
 import { loc, pitch, strings, type Lesson } from '../lib/music'
 import {
@@ -97,6 +97,25 @@ function StrumArrow({ up = false }: { up?: boolean }) {
   )
 }
 
+function RestMark({ half = false }: { half?: boolean }) {
+  return half ? (
+    <svg aria-hidden className="tab-rest-svg half" viewBox="0 0 18 10">
+      <rect x="2" y="2" width="14" height="5" rx="1" fill="currentColor" />
+    </svg>
+  ) : (
+    <svg aria-hidden className="tab-rest-svg" viewBox="0 0 14 28">
+      <path
+        d="M5 3 L10 9 L5 14 L10 20 C8 19 6 19 5 21 C4 23 6 25 8 26"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function Tie() {
   return (
     <svg aria-hidden className="tab-tie" viewBox="0 0 100 12" preserveAspectRatio="none">
@@ -120,6 +139,9 @@ export function RhythmicTab({
   const bars = notate(lesson)
   const crosses = tabStyleFor(lesson, prefs.tabStyle) === '和弦 × 谱'
   const counts = prefs.tabCounts && !syllables
+  const hasLyrics = steps.some((s) => !!s.lyric)
+  const [showLyrics, setShowLyrics] = useState(true)
+  const lyricsOn = hasLyrics && showLyrics
   const complete = steps.length % perBar === 0
   const symbols = bars.flat()
   const active = !peek && symbols.find((n) => n.index <= cursor && cursor < n.index + n.span)
@@ -137,7 +159,8 @@ export function RhythmicTab({
           (steps.length > 8 ? ' long' : '') +
           (perBar >= 16 ? ' dense' : '') +
           (steps[0].chord ? ' with-chord' : '') +
-          (counts || syllables ? ' captioned' : '')
+          (counts || syllables ? ' captioned' : '') +
+          (lyricsOn ? ' with-lyrics' : '')
         }
       >
         {bars.map((bar, b) => (
@@ -175,7 +198,8 @@ export function RhythmicTab({
                         : !fromTie && technique === 'hammer'
                           ? '，击弦'
                           : ''
-                const isStrum = !!steps[attack].stroke && technique !== 'strum'
+                const isRest = !!steps[attack].rest
+                const isStrum = !isRest && !!steps[attack].stroke && technique !== 'strum'
                 const strokeText =
                   isStrum && steps[attack].stroke === 'up'
                     ? '，上扫'
@@ -185,13 +209,16 @@ export function RhythmicTab({
                         ? '，下扫'
                         : ''
                 const hint =
-                  (fromTie ? '延音，不再拨弦。点此试听起音。' : '') +
-                  (chord ? chord + ' 和弦，' : '') +
-                  (isStrum ? strokeText.slice(1) : notes.map(loc).join(' 同时拨 ') + techHint) +
-                  '，' +
+                  (isRest
+                    ? '休止，'
+                    : (fromTie ? '延音，不再拨弦。点此试听起音。' : '') +
+                      (chord ? chord + ' 和弦，' : '') +
+                      (isStrum ? strokeText.slice(1) : notes.map(loc).join(' 同时拨 ') + techHint) +
+                      '，') +
                   value.name +
                   '，' +
                   value.beats +
+                  (steps[attack].lyric ? '，歌词：' + steps[attack].lyric : '') +
                   (step.fermata ? '，延长音' : '')
                 // 长音占满原有时长，品号仍在第一格的中心，后续拍点与播放器的网格严格对齐。
                 const layout = {
@@ -250,8 +277,12 @@ export function RhythmicTab({
                       </span>
                     )}
                     <span className="beat-band" />
-                    <Stem duration={duration} beam={beam} beam16={beam16} />
-                    {isStrum ? (
+                    {!isRest && <Stem duration={duration} beam={beam} beam16={beam16} />}
+                    {isRest ? (
+                      <span className="tab-rest" aria-hidden>
+                        <RestMark half={duration >= 4} />
+                      </span>
+                    ) : isStrum ? (
                       <span
                         className={'tab-strum-span' + (steps[attack].stroke === 'up' ? ' up' : '')}
                         aria-hidden
@@ -291,6 +322,11 @@ export function RhythmicTab({
                         {pitch(notes[0]).syllable}
                       </span>
                     )}
+                    {lyricsOn && !fromTie && steps[attack].lyric && (
+                      <span className={'tab-lyric' + (playing ? ' counting' : '')} aria-hidden>
+                        {steps[attack].lyric}
+                      </span>
+                    )}
                     {counts &&
                       Array.from({ length: span }, (_, k) => {
                         const offset = (index + k) % perBar
@@ -324,17 +360,26 @@ export function RhythmicTab({
       <div className="rhythm-readout">
         {label ? (
           <span>
-            <b>{label.name}</b> · {label.beats}
-            {steps[cursor].hold ? ' · 延音，不再拨弦' : tiedBeats && ' · 连起来共 ' + tiedBeats + ' 拍'}
+            <b>{steps[cursor].rest ? '休止' : label.name}</b> · {label.beats}
+            {!steps[cursor].rest && steps[cursor].hold
+              ? ' · 延音，不再拨弦'
+              : tiedBeats && !steps[cursor].rest && ' · 连起来共 ' + tiedBeats + ' 拍'}
           </span>
         ) : (
           <span>点谱试听并查看时值</span>
         )}
         {crosses && <span>按住上方和弦，拨 × 所在的弦</span>}
         {!syllables && (
-          <button aria-pressed={counts} onClick={() => setPrefs({ ...prefs, tabCounts: !counts })}>
-            {counts ? '隐藏拍数' : '显示拍数'}
-          </button>
+          <div className="readout-actions">
+            {hasLyrics && (
+              <button aria-pressed={lyricsOn} onClick={() => setShowLyrics(!showLyrics)}>
+                {lyricsOn ? '隐藏歌词' : '显示歌词'}
+              </button>
+            )}
+            <button aria-pressed={counts} onClick={() => setPrefs({ ...prefs, tabCounts: !counts })}>
+              {counts ? '隐藏拍数' : '显示拍数'}
+            </button>
+          </div>
         )}
       </div>
     </>

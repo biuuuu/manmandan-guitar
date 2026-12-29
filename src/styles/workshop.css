@@ -806,9 +806,15 @@ nav button {
     background: white;
     border-color: var(--line);
     gap: 8px;
+    min-width: 0;
+  }
+  .song-option > span {
+    min-width: 0;
   }
   .song-option b {
+    display: block;
     font-size: 14px;
+    white-space: normal;
   }
   .song-option small {
     display: none;
@@ -821,6 +827,7 @@ nav button {
   }
   .cover {
     width: 40px;
+    flex-shrink: 0;
   }
   .trainer-options {
     grid-template-columns: 1fr;
@@ -903,15 +910,22 @@ nav button {
   .song-option {
     padding: 6px;
     margin: 0;
-    gap: 9px;
+    gap: 8px;
     border-radius: 11px;
+    min-width: 0;
+  }
+  .song-option > span {
+    min-width: 0;
   }
   .cover {
     width: 39px;
+    flex-shrink: 0;
     border-radius: 8px;
   }
   .song-option b {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
   .deck-title {
     align-items: flex-start;

@@ -14,7 +14,7 @@ import {
 import { barPlan, defaultMetronome } from '../../src/lib/rhythm.ts'
 
 test('三层指弹共用每个旋律落点，双音可实际按出，延音保留原位置', () => {
-  for (const song of songs.filter((s) => !s.fullTab && !s.strumTab)) {
+  for (const song of songs.filter((s) => !s.fullTab && !s.strumTab && !s.simpleTab)) {
     const [melody, bass, full] = [0, 1, 2].map((i) => arrange(song, i).steps)
     assert.equal(melody.length, song.bars.length * 8)
     assert.equal(melody.length % 16, 0)
@@ -98,6 +98,32 @@ test('弹唱曲《不分手的恋爱》59 小节均为 2/4，三层时长对齐�
     [41, '副歌'],
     [57, '尾奏'],
   ])
+})
+test('《胡广生（弹唱版）》72 小节均为 4/4、0–3 品开放把位且三层对齐；公版曲歌词逐音对齐', () => {
+  const simple = songs.find((s) => s.id === 'huguangsheng-simple')
+  assert.ok(simple)
+  assert.equal(simple.bars.length, 72)
+  assert.equal(simple.bpm, 85)
+  assert.equal(simple.capo, 2)
+  for (const layerIdx of [0, 1, 2]) {
+    const lesson = arrange(simple, layerIdx)
+    assert.equal(lesson.division, 2)
+    assert.equal(lesson.beatsPerBar, 4)
+    assert.equal(lesson.steps.length, 72 * 8)
+    assert.ok(lesson.steps.every((s) => s.notes.every((p) => p.string >= 1 && p.string <= 6 && p.fret <= 3)))
+  }
+  const star = arrange(
+    songs.find((s) => s.id === 'star'),
+    0,
+  )
+  assert.equal(star.steps.filter((s) => s.lyric).length, star.steps.filter((s) => !s.hold).length)
+  assert.equal(star.steps.filter((s) => s.lyric).length, 42)
+  const brother = arrange(
+    songs.find((s) => s.id === 'brother'),
+    0,
+  )
+  assert.equal(brother.steps.filter((s) => s.lyric).length, brother.steps.filter((s) => !s.hold).length)
+  assert.equal(brother.steps.filter((s) => s.lyric).length, 32)
 })
 test('练习有完整拍数、和弦分解避开禁用弦、转换保留固定手指', () => {
   for (const lesson of drills) assert.equal(lesson.steps.length % (4 * lesson.division), 0)

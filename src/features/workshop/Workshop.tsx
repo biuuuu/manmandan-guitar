@@ -98,27 +98,27 @@ export function Stamp({ id, study, change }: Pick<StudyProps, 'study' | 'change'
   )
 }
 
-// 每幅小图的构图对应一首练习曲，使用内嵌路径以便离线打开。
-function Cover({ n }: { n: number }) {
-  const palette = [
-    ['#234e53', '#35686c', '#51868a'],
-    ['#fce8ba', '#edb565', '#d98645'],
-    ['#cde7d2', '#70ad89', '#347f68'],
-    ['#d5e4f1', '#8cb3c8', '#436883'],
-    ['#2b3441', '#485666', '#6d7b89'],
-    ['#39364f', '#645473', '#9e7c8a'],
-  ]
-  const colors = palette[n % palette.length]
+// 每幅小图的构图对应一首练习曲，按曲目 id 绑定，避免增删曲目后封面错位。
+const coverPalettes: Record<string, [string, string, string]> = {
+  star: ['#234e53', '#35686c', '#51868a'],
+  joy: ['#fce8ba', '#edb565', '#d98645'],
+  brother: ['#cde7d2', '#70ad89', '#347f68'],
+  huguangsheng: ['#2b3441', '#485666', '#6d7b89'],
+  'huguangsheng-simple': ['#3d4d4a', '#5d736a', '#8aa092'],
+  breakup: ['#39364f', '#645473', '#9e7c8a'],
+}
+function Cover({ id }: { id: string }) {
+  const colors = coverPalettes[id] ?? coverPalettes.star
   return (
     <svg className="cover" viewBox="0 0 80 80" aria-hidden="true">
       <rect width="80" height="80" fill={colors[0]} />
       <circle
-        cx={n === 1 ? 46 : n === 4 ? 54 : n === 5 ? 36 : 25}
-        cy={n === 4 ? 26 : n === 5 ? 24 : 29}
-        r={n === 1 ? 18 : n === 4 ? 9 : n === 5 ? 12 : 11}
-        fill={n === 4 ? '#f6d79c' : n === 5 ? '#f8d2ba' : '#fff3cb'}
+        cx={id === 'joy' ? 46 : id === 'huguangsheng' ? 54 : id === 'breakup' ? 36 : 25}
+        cy={id === 'huguangsheng' ? 26 : id === 'breakup' ? 24 : 29}
+        r={id === 'joy' ? 18 : id === 'huguangsheng' ? 9 : id === 'breakup' ? 12 : 11}
+        fill={id === 'huguangsheng' ? '#f6d79c' : id === 'breakup' ? '#f8d2ba' : '#fff3cb'}
       />
-      {n === 0 && (
+      {id === 'star' && (
         <>
           <circle cx="30" cy="24" r="10.5" fill={colors[0]} />
           <path
@@ -129,24 +129,17 @@ function Cover({ n }: { n: number }) {
       )}
       <path d="M0 50Q18 39 40 47T80 38V80H0Z" fill={colors[1]} />
       <path d="M0 57Q24 70 44 53T80 54V80H0Z" fill={colors[2]} />
-      {n === 1 && (
+      {id === 'joy' && (
         <path d="M8 27q6-2 9 4 3-8 10-7m29-9q4-1 6 2 2-5 7-5" fill="none" stroke="#7d5939" strokeWidth="2" />
       )}
-      {n === 2 && (
+      {id === 'brother' && (
         <g fill="#395f4d">
           <path d="M34 53V32l10-15 10 15v20Z" />
           <path d="M44 17V9m-5 3h10" stroke="#395f4d" strokeWidth="2" />
           <path d="M40 43v-7a4 4 0 0 1 8 0v7Z" fill="#ffdf94" />
         </g>
       )}
-      {n === 3 && (
-        <>
-          <path d="M0 56L21 38 29 45 53 16 80 47V58Z" fill={colors[2]} />
-          <path d="M39 33L53 16 65 30 54 26 50 31 48 28Z" fill="#f9fbf3" />
-          <path d="M0 58H80M21 65h20m-10 6h21" stroke="#d3e4e9" strokeWidth="2" />
-        </>
-      )}
-      {n === 4 && (
+      {id === 'huguangsheng' && (
         <g fill="#f7c873">
           <circle cx="17" cy="61" r="1.8" />
           <circle cx="25" cy="64" r="1.4" />
@@ -156,7 +149,21 @@ function Cover({ n }: { n: number }) {
           <path d="M10 47h60" stroke="#ffffff33" strokeWidth="3" strokeLinecap="round" />
         </g>
       )}
-      {n === 5 && (
+      {id === 'huguangsheng-simple' && (
+        <g fill="#f6e1ae" opacity="0.9">
+          <circle cx="24" cy="60" r="1.6" />
+          <circle cx="40" cy="57" r="1.8" />
+          <circle cx="56" cy="62" r="1.5" />
+          <path
+            d="M12 44Q40 38 68 44"
+            fill="none"
+            stroke="#f6e1ae66"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {id === 'breakup' && (
         <g fill="#ffe4cc" opacity="0.85">
           <circle cx="18" cy="18" r="1.5" />
           <circle cx="60" cy="15" r="1.2" />
@@ -185,7 +192,7 @@ export function Library(props: StudyProps) {
             aria-pressed={study.song === i}
             onClick={() => change({ song: i, layer: study.song === i ? study.layer : (s.defaultLayer ?? 0) })}
           >
-            <Cover n={i} />
+            <Cover id={s.id} />
             <span>
               <b>{s.name}</b>
               <small>{s.detail}</small>

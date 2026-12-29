@@ -164,7 +164,8 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     pause()
     const next = (index + steps.length) % steps.length
     jump(next)
-    if (listen && !steps[next].hold) sound(steps[next].notes, steps[next].stroke, steps[next].technique)
+    if (listen && !steps[next].hold && !steps[next].rest)
+      sound(steps[next].notes, steps[next].stroke, steps[next].technique)
   }
   function explore(pos: Position) {
     pause()
@@ -220,7 +221,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
           }
           if (!end) {
             if (options.click && i % lesson.division === 0) audio.click(i % perBar === 0, next)
-            if (!options.muteNotes && !steps[i].hold)
+            if (!options.muteNotes && !steps[i].hold && !steps[i].rest)
               playStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
             queue.push({ at: next, index: i++, count: 0, round })
             next += duration(bpm, lesson.division)

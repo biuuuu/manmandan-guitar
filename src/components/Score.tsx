@@ -224,12 +224,14 @@ export function Tablature({
     beatsPerBar = lesson.beatsPerBar ?? 4,
     len = division * beatsPerBar
   const bars = Math.ceil(lesson.steps.length / len)
+  const hasLyrics = lesson.steps.some((s) => !!s.lyric)
   return (
     <div
       className={
         'score-grid' +
         (lesson.steps.length > 8 ? ' long' : '') +
         (len >= 16 ? ' dense' : '') +
+        (hasLyrics ? ' with-lyrics' : '') +
         (lesson.steps[0].chord ? ' with-chord' : '')
       }
     >
@@ -256,13 +258,16 @@ export function Tablature({
                   className={'beat' + (playing ? ' selected' : '')}
                   aria-pressed={playing}
                   aria-label={
-                    step.hold
-                      ? '延音，不再拨弦'
-                      : '第 ' +
-                        (i + 1) +
-                        ' 个音，' +
-                        step.notes.map(loc).join(' 同时拨 ') +
-                        (syllables ? '，' + pitch(step.notes[0]).syllable : '')
+                    step.rest
+                      ? '休止'
+                      : step.hold
+                        ? '延音，不再拨弦'
+                        : '第 ' +
+                          (i + 1) +
+                          ' 个音，' +
+                          step.notes.map(loc).join(' 同时拨 ') +
+                          (step.lyric ? '，歌词：' + step.lyric : '') +
+                          (syllables ? '，' + pitch(step.notes[0]).syllable : '')
                   }
                   onClick={() => seek(i)}
                 >
@@ -296,7 +301,20 @@ export function Tablature({
                     </span>
                   )}
                   <span className="beat-band" />
-                  {step.stroke && step.technique !== 'strum' ? (
+                  {step.rest ? (
+                    <span className="tab-rest" aria-hidden>
+                      <svg className="tab-rest-svg" viewBox="0 0 14 28">
+                        <path
+                          d="M5 3 L10 9 L5 14 L10 20 C8 19 6 19 5 21 C4 23 6 25 8 26"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.1"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  ) : step.stroke && step.technique !== 'strum' ? (
                     <span className={'tab-stroke-cell' + (step.stroke === 'up' ? ' up' : '')} aria-hidden>
                       {step.hold ? '–' : step.technique === 'arp' ? '⇪' : step.stroke === 'up' ? '↓' : '↑'}
                     </span>
@@ -320,6 +338,11 @@ export function Tablature({
                           ? '&'
                           : j / division + 1}
                   </span>
+                  {step.lyric && (
+                    <span className="tab-lyric" aria-hidden>
+                      {step.lyric}
+                    </span>
+                  )}
                 </button>
               )
             })}

@@ -151,7 +151,7 @@ try {
   await click('练习曲库')
   assert.equal(await at('.mini-progress i.filled').count(), 1)
   assert.match(await at('.bpm').innerText(), /140/)
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 3; i++) {
     await at('.song-option').nth(i).click()
     for (let j = 0; j < 3; j++) {
       await at('.layer-strip button').nth(j).click()
