@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Hand, Minus, Plus, Play, Square, Volume2, VolumeX, SlidersHorizontal, Guitar } from 'lucide-react'
+import { cn } from '../../lib/cn'
 import { MetronomeIcon } from '../../components/Art'
 import { Switch } from '../guide/Guide'
 import { audio } from '../../lib/audio'
@@ -95,12 +96,18 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
 function TempoInput({ value, change }: { value: number; change: (v: number) => void }) {
   const [draft, setDraft] = useState<string | null>(null)
   return (
-    <div className="metro-number">
-      <button aria-label="减慢 1 BPM" disabled={value <= minBpm} onClick={() => change(value - 1)}>
+    <div className="metro-number flex items-center justify-center gap-[18px]">
+      <button
+        className="border-[#cfddd4] text-green hover:bg-light h-11 w-11 rounded-full border"
+        aria-label="减慢 1 BPM"
+        disabled={value <= minBpm}
+        onClick={() => change(value - 1)}
+      >
         <Minus />
       </button>
-      <div>
+      <div className="grid justify-items-center gap-0.5">
         <input
+          className="w-[142px] cursor-text border-0 bg-none p-0 text-center text-[64px] leading-[1.06] font-[650] tracking-[-0.035em] text-[#1a493a] outline-offset-0 max-[780px]:w-[116px] max-[780px]:text-[52px]"
           aria-label="每分钟拍数"
           inputMode="numeric"
           maxLength={3}
@@ -124,9 +131,14 @@ function TempoInput({ value, change }: { value: number; change: (v: number) => v
             }
           }}
         />
-        <span>BPM</span>
+        <span className="text-gray text-[13px] font-semibold tracking-[0.12em]">BPM</span>
       </div>
-      <button aria-label="加快 1 BPM" disabled={value >= maxBpm} onClick={() => change(value + 1)}>
+      <button
+        className="border-[#cfddd4] text-green hover:bg-light h-11 w-11 rounded-full border"
+        aria-label="加快 1 BPM"
+        disabled={value >= maxBpm}
+        onClick={() => change(value + 1)}
+      >
         <Plus />
       </button>
     </div>
@@ -213,18 +225,22 @@ export function Metronome({
   })
   const currentBeat = Math.floor(pulse / parts)
   return (
-    <div className="metronome">
-      <div className="page-intro">
+    <div className="metronome mx-auto mt-[clamp(22px,4vh,40px)] mb-11 w-[min(92vw,990px)] tabular-nums max-[780px]:mt-[18px] max-[780px]:flex max-[780px]:w-[var(--shell)] max-[780px]:max-w-[550px] max-[780px]:flex-col">
+      <div className="page-intro mb-[22px] max-[780px]:mb-4">
         <MetronomeIcon />
         <div>
           <h1>节拍器</h1>
           <p>先听一小节，再跟着亮起的拍子拨弦。</p>
         </div>
       </div>
-      <div className="metro-layout">
-        <section className="card metro-main">
-          <div className="metro-face">
-            <svg className="pendulum" viewBox="0 0 360 146" aria-hidden="true">
+      <div className="metro-layout grid grid-cols-[1.18fr_1fr] gap-5 max-[780px]:contents">
+        <section className="card metro-main flex flex-col overflow-hidden">
+          <div className="metro-face flex justify-center bg-gradient-to-b from-[#ebf6ee] to-white pt-[15px] max-[780px]:pt-2.5">
+            <svg
+              className="pendulum h-[clamp(108px,16vh,148px)] w-full max-[780px]:h-24"
+              viewBox="0 0 360 146"
+              aria-hidden="true"
+            >
               <path d="M35 128Q57 93 91 105T155 107Q224 71 256 96T325 128" fill="#dceee2" />
               <path d="M14 129Q77 85 142 125Q214 132 244 111T346 129" fill="#c5e1cf" />
               <path d="M52 129H308" stroke="#a3cbb5" strokeWidth="1.8" strokeLinecap="round" />
@@ -264,24 +280,50 @@ export function Metronome({
               <circle cx="180" cy="123" r="3" fill="#965c25" />
             </svg>
           </div>
-          <div className="metro-body">
-            <div className="beat-indicators" role="group" aria-label="小节拍点">
-              {Array.from({ length: beats }, (_, i) => (
-                <div
-                  key={i}
-                  className={'pulse-group' + (i === 0 && accent ? ' strong' : '')}
-                  aria-current={running && i === currentBeat ? 'step' : undefined}
-                >
-                  <b>{i + 1}</b>
-                  {parts > 1 && (
-                    <div>
-                      {Array.from({ length: parts }, (_, j) => (
-                        <i key={j} className={running && i * parts + j === pulse ? 'lit' : ''} />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
+          <div className="metro-body m-auto grid w-full max-w-[510px] gap-[15px] px-[8%] pb-6 max-[780px]:gap-2.5 max-[780px]:px-[6%] max-[780px]:pb-[18px]">
+            <div
+              className="beat-indicators flex justify-center gap-3 px-1.5 max-[780px]:gap-2 max-[780px]:px-0"
+              role="group"
+              aria-label="小节拍点"
+            >
+              {Array.from({ length: beats }, (_, i) => {
+                const strong = i === 0 && accent
+                const active = running && i === currentBeat
+                return (
+                  <div
+                    key={i}
+                    className={cn(
+                      'pulse-group flex h-14 max-w-24 flex-1 flex-col items-center justify-center gap-[5px] rounded-xl max-[780px]:h-12',
+                      strong
+                        ? active
+                          ? 'bg-[#db6a32] text-white'
+                          : 'bg-[#fff0e3] text-[#cb5e28]'
+                        : active
+                          ? 'bg-green text-white'
+                          : 'bg-[#f1f5f1] text-[#60766a]',
+                    )}
+                    aria-current={active ? 'step' : undefined}
+                  >
+                    <b className="text-[22px] leading-[1.05] max-[780px]:text-[18px]">{i + 1}</b>
+                    {parts > 1 && (
+                      <div className="flex gap-[5px] max-[365px]:gap-[3px]">
+                        {Array.from({ length: parts }, (_, j) => {
+                          const lit = running && i * parts + j === pulse
+                          return (
+                            <i
+                              key={j}
+                              className={cn(
+                                'h-1.5 w-1.5 rounded-full',
+                                active ? (lit ? 'bg-white' : 'bg-white/32') : 'bg-[#b2c6b9]',
+                              )}
+                            />
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
             </div>
             {(options.gaps || options.ramp) && (
               <div className={'live-tempo' + (plan.quiet ? ' quiet' : '')}>
@@ -295,18 +337,24 @@ export function Metronome({
               </div>
             )}
             {running && options.ramp ? (
-              <div className="metro-number">
-                <div>
-                  <output aria-label="当前速度">{plan.bpm}</output>
-                  <span>BPM</span>
+              <div className="metro-number flex items-center justify-center gap-[18px]">
+                <div className="grid justify-items-center gap-0.5">
+                  <output
+                    className="w-[142px] bg-none p-0 text-center text-[64px] leading-[1.06] font-[650] tracking-[-0.035em] text-[#1a493a] max-[780px]:w-[116px] max-[780px]:text-[52px]"
+                    aria-label="当前速度"
+                  >
+                    {plan.bpm}
+                  </output>
+                  <span className="text-gray text-[13px] font-semibold tracking-[0.12em]">BPM</span>
                 </div>
               </div>
             ) : (
               <TempoInput value={bpm} change={speed} />
             )}
-            <div className="metro-range">
+            <div className="metro-range flex items-center justify-between gap-[13px] text-[13px] text-[#748377]">
               <span>{minBpm}</span>
               <input
+                className="m-0 h-[26px] w-full min-w-0 flex-1"
                 type="range"
                 aria-label="节拍器速度"
                 min={minBpm}
@@ -316,8 +364,11 @@ export function Metronome({
               />
               <span>{maxBpm}</span>
             </div>
-            <div className="metro-actions">
-              <button className="primary" onClick={toggle}>
+            <div className="metro-actions flex items-center justify-between gap-3">
+              <button
+                className="primary h-12 flex-[1.35] text-[15px] max-[780px]:h-[43px] max-[780px]:px-[9px] max-[780px]:text-[14px] [&_svg]:w-4 [&_svg]:fill-current"
+                onClick={toggle}
+              >
                 {running ? (
                   <>
                     <Square />
@@ -330,38 +381,49 @@ export function Metronome({
                   </>
                 )}
               </button>
-              <button className="mark" aria-label="点按测速" title="按想要的速度连点几次" onClick={tap}>
+              <button
+                className="mark h-12 flex-1 text-[15px] max-[780px]:h-[43px] max-[780px]:px-[9px] max-[780px]:text-[14px]"
+                aria-label="点按测速"
+                title="按想要的速度连点几次"
+                onClick={tap}
+              >
                 <Hand />
                 {tapping ? '再点一下' : '点按测速'}
               </button>
             </div>
           </div>
         </section>
-        <section className="card metro-settings">
+        <section className="card metro-settings flex flex-col justify-between px-[clamp(20px,2.5vw,34px)] pt-[25px] pb-3.5 max-[780px]:order-3 max-[780px]:mt-3.5 max-[780px]:p-[18px]">
           <h2>
             <SlidersHorizontal />
             节拍设置
           </h2>
-          <div className="metro-choice">
-            <h3>拍号</h3>
-            <div role="group" aria-label="拍号">
+          <div className="metro-choice mt-[18px] max-[780px]:mt-[15px]">
+            <h3 className="mb-2.5 text-[15px] font-[550]">拍号</h3>
+            <div className="flex gap-2" role="group" aria-label="拍号">
               {signatures.map((m) => (
-                <button key={m} aria-pressed={meter === m} onClick={() => change({ meter: m })}>
+                <button
+                  className="aria-pressed:text-green aria-pressed:bg-mint hover:not-disabled:text-green h-[41px] flex-1 rounded-[9px] border border-transparent bg-[#f6f7f4] text-[15px] font-[550] hover:not-disabled:border-[#9ecbb8] aria-pressed:border-[#7db29d]"
+                  key={m}
+                  aria-pressed={meter === m}
+                  onClick={() => change({ meter: m })}
+                >
                   {m}
                 </button>
               ))}
             </div>
-            <p>
+            <p className="text-gray mt-2 text-[13px] leading-[1.65]">
               {meter === '6/8'
                 ? '每小节数两大拍，每大拍有三个八分音符。BPM 按大拍算。'
                 : '每小节 ' + beats + ' 拍，四分音符为一拍。'}
             </p>
           </div>
-          <div className="metro-choice">
-            <h3>每拍打几下</h3>
-            <div role="group" aria-label="每拍打几下">
+          <div className="metro-choice mt-[18px] max-[780px]:mt-[15px]">
+            <h3 className="mb-2.5 text-[15px] font-[550]">每拍打几下</h3>
+            <div className="flex gap-2" role="group" aria-label="每拍打几下">
               {[1, 2, 3, 4].map((n) => (
                 <button
+                  className="aria-pressed:text-green aria-pressed:bg-mint hover:not-disabled:text-green h-[41px] flex-1 rounded-[9px] border border-transparent bg-[#f6f7f4] text-[15px] font-[550] hover:not-disabled:border-[#9ecbb8] aria-pressed:border-[#7db29d]"
                   key={n}
                   disabled={meter === '6/8' && n !== 3}
                   aria-pressed={parts === n}
@@ -371,7 +433,7 @@ export function Metronome({
                 </button>
               ))}
             </div>
-            <p>
+            <p className="text-gray mt-2 text-[13px] leading-[1.65]">
               {
                 [
                   '',
@@ -483,31 +545,57 @@ export function Metronome({
           <small>静音时拍点照常走。听听声音回来时能否对齐。</small>
         </div>
       </section>
-      <section className="card arp">
-        <div className="arp-head">
-          <h2>
+      <section className="card arp mt-5 px-7 pt-[19px] pb-[22px] max-[780px]:mt-3.5 max-[780px]:p-[15px]">
+        <div className="arp-head flex min-h-[34px] items-center justify-between">
+          <h2 className="max-[780px]:text-[15px] max-[365px]:[&_svg]:hidden">
             <Guitar />
             右手练习 · 53231343
           </h2>
           {!isPattern && (
-            <button className="mark" onClick={() => change({ meter: '4/4', division: 2 })}>
+            <button
+              className="mark bg-mint hover:border-green h-[34px] border-transparent px-3 text-[13px] max-[780px]:px-1.5 max-[780px]:text-[12px]"
+              onClick={() => change({ meter: '4/4', division: 2 })}
+            >
               练 53231343
             </button>
           )}
         </div>
-        <p>
+        <p className="mt-1 mb-[13px] text-[14px] leading-[1.6] text-[#65776d] max-[780px]:text-[13px]">
           {isPattern
             ? '跟着弦号弹，拇指先拨 5 弦，第 4 拍换到 4 弦。'
             : '切到 4/4 拍，每拍弹两根弦。保留当前速度。'}
         </p>
-        <div className="arp-steps">
-          {Array.from('53231343', (s, i) => (
-            <div key={i} aria-current={isPattern && running && i === pulse ? 'step' : undefined}>
-              <small>{i % 2 ? '和' : 1 + i / 2}</small>
-              <b>{s}</b>
-              <span>弦</span>
-            </div>
-          ))}
+        <div className="arp-steps flex items-center justify-between gap-2 max-[780px]:gap-[3px]">
+          {Array.from('53231343', (s, i) => {
+            const current = isPattern && running && i === pulse
+            const even = i % 2 === 1
+            return (
+              <div
+                key={i}
+                className={cn(
+                  'flex-1 rounded-[10px] py-2 text-center',
+                  even && i < 7 && 'mr-[9px] max-[780px]:mr-[3px]',
+                  current
+                    ? 'bg-[#ffebdb] text-[#b84e1c] shadow-[inset_0_0_0_1px_#ec935c]'
+                    : even
+                      ? 'bg-[#fafbf9] text-[#264237]'
+                      : 'bg-light text-[#264237]',
+                )}
+                aria-current={current ? 'step' : undefined}
+              >
+                <small
+                  className={cn(
+                    'mb-[3px] block text-[13px] leading-[18px]',
+                    current ? 'text-inherit' : 'text-[#6d7c72]',
+                  )}
+                >
+                  {even ? '和' : 1 + i / 2}
+                </small>
+                <b className="text-[19px] font-[650]">{s}</b>
+                <span className="ml-[3px] text-[12px] max-[780px]:hidden">弦</span>
+              </div>
+            )
+          })}
         </div>
       </section>
     </div>

@@ -45,7 +45,7 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
     setHintUsed(false)
   }
   return (
-    <div className="explore">
+    <div className="explore mx-auto mt-9 mb-[70px] w-[min(92vw,1010px)] max-[675px]:my-[21px] max-[675px]:w-[var(--shell)]">
       <div className="page-intro">
         <Grid2X2 />
         <div>
@@ -66,9 +66,9 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
         }}
       />
       {inQuiz && (
-        <div className="quiz">
-          <h3>
-            找到 {tone.full} <small>· {tone.syllable}</small>
+        <div className="quiz mx-auto my-[18px] flex flex-wrap items-center gap-3.5 max-[675px]:gap-[7px]">
+          <h3 className="max-[675px]:w-full">
+            找到 {tone.full} <small className="text-gray text-[14px] font-medium">· {tone.syllable}</small>
           </h3>
           <button
             className="text-action"
@@ -91,11 +91,11 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
             <Lightbulb />
             提示
           </button>
-          <span>独立答对 {hits} 次</span>
+          <span className="text-gray ml-auto text-[14px] font-medium">独立答对 {hits} 次</span>
         </div>
       )}
       <Board mode={mode} setMode={setMode} notes={[pos]} marks={[]} all={!inQuiz} onPluck={pluck} />
-      <div className="card explorer-info">
+      <div className="card explorer-info mx-auto my-[18px] flex flex-wrap items-center justify-between gap-3.5 px-[var(--pad)] py-[22px] text-[15px] leading-[1.75] text-[#53635b] max-[675px]:mt-[13px] max-[675px]:p-3.5 max-[675px]:text-[14px]">
         {inQuiz ? (
           <>
             <div role="status">

@@ -124,8 +124,6 @@ nav,
 .goal,
 .keys,
 .page-intro,
-.quiz,
-.explorer-info,
 .goal-line,
 .mobile-route {
   display: flex;
@@ -1239,13 +1237,9 @@ dialog::backdrop {
   padding: 8px;
 }
 /* 独立看谱和听音区 */
-.guidebook,
-.explore {
+.guidebook {
   margin: 36px auto 70px;
   width: min(90vw, 900px);
-}
-.explore {
-  width: min(92vw, 1010px);
 }
 .page-intro {
   gap: 18px;
@@ -1332,28 +1326,6 @@ details[open] summary svg {
 }
 .explore .position.ghost:hover .dot {
   background: var(--green);
-}
-.quiz,
-.explorer-info {
-  gap: 14px;
-  margin: 18px auto;
-  flex-wrap: wrap;
-}
-.quiz > span {
-  margin-left: auto;
-}
-.explorer-info {
-  padding: 22px var(--pad);
-  justify-content: space-between;
-  color: #53635b;
-  line-height: 1.75;
-  font-size: 15px;
-}
-.quiz h3 small,
-.quiz span {
-  font-weight: 500;
-  color: var(--gray);
-  font-size: 14px;
 }
 @media (min-width: 901px) and (max-height: 939px) {
   .nav-inner {
@@ -2002,7 +1974,6 @@ details[open] summary svg {
     height: 42px;
     padding: 10px;
   }
-  .explore,
   .guidebook {
     margin: 21px auto;
     width: var(--shell);
@@ -2034,17 +2005,6 @@ details[open] summary svg {
   }
   .explore .board-card {
     --board-h: 194px;
-  }
-  .quiz {
-    gap: 7px;
-  }
-  .quiz h3 {
-    width: 100%;
-  }
-  .explorer-info {
-    margin-top: 13px;
-    padding: 14px;
-    font-size: 14px;
   }
   .paper {
     padding: 20px;

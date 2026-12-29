@@ -1,194 +1,19 @@
-.strumming {
-  container-type: inline-size;
-  --up: #345f97;
-  --ice: #ecf4fe;
-}
-.strumming .card {
-  padding: clamp(12px, 2.8cqw, 23px);
-}
-.strumming p {
-  font-size: 14px;
-  color: #4a6157;
-  line-height: 1.6;
-  margin-top: 14px;
-}
-.strum-examples h2 {
-  font-size: 15px;
-  font-weight: 500;
-  gap: 14px;
-}
-.strum-examples strong {
-  color: var(--dark);
-  font-size: 28px;
-  font-weight: 760;
-}
-.stroke-compare {
-  display: grid;
-  grid-template-columns: 0.82fr 1fr 1fr;
-  gap: clamp(6px, 2cqw, 16px);
-  margin-top: 12px;
-}
-.strum-shape,
-.stroke-demo {
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 13px 0;
-  font-size: 14px;
-}
-.strum-shape {
-  color: #5e746a;
-  font-size: 13px;
-}
+/* 仅保留容器查询子组件尺寸与虚线箭头覆盖，其余布局/配色/状态已迁至 Tailwind CSS v4。 */
 .strum-shape .chord-diagram {
   width: 82%;
   height: 122px;
-}
-.strumming .down {
-  color: var(--green);
-  background: var(--mint);
-}
-.strumming .up {
-  color: var(--up);
-  background: var(--ice);
-}
-.stroke-demo b {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  font-weight: 650;
-  font-size: 16px;
-}
-.stroke-picture {
-  width: 74%;
-  height: 95px;
-}
-.strum-rhythm {
-  margin-top: 14px;
-}
-.strum-heading,
-.strum-controls,
-.strum-controls label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.strum-heading {
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.strum-heading small {
-  background: var(--light);
-  color: #5b7266;
-  padding: 3px 8px;
-  font-size: 13px;
-  border-radius: 7px;
 }
 .strum-heading .tabs button {
   height: 32px;
   font-size: 14px;
 }
-.strum-grid {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: clamp(3px, 1.1cqw, 10px);
-  margin: 14px 0 19px;
-}
-.strum-grid button {
-  flex-direction: column;
-  border-radius: 12px;
-  padding: 10px 0;
-  font-size: 13px;
-  gap: 6px;
-}
-.strum-grid b {
-  font-size: 18px;
-}
-.strum-grid button:nth-child(even) b {
-  font-size: 14px;
-  line-height: 23px;
-}
-.strum-grid svg {
-  width: 31px;
-  height: 37px;
-  stroke-width: 2.4;
-}
-.strum-grid .air-stroke {
-  background: #f5f6f4;
-  color: #69756e;
-  border: 1px dashed #b6c3ba;
-}
 .strum-grid .air-stroke svg {
   stroke-dasharray: 2 3;
   stroke-width: 1.8;
 }
-.stroke-demo:hover,
-.strum-grid button:hover {
-  box-shadow: inset 0 0 0 1.5px currentColor;
-}
-.stroke-demo[data-playing],
-.strum-grid button[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 2px var(--orange);
-  background: #fff0e3;
-  color: #a74217;
-}
-.strum-grid .air-stroke[aria-pressed='true'] {
-  background: #f5f6f4;
-  color: #5f6e65;
-}
-.strum-controls {
-  flex-wrap: wrap;
-}
-.strum-controls label {
-  flex: 1;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--dark);
-  font-weight: 600;
-  margin: 0 10px;
-}
-.strum-controls input {
-  width: 100%;
-  min-width: 70px;
-  margin: 0;
-}
-.strum-controls .mark[aria-pressed='true'] {
-  background: var(--mint);
-  border-color: #8fbeaa;
-}
-.strum-controls .mark[aria-pressed='false'] {
-  color: #637268;
-  border-color: var(--line);
-}
-.strumming p.strum-tip {
-  font-size: 13px;
-  color: #61756b;
-}
 @container (max-width: 545px) {
-  .strum-controls label {
-    order: 4;
-    flex-basis: 100%;
-    margin: 6px 0 0;
-  }
-  .strum-controls .mark {
-    margin-left: auto;
-  }
-  .strum-grid button {
-    border-radius: 8px;
-    font-size: 12px;
-  }
   .strum-shape .chord-diagram {
     height: 98px;
-  }
-  .stroke-picture {
-    height: 69px;
-  }
-  .stroke-compare span {
-    font-size: 12px;
   }
   .strum-heading .tabs {
     width: 100%;
@@ -198,79 +23,10 @@
     padding: 0 3px;
     font-size: 13px;
   }
-  .strum-examples h2,
-  .strumming p {
-    font-size: 13px;
-  }
 }
 @container (max-width: 420px) {
-  .strum-examples strong {
-    font-size: 23px;
-  }
-  .stroke-compare {
-    grid-template-columns: 0.84fr 1fr 1fr;
-  }
-  .stroke-demo,
-  .strum-shape {
-    padding: 9px 2px;
-    gap: 4px;
-  }
-  .stroke-demo b {
-    font-size: 13px;
-    gap: 3px;
-  }
-  .stroke-demo b svg {
-    width: 14px;
-  }
-  .strum-shape span {
-    max-width: 55px;
-  }
-  .stroke-compare span {
-    font-size: 11px;
-    white-space: normal;
-    text-align: center;
-  }
   .strum-shape .chord-diagram {
     width: 100%;
     height: 78px;
-  }
-  .stroke-picture {
-    height: 54px;
-    width: 91%;
-  }
-  .strum-heading h2 {
-    font-size: 16px;
-  }
-  .strum-grid {
-    margin: 9px 0 13px;
-  }
-  .strum-grid b {
-    font-size: 15px;
-  }
-  .strum-grid button {
-    font-size: 11px;
-    gap: 3px;
-    padding-block: 7px;
-  }
-  .strum-grid button:nth-child(even) b {
-    font-size: 12px;
-    line-height: 19.5px;
-  }
-  .strum-grid svg {
-    width: 24px;
-    height: 27px;
-  }
-  .strum-controls button.mark,
-  .strum-controls button.primary {
-    height: 37px;
-    font-size: 13px;
-    padding-inline: 9px;
-    gap: 4px;
-  }
-  .strum-controls {
-    gap: 6px;
-  }
-  .strumming p {
-    margin-top: 9px;
   }
 }
