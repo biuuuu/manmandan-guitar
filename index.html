@@ -6,7 +6,95 @@
     <meta name="theme-color" content="#f6f7f3" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23176b56' d='M2 13C2 0 38 0 38 13Q38 26 20 39Q2 26 2 13Z'/%3E%3Ccircle fill='%23fff' cx='20' cy='18' r='7'/%3E%3C/svg%3E" />
     <title>慢慢弹 · 民谣吉他练习室</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #f6f7f3;
+        color: #22342f;
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      .app-splash {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 24px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      .app-splash__logo {
+        width: 52px;
+        height: 54px;
+        filter: drop-shadow(0 6px 14px rgba(24, 104, 81, 0.16));
+      }
+      .app-splash__title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #145844;
+      }
+      .app-splash__track {
+        width: 148px;
+        height: 4px;
+        border-radius: 999px;
+        background: #dce8e0;
+        overflow: hidden;
+        position: relative;
+      }
+      .app-splash__bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 44%;
+        border-radius: inherit;
+        background: #196a54;
+        animation: app-splash-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) -0.38s infinite;
+      }
+      .app-splash__hint {
+        font-size: 13px;
+        color: #718078;
+      }
+      @keyframes app-splash-slide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(260%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-splash__bar {
+          width: 60%;
+          transform: translateX(33%);
+          animation: none;
+        }
+      }
+    </style>
     <script type="module" src="/src/main.tsx"></script>
   </head>
-  <body><div id="root"><a href="./慢慢弹.html">打开慢慢弹离线练习室</a></div></body>
+  <body>
+    <div id="root">
+      <div class="app-splash" role="status" aria-live="polite" aria-label="正在加载慢慢弹练习室">
+        <svg class="app-splash__logo" viewBox="0 0 46 48" aria-hidden="true">
+          <path d="M21 2C28 1 42 3 44 12c2 11-11 32-21 34S1 27 1 15C1 7 10 3 21 2Z" fill="#186851" />
+          <g transform="rotate(31 23 24)">
+            <path d="M21 3h4v16h-4zM19.7 4h6.5V.5h-6.5z" fill="#fffaf1" />
+            <path
+              d="M23 13c-5 0-7.5 3.5-7.5 7.5 0 3-5.1 4-4 10C13 42 33 42 34.3 30c1-5-4-7-4-10.2 0-3.5-2.8-6.8-7.3-6.8Z"
+              fill="#fffaf1"
+            />
+            <circle cx="23" cy="23" r="4.2" fill="#186851" />
+            <rect x="18.4" y="31" width="9.2" height="2" rx="1" fill="#186851" />
+          </g>
+        </svg>
+        <div class="app-splash__title">慢慢弹</div>
+        <div class="app-splash__track" aria-hidden="true"><div class="app-splash__bar"></div></div>
+        <div class="app-splash__hint">正在加载练习室…</div>
+        <noscript><a href="./慢慢弹.html">打开慢慢弹离线练习室</a></noscript>
+      </div>
+    </div>
+  </body>
 </html>
