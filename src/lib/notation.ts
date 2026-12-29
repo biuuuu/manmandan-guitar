@@ -1,6 +1,8 @@
 import { equal, shapes, type Lesson } from './music.ts'
 
 export type TabStyle = '入门' | '进阶' | '和弦 × 谱'
+export const tabPageSizes = [2, 4, 6] as const
+export type TabPageSize = (typeof tabPageSizes)[number]
 export const plainViews = ['入门', '进阶'] as const
 export const chordViews = [...plainViews, '和弦 × 谱'] as const
 // 只在和弦手形足以确定全部品位时省略数字，避免把和弦外的旋律音误读成伴奏音。

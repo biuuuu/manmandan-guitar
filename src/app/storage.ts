@@ -4,7 +4,7 @@ import { blankClip, type Clip } from '../features/clips/Clip'
 import { chordModes, initialStudy } from '../features/workshop/Workshop'
 import { defaults, type Prefs } from '../hooks/player'
 import { lessons, shapes, type ShapeName } from '../lib/music'
-import { type TabStyle } from '../lib/notation'
+import { tabPageSizes, type TabStyle } from '../lib/notation'
 import { strumPatterns, type StrumPattern } from '../lib/repertoire'
 import { defaultMetronome, signatures, type MetronomeSettings } from '../lib/rhythm'
 import { directions, initialSinging, modes, prompts, ranges } from '../lib/solfege'
@@ -76,6 +76,7 @@ const strumPatternKeys = Object.keys(strumPatterns) as [StrumPattern, ...StrumPa
 const prefsSchema = z.object({
   tabStyle: tabStyleSchema.catch(defaults.tabStyle),
   tabCounts: z.boolean().catch(defaults.tabCounts),
+  tabPageSize: z.literal(tabPageSizes).catch(defaults.tabPageSize),
   loop: z.boolean().catch(defaults.loop),
   click: z.boolean().catch(defaults.click),
   lead: z.boolean().catch(defaults.lead),

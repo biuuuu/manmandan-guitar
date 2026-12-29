@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { TabStyle } from '../lib/notation'
+import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { noteGate } from '../lib/listening'
 import { useInput } from './useInput'
@@ -8,6 +8,7 @@ import { pitch, duration, type Lesson, type Position, type Step } from '../lib/m
 export type Prefs = {
   tabStyle: TabStyle
   tabCounts: boolean
+  tabPageSize: TabPageSize
   loop: boolean
   click: boolean
   lead: boolean
@@ -19,6 +20,7 @@ const isWebOrigin = typeof location !== 'undefined' && /^https?:$/.test(location
 export const defaults: Prefs = {
   tabStyle: '入门',
   tabCounts: false,
+  tabPageSize: 2,
   loop: false,
   click: false,
   lead: false,

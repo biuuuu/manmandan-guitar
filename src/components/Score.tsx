@@ -21,6 +21,7 @@ import { tabStyleFor } from '../lib/notation'
 
 type ScoreProps = {
   extra?: ReactNode
+  transportAbove?: boolean
   lesson: Lesson
   advance?: (direction: number) => void
   player: Player
@@ -41,6 +42,7 @@ export function Score({
   setPrefs,
   advance,
   extra,
+  transportAbove = false,
 }: ScoreProps) {
   const { running, cursor, count, seek, toggle, peek } = player
   const [popup, setPopup] = useState<'bpm' | 'volume' | null>(null)
@@ -61,6 +63,19 @@ export function Score({
   }, [])
   const speed = (n: number) => setTempo(clampBpm(n))
   const style = tabStyleFor(lesson, prefs.tabStyle)
+  const tab =
+    style === '入门' ? (
+      <Tablature lesson={lesson} cursor={cursor} peek={peek} seek={seek} />
+    ) : (
+      <RhythmicTab
+        lesson={lesson}
+        cursor={cursor}
+        peek={peek}
+        seek={seek}
+        prefs={prefs}
+        setPrefs={setPrefs}
+      />
+    )
   return (
     <section className="card score-card" data-notation={style}>
       <div className="card-heading">
@@ -80,18 +95,7 @@ export function Score({
           <span>怎么看谱</span>
         </button>
       </div>
-      {style === '入门' ? (
-        <Tablature lesson={lesson} cursor={cursor} peek={peek} seek={seek} />
-      ) : (
-        <RhythmicTab
-          lesson={lesson}
-          cursor={cursor}
-          peek={peek}
-          seek={seek}
-          prefs={prefs}
-          setPrefs={setPrefs}
-        />
-      )}
+      {!transportAbove && tab}
       <div className="transport" ref={ref}>
         <div className="speed-block">
           <div className="stepper">
@@ -198,6 +202,7 @@ export function Score({
           )}
         </div>
       </div>
+      {transportAbove && tab}
     </section>
   )
 }

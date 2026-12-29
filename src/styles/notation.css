@@ -31,6 +31,43 @@
 .score-modes .tabs button[aria-pressed='false']:hover {
   background: #e1ede6;
 }
+.score-card .phrase-controls {
+  gap: 8px;
+}
+.phrase-navigation b {
+  white-space: nowrap;
+}
+
+/* 曲库一行最多排两小节。手机沿用单小节布局，避免半拍的品号和符尾挤在一起。 */
+@media (min-width: 676px) {
+  .study-layout .score-grid:has(> .bar:nth-child(3)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 57px;
+  }
+  .study-layout .score-grid.rhythmic.captioned:has(> .bar:nth-child(3)) {
+    row-gap: 72px;
+  }
+  .study-layout .score-grid:not(.rhythmic):has(> .bar:nth-child(3)) {
+    --prefix: 32px;
+    padding-left: var(--prefix);
+  }
+  .study-layout .score-grid:not(.rhythmic):has(> .bar:nth-child(3)) .bar {
+    position: relative;
+  }
+  .study-layout .score-grid:has(> .bar:nth-child(3)) .bar:nth-child(odd) .tab-label {
+    position: absolute;
+    left: calc(0px - var(--prefix));
+    display: flex;
+  }
+  .study-layout .score-grid:has(> .bar:nth-child(3)) .bar:nth-child(even):not(:last-child) .staff {
+    border-right: 1px solid #88958c;
+  }
+}
+/* 多行谱的播放器紧跟标题，展开六小节也能直接调速和播放。 */
+.study-layout .score-card > .card-heading + .transport {
+  margin-top: 8px;
+}
 @container score (max-width: 750px) {
   .score-title {
     gap: 9px;

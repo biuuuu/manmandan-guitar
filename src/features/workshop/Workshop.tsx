@@ -31,6 +31,7 @@ import {
 import { Diagram } from '../../components/ChordDiagram'
 import { catalog } from '../../lib/chords'
 import { shapes, type Lesson, type ShapeName, type Position } from '../../lib/music'
+import { tabPageSizes, type TabPageSize } from '../../lib/notation'
 
 export const chordModes = ['逐弦检查', '分解和弦', '扫弦练习', '和弦转换'] as const
 export const initialStudy = {
@@ -198,7 +199,8 @@ export function Deck(
   const isChord = !!chordHeader
   const song = songs[study.song]
   const [repeatAt, repeat] = useState<number | null>(null)
-  const pageSize = lesson.division * 8
+  const perBar = lesson.division * 4
+  const pageSize = perBar * (songMode ? prefs.tabPageSize : 2)
   const isolated = repeatAt !== null
   const actual = useMemo(
     () =>
@@ -211,9 +213,15 @@ export function Deck(
   const player = usePlayer(actual, tempo, options, report)
   useActivity(player, props)
   const { cursor, peek, seek, pause, jump } = player
-  const phrase = Math.floor((cursor + (repeatAt ?? 0)) / pageSize)
+  const absoluteCursor = cursor + (repeatAt ?? 0)
+  const phrase = Math.floor(absoluteCursor / pageSize)
   const total = Math.ceil(lesson.steps.length / pageSize)
-  const offset = isolated ? 0 : phrase * pageSize
+  const pageStart = phrase * pageSize
+  const pageEnd = Math.min(pageStart + pageSize, lesson.steps.length)
+  const startBar = pageStart / perBar + 1
+  const endBar = Math.ceil(pageEnd / perBar)
+  const barCount = endBar - startBar + 1
+  const offset = isolated ? 0 : pageStart
   const visible = { ...actual, steps: actual.steps.slice(offset, offset + pageSize) }
   const step = actual.steps[cursor]
   const shape = step.chord
@@ -225,11 +233,23 @@ export function Deck(
         ? -1
         : visible.steps.findIndex((s) => !s.hold && s.notes[0].string === preview.pos.string)
       : cursor - offset
-  // 整曲连续播放时只显示当前两小节。局部循环改用相同区间的切片，游标相应移动。
+  // 整曲播放时谱面跟随游标翻页。局部循环用当前页的切片，游标改用切片内的位置。
   function focus(on: boolean) {
     pause()
-    jump(on ? cursor - offset : cursor + (repeatAt ?? 0))
-    repeat(on ? phrase * pageSize : null)
+    jump(on ? absoluteCursor - pageStart : absoluteCursor)
+    repeat(on ? pageStart : null)
+  }
+  function resizePage(tabPageSize: TabPageSize) {
+    if (tabPageSize === prefs.tabPageSize) return
+    if (isolated) {
+      // 先用整曲位置确定新循环区间，再换算成片内游标，缩小范围也不会跳回开头。
+      const nextPageSize = tabPageSize * perBar
+      const nextStart = Math.floor(absoluteCursor / nextPageSize) * nextPageSize
+      pause()
+      jump(absoluteCursor - nextStart)
+      repeat(nextStart)
+    }
+    setPrefs({ ...prefs, tabPageSize })
   }
   function go(n: number) {
     pause()
@@ -324,10 +344,27 @@ export function Deck(
         kept={peek ? undefined : step.kept}
       />
       <Score
+        transportAbove={songMode && barCount > 2}
         extra={
           songMode && (
             <div className="phrase-controls">
-              <div>
+              <div className="score-modes">
+                <div className="tabs" role="group" aria-label="每页显示小节数">
+                  {tabPageSizes.map((size) => (
+                    <ToggleButton
+                      key={size}
+                      size="sm"
+                      variant="ghost"
+                      isSelected={size === prefs.tabPageSize}
+                      aria-pressed={size === prefs.tabPageSize}
+                      onChange={() => resizePage(size)}
+                    >
+                      {size} 小节
+                    </ToggleButton>
+                  ))}
+                </div>
+              </div>
+              <div className="phrase-navigation">
                 <button
                   className="tool"
                   aria-label="上一句"
@@ -337,7 +374,8 @@ export function Deck(
                   <ChevronLeft />
                 </button>
                 <b>
-                  第 {phrase * 2 + 1}–{phrase * 2 + 2} 小节 <small>/ {song.bars.length}</small>
+                  第 {startBar === endBar ? startBar : startBar + '–' + endBar} 小节{' '}
+                  <small>/ {song.bars.length}</small>
                 </b>
                 <button
                   className="tool"
@@ -357,7 +395,7 @@ export function Deck(
                 onChange={() => focus(!isolated)}
               >
                 <Repeat />
-                {isolated ? '取消单句循环' : '循环这两小节'}
+                {isolated ? '取消单句循环' : barCount === 2 ? '循环这两小节' : '循环这 ' + barCount + ' 小节'}
               </ToggleButton>
             </div>
           )

@@ -159,6 +159,63 @@ try {
     }
   }
   console.log('旧进度升级、双手同步、三层切换、逐句循环、整曲翻页和重复音等待通过')
+
+  await at('.song-option').nth(1).click()
+  const pageLength = (n) =>
+    page
+      .getByRole('group', { name: '每页显示小节数' })
+      .getByRole('button', { name: n + ' 小节', exact: true })
+  const expectBars = async (range, count) => {
+    assert.match(await at('.phrase-controls').innerText(), new RegExp('第 ' + range + ' 小节'))
+    assert.equal(await at('.score-grid .bar').count(), count)
+  }
+  assert.equal(await pageLength(2).getAttribute('aria-pressed'), 'true')
+  await pageLength(4).click()
+  await expectBars('1–4', 4)
+  await click('下一句')
+  await expectBars('5–8', 4)
+  await click('上一句')
+  await pageLength(6).click()
+  await expectBars('1–6', 6)
+  await click('下一句')
+  await expectBars('7–8', 2)
+  assert.ok(await btn('下一句').isDisabled())
+  await btn('循环这两小节').waitFor()
+
+  // 选中全曲第 35 格时缩短循环。它还是同一个音，在新一页的第 3 格。
+  await click('上一句')
+  await click('循环这 6 小节')
+  await at('[data-beat="35"]').click()
+  const selectedNote = await at('.position.active').getAttribute('aria-label')
+  await pageLength(2).click()
+  await expectBars('5–6', 2)
+  await wait('.selected[data-beat="3"]')
+  assert.equal(await at('.position.active').getAttribute('aria-label'), selectedNote)
+  await click('取消单句循环')
+
+  // 整曲播放到第 5 小节时放大视野，仍应继续向前播放。
+  await at('[data-beat="5"]').click()
+  await click('播放')
+  await btn('暂停').waitFor()
+  await pageLength(6).click()
+  await expectBars('1–6', 6)
+  await wait('.selected[data-beat="39"]')
+  await click('暂停')
+  await page.reload()
+  await click('练习曲库')
+  assert.equal(await pageLength(6).getAttribute('aria-pressed'), 'true')
+  await expectBars('1–6', 6)
+  await click('进阶')
+  await expectBars('1–6', 6)
+  await page.setViewportSize({ width: 320, height: 844 })
+  await sizes('6 小节进阶谱')
+  const bars = at('.score-grid .bar')
+  assert.ok((await bars.last().boundingBox()).y > (await bars.first().boundingBox()).y)
+  await page.setViewportSize({ width: 1366, height: 875 })
+  await click('入门')
+  await pageLength(2).click()
+  console.log('曲库三档小节数、末页、循环缩放定位、播放中切换、刷新偏好及手机折行通过')
+
   await click('我的片段')
   await click('2 弦 1 品，C4')
   await click('结束录入')
