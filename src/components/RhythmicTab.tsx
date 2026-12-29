@@ -139,7 +139,7 @@ export function RhythmicTab({
   const bars = notate(lesson)
   const crosses = tabStyleFor(lesson, prefs.tabStyle) === '和弦 × 谱'
   const counts = prefs.tabCounts && !syllables
-  const hasLyrics = steps.some((s) => !!s.lyric)
+  const hasLyrics = steps.some((s) => !!s.lyric) || !!lesson.vocalLyrics?.length
   const [showLyrics, setShowLyrics] = useState(true)
   const lyricsOn = hasLyrics && showLyrics
   const complete = steps.length % perBar === 0
@@ -353,6 +353,30 @@ export function RhythmicTab({
                   </button>
                 )
               })}
+              {lyricsOn &&
+                lesson.vocalLyrics &&
+                (() => {
+                  const barItems = lesson.vocalLyrics.filter((v) => v.bar === b)
+                  if (!barItems.length) return null
+                  return (
+                    <div className="vocal-row" aria-hidden>
+                      {barItems.map((item, k) => {
+                        const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : perBar
+                        const playing =
+                          !peek && cursor >= b * perBar + item.at && cursor < b * perBar + nextAt
+                        return (
+                          <span
+                            key={`${item.at}-${k}`}
+                            className={'tab-lyric vocal-lyric' + (playing ? ' counting' : '')}
+                            style={{ left: ((item.at + 0.5) * 100) / perBar + '%' }}
+                          >
+                            {item.text}
+                          </span>
+                        )
+                      })}
+                    </div>
+                  )
+                })()}
             </div>
           </div>
         ))}

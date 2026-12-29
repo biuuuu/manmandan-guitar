@@ -99,7 +99,7 @@ test('弹唱曲《不分手的恋爱》59 小节均为 2/4，三层时长对齐�
     [57, '尾奏'],
   ])
 })
-test('《胡广生（弹唱版）》72 小节均为 4/4、0–3 品开放把位且三层对齐；公版曲歌词逐音对齐', () => {
+test('《胡广生（弹唱版）》72 小节均为 4/4、0–3 品开放把位且三层对齐；公版曲与弹唱版歌词对齐', () => {
   const simple = songs.find((s) => s.id === 'huguangsheng-simple')
   assert.ok(simple)
   assert.equal(simple.bars.length, 72)
@@ -111,7 +111,28 @@ test('《胡广生（弹唱版）》72 小节均为 4/4、0–3 品开放把位�
     assert.equal(lesson.beatsPerBar, 4)
     assert.equal(lesson.steps.length, 72 * 8)
     assert.ok(lesson.steps.every((s) => s.notes.every((p) => p.string >= 1 && p.string <= 6 && p.fret <= 3)))
+    assert.ok(lesson.vocalLyrics && lesson.vocalLyrics.length > 180)
   }
+  const full = arrange(simple, 2)
+  for (const v of full.vocalLyrics) {
+    assert.ok(v.bar >= 0 && v.bar < 72, `bar out of range: ${v.bar}`)
+    assert.ok(v.at >= 0 && v.at < 8, `at out of range: ${v.at}`)
+    assert.ok(v.text.length > 0)
+  }
+  assert.equal(
+    full.vocalLyrics
+      .filter((v) => v.bar === 8)
+      .map((v) => v.text)
+      .join(''),
+    '一个乌的黑团团',
+  )
+  assert.equal(
+    full.vocalLyrics
+      .filter((v) => v.bar >= 67)
+      .map((v) => v.text)
+      .join(''),
+    '下个清明我去音书祭你还听还静',
+  )
   const star = arrange(
     songs.find((s) => s.id === 'star'),
     0,

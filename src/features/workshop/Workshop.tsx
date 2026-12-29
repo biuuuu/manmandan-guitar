@@ -218,6 +218,22 @@ export function Library(props: StudyProps) {
   )
 }
 
+function sliceLesson(lesson: Lesson, start: number, count: number, perBar: number): Lesson {
+  const startBar = start / perBar
+  const endBar = (start + count) / perBar
+  return {
+    ...lesson,
+    steps: lesson.steps.slice(start, start + count),
+    ...(lesson.vocalLyrics
+      ? {
+          vocalLyrics: lesson.vocalLyrics
+            .filter((v) => v.bar >= startBar && v.bar < endBar)
+            .map((v) => ({ ...v, bar: v.bar - startBar })),
+        }
+      : {}),
+  }
+}
+
 // 曲库、基本功和和弦共用一个跟练组件。和弦详情使用这里的播放器，试听和跟谱可互相停止。
 export function Deck(
   props: StudyProps & { lesson: Lesson; songMode?: boolean; chordHeader?: (player: Player) => ReactNode },
@@ -243,9 +259,8 @@ export function Deck(
   const pageSize = perBar * (songMode ? prefs.tabPageSize : 2)
   const isolated = repeatAt !== null
   const actual = useMemo(
-    () =>
-      repeatAt === null ? lesson : { ...lesson, steps: lesson.steps.slice(repeatAt, repeatAt + pageSize) },
-    [lesson, repeatAt, pageSize],
+    () => (repeatAt === null ? lesson : sliceLesson(lesson, repeatAt, pageSize, perBar)),
+    [lesson, repeatAt, pageSize, perBar],
   )
   const speedKey = songMode ? song.id : lesson.id
   const tempo = props.tempos[speedKey] ?? lesson.tempo
@@ -262,7 +277,7 @@ export function Deck(
   const endBar = Math.ceil(pageEnd / perBar)
   const barCount = endBar - startBar + 1
   const offset = isolated ? 0 : pageStart
-  const visible = { ...actual, steps: actual.steps.slice(offset, offset + pageSize) }
+  const visible = sliceLesson(actual, offset, pageSize, perBar)
   const maxFret = Math.max(5, ...visible.steps.flatMap((s) => s.notes.map((p) => p.fret)))
   const step = actual.steps[cursor]
   const shape = step.chord

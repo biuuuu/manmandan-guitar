@@ -10,6 +10,7 @@ import {
   type ShapeName,
   type Step,
   type Technique,
+  type VocalLyric,
 } from './music.ts'
 
 // 入门曲库使用早期公版谱主题，移至 C 大调并重新安排低音和填弦；完整指弹谱单独标记调弦、变调夹与来源。
@@ -33,6 +34,7 @@ export type Song = {
   strumTab?: boolean
   simpleTab?: boolean
   lyrics?: string
+  vocalLyrics?: VocalLyric[]
   layerLabels?: readonly [string, string, string]
   layerTips?: readonly [string, string, string]
 }
@@ -407,6 +409,72 @@ const hgsSimpleSections: Record<number, string> = {
   68: '尾奏',
 }
 
+// 逐小节人声简谱歌词（0-based bar，at 为八分音符格坐标 0–7.5），保留休止拍与十六分起唱的准确位置。
+const atLyrics = (bar: number, ...items: [number, string][]): VocalLyric[] =>
+  items.map(([at, text]) => ({ bar, at, text }))
+
+const hgsVerseTail = (offset: number): VocalLyric[] => [
+  ...atLyrics(offset, [0, '桥'], [1, '上'], [2, '走'], [3, '的'], [4, '哪'], [5, '一'], [6, '句']),
+  ...atLyrics(offset + 1, [0, '我'], [1, '没'], [2, '到'], [3.5, '你'], [4, '别'], [5, '起'], [6, '韵']),
+  ...atLyrics(offset + 2, [0, '你'], [1, '就'], [2, '把'], [3, '头'], [4, '转'], [5, '过'], [6, '去']),
+  ...atLyrics(offset + 3, [0, '莫'], [1, '给'], [2, '我'], [3, '消'], [4, '息'], [7, '我']),
+  ...atLyrics(offset + 4, [0, '欠'], [1, '你'], [2, '啥'], [3.5, '子'], [4, '嘛'], [7.5, '我']),
+  ...atLyrics(
+    offset + 5,
+    [0, '啥'],
+    [1, '子'],
+    [1.5, '都'],
+    [2, '不'],
+    [3, '欠'],
+    [4, '你'],
+    [5, '的'],
+    [7, '你'],
+  ),
+  ...atLyrics(offset + 6, [0, '问'], [1, '我'], [2, '真'], [3, '哩'], [4, '迈'], [6, '真'], [7, '哩']),
+]
+
+const hgsChorusBlock = (offset: number): VocalLyric[] => [
+  ...atLyrics(offset, [0, '走'], [2, '走'], [4, '停'], [6, '停']),
+  ...atLyrics(offset + 1, [0, '不'], [1, '如'], [3, '定'], [4, '定']),
+  ...atLyrics(offset + 2, [0, '凄'], [1, '凄'], [2, '切'], [3, '切'], [4, '说'], [5, '句'], [6, '谢']),
+  ...atLyrics(offset + 3, [0, '谢']),
+]
+
+const hgsWaitBlock = (offset: number): VocalLyric[] => [
+  ...atLyrics(offset, [0, '等'], [4, '等']),
+  ...atLyrics(offset + 1, [0, '不'], [1, '必'], [3, '等'], [4, '等']),
+  ...atLyrics(offset + 2, [0, '等'], [4, '等'], [6, '别'], [7, '等']),
+  ...atLyrics(offset + 3, [1, '等']),
+]
+
+const hgsSimpleLyrics: VocalLyric[] = [
+  // 第 9–16 小节（主歌第一段）
+  ...atLyrics(8, [0, '一'], [1, '个'], [2, '乌'], [3, '的'], [4, '黑'], [5, '团'], [6, '团']),
+  ...atLyrics(9, [0, '高'], [1, '高'], [2, '哩'], [4, '哑'], [5, '哑'], [6, '哩']),
+  ...atLyrics(10, [0, '两'], [1, '个'], [2, '魂'], [3, '喘'], [4, '着'], [5, '粗'], [6, '气']),
+  ...atLyrics(11, [0, '烟'], [1, '尘'], [3, '四'], [4, '起'], [7.5, '你']),
+  ...atLyrics(12, [0, '认'], [0.5, '得'], [3, '我'], [4, '吗'], [7, '跟'], [7.5, '我']),
+  ...atLyrics(13, [0, '说'], [1, '那'], [2, '么'], [3, '多'], [4, '句'], [7, '你']),
+  ...atLyrics(14, [0, '要'], [1, '哩'], [3, '尊'], [4, '严'], [6, '我'], [7, '熟']),
+  ...atLyrics(15, [1, '悉']),
+  // 第 17–32 小节（主歌后半 + 副歌 + 等等）
+  ...hgsVerseTail(16),
+  ...hgsChorusBlock(24),
+  ...hgsWaitBlock(28),
+  // 第 41–61 小节（主歌再现 + 副歌再现 + 两次等等 + 啊）
+  ...hgsVerseTail(40),
+  ...hgsChorusBlock(48),
+  ...hgsWaitBlock(52),
+  ...hgsWaitBlock(56),
+  ...atLyrics(60, [0, '啊…']),
+  // 第 68–72 小节（尾奏）
+  ...atLyrics(67, [6, '下'], [7, '个']),
+  ...atLyrics(68, [0, '清'], [1, '明'], [6, '我'], [7, '去']),
+  ...atLyrics(69, [0, '音'], [1, '书'], [2, '祭'], [3, '你']),
+  ...atLyrics(70, [0, '还'], [1, '听'], [7, '还']),
+  ...atLyrics(71, [0, '静']),
+]
+
 const em7AltShape: Position[] = [
   { string: 6, fret: 0, finger: 0 },
   { string: 5, fret: 2, finger: 2 },
@@ -621,7 +689,7 @@ export const songs: Song[] = [
     name: '胡广生（弹唱版）',
     detail: '弹唱伴奏 · 简单版',
     focus: '全部在 0–3 品开放把位、零横按；原调 D / 选调 C（Capo 2 为原调，谱面推荐男 5–7 / 女 0–2 品）。',
-    source: '任素汐《胡广生》 · 酷音小伟编配 / 小虎哥制谱【简单版】（不含歌词）',
+    source: '任素汐《胡广生》 · 酷音小伟编配 / 小虎哥制谱【简单版】（含逐拍歌词）',
     subtitle: '4/4 拍 · 85 BPM · 0–3 品开放把位 · 72 小节',
     bpm: 85,
     capo: 2,
@@ -637,6 +705,7 @@ export const songs: Song[] = [
     ],
     bars: hgsSimpleBars,
     bass: [],
+    vocalLyrics: hgsSimpleLyrics,
     sections: hgsSimpleSections,
   },
 ]
@@ -716,6 +785,7 @@ export function arrange(song: Song, layer: number): Lesson {
       intro: song.focus,
       tip: song.source,
       target: '跟着分解和弦把 72 小节稳定弹完。',
+      vocalLyrics: song.vocalLyrics,
     }
   }
   if (song.strumTab) {

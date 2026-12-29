@@ -15,6 +15,7 @@ export type Step = {
   section?: string
   fermata?: boolean
 }
+export type VocalLyric = { bar: number; at: number; text: string }
 export type Lesson = {
   id: string
   title: string
@@ -27,6 +28,7 @@ export type Lesson = {
   tempo: number
   tip: string
   capo?: number
+  vocalLyrics?: VocalLyric[]
 }
 export const strings = [1, 2, 3, 4, 5, 6]
 export const frets = [0, 1, 2, 3, 4, 5]
