@@ -16,6 +16,7 @@ import { clampBpm, loc, pitch, strings, type Lesson } from '../lib/music'
 import { type Player, type Prefs } from '../hooks/player'
 import { MetronomeIcon } from './Art'
 import { RhythmicTab, ScoreModes } from './RhythmicTab'
+import { AppSlider } from './ui/AppSlider'
 import { tabStyleFor } from '../lib/notation'
 
 type ScoreProps = {
@@ -111,17 +112,10 @@ export function Score({
           </div>
           {popup === 'bpm' && (
             <div className="bubble">
-              <label>
-                每分钟 {tempo} 拍
-                <input
-                  aria-label="速度"
-                  type="range"
-                  min="30"
-                  max="140"
-                  value={tempo}
-                  onChange={(e) => speed(+e.target.value)}
-                />
-              </label>
+              <div className="flex flex-col gap-2.5 text-[14px] font-medium">
+                <span>每分钟 {tempo} 拍</span>
+                <AppSlider label="速度" min={30} max={140} value={tempo} onChange={speed} />
+              </div>
               <button className="text-action" onClick={() => speed(lesson.tempo)}>
                 恢复本课速度
               </button>
@@ -184,17 +178,16 @@ export function Score({
           </button>
           {popup === 'volume' && (
             <div className="bubble">
-              <label>
-                音量 {prefs.volume}%
-                <input
-                  type="range"
-                  aria-label="练习音量"
-                  min="0"
-                  max="100"
+              <div className="flex flex-col gap-2.5 text-[14px] font-medium">
+                <span>音量 {prefs.volume}%</span>
+                <AppSlider
+                  label="练习音量"
+                  min={0}
+                  max={100}
                   value={prefs.volume}
-                  onChange={(e) => setPrefs({ ...prefs, volume: +e.target.value })}
+                  onChange={(volume) => setPrefs({ ...prefs, volume })}
                 />
-              </label>
+              </div>
               <button
                 className="text-action"
                 onClick={() => setPrefs({ ...prefs, volume: prefs.volume ? 0 : 78 })}

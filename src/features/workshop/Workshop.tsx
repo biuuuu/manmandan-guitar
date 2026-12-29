@@ -1,4 +1,7 @@
+import { Button, ToggleButton } from '@heroui/react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { AppSelect } from '../../components/ui/AppSelect'
+import { AppSlider } from '../../components/ui/AppSlider'
 import {
   ArrowRight,
   Check,
@@ -345,10 +348,17 @@ export function Deck(
                   <ChevronRight />
                 </button>
               </div>
-              <button className="pill" aria-pressed={isolated} onClick={() => focus(!isolated)}>
+              <ToggleButton
+                size="sm"
+                variant="ghost"
+                className="pill"
+                isSelected={isolated}
+                aria-pressed={isolated}
+                onChange={() => focus(!isolated)}
+              >
                 <Repeat />
                 {isolated ? '取消单句循环' : '循环这两小节'}
-              </button>
+              </ToggleButton>
             </div>
           )
         }
@@ -447,36 +457,28 @@ export function Transitions(props: StudyProps & { selectFirst: (name: ShapeName)
           {(['chord', 'second'] as const).map((key, n) => (
             <label key={key}>
               {n ? '换到' : '从'}
-              <select
-                aria-label={n ? '第二个和弦' : '第一个和弦'}
+              <AppSelect
+                label={n ? '第二个和弦' : '第一个和弦'}
                 value={study[key]}
-                onChange={(e) => {
-                  const selected = e.target.value as ShapeName
+                compact
+                onChange={(val) => {
+                  const selected = val as ShapeName
                   if (key === 'chord') props.selectFirst(selected)
                   else change({ second: selected })
                 }}
-              >
-                {chordNames.map((c) => (
-                  <option key={c} disabled={c === (n ? a : b)} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+                options={chordNames.map((c) => ({ value: c, label: c, disabled: c === (n ? a : b) }))}
+              />
             </label>
           ))}
           <label>
             每{' '}
-            <select
-              aria-label="换和弦拍数"
-              value={beats}
-              onChange={(e) => change({ beats: +e.target.value })}
-            >
-              {[2, 4, 8].map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>{' '}
+            <AppSelect
+              label="换和弦拍数"
+              value={String(beats)}
+              compact
+              onChange={(val) => change({ beats: +val })}
+              options={[2, 4, 8].map((n) => ({ value: String(n), label: String(n) }))}
+            />{' '}
             拍换一次
           </label>
         </div>
@@ -515,21 +517,20 @@ export function Transitions(props: StudyProps & { selectFirst: (name: ShapeName)
           {transitionHint(current, next)}
         </p>
         <div className="change-tools">
-          <label>
-            {bpm} BPM
-            <input
-              aria-label="转换速度"
-              type="range"
-              min="30"
-              max="120"
+          <div className="flex min-w-[140px] flex-1 items-center gap-2.5 text-[14px] font-semibold whitespace-nowrap tabular-nums">
+            <span>{bpm} BPM</span>
+            <AppSlider
+              label="转换速度"
+              min={30}
+              max={120}
               value={bpm}
-              onChange={(e) => saveTempo('switch', +e.target.value)}
+              onChange={(val) => saveTempo('switch', val)}
             />
-          </label>
-          <button className="primary" onClick={player.toggle}>
+          </div>
+          <Button variant="primary" className="primary" onPress={player.toggle}>
             {running ? <Pause /> : <Play />}
             {count ? '准备 ' + count : running ? '暂停转换' : '开始转换'}
-          </button>
+          </Button>
           <button className="mark" onClick={swap}>
             手动换一次
           </button>

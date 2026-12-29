@@ -1,3 +1,4 @@
+import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { Dices, Grid2X2, Volume2, Lightbulb, RefreshCw } from 'lucide-react'
 import { Board, Tabs, type Display } from '../../components/Board'
@@ -107,10 +108,10 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
                     ? '试试 ' + loc(task) + '，听听它和目标音是否一样。'
                     : '在指板上点出目标音。不同的弦有时也能弹出相同的音高。'}
             </div>
-            <button className="primary" onClick={next}>
+            <Button variant="primary" className="primary" onPress={next}>
               <RefreshCw />
               换一题
-            </button>
+            </Button>
           </>
         ) : (
           <>

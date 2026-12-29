@@ -1,6 +1,8 @@
+import { Button, Input } from '@heroui/react'
 import { useState } from 'react'
 import { Music, Plus, Trash2, Undo2, Check, PencilLine } from 'lucide-react'
 import { Board, type Display } from '../../components/Board'
+import { AppSelect } from '../../components/ui/AppSelect'
 import { Modal } from '../guide/Guide'
 import { WaitBar } from '../tuner/Tuner'
 import { Score } from '../../components/Score'
@@ -123,13 +125,14 @@ export function ClipStudio({
               setRenaming(false)
             }}
           >
-            <input
+            <Input
               autoFocus
               aria-label="片段名称"
               placeholder="片段名称"
               maxLength={28}
               value={clip.title}
               onChange={(e) => patch({ title: e.target.value })}
+              className="bg-surface border-border h-9 rounded-[10px] border px-3 text-[14px] shadow-none"
             />
             <button className="tool" aria-label="完成命名">
               <Check />
@@ -137,22 +140,18 @@ export function ClipStudio({
           </form>
         ) : (
           <>
-            <select
-              aria-label="切换片段"
+            <AppSelect
+              label="切换片段"
               value={clip.id}
-              onChange={(e) =>
+              onChange={(id) =>
                 change(
                   clips,
-                  clips.findIndex((c) => c.id === e.target.value),
+                  clips.findIndex((c) => c.id === id),
                 )
               }
-            >
-              {clips.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.title.trim() || '未命名片段'}
-                </option>
-              ))}
-            </select>
+              options={clips.map((c) => ({ value: c.id, label: c.title.trim() || '未命名片段' }))}
+              className="w-auto min-w-[140px]"
+            />
             <button
               className="tool"
               aria-label="修改片段名称"
@@ -174,28 +173,29 @@ export function ClipStudio({
         >
           <Trash2 />
         </button>
-        <button
+        <Button
+          variant="primary"
           className="primary"
-          onClick={() => change([...clips, blankClip(clips.length + 1)], clips.length)}
+          onPress={() => change([...clips, blankClip(clips.length + 1)], clips.length)}
         >
           <Plus />
           新片段
-        </button>
+        </Button>
       </div>
       <div className="clip-edit">
-        <select
-          aria-label="每列时值"
-          value={division}
-          onChange={(e) => {
+        <AppSelect
+          label="每列时值"
+          value={String(division)}
+          compact
+          onChange={(val) => {
             player.pause()
-            patch({ division: +e.target.value as 1 | 2 })
+            patch({ division: +val as 1 | 2 })
           }}
-        >
-          <option value="2">一拍两音</option>
-          <option value="1" disabled={steps.length > 8}>
-            一拍一音
-          </option>
-        </select>
+          options={[
+            { value: '2', label: '一拍两音' },
+            { value: '1', label: '一拍一音', disabled: steps.length > 8 },
+          ]}
+        />
         <span>
           {steps.length} / {limit} 列
         </span>
@@ -271,16 +271,17 @@ export function ClipStudio({
             <button className="mark" onClick={() => setDeleting(false)}>
               保留
             </button>
-            <button
+            <Button
+              variant="primary"
               className="primary"
-              onClick={() => {
+              onPress={() => {
                 const rest = clips.filter((c) => c.id !== clip.id)
                 change(rest.length ? rest : [blankClip(1)], 0)
                 setDeleting(false)
               }}
             >
               确认移除
-            </button>
+            </Button>
           </div>
         </Modal>
       )}

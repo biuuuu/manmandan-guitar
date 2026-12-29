@@ -173,7 +173,7 @@ try {
   await page.reload()
   await click('我的片段')
   assert.equal(await page.locator('.tab-number').count(), 3)
-  assert.equal(await page.locator('select option:checked').first().innerText(), '逐音小练习')
+  assert.equal(await page.getByRole('button', { name: /切换片段/ }).innerText(), '逐音小练习')
   await click('继续录入')
   for (let i = 0; i < 7; i++) await click(i % 2 ? '2 弦 3 品，D4' : '1 弦 空弦，E4')
   await screenshot('clip')

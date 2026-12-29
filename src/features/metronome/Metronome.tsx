@@ -1,5 +1,8 @@
+import { Button, Input, ToggleButton } from '@heroui/react'
 import { useEffect, useRef, useState } from 'react'
 import { Hand, Minus, Plus, Play, Square, Volume2, VolumeX, SlidersHorizontal, Guitar } from 'lucide-react'
+import { AppSelect } from '../../components/ui/AppSelect'
+import { AppSlider } from '../../components/ui/AppSlider'
 import { cn } from '../../lib/cn'
 import { MetronomeIcon } from '../../components/Art'
 import { Switch } from '../guide/Guide'
@@ -106,8 +109,8 @@ function TempoInput({ value, change }: { value: number; change: (v: number) => v
         <Minus />
       </button>
       <div className="grid justify-items-center gap-0.5">
-        <input
-          className="w-[142px] cursor-text border-0 bg-none p-0 text-center text-[64px] leading-[1.06] font-[650] tracking-[-0.035em] text-[#1a493a] outline-offset-0 max-[780px]:w-[116px] max-[780px]:text-[52px]"
+        <Input
+          className="w-[142px] cursor-text border-0 bg-transparent p-0 text-center text-[64px] leading-[1.06] font-[650] tracking-[-0.035em] text-[#1a493a] shadow-none outline-offset-0 max-[780px]:w-[116px] max-[780px]:text-[52px]"
           aria-label="每分钟拍数"
           inputMode="numeric"
           maxLength={3}
@@ -353,21 +356,14 @@ export function Metronome({
             )}
             <div className="metro-range flex items-center justify-between gap-[13px] text-[13px] text-[#748377]">
               <span>{minBpm}</span>
-              <input
-                className="m-0 h-[26px] w-full min-w-0 flex-1"
-                type="range"
-                aria-label="节拍器速度"
-                min={minBpm}
-                max={maxBpm}
-                value={bpm}
-                onChange={(e) => speed(+e.target.value)}
-              />
+              <AppSlider label="节拍器速度" min={minBpm} max={maxBpm} value={bpm} onChange={speed} />
               <span>{maxBpm}</span>
             </div>
             <div className="metro-actions flex items-center justify-between gap-3">
-              <button
+              <Button
+                variant="primary"
                 className="primary h-12 flex-[1.35] text-[15px] max-[780px]:h-[43px] max-[780px]:px-[9px] max-[780px]:text-[14px] [&_svg]:w-4 [&_svg]:fill-current"
-                onClick={toggle}
+                onPress={toggle}
               >
                 {running ? (
                   <>
@@ -380,7 +376,7 @@ export function Metronome({
                     开始打拍
                   </>
                 )}
-              </button>
+              </Button>
               <button
                 className="mark h-12 flex-1 text-[15px] max-[780px]:h-[43px] max-[780px]:px-[9px] max-[780px]:text-[14px]"
                 aria-label="点按测速"
@@ -460,27 +456,23 @@ export function Metronome({
               {volume ? <Volume2 /> : <VolumeX />}
             </button>
             音量
-            <input
-              type="range"
-              min="0"
-              max="100"
-              aria-label="练习音量"
-              value={volume}
-              onChange={(e) => setVolume(+e.target.value)}
-            />
+            <AppSlider label="练习音量" min={0} max={100} value={volume} onChange={setVolume} />
             <span>{volume}%</span>
           </div>
         </section>
       </div>
       <section className="card trainer-options">
         <div>
-          <button
+          <ToggleButton
+            size="sm"
+            variant="ghost"
             className="pill"
+            isSelected={options.ramp}
             aria-pressed={options.ramp}
-            onClick={() => change({ ramp: !options.ramp })}
+            onChange={() => change({ ramp: !options.ramp })}
           >
             自动提速　{options.ramp ? '已开' : '关闭'}
-          </button>
+          </ToggleButton>
           <p>
             每{' '}
             <Choice
@@ -518,13 +510,16 @@ export function Metronome({
           </small>
         </div>
         <div>
-          <button
+          <ToggleButton
+            size="sm"
+            variant="ghost"
             className="pill"
+            isSelected={options.gaps}
             aria-pressed={options.gaps}
-            onClick={() => change({ gaps: !options.gaps })}
+            onChange={() => change({ gaps: !options.gaps })}
           >
             静音小节　{options.gaps ? '已开' : '关闭'}
-          </button>
+          </ToggleButton>
           <p>
             响{' '}
             <Choice
@@ -614,12 +609,12 @@ function Choice({
   set: (n: number) => void
 }) {
   return (
-    <select aria-label={label} value={value} onChange={(e) => set(+e.target.value)}>
-      {values.map((v) => (
-        <option key={v} value={v}>
-          {v}
-        </option>
-      ))}
-    </select>
+    <AppSelect
+      label={label}
+      value={String(value)}
+      compact
+      onChange={(val) => set(+val)}
+      options={values.map((v) => ({ value: String(v), label: String(v) }))}
+    />
   )
 }

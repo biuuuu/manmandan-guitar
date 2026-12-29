@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Accordion, Button, Chip, Kbd, Modal as HeroModal, Slider, Switch as HeroSwitch } from '@heroui/react'
+import { Accordion, Button, Chip, Kbd, Modal as HeroModal, Switch as HeroSwitch } from '@heroui/react'
 import { Check, Lightbulb, BookOpen, Target, ChevronRight } from 'lucide-react'
+import { AppSlider } from '../../components/ui/AppSlider'
 import { audio, type TimbreStatus } from '../../lib/audio'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
 import { type Prefs } from '../../hooks/player'
@@ -131,19 +132,13 @@ export function Settings({ prefs, setPrefs }: { prefs: Prefs; setPrefs: (v: Pref
       />
       <div className="volume-setting flex items-center gap-4 py-5 text-[15px] font-[550]">
         <span className="shrink-0">练习音量</span>
-        <Slider
-          aria-label="练习音量"
-          minValue={0}
-          maxValue={100}
+        <AppSlider
+          label="练习音量"
+          min={0}
+          max={100}
           value={prefs.volume}
-          onChange={(v) => setPrefs({ ...prefs, volume: Array.isArray(v) ? v[0] : v })}
-          className="flex-1"
-        >
-          <Slider.Track>
-            <Slider.Fill />
-            <Slider.Thumb />
-          </Slider.Track>
-        </Slider>
+          onChange={(volume) => setPrefs({ ...prefs, volume })}
+        />
         <span className="text-green min-w-[42px] text-right tabular-nums">{prefs.volume}%</span>
       </div>
       <p className="settings-note">

@@ -1,7 +1,9 @@
+import { Button } from '@heroui/react'
 import { ArrowDown, ArrowUp, AudioLines, Pause, Play, RotateCcw, Volume2 } from 'lucide-react'
 import { MetronomeIcon } from '../../components/Art'
 import { Tabs } from '../../components/Board'
 import { Diagram } from '../../components/ChordDiagram'
+import { AppSlider } from '../../components/ui/AppSlider'
 import { nameStyle } from '../../lib/chords'
 import { cn } from '../../lib/cn'
 import { type Lesson, type Step } from '../../lib/music'
@@ -211,13 +213,14 @@ export function Strumming(props: StudyProps & { lesson: Lesson }) {
           })}
         </div>
         <div className="strum-controls flex flex-wrap items-center gap-2.5 @max-[420px]:gap-1.5">
-          <button
+          <Button
+            variant="primary"
             className="primary @max-[420px]:h-[37px] @max-[420px]:gap-1 @max-[420px]:px-[9px] @max-[420px]:text-[13px]"
-            onClick={player.toggle}
+            onPress={player.toggle}
           >
             {running ? <Pause /> : <Play />}
             {count ? '准备 ' + count : running ? '暂停扫弦' : '开始扫弦'}
-          </button>
+          </Button>
           <button
             className="tool"
             aria-label="回到第一拍"
@@ -226,18 +229,16 @@ export function Strumming(props: StudyProps & { lesson: Lesson }) {
           >
             <RotateCcw />
           </button>
-          <label className="text-green-dark mx-2.5 flex flex-1 items-center gap-2.5 text-[14px] font-semibold whitespace-nowrap tabular-nums @max-[545px]:order-4 @max-[545px]:mx-0 @max-[545px]:mt-1.5 @max-[545px]:basis-full">
-            {bpm} BPM
-            <input
-              className="m-0 w-full min-w-[70px]"
-              aria-label="扫弦速度"
-              type="range"
-              min="30"
-              max="120"
+          <div className="text-green-dark mx-2.5 flex flex-1 items-center gap-2.5 text-[14px] font-semibold whitespace-nowrap tabular-nums @max-[545px]:order-4 @max-[545px]:mx-0 @max-[545px]:mt-1.5 @max-[545px]:basis-full">
+            <span>{bpm} BPM</span>
+            <AppSlider
+              label="扫弦速度"
+              min={30}
+              max={120}
               value={bpm}
-              onChange={(e) => saveTempo('strumming', +e.target.value)}
+              onChange={(val) => saveTempo('strumming', val)}
             />
-          </label>
+          </div>
           <button
             className="mark aria-pressed:bg-mint aria-pressed:border-[#8fbeaa] aria-[pressed=false]:border-line aria-[pressed=false]:text-[#637268] @max-[545px]:ml-auto @max-[420px]:h-[37px] @max-[420px]:gap-1 @max-[420px]:px-[9px] @max-[420px]:text-[13px]"
             aria-pressed={strumClick}

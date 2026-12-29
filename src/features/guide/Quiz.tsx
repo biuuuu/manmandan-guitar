@@ -1,3 +1,4 @@
+import { ToggleButton } from '@heroui/react'
 import { useEffect, useRef, useState } from 'react'
 import { Check, Volume2 } from 'lucide-react'
 import { audio } from '../../lib/audio'
@@ -115,15 +116,18 @@ export function TheoryQuiz({ index, play }: { index: number; play: (n: number) =
       </h3>
       <div className="answers">
         {options.map((v, i) => (
-          <button
+          <ToggleButton
             key={v}
+            size="sm"
+            variant="ghost"
             className={'pill' + (selection === i && i !== right ? ' wrong' : '')}
+            isSelected={selection === i}
             aria-pressed={selection === i}
-            onClick={() => answer(i)}
+            onChange={() => answer(i)}
           >
             {selection === i && i === right && <Check />}
             {v}
-          </button>
+          </ToggleButton>
         ))}
       </div>
       {selection !== null && (

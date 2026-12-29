@@ -1,3 +1,4 @@
+import { Button } from '@heroui/react'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -91,10 +92,10 @@ export function SingingQuiz(props: SingingProps) {
                 重练错题
               </button>
             )}
-            <button className="primary" onClick={() => restart(false)}>
+            <Button variant="primary" className="primary" onPress={() => restart(false)}>
               再来一轮
               <ArrowRight />
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
@@ -322,10 +323,10 @@ function Question({
               ))}
             </div>
             <div className="sol-actions">
-              <button className="primary" onClick={listen}>
+              <Button variant="primary" className="primary" onPress={listen}>
                 <Volume2 />
                 {playing ? '重新播放' : listened ? '再听一遍' : '播放题目'}
-              </button>
+              </Button>
               <button className="mark" onClick={() => void play([degrees[0].pos])}>
                 听参照 Do
               </button>
@@ -406,10 +407,10 @@ function Question({
                       ' · ' +
                       (Math.abs(offset) <= 40 ? '保持住' : offset > 0 ? '再低一点' : '再高一点')}
           </strong>
-          <button className="primary" onClick={toggleMic} disabled={solved}>
+          <Button variant="primary" className="primary" onPress={toggleMic} isDisabled={solved}>
             {mic.active ? <Square /> : <Mic />}
             {mic.active ? '停止收音' : '开始跟唱'}
-          </button>
+          </Button>
           <p>{mic.error || '麦克风只在本机检测音高，不录音，也不判断发音。'}</p>
         </div>
       ) : (
@@ -449,10 +450,10 @@ function Question({
                   : '答错可以再试。答错或看过答案的题目会进入本轮错题。')}
         </p>
         {solved ? (
-          <button className="primary" onClick={next}>
+          <Button variant="primary" className="primary" onPress={next}>
             {last ? '本轮结果' : '下一题'}
             <ArrowRight />
-          </button>
+          </Button>
         ) : (
           <button className="text-action" onClick={show}>
             <Lightbulb />

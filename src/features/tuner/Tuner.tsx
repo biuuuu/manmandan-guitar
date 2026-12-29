@@ -1,3 +1,4 @@
+import { Button, ToggleButton } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { AudioLines, Check, Mic, MicOff, Volume2, CheckCircle2 } from 'lucide-react'
 import { Board, Tabs, type Display } from '../../components/Board'
@@ -16,14 +17,15 @@ function MicButton({
   caption: string
 }) {
   return (
-    <button
+    <Button
+      variant={mic.active ? 'outline' : 'primary'}
       className={mic.active ? 'mark listening-now' : 'primary'}
-      onClick={toggle}
+      onPress={toggle}
       aria-pressed={mic.active}
     >
       {mic.active ? <MicOff /> : <Mic />}
       {mic.status === 'asking' ? '取消授权请求' : mic.active ? '停止识别' : caption}
-    </button>
+    </Button>
   )
 }
 export function WaitBar({ lesson, player }: { lesson: Lesson; player: Player }) {
@@ -226,16 +228,19 @@ export function Tuner({ blocked, sound, touch }: TunerProps) {
             <>
               <div className="card-heading">
                 <h2>六弦标准音</h2>
-                <button
+                <ToggleButton
+                  size="sm"
+                  variant="ghost"
                   className="pill"
+                  isSelected={!lock}
                   aria-pressed={!lock}
-                  onClick={() => {
+                  onChange={() => {
                     setLock(0)
                     setMatching(0)
                   }}
                 >
                   自动选弦
-                </button>
+                </ToggleButton>
               </div>
               <p>从粗到细排列。点弦号锁定目标，喇叭可试听。</p>
               {tuning.map((t) => (

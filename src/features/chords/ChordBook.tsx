@@ -1,5 +1,7 @@
+import { SearchField } from '@heroui/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftRight, BookMarked, Check, ChevronDown, Search, Star, X } from 'lucide-react'
+import { ArrowLeftRight, BookMarked, Check, ChevronDown, Star } from 'lucide-react'
+import { AppSelect } from '../../components/ui/AppSelect'
 import { Tabs } from '../../components/Board'
 import { Diagram } from '../../components/ChordDiagram'
 import { ChordSounds } from './ChordTools'
@@ -226,34 +228,32 @@ export function ChordBook(props: StudyProps) {
           ))}
         </div>
         <div id="book-directory" className={'book-directory' + (open ? ' expanded' : '')}>
-          <div className="book-search">
-            <Search />
-            <input
-              type="text"
-              autoComplete="off"
-              spellCheck={false}
-              value={query}
-              placeholder="搜索和弦，如 Am、Fmaj7、Bb"
-              aria-label="搜索和弦"
-              onChange={(e) => refine({ query: e.target.value })}
-              onKeyDown={(e) => {
-                if (e.nativeEvent.isComposing) return
-                if (e.key === 'Enter' && matches.length) {
-                  pick(matches[0])
-                  e.currentTarget.blur()
-                }
-                if (e.key === 'Escape') {
-                  if (query) refine({ query: '' })
-                  else expand(false)
-                }
-              }}
-            />
-            {query && (
-              <button aria-label="清除搜索" onClick={() => refine({ query: '' })}>
-                <X />
-              </button>
-            )}
-          </div>
+          <SearchField
+            value={query}
+            onChange={(value) => refine({ query: value })}
+            aria-label="搜索和弦"
+            className="w-full"
+          >
+            <SearchField.Group className="bg-surface border-border h-10 rounded-[11px] border shadow-none">
+              <SearchField.SearchIcon className="text-muted" />
+              <SearchField.Input
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="搜索和弦，如 Am、Fmaj7、Bb"
+                onKeyDown={(e) => {
+                  if (e.nativeEvent.isComposing) return
+                  if (e.key === 'Enter' && matches.length) {
+                    pick(matches[0])
+                    e.currentTarget.blur()
+                  }
+                  if (e.key === 'Escape' && !query) {
+                    expand(false)
+                  }
+                }}
+              />
+              <SearchField.ClearButton aria-label="清除搜索" />
+            </SearchField.Group>
+          </SearchField>
           <div className="book-tabs" role="group" aria-label="范围">
             {filters.map((f) => (
               <button
@@ -275,27 +275,24 @@ export function ChordBook(props: StudyProps) {
             ))}
           </div>
           <div className="book-filters">
-            <select aria-label="按根音筛选" value={root} onChange={(e) => refine({ root: e.target.value })}>
-              <option value="">全部根音</option>
-              {roots.map((r, i) => (
-                <option key={r} value={i}>
-                  {r}
-                </option>
-              ))}
-            </select>
-            <select
-              aria-label="按和弦类型筛选"
+            <AppSelect
+              label="按根音筛选"
+              value={root}
+              onChange={(next) => refine({ root: next })}
+              options={[
+                { value: '', label: '全部根音' },
+                ...roots.map((r, i) => ({ value: String(i), label: r })),
+              ]}
+            />
+            <AppSelect
+              label="按和弦类型筛选"
               value={type}
-              onChange={(e) => refine({ type: e.target.value })}
-            >
-              <option value="all">全部类型</option>
-              {qualityKeys.map((k) => (
-                <option key={k} value={k}>
-                  {families[k].label}
-                  {k ? ' · ' + k : ''}
-                </option>
-              ))}
-            </select>
+              onChange={(next) => refine({ type: next })}
+              options={[
+                { value: 'all', label: '全部类型' },
+                ...qualityKeys.map((k) => ({ value: k, label: families[k].label + (k ? ' · ' + k : '') })),
+              ]}
+            />
           </div>
           <div className="book-grid" ref={grid} role="group" aria-label="选择和弦">
             {matches.map((name) => {

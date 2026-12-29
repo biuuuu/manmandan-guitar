@@ -173,7 +173,7 @@ try {
   )
   await click('三个音')
   await click('往返')
-  await page.getByLabel('音阶速度').press('End')
+  await page.getByRole('slider', { name: '音阶速度' }).press('End')
   await clearSounds()
   await click('播放音阶')
   await page.waitForFunction(() => document.querySelector('.sol-tab .selected')?.dataset.beat === '2')
@@ -296,8 +296,8 @@ try {
   assert.equal(await btn('跟唱校音').getAttribute('aria-pressed'), 'true')
   console.log('听辨与四音记忆实际声音判题、模拟跟唱跨八度、拒绝授权、关闭收音和进度重开通过')
   await click('音阶跟练')
-  await page.getByLabel('音阶速度').press('Home')
-  await page.getByLabel('音阶速度').press('PageUp')
+  await page.getByRole('slider', { name: '音阶速度' }).press('Home')
+  await page.getByRole('slider', { name: '音阶速度' }).press('PageUp')
   for (const w of [
     320, 360, 375, 390, 430, 515, 600, 675, 676, 736, 768, 801, 871, 900, 930, 960, 961, 991, 1024, 1121,
     1280, 1316, 1366, 1451, 1540,

@@ -1,4 +1,6 @@
+import { Button } from '@heroui/react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { AppSlider } from '../../components/ui/AppSlider'
 import {
   AudioLines,
   ArrowRight,
@@ -207,10 +209,10 @@ function Scale(props: SingingProps) {
           })}
         </div>
         <div className="sol-controls">
-          <button className="primary" onClick={player.toggle}>
+          <Button variant="primary" className="primary" onPress={player.toggle}>
             {running ? <Pause /> : <Play />}
             {count ? '准备 ' + count : running ? '暂停音阶' : '播放音阶'}
-          </button>
+          </Button>
           <button
             className="tool"
             aria-label="回到第一个音"
@@ -248,17 +250,16 @@ function Scale(props: SingingProps) {
                         ? '点圆圈听音。两个 Do 相差一个八度，简谱下方的点表示低八度。'
                         : '点圆圈听音，再跟着橙色圆点唱。简谱下方的点表示低八度。'}
           </p>
-          <label>
-            {bpm} BPM
-            <input
-              aria-label="音阶速度"
-              type="range"
-              min="30"
-              max="120"
+          <div className="flex min-w-[140px] items-center gap-2.5 text-[14px] font-semibold whitespace-nowrap tabular-nums">
+            <span>{bpm} BPM</span>
+            <AppSlider
+              label="音阶速度"
+              min={30}
+              max={120}
               value={bpm}
-              onChange={(e) => saveTempo('solfege', Number(e.target.value))}
+              onChange={(val) => saveTempo('solfege', val)}
             />
-          </label>
+          </div>
         </div>
       </section>
       <Board
