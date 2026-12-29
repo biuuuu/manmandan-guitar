@@ -778,6 +778,15 @@ export function arrange(song: Song, layer: number): Lesson {
   const scoreLayer = song.scoreLayers?.[layer]
   const score = scoreLayer ?? song.scoreLayers?.[0] ?? song.score
   if (score) {
+    // 整首按最密的一对小节统一决定一行 1 小节或 2 小节，避免翻页/切层后忽宽忽窄。
+    const allScores = song.scoreLayers ?? [score]
+    const twoBarsPerRow = allScores.every((measures) => {
+      for (let i = 0; i < measures.length; i += 2) {
+        const pair = (measures[i]?.events.length ?? 0) + (measures[i + 1]?.events.length ?? 0)
+        if (pair > 18) return false
+      }
+      return true
+    })
     return {
       id: song.id + '-' + (scoreLayer ? layer : 0),
       title: song.name,
@@ -792,6 +801,7 @@ export function arrange(song: Song, layer: number): Lesson {
       barBeats: score.map((measure) => measure.beats),
       steps: scoreSteps(score),
       vocalLyrics: song.vocalLyrics,
+      twoBarsPerRow,
     }
   }
   if (song.simpleTab) {

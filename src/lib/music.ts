@@ -34,6 +34,7 @@ export type Lesson = {
   tip: string
   capo?: number
   vocalLyrics?: VocalLyric[]
+  twoBarsPerRow?: boolean
 }
 export const strings = [1, 2, 3, 4, 5, 6]
 export const frets = [0, 1, 2, 3, 4, 5]

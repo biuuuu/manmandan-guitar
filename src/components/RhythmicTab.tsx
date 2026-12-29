@@ -502,21 +502,14 @@ export function RhythmicTab({
       </div>
     </div>
   )
-  // 原谱宽屏按拍号与音符密度自动两小节同行；变拍或过密的小节单独占满一行。
+  // 原谱按整首统一排版：twoBarsPerRow 为真时宽屏固定两小节同行，否则整首一行一小节。
   const barRows: { bar: (typeof bars)[number]; index: number }[][] = []
   if (original) {
-    for (let i = 0; i < bars.length; i++) {
-      const first = bars[i]
-      const second = bars[i + 1]
-      if (second && first.beats === second.beats && first.notes.length + second.notes.length <= 16) {
-        barRows.push([
-          { bar: first, index: i },
-          { bar: second, index: i + 1 },
-        ])
-        i++
-      } else {
-        barRows.push([{ bar: first, index: i }])
-      }
+    const step = lesson.twoBarsPerRow ? 2 : 1
+    for (let i = 0; i < bars.length; i += step) {
+      const pair = [{ bar: bars[i], index: i }]
+      if (step === 2 && bars[i + 1]) pair.push({ bar: bars[i + 1], index: i + 1 })
+      barRows.push(pair)
     }
   }
   return (
