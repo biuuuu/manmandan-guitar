@@ -72,6 +72,25 @@ test('完整指弹曲《胡广生》72 小节均严格为 4/4，三层时间线�
     [65, '间奏2'],
     [69, '尾声'],
   ])
+  assert.ok(full.vocalLyrics && full.vocalLyrics.length > 180)
+  for (const v of full.vocalLyrics) {
+    assert.ok(v.bar >= 0 && v.bar < 72, `bar out of range: ${v.bar}`)
+    assert.ok(v.at >= 0 && v.at < 16, `at out of range: ${v.at}`)
+  }
+  assert.equal(
+    full.vocalLyrics
+      .filter((v) => v.bar === 8)
+      .map((v) => v.text)
+      .join(''),
+    '一个乌的黑团团',
+  )
+  assert.equal(
+    full.vocalLyrics
+      .filter((v) => v.bar >= 67)
+      .map((v) => v.text)
+      .join(''),
+    '下个清明我去音书祭你还听还静',
+  )
 })
 test('弹唱曲《不分手的恋爱》59 小节均为 2/4，三层时长对齐且不含空小节', () => {
   const song = songs.find((s) => s.id === 'breakup')

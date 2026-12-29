@@ -707,6 +707,7 @@ export const songs: Song[] = [
     fullTab: true,
     bars: huguangshengBars,
     bass: [],
+    vocalLyrics: hgsSimpleLyrics.map((v) => ({ ...v, at: v.at * 2 })),
     sections: huguangshengSections,
   },
   {
@@ -897,6 +898,7 @@ export function arrange(song: Song, layer: number): Lesson {
       intro: song.focus,
       tip: song.source,
       target: '跟着谱子从头到尾弹一遍。',
+      vocalLyrics: song.vocalLyrics,
     }
   }
   const steps: Step[] = []

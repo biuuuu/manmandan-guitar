@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
 import {
   CircleHelp,
+  Maximize2,
+  Minimize2,
   Minus,
   Plus,
   Play,
@@ -46,6 +48,8 @@ export function Score({
 }: ScoreProps) {
   const { running, cursor, count, seek, toggle, peek } = player
   const [popup, setPopup] = useState<'bpm' | 'volume' | null>(null)
+  const [expanded, setExpanded] = useState(false)
+  const [zoom, setZoom] = useState<1 | 1.2 | 1.4>(1.2)
   // 播放器会随谱页长度变换位置。歌词开关放在外层，避免翻页时重新开启。
   const [showLyrics, setShowLyrics] = useState(true)
   const ref = useRef<HTMLDivElement>(null)
@@ -54,7 +58,9 @@ export function Score({
       if (!ref.current?.contains(e.target as Node)) setPopup(null)
     }
     const esc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPopup(null)
+      if (e.key !== 'Escape' || document.querySelector('[role="dialog"]')) return
+      if (popup) setPopup(null)
+      else setExpanded(false)
     }
     document.addEventListener('pointerdown', close)
     window.addEventListener('keydown', esc)
@@ -62,7 +68,15 @@ export function Score({
       document.removeEventListener('pointerdown', close)
       window.removeEventListener('keydown', esc)
     }
-  }, [])
+  }, [popup])
+  useEffect(() => {
+    if (!expanded) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [expanded])
   const speed = (n: number) => setTempo(clampBpm(n))
   const style = tabStyleFor(lesson, prefs.tabStyle)
   const tab =
@@ -81,136 +95,164 @@ export function Score({
       />
     )
   return (
-    <section className="card score-card" data-notation={style}>
-      <div className="card-heading">
-        <div className="score-title">
-          <h2>
-            <Music4 />
-            六线谱
-            {style === '入门' &&
-              !lesson.barBeats &&
-              lesson.steps.length % ((lesson.beatsPerBar ?? 4) * lesson.division) === 0 && (
-                <span className="meter">{lesson.beatsPerBar ?? 4}/4</span>
-              )}
-            {!!lesson.capo && <span className="meter capo-pill">夹第 {lesson.capo} 品</span>}
-          </h2>
-          <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
-        </div>
-        {extra}
-        <button className="help" aria-label="怎么看谱" onClick={help}>
-          <CircleHelp />
-          <span>怎么看谱</span>
-        </button>
-      </div>
-      {!transportAbove && tab}
-      <div className="transport" ref={ref}>
-        <div className="speed-block">
-          <div className="stepper">
-            <button aria-label="减慢 5 BPM" onClick={() => speed(tempo - 5)} disabled={tempo <= 30}>
-              <Minus />
-            </button>
+    <>
+      {expanded && <div aria-hidden className="score-backdrop" onClick={() => setExpanded(false)} />}
+      <section
+        className={'card score-card' + (expanded ? ' expanded' : '')}
+        data-notation={style}
+        style={expanded ? ({ '--score-zoom': zoom } as CSSProperties) : undefined}
+      >
+        <div className="card-heading">
+          <div className="score-title">
+            <h2>
+              <Music4 />
+              六线谱
+              {style === '入门' &&
+                !lesson.barBeats &&
+                lesson.steps.length % ((lesson.beatsPerBar ?? 4) * lesson.division) === 0 && (
+                  <span className="meter">{lesson.beatsPerBar ?? 4}/4</span>
+                )}
+              {!!lesson.capo && <span className="meter capo-pill">夹第 {lesson.capo} 品</span>}
+            </h2>
+            <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
+          </div>
+          {extra}
+          <div className="score-actions">
+            {expanded && (
+              <div className="score-zoom" role="group" aria-label="放大倍数">
+                {([1, 1.2, 1.4] as const).map((level) => (
+                  <button key={level} aria-pressed={zoom === level} onClick={() => setZoom(level)}>
+                    {Math.round(level * 100)}%
+                  </button>
+                ))}
+              </div>
+            )}
             <button
-              className="bpm"
-              aria-label="调节速度"
-              title="调节速度"
-              onClick={() => setPopup(popup === 'bpm' ? null : 'bpm')}
+              className="help"
+              aria-label={expanded ? '退出放大' : '放大线谱'}
+              aria-pressed={expanded}
+              title={expanded ? '退出放大（Esc）' : '放大线谱'}
+              onClick={() => setExpanded(!expanded)}
             >
-              {tempo} <span>BPM</span>
+              {expanded ? <Minimize2 /> : <Maximize2 />}
+              <span>{expanded ? '退出放大' : '放大'}</span>
             </button>
-            <button aria-label="加快 5 BPM" onClick={() => speed(tempo + 5)} disabled={tempo >= 140}>
-              <Plus />
+            <button className="help" aria-label="怎么看谱" onClick={help}>
+              <CircleHelp />
+              <span>怎么看谱</span>
             </button>
           </div>
-          {popup === 'bpm' && (
-            <div className="bubble">
-              <div className="flex flex-col gap-2.5 text-[14px] font-medium">
-                <span>每分钟 {tempo} 拍</span>
-                <AppSlider label="速度" min={30} max={140} value={tempo} onChange={speed} />
-              </div>
-              <button className="text-action" onClick={() => speed(lesson.tempo)}>
-                恢复本课速度
+        </div>
+        {!transportAbove && tab}
+        <div className="transport" ref={ref}>
+          <div className="speed-block">
+            <div className="stepper">
+              <button aria-label="减慢 5 BPM" onClick={() => speed(tempo - 5)} disabled={tempo <= 30}>
+                <Minus />
               </button>
-            </div>
-          )}
-        </div>
-        <div className="center-controls">
-          <button
-            className="skip"
-            title="上一个音（←）"
-            aria-label="上一个音"
-            onClick={() => (advance ? advance(-1) : seek(cursor - 1))}
-          >
-            <SkipBack />
-          </button>
-          <button
-            className="play"
-            title={running ? '暂停（空格）' : '播放（空格）'}
-            aria-label={running ? '暂停' : '播放'}
-            onClick={toggle}
-          >
-            {count ? <strong>{count}</strong> : running ? <Pause /> : <Play />}
-          </button>
-          <button
-            className="skip"
-            title="下一个音（→）"
-            aria-label="下一个音"
-            onClick={() => (advance ? advance(1) : seek(cursor + 1))}
-          >
-            <SkipForward />
-          </button>
-        </div>
-        <div className="sound-controls">
-          <button
-            className="tool"
-            aria-label="循环播放"
-            title="循环播放"
-            aria-pressed={prefs.loop}
-            onClick={() => setPrefs({ ...prefs, loop: !prefs.loop })}
-          >
-            <Repeat />
-          </button>
-          <button
-            className="tool"
-            title="随谱打拍"
-            aria-label="随谱打拍"
-            aria-pressed={prefs.click}
-            onClick={() => setPrefs({ ...prefs, click: !prefs.click })}
-          >
-            <MetronomeIcon />
-          </button>
-          <button
-            className="tool"
-            title="音量"
-            aria-label="音量"
-            aria-expanded={popup === 'volume'}
-            onClick={() => setPopup(popup === 'volume' ? null : 'volume')}
-          >
-            {prefs.volume ? <Volume2 /> : <VolumeX />}
-          </button>
-          {popup === 'volume' && (
-            <div className="bubble">
-              <div className="flex flex-col gap-2.5 text-[14px] font-medium">
-                <span>音量 {prefs.volume}%</span>
-                <AppSlider
-                  label="练习音量"
-                  min={0}
-                  max={100}
-                  value={prefs.volume}
-                  onChange={(volume) => setPrefs({ ...prefs, volume })}
-                />
-              </div>
               <button
-                className="text-action"
-                onClick={() => setPrefs({ ...prefs, volume: prefs.volume ? 0 : 78 })}
+                className="bpm"
+                aria-label="调节速度"
+                title="调节速度"
+                onClick={() => setPopup(popup === 'bpm' ? null : 'bpm')}
               >
-                {prefs.volume ? '静音' : '恢复声音'}
+                {tempo} <span>BPM</span>
+              </button>
+              <button aria-label="加快 5 BPM" onClick={() => speed(tempo + 5)} disabled={tempo >= 140}>
+                <Plus />
               </button>
             </div>
-          )}
+            {popup === 'bpm' && (
+              <div className="bubble">
+                <div className="flex flex-col gap-2.5 text-[14px] font-medium">
+                  <span>每分钟 {tempo} 拍</span>
+                  <AppSlider label="速度" min={30} max={140} value={tempo} onChange={speed} />
+                </div>
+                <button className="text-action" onClick={() => speed(lesson.tempo)}>
+                  恢复本课速度
+                </button>
+              </div>
+            )}
+          </div>
+          <div className="center-controls">
+            <button
+              className="skip"
+              title="上一个音（←）"
+              aria-label="上一个音"
+              onClick={() => (advance ? advance(-1) : seek(cursor - 1))}
+            >
+              <SkipBack />
+            </button>
+            <button
+              className="play"
+              title={running ? '暂停（空格）' : '播放（空格）'}
+              aria-label={running ? '暂停' : '播放'}
+              onClick={toggle}
+            >
+              {count ? <strong>{count}</strong> : running ? <Pause /> : <Play />}
+            </button>
+            <button
+              className="skip"
+              title="下一个音（→）"
+              aria-label="下一个音"
+              onClick={() => (advance ? advance(1) : seek(cursor + 1))}
+            >
+              <SkipForward />
+            </button>
+          </div>
+          <div className="sound-controls">
+            <button
+              className="tool"
+              aria-label="循环播放"
+              title="循环播放"
+              aria-pressed={prefs.loop}
+              onClick={() => setPrefs({ ...prefs, loop: !prefs.loop })}
+            >
+              <Repeat />
+            </button>
+            <button
+              className="tool"
+              title="随谱打拍"
+              aria-label="随谱打拍"
+              aria-pressed={prefs.click}
+              onClick={() => setPrefs({ ...prefs, click: !prefs.click })}
+            >
+              <MetronomeIcon />
+            </button>
+            <button
+              className="tool"
+              title="音量"
+              aria-label="音量"
+              aria-expanded={popup === 'volume'}
+              onClick={() => setPopup(popup === 'volume' ? null : 'volume')}
+            >
+              {prefs.volume ? <Volume2 /> : <VolumeX />}
+            </button>
+            {popup === 'volume' && (
+              <div className="bubble">
+                <div className="flex flex-col gap-2.5 text-[14px] font-medium">
+                  <span>音量 {prefs.volume}%</span>
+                  <AppSlider
+                    label="练习音量"
+                    min={0}
+                    max={100}
+                    value={prefs.volume}
+                    onChange={(volume) => setPrefs({ ...prefs, volume })}
+                  />
+                </div>
+                <button
+                  className="text-action"
+                  onClick={() => setPrefs({ ...prefs, volume: prefs.volume ? 0 : 78 })}
+                >
+                  {prefs.volume ? '静音' : '恢复声音'}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-      {transportAbove && tab}
-    </section>
+        {transportAbove && tab}
+      </section>
+    </>
   )
 }
 

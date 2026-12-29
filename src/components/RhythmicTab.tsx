@@ -66,43 +66,22 @@ function Stem({
 
 function ArpWave() {
   return (
-    <svg aria-hidden className="tab-arp" viewBox="0 0 10 40" preserveAspectRatio="none">
-      <path
-        d="M5 39 L5 7 M2 9 L5 2 L8 9"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M5 37 Q1 34 5 31 Q9 28 5 25 Q1 22 5 19 Q9 16 5 13 Q2 11 5 8"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      />
-    </svg>
+    <span aria-hidden className="tab-arp">
+      <svg viewBox="0 0 10 40" preserveAspectRatio="none">
+        <path
+          d="M5 39 Q1 35 5 31 Q9 27 5 23 Q1 19 5 15 Q9 11 5 7 Q3 5 5 2"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
   )
 }
 
 function StrumArrow({ up = false }: { up?: boolean }) {
-  return (
-    <svg
-      aria-hidden
-      className={'tab-strum' + (up ? ' up' : '')}
-      viewBox="0 0 12 36"
-      preserveAspectRatio="none"
-    >
-      <path
-        d={up ? 'M6 2 L6 30 M2 26 L6 34 L10 26' : 'M6 34 L6 6 M2 10 L6 2 L10 10'}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
+  return <span aria-hidden className={'tab-strum' + (up ? ' up' : '')} />
 }
 
 function RestMark({ duration }: { duration: Duration }) {
@@ -414,7 +393,15 @@ export function RhythmicTab({
                   </span>
                 )}
                 {!fromTie && original && isStrum && technique !== 'roll' && (
-                  <StrumArrow up={source.stroke === 'up'} />
+                  <>
+                    <span
+                      aria-hidden
+                      className={'tab-tech strum-dir' + (source.stroke === 'up' ? ' up' : '')}
+                    >
+                      {source.stroke === 'up' ? '上' : '下'}
+                    </span>
+                    <StrumArrow up={source.stroke === 'up'} />
+                  </>
                 )}
                 {isRest ? (
                   <span className="tab-rest" aria-hidden>
