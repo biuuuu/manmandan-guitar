@@ -1,5 +1,6 @@
 node_modules/
 dist/
+慢慢弹.html
 .DS_Store
 tests/screens/
 备份/
