@@ -1,0 +1,121 @@
+import { memo } from 'react'
+
+export function Brand() {
+  return (
+    <svg viewBox="0 0 46 48" width="38" height="40" aria-hidden="true">
+      <path d="M21 2C28 1 42 3 44 12c2 11-11 32-21 34S1 27 1 15C1 7 10 3 21 2Z" fill="#186851" />
+      <g transform="rotate(31 23 24)">
+        <path d="M21 3h4v16h-4zM19.7 4h6.5V.5h-6.5z" fill="#fffaf1" />
+        <path
+          d="M23 13c-5 0-7.5 3.5-7.5 7.5 0 3-5.1 4-4 10C13 42 33 42 34.3 30c1-5-4-7-4-10.2 0-3.5-2.8-6.8-7.3-6.8Z"
+          fill="#fffaf1"
+        />
+        <circle cx="23" cy="23" r="4.2" fill="#186851" />
+        <rect x="18.4" y="31" width="9.2" height="2" rx="1" fill="#186851" />
+      </g>
+    </svg>
+  )
+}
+
+// 路线卡插画采用矢量图形，在不同屏幕尺寸和离线页面里都保持清晰。
+export const CourseArt = memo(function CourseArt() {
+  return (
+    <svg className="course-art" viewBox="0 0 300 142" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="mist" x1="0" x2="1" y1="0" y2=".6">
+          <stop stopColor="#e9f3e9" />
+          <stop offset="1" stopColor="#d9ecdf" />
+        </linearGradient>
+        <linearGradient id="cedar" x2=".85" y2=".45">
+          <stop stopColor="#ffcf76" />
+          <stop offset="1" stopColor="#efa84e" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#mist)" d="M0 0h300v142H0z" />
+      <circle cx="238" cy="66" r="42" fill="#fff5cf" />
+      <path d="M99 118Q160 91 189 89T245 72T306 60V150H0Z" fill="#c4e0ce" />
+      <path d="M0 136Q60 132 121 107Q149 95 195 106Q247 109 312 73V150H0Z" fill="#a5d3b8" />
+      <path d="M90 147Q180 133 234 111T306 94V150Z" fill="#69ad92" />
+      <path d="M152 101q-4-8-9-14q7 13 10 28m0-14q5-19 7-21" stroke="#538c72" fill="none" strokeWidth="1.5" />
+      <path
+        d="M154 106Q135 90 135 79Q150 80 154 106M154 103Q151 78 164 73Q167 84 154 103M152 114Q133 112 127 101Q141 98 152 114"
+        fill="#82ba99"
+      />
+      <g transform="translate(212 78) rotate(27)">
+        <path d="M-4 -65h9v39h-9z" fill="#70452d" />
+        <path d="M-5-77H6l-1 17h-9Z" fill="#804d30" />
+        {[-73, -68, -63].map((y) => (
+          <path
+            key={y}
+            d={'M-7 ' + y + 'h2m10 0h2'}
+            stroke="#694a39"
+            strokeWidth="2.9"
+            strokeLinecap="round"
+          />
+        ))}
+        <path
+          d="M0-33C-19-34-24-23-21-10C-16 5-37 8-34 30C-31 58 30 57 33 29C36 7 17 6 20-10C23-25 15-33 0-33Z"
+          fill="#a95e2c"
+          transform="translate(-5.3,1.2)"
+        />
+        <path
+          d="M0-33C-19-34-24-23-21-10C-16 5-37 8-34 30C-31 58 30 57 33 29C36 7 17 6 20-10C23-25 15-33 0-33Z"
+          fill="url(#cedar)"
+          stroke="#935427"
+          strokeWidth="1.3"
+        />
+        <path d="M-4-59H4L6-8H-6Z" fill="#4a352a" />
+        {[-53, -46, -39, -33, -28, -23, -18, -13].map((y) => (
+          <path d={'M-4.7 ' + y + 'h9.4'} key={y} stroke="#d89859" strokeWidth=".8" />
+        ))}
+        <circle r="11.8" cy="7.5" stroke="#a56938" strokeWidth="1.1" fill="#ffe4a0" />
+        <circle r="9.7" cy="7.5" fill="#473123" />
+        <path d="M14 1q14 20-3 24q-4 0-6-3q11-6 9-21" fill="#863f21" />
+        <rect x="-11" y="28" width="22" height="4.5" rx="1" fill="#663b22" />
+        {[-2.3, 0, 2.3].map((x) => (
+          <path d={'M' + x + ' -66v96'} key={x} stroke="#fff4cf" strokeWidth=".52" />
+        ))}
+      </g>
+      <path
+        d="M235 144Q250 90 274 84Q275 111 235 144M247 136Q277 104 298 111Q289 132 247 136"
+        fill="#36836a"
+      />
+      <path d="M246 141Q273 110 312 128V148H153Q183 120 246 141" fill="#28765d" />
+      <path
+        d="M212 146Q178 122 140 139M155 146Q179 122 191 128"
+        stroke="#559c76"
+        strokeWidth="9"
+        fill="none"
+      />
+      <g fill="#397b64" transform="translate(176 37) rotate(-16)">
+        <ellipse rx="4.5" ry="3.2" transform="rotate(-14)" />
+        <path d="M3 0v-16q8 3 7 8l-5-3V0Z" />
+      </g>
+      <g transform="translate(274 55) rotate(22) scale(.76)" fill="#478970">
+        <ellipse rx="4.4" ry="3" />
+        <ellipse cx="14" cy="-5" rx="4.4" ry="3" />
+        <path d="M3 0v-16l15-5v16h-2v-12L5-13V0Z" />
+      </g>
+      <path d="m203 43 1.7 5.3L210 50l-5.3 1.7L203 57l-1.7-5.3L196 50l5.3-1.7Z" fill="#fff" />
+      <path d="m284 17 1.5 4.5L290 23l-4.5 1.5L284 29l-1.5-4.5L278 23l4.5-1.5Z" fill="#f7bc5b" />
+    </svg>
+  )
+})
+
+export function MetronomeIcon() {
+  return (
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M11 3h3l5.5 18h-16L9 3h2M6 16h11M12 16l8-13m-4 3 3 2" />
+    </svg>
+  )
+}

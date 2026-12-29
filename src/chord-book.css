@@ -1,0 +1,1319 @@
+/* 目录和练习共用一屏。只滚动卡片列表，查找靠后的和弦时仍能看见指板和谱面。 */
+.book-page {
+  width: var(--shell);
+  margin: clamp(15px, 2.4vh, 30px) auto 36px;
+  display: grid;
+  grid-template-columns: clamp(306px, 30.4vw, 414px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(17px, 1.9vw, 29px);
+  --pad: clamp(14px, 1.7vw, 24px);
+}
+.book-library {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: max(424px, calc(100dvh - 110px));
+}
+.book-top,
+.book-top h1,
+.book-practice-head,
+.book-tabs,
+.book-filters,
+.book-search,
+.book-diagram,
+.book-fingers > div,
+.book-actions {
+  display: flex;
+  align-items: center;
+}
+.book-top,
+.book-practice-head {
+  min-height: 40px;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.book-top h1,
+.book-practice-head > h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  gap: 9px;
+  font-weight: 700;
+}
+.book-top h1 svg {
+  width: 22px;
+  color: var(--green);
+}
+.book-top h1 small {
+  font-size: 13px;
+  background: #e2ebe3;
+  padding: 3px 9px;
+  color: #406b58;
+  border-radius: 7px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.book-top .text-action,
+.book-practice-head .mark {
+  margin-left: auto;
+}
+.book-practice-head .mark {
+  height: 36px;
+  padding: 0 12px;
+}
+.book-practice-head .tabs {
+  background: #e9eee8;
+}
+.book-practice-head .tabs button {
+  font-size: 14px;
+  padding: 0 15px;
+  height: 30px;
+}
+.book-quick,
+.book-expand {
+  display: none;
+}
+.book-directory {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  min-height: 0;
+}
+.book-directory > :not(.book-grid) {
+  flex: none;
+}
+.book-search {
+  background: white;
+  border: 1px solid #dbe3dc;
+  border-radius: 12px;
+  height: 42px;
+  padding: 0 12px;
+  gap: 8px;
+  color: var(--gray);
+}
+.book-search:focus-within {
+  box-shadow: 0 0 0 3px #cbe7d8;
+  border-color: #76ab92;
+}
+.book-search input {
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+  outline: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #203c31;
+}
+.book-search input::placeholder {
+  color: #839088;
+}
+.book-search button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--light);
+}
+.book-search button svg {
+  width: 16px;
+}
+.book-tabs,
+.book-filters {
+  gap: 6px;
+}
+.book-tabs button,
+.book-filters select,
+.quick-choice {
+  background: white;
+  border-radius: 9px;
+  border: 1px solid #e1e7de;
+  color: #495e52;
+  font-family: inherit;
+  font-weight: 550;
+  font-size: 13px;
+  height: 34px;
+  padding: 0 5px;
+  cursor: pointer;
+  gap: 4px;
+  flex: auto;
+}
+.book-tabs button svg {
+  width: 15px;
+  height: 15px;
+}
+.book-tabs button[aria-pressed='true'],
+.quick-choice[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.book-tabs button:not([aria-pressed='true']):hover,
+.book-filters select:hover {
+  border-color: #99c1ad;
+}
+.book-filters select {
+  min-width: 0;
+  padding: 0 8px;
+  font-weight: 500;
+}
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd9cf transparent;
+  align-content: start;
+  padding: 1px 3px 4px 1px;
+}
+.book-grid:empty {
+  display: none;
+}
+.book-tile {
+  position: relative;
+  border-radius: 13px;
+  min-width: 0;
+}
+.book-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px 6px 9px;
+  width: 100%;
+  border-radius: inherit;
+  gap: 6px;
+}
+.book-pick strong {
+  font-size: 17px;
+  line-height: 1.2;
+  color: #203c31;
+  text-align: left;
+  margin-left: 5px;
+}
+.book-pick .chord-diagram {
+  width: 100%;
+  max-width: 108px;
+  height: 77px;
+  align-self: center;
+}
+.book-pick span {
+  font-size: 11px;
+  color: #64736c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 17px;
+}
+.book-pick span svg {
+  color: var(--green);
+  width: 13px;
+  height: 13px;
+}
+.book-pick small {
+  font-size: 10px;
+  background: #fff0df;
+  color: #a05729;
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+.book-tile:hover {
+  border-color: #9fc5af;
+}
+.book-tile.chosen {
+  border-color: #318560;
+  box-shadow: inset 0 0 0 0.6px #318560;
+  background: #e9f5ee;
+}
+.book-tile.chosen strong,
+.book-tile.chosen span {
+  color: var(--green);
+}
+.book-star {
+  position: absolute;
+  right: 2px;
+  top: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #a0ada5;
+}
+.book-star:hover {
+  color: #b77b18;
+  background: #fdf6e6;
+}
+.book-star[aria-pressed='true'] svg {
+  fill: #f6be55;
+  color: #b77b18;
+}
+.book-star svg {
+  width: 16px;
+  height: 16px;
+}
+.book-empty {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 10px;
+}
+.book-empty p {
+  color: #66756d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.book-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(324px, 46%);
+  align-items: center;
+  padding: 16px var(--pad);
+  gap: var(--pad);
+  background: linear-gradient(105deg, #f0f8f1, white 49%);
+}
+.book-panel h2 {
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.book-panel h2 strong {
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--dark);
+}
+.book-shape {
+  container-type: inline-size;
+}
+.book-panel h2 > span {
+  font-size: 15px;
+  font-weight: 550;
+}
+.book-panel h2 small {
+  color: #386750;
+  font-size: 14px;
+  border-left: 1px solid #cad9cf;
+  padding-left: 11px;
+  font-weight: 550;
+}
+.book-panel h2 small span {
+  font-size: 12px;
+  color: var(--gray);
+  margin-right: 6px;
+  font-weight: normal;
+}
+.book-panel h2 em {
+  border-radius: 6px;
+  background: #e3f2e7;
+  color: #376950;
+  padding: 4px 7px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+@container (max-width: 352px) {
+  .book-panel h2 em {
+    display: none;
+  }
+}
+@container (max-width: 290px) {
+  .book-panel h2 small span {
+    display: none;
+  }
+}
+.book-alias {
+  color: #657069;
+  margin-top: 4px;
+  line-height: 1.5;
+  font-size: 12px;
+}
+.book-diagram {
+  gap: clamp(10px, 1.4vw, 22px);
+  margin: 8px 0 5px;
+}
+.book-diagram .chord-diagram {
+  width: 38%;
+  max-width: 144px;
+  height: 119px;
+}
+.book-fingers {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+}
+.book-fingers > div {
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.book-fingers b {
+  color: var(--green);
+  background: #e1efe6;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.book-fingers strong {
+  font-weight: 600;
+  min-width: 3em;
+}
+.book-fingers span {
+  color: #54685b;
+}
+.book-fingers .playing b {
+  color: white;
+  background: #d96b31;
+}
+.book-fingers .playing span {
+  color: #b44918;
+}
+.book-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px clamp(5px, 0.75vw, 11px);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #637669;
+}
+.book-panel .chord-sounds {
+  border-left: 1px solid var(--line);
+  padding-left: var(--pad);
+}
+.book-practice {
+  min-width: 0;
+}
+.book-page .board-card,
+.book-page .score-card {
+  margin-top: 14px;
+}
+.book-page .study-note {
+  margin-top: 10px;
+}
+.chord-sounds {
+  min-width: 0;
+}
+.book-strings {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.book-strings button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 10px;
+  background: #f3f6f2;
+  color: #234235;
+  min-height: 57px;
+  border: 1px solid transparent;
+  position: relative;
+}
+.book-strings button:disabled {
+  background: #f4f5f3;
+  opacity: 0.65;
+  color: #79897d;
+}
+.book-strings button small {
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 450;
+}
+.book-strings button b {
+  font-size: 17px;
+}
+.book-strings button:not(:disabled):hover {
+  border-color: #94baa4;
+}
+.book-strings button[aria-pressed='true'] {
+  background: #fff1e5;
+  color: #b64c19;
+  border-color: #eb9f6e;
+}
+.book-strings .verified {
+  background: #e4f4e9;
+  color: var(--green);
+}
+.book-strings .verified svg {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  right: 2px;
+  bottom: 2px;
+  stroke-width: 3;
+}
+.book-instruction {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #5c7164;
+  min-height: 21px;
+  margin: 9px 0 12px;
+  text-align: center;
+}
+.book-actions {
+  gap: 7px;
+}
+.book-actions .mark {
+  flex: 1;
+  gap: 5px;
+  padding: 0 5px;
+  font-size: 14px;
+  height: 40px;
+  min-width: 0;
+}
+.book-actions .mark[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+}
+.book-actions .mark svg {
+  width: 16px;
+  height: 16px;
+}
+@media (min-width: 901px) and (max-height: 940px) {
+  .book-page {
+    margin-top: 16px;
+  }
+  .book-panel {
+    padding-block: 12px;
+  }
+  .book-top,
+  .book-practice-head {
+    margin-bottom: 11px;
+  }
+  .book-diagram .chord-diagram {
+    height: 105px;
+  }
+  .book-fingers {
+    gap: 5px;
+  }
+  .book-page .board-card,
+  .book-page .score-card {
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  .book-page .instrument {
+    margin: 4px 0 10px;
+  }
+  .book-page .board-card {
+    --board-h: clamp(144px, 17.4vh, 165px);
+  }
+  .book-page .note-readout {
+    min-height: 43px;
+  }
+  .book-page .staff {
+    height: clamp(72px, 9vh, 86px);
+  }
+}
+@media (max-width: 1210px) {
+  .book-page {
+    grid-template-columns: clamp(286px, 29vw, 350px) minmax(0, 1fr);
+  }
+  .book-grid {
+    gap: 6px;
+  }
+  .book-pick {
+    padding: 9px 3px 7px;
+  }
+  .book-pick strong {
+    font-size: 16px;
+  }
+  .book-pick .chord-diagram {
+    height: 70px;
+  }
+  .book-pick span {
+    font-size: 10px;
+  }
+  .book-search input,
+  .book-actions .mark {
+    font-size: 13px;
+  }
+  .book-tabs {
+    gap: 4px;
+  }
+  .book-tabs button {
+    font-size: 12px;
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .book-strings button {
+    min-height: 51px;
+  }
+  .book-panel {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(291px, 46%);
+  }
+  .book-panel .chord-sounds {
+    padding-left: 12px;
+  }
+  .book-fingers > div {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .book-diagram {
+    gap: 8px;
+  }
+  .book-diagram .chord-diagram {
+    height: 96px;
+  }
+  .book-legend {
+    font-size: 11px;
+  }
+  .book-practice-head .tabs button {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .book-pick {
+    padding-inline: 10px;
+  }
+  .book-pick .chord-diagram {
+    height: 80px;
+  }
+  .book-pick span {
+    font-size: 12px;
+  }
+  .book-page {
+    gap: 14px;
+    --pad: 13px;
+  }
+  .book-practice-head {
+    gap: 8px;
+  }
+  .book-practice-head > h2,
+  .book-top h1 {
+    font-size: 19px;
+  }
+  .book-panel h2 {
+    gap: 7px;
+  }
+  .book-panel h2 small {
+    font-size: 12px;
+    padding-left: 7px;
+  }
+  .book-panel h2 strong {
+    font-size: 23px;
+  }
+  .book-actions {
+    gap: 4px;
+  }
+  .book-actions .mark {
+    font-size: 12px;
+    padding: 0 2px;
+    gap: 3px;
+  }
+  .book-fingers b {
+    width: 17px;
+    height: 17px;
+    font-size: 11px;
+  }
+  .book-page .card-heading {
+    gap: 7px;
+  }
+  .book-page .board-card .tabs button {
+    padding: 0 7px;
+    min-width: 44px;
+  }
+  .book-page .reading {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .book-page .reading svg {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 995px) {
+  .book-panel {
+    grid-template-columns: minmax(0, 1fr) 48%;
+    gap: 8px;
+  }
+  .book-diagram .chord-diagram {
+    width: 34%;
+  }
+  .book-panel .chord-sounds {
+    padding-left: 8px;
+  }
+  .book-fingers > div {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .book-fingers strong {
+    min-width: 0;
+  }
+  .book-actions .mark svg {
+    display: none;
+  }
+  .book-strings {
+    gap: 3px;
+  }
+  .book-tabs button svg {
+    display: none;
+  }
+  .book-page .reading span,
+  .book-page .reset-peek {
+    font-size: 0;
+  }
+}
+/* 小屏默认只用一排常用和弦。展开完整目录后也保留同一份练习，以免丢失进度。 */
+@media (max-width: 900px) {
+  .book-page {
+    display: block;
+    margin-top: 15px;
+  }
+  .book-library {
+    position: static;
+    max-height: none;
+    margin-bottom: 15px;
+  }
+  .book-top,
+  .book-practice-head {
+    min-height: 35px;
+    margin-bottom: 10px;
+  }
+  .book-top h1,
+  .book-practice-head > h2 {
+    font-size: 19px;
+  }
+  .book-top .text-action {
+    margin-left: 0;
+  }
+  .book-expand {
+    display: flex;
+    margin-left: auto;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .book-expand[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .book-quick {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 2px;
+  }
+  .quick-choice {
+    min-width: 51px;
+    flex: none;
+    padding: 0 10px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .book-directory:not(.expanded),
+  .book-library:has(.expanded) .book-quick {
+    display: none;
+  }
+  .book-grid {
+    max-height: min(42dvh, 465px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .book-pick {
+    padding-inline: 6px;
+  }
+  .book-pick .chord-diagram {
+    height: 81px;
+  }
+  .book-pick span {
+    font-size: 12px;
+  }
+  .book-tabs button {
+    font-size: 14px;
+  }
+  .book-tabs {
+    gap: 8px;
+  }
+  .book-practice-head {
+    gap: 10px;
+  }
+  .book-page .board-card .card-heading {
+    gap: 7px;
+  }
+}
+@media (max-width: 735px) {
+  .book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 675px) {
+  .book-panel {
+    display: block;
+    background: linear-gradient(#f0f8f1, #fff 160px);
+    padding: 14px;
+  }
+  .book-panel .chord-sounds {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 13px 0 0;
+    margin-top: 10px;
+  }
+  .book-practice-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .book-practice-head > h2 {
+    font-size: 17px;
+  }
+  .book-practice-head .tabs {
+    order: 4;
+    width: 100%;
+  }
+  .book-practice-head .tabs button {
+    flex: 1;
+    font-size: 14px;
+  }
+  .book-practice-head .mark {
+    height: 32px;
+    font-size: 13px;
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .book-practice-head .mark svg {
+    width: 15px;
+  }
+  .book-panel h2 strong {
+    font-size: 24px;
+  }
+  .book-diagram {
+    gap: 16px;
+    justify-content: space-evenly;
+  }
+  .book-diagram .chord-diagram {
+    height: 112px;
+    width: 41%;
+  }
+  .book-fingers {
+    max-width: 188px;
+    gap: 6px;
+  }
+  .book-legend {
+    justify-content: center;
+  }
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .book-actions .mark {
+    height: 38px;
+  }
+  .book-instruction {
+    font-size: 12px;
+    margin: 8px 0;
+  }
+  .book-page .board-card,
+  .book-page .score-card {
+    margin-top: 11px;
+  }
+  .book-tabs {
+    gap: 4px;
+  }
+  .book-tabs button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .book-actions {
+    gap: 5px;
+  }
+  .book-actions .mark {
+    padding: 0 3px;
+    gap: 4px;
+    font-size: 12px;
+    height: 37px;
+  }
+  .book-actions .mark svg {
+    width: 15px;
+  }
+  .book-strings {
+    gap: 4px;
+  }
+  .book-strings button small {
+    font-size: 11px;
+  }
+  .book-strings button b {
+    font-size: 15px;
+  }
+  .book-grid {
+    gap: 6px;
+  }
+  .book-pick {
+    padding-inline: 3px;
+  }
+  .book-pick span {
+    font-size: 10px;
+  }
+  .book-star {
+    right: 1px;
+  }
+}
+@media (max-width: 380px) {
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .book-tabs button svg {
+    display: none;
+  }
+  .book-diagram {
+    gap: 7px;
+  }
+  .book-strings .verified svg {
+    width: 10px;
+    height: 10px;
+  }
+  .book-actions .mark {
+    gap: 2px;
+  }
+  .book-panel {
+    padding: 11px;
+  }
+  .book-fingers b {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  .board-card:has(.chord-tag) h2 {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .board-card .chord-tag {
+    font-size: 11px;
+    padding: 4px 5px;
+  }
+  .chord-tag + .hand-switch {
+    margin-left: 0;
+  }
+}
+/* 跟练控制和谱名放在同一行，笔记本上看指法时也能直接调速和播放。 */
+@media (min-width: 676px) {
+  .book-page .score-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 18px;
+  }
+  .book-page .score-card .card-heading {
+    display: contents;
+  }
+  .book-page .score-card h2 {
+    grid-area: 1/1;
+  }
+  .book-page .score-card .help {
+    grid-area: 1/3;
+  }
+  .book-page .transport {
+    grid-area: 1/2;
+    min-height: 42px;
+    border: 0;
+    margin: 0;
+  }
+  .book-page .score-grid.with-chord {
+    grid-area: 2/1/3/-1;
+    margin-block: 37px 44px;
+  }
+  .book-page .play {
+    width: 42px;
+    height: 42px;
+  }
+  .book-page .play svg {
+    width: 19px;
+  }
+  .book-page .center-controls {
+    gap: 9px;
+  }
+  .book-page .stepper {
+    height: 33px;
+  }
+  .book-page .score-grid .beat-label {
+    top: calc(100% + 18px);
+  }
+}
+@media (min-width: 676px) and (max-width: 1210px) {
+  .book-page .score-card {
+    column-gap: 12px;
+  }
+  .book-page .score-card .help {
+    font-size: 0;
+    gap: 0;
+  }
+  .book-page .score-card .help svg {
+    width: 20px;
+    height: 20px;
+  }
+  .book-page .stepper button:not(.bpm),
+  .book-page .sound-controls button.tool {
+    width: 30px;
+  }
+  .book-page .center-controls {
+    gap: 4px;
+  }
+  .book-page .sound-controls {
+    gap: 4px;
+  }
+}
+@media (min-width: 901px) and (max-width: 980px) {
+  .book-page .score-card h2 svg {
+    display: none;
+  }
+  .book-page .bpm span {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  .book-page {
+    margin-top: 11px;
+  }
+  .book-practice-head,
+  .book-top {
+    margin-bottom: 8px;
+  }
+  .book-panel {
+    padding-block: 10px;
+  }
+  .book-page .instrument {
+    margin-bottom: 7px;
+  }
+  .book-page .board-card,
+  .book-page .score-card {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .book-page .score-grid.with-chord {
+    margin-block: 34px 38px;
+  }
+  .book-page .board-card {
+    --board-h: clamp(136px, 16.75vh, 150px);
+  }
+  .book-diagram .chord-diagram {
+    height: 96px;
+  }
+}
+@media (min-width: 901px) and (max-height: 795px) {
+  .book-page .board-card {
+    --board-h: 132px;
+  }
+  .book-page .note-readout {
+    min-height: 38px;
+  }
+  .book-diagram .chord-diagram {
+    height: 88px;
+  }
+  .book-diagram {
+    margin-block: 4px;
+  }
+  .book-fingers {
+    gap: 2px;
+  }
+  .book-page .play {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 374px) {
+  .book-page {
+    --pad: 10px;
+  }
+  .book-page .board-card .card-heading {
+    gap: 3px;
+  }
+  .book-page .board-card .tabs button {
+    min-width: 34px;
+    padding: 0 4px;
+  }
+  .book-page .board-card h2 {
+    white-space: nowrap;
+  }
+}
+/* 右侧宽度会随目录缩窄。长和弦名及两幅指法图要在各自半栏内完整显示。 */
+.book-practice .change-box {
+  margin-bottom: 0;
+}
+.book-practice .change-pair > button {
+  min-width: 0;
+  gap: clamp(10px, 2vw, 27px);
+}
+.book-practice .change-pair button b {
+  font-size: clamp(24px, 2.35vw, 34px);
+}
+.book-practice .change-hint {
+  min-height: 24px;
+}
+@media (min-width: 901px) and (max-width: 1140px), (min-width: 676px) and (max-width: 735px) {
+  .book-practice .change-tools {
+    gap: 9px;
+  }
+  .book-practice .change-tools button:not(.tool) {
+    padding: 0 10px;
+  }
+  .book-practice .change-tools input {
+    width: 106px;
+  }
+  .book-practice .change-pair > button {
+    gap: 12px;
+  }
+  .book-practice .change-pair .chord-diagram {
+    width: 97px;
+  }
+}
+@media (min-width: 901px) and (max-height: 900px) {
+  .book-practice .change-box {
+    padding-block: 14px;
+  }
+  .book-practice .change-pair {
+    margin-block: 11px;
+  }
+  .book-practice .change-pair > button {
+    min-height: 137px;
+  }
+  .book-practice .change-hint {
+    margin-block: 9px 12px;
+  }
+  .book-practice .change-box > small {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 675px) {
+  .book-practice .change-pair > button {
+    gap: 6px;
+  }
+}
+
+/* 蓝圈属于和弦按法，橙色表示当前拨弦。两种提示同时出现时保留外圈。 */
+:root {
+  --root-tone: #295fa6;
+  --root-pale: #eaf3ff;
+}
+.position[data-root] .dot {
+  background: var(--root-tone);
+  border-color: #eaf5ff;
+  box-shadow: 0 0 0 1.8px #70aeff;
+}
+.position.active[data-root] .dot {
+  background: #ee7234;
+  box-shadow:
+    0 0 0 2.8px #76b6ff,
+    0 0 0 5px #408df740;
+}
+.change-pair .change-root,
+.book-legend b {
+  font-weight: 600;
+  color: var(--root-tone);
+}
+.chord-sounds {
+  container-type: inline-size;
+}
+.root-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 9px;
+  gap: 5px;
+  font-size: 13px;
+  color: #506458;
+  line-height: 1.5;
+}
+.root-row .text-action {
+  font-size: 13px;
+  gap: 3px;
+}
+.root-row .root-listen {
+  color: var(--root-tone);
+  background: var(--root-pale);
+  font-weight: 650;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 14px;
+  gap: 5px;
+}
+.root-listen:hover {
+  background: #ddebff;
+}
+.root-row .root-listen svg {
+  width: 16px;
+  height: 16px;
+}
+.root-guide {
+  margin: 0 0 11px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: #344b64;
+  background: #f3f7fc;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.root-guide p + p {
+  margin-top: 6px;
+}
+.root-guide b {
+  color: var(--root-tone);
+}
+.book-strings button[data-root] {
+  color: var(--root-tone);
+  background: var(--root-pale);
+  border-color: #b7d1f0;
+}
+.book-strings button[data-root] b {
+  box-shadow: 0 0 0 1.5px currentColor;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 23px;
+  height: 23px;
+  font-size: 14px;
+}
+.book-strings button[data-root][aria-pressed='true'] {
+  background: #fff1e5;
+  border-color: #eb9f6e;
+}
+.book-strings .verified[data-root] svg {
+  color: var(--green);
+}
+.book-panel .book-instruction {
+  margin: 7px 0 9px;
+}
+@container (max-width:312px) {
+  .root-row,
+  .root-row .text-action {
+    font-size: 12px;
+  }
+  .root-row .root-listen {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+  .book-strings button[data-root] b {
+    width: 20px;
+    height: 20px;
+    font-size: 13px;
+  }
+}
+@container (max-width:278px) {
+  .root-row .text-action svg {
+    display: none;
+  }
+  .root-row .root-listen {
+    font-size: 12px;
+    padding: 5px 6px;
+    gap: 3px;
+  }
+  .root-row .root-listen svg {
+    width: 14px;
+  }
+  .root-row {
+    flex-wrap: wrap;
+  }
+}
+@container (max-width:240px) {
+  .root-row .text-action {
+    font-size: 11px;
+  }
+  .root-row > span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1190px) {
+  .book-legend {
+    font-size: 11px;
+  }
+}
+
+/* 蓝圈是音名属性，金色起拨标在当前练习的起点，橙色仍跟随正在弹的音。 */
+.book-legend .start-key,
+.root-guide .start-key {
+  color: #915c05;
+  font-weight: 650;
+}
+.root-row,
+.root-guide {
+  margin-bottom: 15px;
+}
+.position[data-start] .dot::after,
+.start-badge {
+  position: absolute;
+  color: #654109;
+  background: #ffe29c;
+  border: 1px solid #ecca7e;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.32;
+  font-weight: 650;
+  padding: 0 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.start-badge {
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.position[data-start] .dot::after {
+  content: '起拨';
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+  font-size: 12px;
+}
+@media (max-width: 1130px) {
+  .book-practice-head .tabs button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 675px) {
+  .book-practice-head .tabs button {
+    min-width: 0;
+    padding-inline: 2px;
+  }
+  .position[data-start] .dot::after {
+    font-size: 10px;
+    left: calc(100% + 6px);
+  }
+}
+
+/* 唱名最多有四个字符，给 Sol、升降音留横向空间，不压到相邻弦。 */
+.instrument[data-mode='唱名'] .position .dot {
+  font-size: 11px;
+  letter-spacing: -0.02em;
+}
+.instrument[data-mode='唱名'] .position.active .dot {
+  font-size: 13px;
+}
+.instrument[data-mode='唱名'] .position .dot[data-wide] {
+  width: 33px;
+  border-radius: 16px;
+}
+.instrument[data-mode='唱名'] .position.active .dot[data-wide] {
+  width: 39px;
+}
+.board-card .card-heading {
+  flex-wrap: wrap;
+}
+.board-card .card-heading h2 {
+  white-space: nowrap;
+}
+@media (max-width: 675px) {
+  .board-card .card-heading .tabs button {
+    min-width: 34px;
+    padding-inline: 5px;
+  }
+  .instrument[data-mode='唱名'] .position .dot[data-wide] {
+    font-size: 10px;
+    width: 29px;
+  }
+  .instrument[data-mode='唱名'] .position.active .dot[data-wide] {
+    font-size: 11px;
+    width: 31px;
+  }
+}
+@media (max-width: 374px) {
+  .board-card .card-heading .tabs button {
+    min-width: 30px;
+    padding-inline: 2px;
+  }
+}

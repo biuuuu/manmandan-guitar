@@ -1,0 +1,545 @@
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import {
+  ArrowRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Music4,
+  Repeat,
+  Pause,
+  Play,
+  RotateCcw,
+  Target,
+  CircleCheck,
+} from 'lucide-react'
+import { Board, type Display } from './Board'
+import { Score } from './Score'
+import { WaitBar } from './Tuner'
+import { usePlayer, type Player, type Prefs } from './player'
+import { arrange, drills, chordNames, songs, layers, transitionHint, type StrumPattern } from './repertoire'
+import { Diagram } from './ChordDiagram'
+import { catalog } from './chords'
+import { shapes, type Lesson, type ShapeName, type Position } from './music'
+
+export const chordModes = ['逐弦检查', '分解和弦', '扫弦练习', '和弦转换'] as const
+export const initialStudy = {
+  song: 0,
+  layer: 0,
+  done: [] as string[],
+  drill: 0,
+  favorites: [] as ShapeName[],
+  chord: 'Am' as ShapeName,
+  second: 'C' as ShapeName,
+  beats: 4,
+  strumPattern: '上下交替' as StrumPattern,
+  strumClick: true,
+  chordMode: chordModes[0] as (typeof chordModes)[number],
+}
+type Study = typeof initialStudy
+export type StudyProps = {
+  study: Study
+  change: (patch: Partial<Study>) => void
+  blocked: boolean
+  prefs: Prefs
+  setPrefs: (p: Prefs) => void
+  mode: Display
+  setMode: (m: Display) => void
+  tempos: Record<string, number>
+  saveTempo: (key: string, n: number) => void
+  help: () => void
+  report: (text: string) => void
+  touch: () => void
+  onActive: (active: boolean) => void
+}
+const tips = [
+  '每个数字拨一次，横线让上一音继续响。',
+  '每小节第一拍同时拨两根弦，拇指轻一点。',
+  '在有空隙的后半拍轻拨 3 弦，突出主旋律。',
+]
+export function useActivity(player: Player, props: StudyProps) {
+  const active = player.running || player.mic.status === 'live'
+  useEffect(() => {
+    props.onActive(active)
+    return () => props.onActive(false)
+  }, [active, props.onActive])
+  useEffect(() => {
+    if (props.blocked) player.pause()
+  }, [props.blocked])
+}
+export function Stamp({ id, study, change }: Pick<StudyProps, 'study' | 'change'> & { id: string }) {
+  const { done } = study
+  const marked = done.includes(id)
+  return (
+    <button
+      className={'mark' + (marked ? ' learned' : '')}
+      aria-pressed={marked}
+      onClick={() => change({ done: marked ? done.filter((n) => n !== id) : [...done, id] })}
+    >
+      {marked ? <CircleCheck /> : <Check />}
+      {marked ? '已掌握' : '标记掌握'}
+    </button>
+  )
+}
+
+// 每幅小图的构图对应一首练习曲，使用内嵌路径以便离线打开。
+function Cover({ n }: { n: number }) {
+  const colors = [
+    ['#234e53', '#35686c', '#51868a'],
+    ['#fce8ba', '#edb565', '#d98645'],
+    ['#cde7d2', '#70ad89', '#347f68'],
+    ['#d5e4f1', '#8cb3c8', '#436883'],
+  ][n]
+  return (
+    <svg className="cover" viewBox="0 0 80 80" aria-hidden="true">
+      <rect width="80" height="80" fill={colors[0]} />
+      <circle cx={n === 1 ? 46 : 25} cy="29" r={n === 1 ? 18 : 11} fill="#fff3cb" />
+      {n === 0 && (
+        <>
+          <circle cx="30" cy="24" r="10.5" fill={colors[0]} />
+          <path
+            d="M54 11l2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM16 8l1 3 4 1-4 1-1 4-1-4-3-1 3-1ZM42 33l1 4 4 1-4 1-1 4-1-4-4-1 4-1"
+            fill="#ffe49e"
+          />
+        </>
+      )}
+      <path d="M0 50Q18 39 40 47T80 38V80H0Z" fill={colors[1]} />
+      <path d="M0 57Q24 70 44 53T80 54V80H0Z" fill={colors[2]} />
+      {n === 1 && (
+        <path d="M8 27q6-2 9 4 3-8 10-7m29-9q4-1 6 2 2-5 7-5" fill="none" stroke="#7d5939" strokeWidth="2" />
+      )}
+      {n === 2 && (
+        <g fill="#395f4d">
+          <path d="M34 53V32l10-15 10 15v20Z" />
+          <path d="M44 17V9m-5 3h10" stroke="#395f4d" strokeWidth="2" />
+          <path d="M40 43v-7a4 4 0 0 1 8 0v7Z" fill="#ffdf94" />
+        </g>
+      )}
+      {n === 3 && (
+        <>
+          <path d="M0 56L21 38 29 45 53 16 80 47V58Z" fill={colors[2]} />
+          <path d="M39 33L53 16 65 30 54 26 50 31 48 28Z" fill="#f9fbf3" />
+          <path d="M0 58H80M21 65h20m-10 6h21" stroke="#d3e4e9" strokeWidth="2" />
+        </>
+      )}
+    </svg>
+  )
+}
+export function Library(props: StudyProps) {
+  const { study, change } = props
+  const song = songs[study.song]
+  const lesson = useMemo(() => arrange(song, study.layer), [song, study.layer])
+  return (
+    <main className="study-layout">
+      <aside className="card song-list">
+        <h2>
+          <Music4 />
+          新手练习曲库
+        </h2>
+        {songs.map((s, i) => (
+          <button
+            key={s.id}
+            className="song-option"
+            aria-pressed={study.song === i}
+            onClick={() => change({ song: i, layer: study.song === i ? study.layer : 0 })}
+          >
+            <Cover n={i} />
+            <span>
+              <b>{s.name}</b>
+              <small>{s.detail}</small>
+              <span
+                className="mini-progress"
+                aria-label={
+                  '掌握 ' + layers.filter((_, l) => study.done.includes(s.id + '-' + l)).length + ' 层'
+                }
+              >
+                {layers.map((level, l) => (
+                  <i key={level} className={study.done.includes(s.id + '-' + l) ? 'filled' : ''} />
+                ))}
+              </span>
+            </span>
+          </button>
+        ))}
+        <p>每层独立记录。先拿下最喜欢的一句，再往下练。</p>
+      </aside>
+      <Deck key={song.id} {...props} lesson={lesson} songMode />
+    </main>
+  )
+}
+
+// 曲库、基本功和和弦共用一个跟练组件。和弦详情使用这里的播放器，试听和跟谱可互相停止。
+export function Deck(
+  props: StudyProps & { lesson: Lesson; songMode?: boolean; chordHeader?: (player: Player) => ReactNode },
+) {
+  const {
+    lesson,
+    songMode,
+    chordHeader,
+    study,
+    change,
+    mode,
+    setMode,
+    prefs,
+    setPrefs,
+    touch,
+    report,
+    help,
+  } = props
+  const isChord = !!chordHeader
+  const song = songs[study.song]
+  const [repeatAt, repeat] = useState<number | null>(null)
+  const pageSize = lesson.division * 8
+  const isolated = repeatAt !== null
+  const actual = useMemo(
+    () =>
+      repeatAt === null ? lesson : { ...lesson, steps: lesson.steps.slice(repeatAt, repeatAt + pageSize) },
+    [lesson, repeatAt, pageSize],
+  )
+  const speedKey = songMode ? song.id : lesson.id
+  const tempo = props.tempos[speedKey] ?? lesson.tempo
+  const options = isolated ? { ...prefs, loop: true } : prefs
+  const player = usePlayer(actual, tempo, options, report)
+  useActivity(player, props)
+  const { cursor, peek, seek, pause, jump } = player
+  const phrase = Math.floor((cursor + (repeatAt ?? 0)) / pageSize)
+  const total = Math.ceil(lesson.steps.length / pageSize)
+  const offset = isolated ? 0 : phrase * pageSize
+  const visible = { ...actual, steps: actual.steps.slice(offset, offset + pageSize) }
+  const step = actual.steps[cursor]
+  const shape = step.chord
+  // 试听只借用逐弦谱的高亮，不移动跟练进度。分解和弦的顺序不同，试听时暂时取消选中。
+  const preview = player.preview
+  const scoreCursor =
+    preview && isChord
+      ? study.chordMode === '分解和弦'
+        ? -1
+        : visible.steps.findIndex((s) => !s.hold && s.notes[0].string === preview.pos.string)
+      : cursor - offset
+  // 整曲连续播放时只显示当前两小节。局部循环改用相同区间的切片，游标相应移动。
+  function focus(on: boolean) {
+    pause()
+    jump(on ? cursor - offset : cursor + (repeatAt ?? 0))
+    repeat(on ? phrase * pageSize : null)
+  }
+  function go(n: number) {
+    pause()
+    if (isolated) {
+      repeat(n * pageSize)
+      jump(0)
+    } else jump(n * pageSize)
+  }
+  function selectLayer(n: number) {
+    if (n === study.layer) return
+    pause()
+    jump(cursor)
+    change({ layer: n })
+  }
+  function move(i: number, listen = true) {
+    touch()
+    seek(i + offset, listen)
+  }
+  // 方向键和逐音按钮跨过延音格，点谱仍可从任意半拍开始。
+  function advance(delta: number) {
+    let i = cursor
+    do {
+      i = (i + delta + actual.steps.length) % actual.steps.length
+    } while (actual.steps[i].hold && i !== cursor)
+    move(i - offset)
+  }
+  function hand(pos: Position) {
+    touch()
+    player.explore(pos)
+  }
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        props.blocked ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement
+      )
+        return
+      if (
+        e.code === 'Space' &&
+        !(e.target instanceof HTMLButtonElement && e.target.matches(':focus-visible'))
+      ) {
+        e.preventDefault()
+        if (!e.repeat) player.toggle()
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault()
+        advance(e.key === 'ArrowRight' ? 1 : -1)
+      }
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  })
+  return (
+    <div className="deck">
+      {chordHeader ? (
+        chordHeader(player)
+      ) : (
+        <div className="deck-title">
+          <div>
+            <h1>{lesson.title}</h1>
+            <p>{songMode ? song.focus : lesson.intro}</p>
+          </div>
+          <Stamp {...props} id={lesson.id} />
+        </div>
+      )}
+      {songMode && (
+        <div className="layer-strip">
+          <div role="group" aria-label="指弹分层">
+            {layers.map((label, n) => (
+              <button key={label} aria-pressed={study.layer === n} onClick={() => selectLayer(n)}>
+                <b>{study.done.includes(song.id + '-' + n) ? <Check /> : n + 1}</b>
+                {label}
+              </button>
+            ))}
+          </div>
+          <span>{tips[study.layer]}</span>
+        </div>
+      )}
+      <Board
+        mode={mode}
+        setMode={setMode}
+        notes={player.preview ? [player.preview.pos] : peek ? [peek] : step.notes}
+        marks={shape ? shapes[shape].filter((p) => p.fret) : visible.steps.flatMap((s) => s.notes)}
+        chord={shape}
+        startNote={step.startNote}
+        onPluck={hand}
+        resetPeek={peek ? () => seek(cursor, false) : undefined}
+        hold={!player.preview && !peek && step.hold}
+        kept={peek ? undefined : step.kept}
+      />
+      <Score
+        extra={
+          songMode && (
+            <div className="phrase-controls">
+              <div>
+                <button
+                  className="tool"
+                  aria-label="上一句"
+                  disabled={phrase === 0}
+                  onClick={() => go(phrase - 1)}
+                >
+                  <ChevronLeft />
+                </button>
+                <b>
+                  第 {phrase * 2 + 1}–{phrase * 2 + 2} 小节 <small>/ {song.bars.length}</small>
+                </b>
+                <button
+                  className="tool"
+                  aria-label="下一句"
+                  disabled={phrase === total - 1}
+                  onClick={() => go(phrase + 1)}
+                >
+                  <ChevronRight />
+                </button>
+              </div>
+              <button className="pill" aria-pressed={isolated} onClick={() => focus(!isolated)}>
+                <Repeat />
+                {isolated ? '取消单句循环' : '循环这两小节'}
+              </button>
+            </div>
+          )
+        }
+        lesson={visible}
+        advance={advance}
+        player={{ ...player, cursor: scoreCursor, seek: move }}
+        tempo={tempo}
+        setTempo={(n) => props.saveTempo(speedKey, n)}
+        prefs={options}
+        setPrefs={(next) => {
+          if (isolated && !next.loop) focus(false)
+          // 单句循环临时打开循环，切谱或调音量时不要把它写成全局偏好。
+          setPrefs(isolated && next.loop ? { ...next, loop: prefs.loop } : next)
+        }}
+        help={help}
+      />
+      {(!isChord || study.chordMode === '分解和弦') && <WaitBar lesson={actual} player={player} />}
+      <div className="study-note">
+        {songMode ? song.source + '　·　C 大调入门改编' : lesson.target}　
+        {songMode || isChord
+          ? prefs.tabStyle === '入门'
+            ? '「–」延音，不用再拨。'
+            : '点「怎么看谱」对照时值图例。'
+          : '打开循环，慢速练稳再加速。'}
+        {!songMode && '　已循环 ' + player.laps + ' 次'}
+      </div>
+    </div>
+  )
+}
+
+export function Fundamentals(props: StudyProps) {
+  const { study, change } = props
+  const lesson = drills[study.drill]
+  return (
+    <div className="workshop training">
+      <div className="page-intro">
+        <Target />
+        <div>
+          <h1>基本功练习</h1>
+          <p>今天只挑一个小动作，慢慢弹顺。</p>
+        </div>
+      </div>
+      <div className="drill-list">
+        {drills.map((d, n) => (
+          <button key={d.id} aria-pressed={study.drill === n} onClick={() => change({ drill: n })}>
+            <b>{study.done.includes(d.id) ? <Check /> : '0' + (n + 1)}</b>
+            {d.title}
+          </button>
+        ))}
+      </div>
+      <Deck {...props} lesson={lesson} key={lesson.id} />
+    </div>
+  )
+}
+
+export function Transitions(props: StudyProps & { selectFirst: (name: ShapeName) => void }) {
+  const { study, change, mode, setMode, prefs, tempos, saveTempo, report } = props
+  // 与单和弦练习共用起始手形，回到逐弦检查时也能继续核对它。
+  const { chord: a, second: b, beats } = study
+  const bpm = tempos.switch ?? 48
+  const lesson = useMemo<Lesson>(
+    () => ({
+      id: 'switch',
+      title: '和弦转换',
+      guide: [],
+      target: '',
+      intro: '',
+      tip: '',
+      division: 1,
+      tempo: 48,
+      steps: [a, b].flatMap((chord) =>
+        // 每次换和弦只在第一拍下扫，其余拍让琴弦继续振动。
+        Array.from({ length: beats }, (_, i) => ({
+          notes: shapes[chord],
+          chord,
+          stroke: 'down' as const,
+          hold: i > 0,
+        })),
+      ),
+    }),
+    [a, b, beats],
+  )
+  const player = usePlayer(lesson, bpm, { ...prefs, click: true, loop: true }, report)
+  useActivity(player, props)
+  const { cursor, running, count, peek } = player
+  const current = cursor < beats ? a : b,
+    next = current === a ? b : a
+  const ticks = cursor % beats
+  function swap() {
+    player.seek(current === a ? beats : 0)
+  }
+  return (
+    <div className="transitions">
+      <section className="card change-box">
+        <div className="choose-pair">
+          {(['chord', 'second'] as const).map((key, n) => (
+            <label key={key}>
+              {n ? '换到' : '从'}
+              <select
+                aria-label={n ? '第二个和弦' : '第一个和弦'}
+                value={study[key]}
+                onChange={(e) => {
+                  const selected = e.target.value as ShapeName
+                  if (key === 'chord') props.selectFirst(selected)
+                  else change({ second: selected })
+                }}
+              >
+                {chordNames.map((c) => (
+                  <option key={c} disabled={c === (n ? a : b)} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+          <label>
+            每{' '}
+            <select
+              aria-label="换和弦拍数"
+              value={beats}
+              onChange={(e) => change({ beats: +e.target.value })}
+            >
+              {[2, 4, 8].map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>{' '}
+            拍换一次
+          </label>
+        </div>
+        <div className="change-pair">
+          {[a, b].map((name, n) => (
+            <button
+              key={name}
+              className={current === name ? 'current' : ''}
+              aria-label={'练习 ' + name}
+              onClick={() => player.seek(n * beats)}
+            >
+              <Diagram name={name} />
+              <span>
+                <small>{name === current ? '现在按' : '准备换'}</small>
+                <b>{name}</b>
+                <small>
+                  <span className="change-root">根音 {catalog[name].rootName}</span> ·{' '}
+                  {shapes[name][0].string} 弦起
+                </small>
+              </span>
+            </button>
+          ))}
+          <ArrowRight className={current === b ? 'backwards' : ''} />
+        </div>
+        <div className="change-count">
+          {Array.from({ length: beats }, (_, i) => (
+            <b className={ticks === i ? 'on' : ''} key={i}>
+              {i + 1}
+            </b>
+          ))}
+        </div>
+        <p className="change-hint">
+          <b>
+            {current} → {next}
+          </b>
+          {transitionHint(current, next)}
+        </p>
+        <div className="change-tools">
+          <label>
+            {bpm} BPM
+            <input
+              aria-label="转换速度"
+              type="range"
+              min="30"
+              max="120"
+              value={bpm}
+              onChange={(e) => saveTempo('switch', +e.target.value)}
+            />
+          </label>
+          <button className="primary" onClick={player.toggle}>
+            {running ? <Pause /> : <Play />}
+            {count ? '准备 ' + count : running ? '暂停转换' : '开始转换'}
+          </button>
+          <button className="mark" onClick={swap}>
+            手动换一次
+          </button>
+          <button className="tool" aria-label="重置转换" onClick={() => player.seek(0, false)}>
+            <RotateCcw />
+          </button>
+        </div>
+        <small>第一拍轻轻下扫一次，最后一拍准备换手形。节拍会一直循环。已跟练 {player.laps} 轮。</small>
+      </section>
+      <Board
+        notes={peek ? [peek] : shapes[current]}
+        marks={shapes[current]}
+        chord={current}
+        mode={mode}
+        setMode={setMode}
+        onPluck={player.explore}
+        resetPeek={peek ? () => player.seek(cursor, false) : undefined}
+      />
+    </div>
+  )
+}

@@ -1,0 +1,1097 @@
+/* 音阶、认读、耳训共用同一个练习区，切换模式不会挪动顶部音域控件。 */
+.sol-page {
+  width: min(1190px, var(--shell));
+  margin: clamp(15px, 3vh, 34px) auto 40px;
+  --sol-pad: clamp(15px, 1.85vw, 25px);
+  --sol-muted: #63766d;
+  --sol-deep: #174c3c;
+}
+.sol-title,
+.sol-title h1,
+.sol-row,
+.sol-controls,
+.sol-controls label,
+.sol-record,
+.sol-prompt,
+.sol-actions,
+.sol-answer,
+.sol-gauge,
+.sol-slots,
+.sol-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sol-title,
+.sol-row,
+.sol-answer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sol-title {
+  margin-bottom: 18px;
+}
+.sol-title h1 {
+  font-size: 28px;
+  letter-spacing: -0.025em;
+  color: var(--sol-deep);
+  gap: 10px;
+}
+.sol-title h1 span {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+.sol-title h1 svg {
+  width: 27px;
+  height: 27px;
+  color: var(--green);
+}
+.sol-title p,
+.sol-tip,
+.sol-answer p,
+.sol-voice p,
+.sol-report p {
+  margin-top: 5px;
+  line-height: 1.6;
+  color: var(--sol-muted);
+  font-size: 14px;
+}
+.sol-title .tabs {
+  background: #e7ece6;
+}
+.sol-title .tabs button {
+  font-size: 14px;
+  height: 33px;
+  padding: 0 17px;
+}
+.sol-layout {
+  display: grid;
+  grid-template-columns: clamp(225px, 20vw, 256px) minmax(0, 1fr);
+  gap: clamp(14px, 1.8vw, 24px);
+  align-items: start;
+}
+.sol-side {
+  padding: 10px;
+}
+.sol-menu {
+  display: grid;
+  gap: 5px;
+}
+.sol-menu button {
+  padding: 14px 11px;
+  text-align: left;
+  gap: 12px;
+  justify-content: flex-start;
+  border-radius: 13px;
+  color: #324b41;
+}
+.sol-menu button > svg:first-child {
+  background: #ecf3ec;
+  color: var(--green);
+  width: 35px;
+  height: 35px;
+  padding: 8px;
+  border-radius: 11px;
+}
+.sol-menu button > svg:last-child {
+  margin-left: auto;
+  opacity: 0;
+  width: 16px;
+}
+.sol-menu button b {
+  font-size: 16px;
+  font-weight: 620;
+}
+.sol-menu button small {
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+  color: var(--sol-muted);
+}
+.sol-menu button:hover {
+  background: var(--light);
+}
+.sol-menu button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+.sol-menu button[aria-pressed='true'] small {
+  color: #e0f4ea;
+}
+.sol-menu button[aria-pressed='true'] > svg:first-child {
+  background: #ffffff22;
+  color: white;
+}
+.sol-menu button[aria-pressed='true'] > svg:last-child {
+  opacity: 1;
+}
+.sol-record {
+  margin: 9px 6px 0;
+  padding: 17px 6px 8px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--sol-muted);
+  font-size: 12px;
+}
+.sol-record svg,
+.sol-report > svg {
+  color: #bc7a16;
+}
+.sol-record b {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--sol-deep);
+  font-variant-numeric: tabular-nums;
+}
+.sol-stage {
+  min-width: 0;
+  --pad: var(--sol-pad);
+}
+.sol-stage > .board-card,
+.sol-stage > .wait-bar {
+  margin-top: 14px;
+}
+.sol-next {
+  display: flex;
+  margin: 16px 0 0 auto;
+}
+.sol-scale,
+.sol-quiz {
+  padding: 18px var(--sol-pad);
+}
+.sol-row h2 small,
+.sol-streak {
+  font-size: 13px;
+  font-weight: 550;
+  color: #547062;
+  background: #eff4ee;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+.sol-row .tabs button {
+  min-width: 50px;
+}
+.sol-ladder {
+  margin: 14px 0 17px;
+  border: 1px solid #e3eee4;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  justify-content: center;
+  background: linear-gradient(165deg, #f8fbf7, #edf6ef);
+  padding: 6px 10px 12px;
+}
+.sol-ladder button {
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: #2d5346;
+}
+.sol-stem {
+  height: 112px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: repeating-linear-gradient(to top, #64917820 0 1px, transparent 1px 24px);
+}
+.sol-stem:before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  background: #b4d1bf;
+  height: calc(17px + 48px * var(--rise));
+}
+.sol-stem b {
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin-bottom: calc(6px + 48px * var(--rise));
+  font-size: 17px;
+  font-weight: 650;
+  width: 49px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid #b5d6c1;
+  color: #145943;
+  box-shadow: 0 3px 0 #2b644b0a;
+}
+.sol-ladder button:hover b {
+  background: var(--mint);
+  border-color: var(--green);
+}
+.sol-ladder [aria-pressed='true'] b {
+  background: #e86c31;
+  color: white;
+  border-color: #e86c31;
+  box-shadow: 0 0 0 5px #f9dfcb;
+}
+.sol-ladder [aria-pressed='true'] .sol-stem:before {
+  background: #df875c;
+}
+.sol-caption {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sol-caption i {
+  width: 1px;
+  height: 11px;
+  background: #cad8cf;
+}
+.sol-ladder small {
+  color: #597064;
+  font-size: 12px;
+}
+.sol-ladder button[aria-pressed='true'] small,
+.sol-ladder button[aria-pressed='true'] .sol-caption {
+  color: #a64016;
+}
+.sol-controls {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.sol-controls .tool[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--green);
+}
+.sol-controls label {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: #375348;
+  font-size: 14px;
+}
+.sol-controls input {
+  width: clamp(110px, 16vw, 215px);
+}
+.sol-tip {
+  font-size: 13px;
+  margin-top: 11px;
+}
+.sol-quiz {
+  padding-block: 22px;
+}
+.sol-progress {
+  gap: 6px;
+  margin: 18px 0 22px;
+}
+.sol-progress i {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: #eef1ed;
+}
+.sol-progress .right {
+  background: var(--green);
+}
+.sol-progress .retry {
+  background: #efa55d;
+}
+.sol-progress .now {
+  background: #a3cdb7;
+}
+.sol-question,
+.sol-report {
+  text-align: center;
+  padding: clamp(22px, 4vw, 45px) 14px;
+  border-radius: 15px;
+  background: linear-gradient(155deg, #eef7ee, #f6faf6);
+  border: 1px solid #e3eee4;
+  color: #426052;
+}
+.sol-question p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.sol-question p + p {
+  margin-top: 8px;
+}
+.sol-prompt {
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.sol-prompt strong {
+  color: var(--dark);
+  font-size: 65px;
+  line-height: 1.2;
+}
+.sol-prompt > .mark,
+.sol-actions .mark {
+  background: #ffffffae;
+}
+.sol-prompt .numbered span {
+  font-size: 23px;
+  top: 80%;
+}
+.sol-prompt > span {
+  background: #fff;
+  border-radius: 8px;
+  color: var(--green);
+  padding: 4px 12px;
+  font-weight: 600;
+}
+.sol-question.with-frets {
+  padding: 16px 10px;
+}
+.with-frets .sol-prompt {
+  flex-direction: row;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.with-frets .sol-prompt strong {
+  font-size: 31px;
+}
+.sol-quiz .instrument {
+  margin-block: 20px;
+}
+.sol-quiz .position.ghost .dot {
+  background: #4b352be6;
+  opacity: 1;
+}
+.sol-quiz [data-mode='隐藏'] .ghost .dot {
+  font-size: 25px;
+  line-height: 0.8;
+}
+.sol-quiz .position:hover .dot {
+  background: var(--green);
+}
+.sol-quiz .position.active .dot {
+  background: var(--orange);
+}
+.sol-actions,
+.sol-slots {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.sol-slots {
+  margin: 20px 0;
+}
+.sol-slots span {
+  display: grid;
+  place-items: center;
+  min-width: 68px;
+  aspect-ratio: 1;
+  font-size: 20px;
+  background: white;
+  color: #6e887a;
+  border: 1.5px dashed #a7c6b5;
+  border-radius: 17px;
+}
+.sol-slots svg {
+  width: 28px;
+  height: 28px;
+}
+.sol-slots .filled,
+.sol-slots .done {
+  background: #fff3dd;
+  border: 1px solid #f0c890;
+  color: #935022;
+  font-weight: 650;
+}
+.sol-slots .miss {
+  color: #a54318;
+  background: #ffeadc;
+  border: 1px solid #edb595;
+}
+.sol-slots .done {
+  background: var(--mint);
+  border-color: #84b599;
+  color: var(--dark);
+}
+.sol-choices {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  margin: 22px 0;
+}
+.sol-choices button {
+  height: 66px;
+  flex: 1;
+  max-width: 132px;
+  min-width: 0;
+  border: 1px solid #c1d8cb;
+  border-radius: 13px;
+  box-shadow: 0 3px 0 #e6efe9;
+  font-size: 20px;
+  color: var(--dark);
+  font-weight: 600;
+}
+.sol-choices button:disabled {
+  opacity: 0.63;
+}
+.sol-choices button:enabled:hover {
+  background: var(--mint);
+  box-shadow: 0 3px 0 #89b99e;
+}
+.sol-choices .correct {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+  opacity: 1 !important;
+}
+.sol-choices .wrong {
+  background: #fff1dd;
+  color: #ab4b20;
+  border-color: #e9c498;
+  box-shadow: 0 3px 0 #fcf0dc;
+}
+.sol-answer {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  min-height: 57px;
+}
+.sol-answer p {
+  margin: 0;
+  flex: 1;
+  min-width: 130px;
+}
+.sol-answer p svg {
+  margin-right: 6px;
+}
+.sol-answer .correct {
+  font-size: 15px;
+  color: var(--green);
+  font-weight: 550;
+}
+.sol-answer .retry {
+  color: #994b24;
+}
+.sol-answer .text-action {
+  min-height: 38px;
+}
+.sol-report > svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+}
+.sol-report h2 {
+  justify-content: center;
+  font-size: 23px;
+  color: var(--dark);
+}
+.sol-report .sol-actions {
+  margin-top: 20px;
+}
+.sol-errors {
+  display: flex;
+  justify-content: center;
+  margin: 16px auto 0;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sol-errors span {
+  color: #875519;
+  background: #fff;
+  padding: 5px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.sol-voice {
+  text-align: center;
+  margin: 17px 0;
+}
+.sol-voice strong {
+  display: block;
+  color: var(--sol-deep);
+  margin: 15px auto;
+}
+.sol-gauge {
+  max-width: 450px;
+  margin: auto;
+  font-size: 13px;
+  color: var(--sol-muted);
+}
+.sol-gauge > div {
+  flex: 1;
+  height: 10px;
+  background: linear-gradient(to right, #e6eae5 40%, #72b494 40% 60%, #e6eae5 60%);
+  border-radius: 10px;
+  position: relative;
+}
+.sol-gauge i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #22674b6b;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  border-radius: 50%;
+  background: #23634d;
+}
+.sol-voice p {
+  font-size: 13px;
+}
+
+@media (min-width: 961px) and (max-height: 850px) {
+  .sol-page {
+    margin-top: 13px;
+  }
+  .sol-title {
+    margin-bottom: 12px;
+  }
+  .sol-title p {
+    margin-top: 0;
+  }
+  .sol-scale {
+    padding-block: 13px;
+  }
+  .sol-ladder {
+    margin-block: 10px;
+  }
+  .sol-stem {
+    height: 103px;
+  }
+  .sol-stem b {
+    width: 44px;
+  }
+  .sol-stage > .board-card,
+  .sol-stage > .wait-bar {
+    margin-top: 10px;
+  }
+  .sol-stage .wait-bar {
+    padding-block: 11px;
+  }
+}
+@media (max-width: 960px) {
+  .sol-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .sol-side {
+    display: contents;
+  }
+  .sol-menu {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .sol-menu button {
+    padding: 11px 3px;
+    border-radius: 10px;
+    gap: 5px;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background: white;
+    border: 1px solid #e0e8e0;
+  }
+  .sol-menu button b {
+    font-size: 14px;
+  }
+  .sol-menu button small,
+  .sol-menu button > svg:last-child {
+    display: none;
+  }
+  .sol-menu button > svg:first-child {
+    height: 20px;
+    width: 20px;
+    padding: 0;
+    background: none !important;
+  }
+  .sol-record {
+    order: 3;
+    justify-content: center;
+    margin: 0;
+    padding: 14px 0;
+    font-size: 13px;
+  }
+  .sol-record b {
+    display: inline-block;
+    margin: 0 8px 0 2px;
+    font-size: 14px;
+  }
+  .sol-title .tabs button {
+    padding-inline: 10px;
+  }
+  .sol-title p {
+    font-size: 13px;
+  }
+  .sol-title h1 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 730px) {
+  .sol-page {
+    margin-top: 13px;
+    --sol-pad: 13px;
+  }
+  .sol-title {
+    margin-bottom: 10px;
+    gap: 9px;
+  }
+  .sol-title h1 {
+    font-size: 22px;
+    gap: 7px;
+  }
+  .sol-title h1 span {
+    font-size: 16px;
+  }
+  .sol-title h1 svg {
+    width: 22px;
+    height: 22px;
+  }
+  .sol-title p {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  .sol-title .tabs {
+    flex-grow: 1;
+  }
+  .sol-title .tabs button {
+    flex: 1;
+    height: 28px;
+    font-size: 13px;
+  }
+  .sol-menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sol-menu button {
+    flex-direction: row;
+    gap: 6px;
+    padding: 9px 2px;
+  }
+  .sol-menu button b {
+    font-size: 13px;
+  }
+  .sol-menu button > svg:first-child {
+    height: 15px;
+    width: 15px;
+  }
+  .sol-scale,
+  .sol-quiz {
+    padding-block: 12px;
+  }
+  .sol-row {
+    gap: 8px;
+  }
+  .sol-row .tabs button {
+    min-width: 0;
+    font-size: 12px;
+    padding: 0 7px;
+  }
+  .sol-row .tabs {
+    flex: 1;
+    max-width: 300px;
+  }
+  .sol-row .tabs button {
+    flex: 1;
+  }
+  .sol-row h2 {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .sol-row h2 small,
+  .sol-streak {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .sol-ladder {
+    margin: 12px 0;
+    padding: 2px 2px 10px;
+    border-radius: 11px;
+  }
+  .sol-stem {
+    height: 94px;
+  }
+  .sol-stem b {
+    width: min(8vw, 43px);
+    font-size: clamp(11px, 3.3vw, 16px);
+  }
+  .sol-ladder button[aria-pressed='true'] b {
+    box-shadow: 0 0 0 3px #f9dfcb;
+  }
+  .sol-caption {
+    font-size: 11px;
+    gap: 3px;
+    line-height: 1.5;
+  }
+  .sol-caption i {
+    height: 9px;
+  }
+  .sol-ladder small {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .sol-controls {
+    gap: 5px;
+  }
+  .sol-controls label {
+    gap: 6px;
+    flex: 1;
+    justify-content: flex-end;
+    font-size: 12px;
+  }
+  .sol-controls input {
+    width: 100%;
+    max-width: 210px;
+    min-width: 45px;
+    margin: 0;
+  }
+  .sol-controls .tool {
+    width: 30px;
+    height: 32px;
+  }
+  .sol-page .primary,
+  .sol-page .mark {
+    height: 37px;
+    padding: 0 10px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .sol-tip,
+  .sol-answer p,
+  .sol-answer .correct,
+  .sol-voice p {
+    font-size: 12px;
+  }
+  .sol-stage > .board-card,
+  .sol-stage > .wait-bar {
+    margin-top: 10px;
+  }
+  .sol-progress {
+    gap: 4px;
+    margin: 12px 0;
+  }
+  .sol-question p {
+    font-size: 14px;
+  }
+  .sol-prompt strong {
+    font-size: 45px;
+  }
+  .with-frets .sol-prompt {
+    gap: 8px;
+  }
+  .with-frets .sol-prompt strong {
+    font-size: 22px;
+  }
+  .sol-prompt > span {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  .sol-prompt .numbered span {
+    font-size: 15px;
+  }
+  .sol-choices {
+    gap: 5px;
+    margin: 16px 0;
+  }
+  .sol-choices button {
+    height: 49px;
+    border-radius: 9px;
+    font-size: 15px;
+  }
+  .sol-question,
+  .sol-report {
+    padding: 18px 8px;
+  }
+  .sol-answer {
+    gap: 7px;
+    padding-top: 10px;
+  }
+  .sol-slots,
+  .sol-actions {
+    gap: 6px;
+  }
+  .sol-slots span {
+    min-width: 48px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+  .sol-quiz .instrument {
+    margin: 12px 0;
+  }
+}
+@media (max-width: 515px) {
+  .sol-ladder small {
+    display: none;
+  }
+  .sol-ladder button {
+    gap: 5px;
+  }
+  .sol-row:has(.tabs) .tabs {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .sol-quiz .sol-actions .mark {
+    padding-inline: 7px;
+  }
+  .sol-quiz .sol-actions .tool {
+    width: 25px;
+  }
+}
+@media (max-width: 374px) {
+  .sol-page {
+    --sol-pad: 10px;
+  }
+  .sol-menu button {
+    gap: 3px;
+  }
+  .sol-menu button b {
+    font-size: 12px;
+  }
+  .sol-controls label {
+    flex-basis: 100%;
+    margin-top: 6px;
+    justify-content: flex-start;
+  }
+  .sol-caption {
+    font-size: 10px;
+  }
+  .sol-choices button {
+    font-size: 13px;
+  }
+  .sol-question .sol-actions {
+    gap: 4px;
+  }
+  .sol-stem b {
+    font-size: 10px;
+  }
+}
+
+/* 六线谱和指板保持相同的可用宽度。谱下默认显示唱名，也可切回拍数。 */
+.sol-tab {
+  margin-top: 14px;
+  padding-top: 10px;
+}
+.sol-tab-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sol-tab-head h2 {
+  margin-right: auto;
+}
+.sol-tab-head .tool {
+  width: 32px;
+  height: 32px;
+}
+.sol-tab-head .tool[aria-pressed='true'],
+.sol-caption-toggle[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--green);
+}
+.sol-caption-toggle {
+  border-radius: 8px;
+  font-size: 13px;
+  color: #5b6f64;
+  background: var(--light);
+  padding: 6px 9px;
+}
+.sol-tab-head .help {
+  margin-left: 10px;
+}
+.sol-tab .score-grid {
+  margin: 22px 4px 42px 0;
+}
+.sol-tab .staff {
+  height: clamp(70px, 8.5vh, 91px);
+}
+.sol-tab .beat-label {
+  top: calc(100% + 17px);
+  font-size: 14px;
+  font-weight: 600;
+}
+.sol-tab .beat.selected .beat-label {
+  color: #b44516;
+}
+.sol-tab .beat-band {
+  bottom: -11px;
+}
+@media (min-width: 961px) {
+  .sol-page:has(.sol-scale) {
+    margin-top: clamp(10px, 1.6vh, 21px);
+  }
+  .sol-page:has(.sol-scale) .sol-title {
+    margin-bottom: 12px;
+  }
+  .sol-page:has(.sol-scale) .sol-title > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .sol-page:has(.sol-scale) .sol-title p {
+    font-size: 13px;
+    margin: 0;
+  }
+  .sol-scale {
+    padding-block: 11px;
+  }
+  .sol-scale .sol-ladder {
+    margin-block: 9px;
+    padding: 1px 8px 9px;
+  }
+  .sol-scale .sol-stem {
+    height: clamp(73px, 9.9vh, 100px);
+  }
+  .sol-scale .sol-stem:before {
+    height: calc(12px + min(3.8vh, 46px) * var(--rise));
+  }
+  .sol-scale .sol-stem b {
+    width: clamp(35px, 4.65vh, 47px);
+    font-size: 15px;
+    margin-bottom: calc(5px + min(3.8vh, 46px) * var(--rise));
+  }
+  .sol-scale .sol-ladder button {
+    gap: 4px;
+  }
+  .sol-scale .sol-caption {
+    font-size: 13px;
+  }
+
+  .sol-scale .sol-controls .primary {
+    height: 36px;
+  }
+  .sol-stage > .board-card {
+    --board-h: clamp(148px, 18vh, 192px);
+    padding-top: 10px;
+  }
+  .sol-stage > .board-card,
+  .sol-tab,
+  .sol-stage > .wait-bar {
+    margin-top: 10px;
+  }
+  .sol-stage .instrument {
+    margin-block: 6px 9px;
+  }
+  .sol-stage .fret-numbers {
+    margin-bottom: 6px;
+  }
+  .sol-stage .note-readout {
+    min-height: 42px;
+  }
+  .sol-scale .sol-tip {
+    line-height: 1.4;
+    margin-top: 5px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .sol-page:has(.sol-scale) .sol-title p {
+    display: none;
+  }
+}
+@media (max-width: 675px) {
+  .sol-tab-head {
+    gap: 3px;
+  }
+  .sol-tab-head h2 {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .sol-tab-head .help span,
+  .sol-tab-head h2 .meter {
+    display: none;
+  }
+  .sol-tab-head .help {
+    margin-left: 3px;
+  }
+  .sol-tab-head .tool {
+    width: 27px;
+    height: 29px;
+  }
+  .sol-caption-toggle {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .sol-tab .beat-label {
+    font-size: 12px;
+    top: calc(100% + 15px);
+  }
+  .sol-tab .score-grid {
+    margin: 20px 1px 36px 0;
+  }
+  /* 手机每行最多八个音，不论往返或跳进都用原始序号定位，换行不改变播放次序。 */
+  .sol-tab .score-grid.long {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 52px 0;
+  }
+  .sol-tab .long .bar:nth-child(even) .tab-label {
+    display: none;
+  }
+  .sol-tab .long .bar:first-child .staff {
+    border-right: 0;
+  }
+  .sol-tab .long .bar:nth-child(even) .staff {
+    border-right: 1px solid #88958c;
+  }
+}
+@media (max-width: 359px) {
+  .sol-tab-head h2 svg {
+    display: none;
+  }
+}
+.sol-jump {
+  display: none;
+}
+.sol-controls .sol-tip {
+  order: 4;
+  flex-basis: 100%;
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .sol-jump {
+    display: inline-flex;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .sol-jump svg {
+    width: 14px;
+  }
+}
+@media (min-width: 961px) {
+  .sol-controls .sol-tip {
+    order: 0;
+    flex: 1;
+    max-width: 420px;
+    margin: auto;
+    text-align: center;
+    font-size: 12px;
+  }
+  .sol-controls label {
+    margin-left: 0;
+  }
+}
+@media (min-width: 961px) and (max-height: 900px) {
+  .sol-page:has(.sol-scale) {
+    margin-top: 10px;
+  }
+  .sol-page:has(.sol-scale) .sol-title {
+    margin-bottom: 9px;
+  }
+  .sol-scale {
+    padding-block: 9px;
+  }
+  .sol-scale .sol-stem {
+    height: clamp(75px, 9vh, 82px);
+  }
+  .sol-scale .sol-ladder {
+    margin-block: 7px;
+  }
+  .sol-stage .board-card {
+    --board-h: clamp(144px, 17vh, 157px);
+  }
+  .sol-tab {
+    padding-top: 7px;
+  }
+  .sol-tab .score-grid {
+    margin-block: 19px 39px;
+  }
+}
+@media (max-width: 374px) {
+  .sol-controls label {
+    order: 3;
+  }
+}

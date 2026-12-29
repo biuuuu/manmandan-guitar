@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+tests/screens/
+备份/
+*.log
+/*预览.png

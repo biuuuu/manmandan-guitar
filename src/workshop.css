@@ -1,0 +1,1218 @@
+/* 工具增多后，先收起导航图标。窄屏分两行展示，保留所有入口。 */
+nav {
+  margin-left: 0;
+  gap: clamp(8px, 1.1vw, 17px);
+}
+nav button {
+  font-size: 15px;
+  gap: 6px;
+}
+@media (min-width: 1316px) {
+  nav {
+    gap: min(0.75vw, 14px);
+  }
+  nav button {
+    padding: 0 1px;
+    gap: 4px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 1315px) {
+  nav button svg {
+    display: none;
+  }
+  nav {
+    gap: 1.1vw;
+  }
+}
+@media (max-width: 990px) {
+  nav {
+    gap: 1vw;
+  }
+  nav button {
+    padding: 0 1px;
+    font-size: 14px;
+  }
+  .nav-end {
+    gap: 8px;
+  }
+}
+@media (min-width: 676px) and (max-width: 990px) {
+  .nav-end .time,
+  .nav-end i {
+    display: none;
+  }
+  .nav-inner {
+    width: 96vw;
+  }
+  nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 675px) {
+  .nav-inner {
+    grid-template-rows: 49px 68px;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    padding-bottom: 5px;
+  }
+
+  /* 首行给五字的基本功练习留出一格，调音器仍可完整显示。 */
+  nav button:nth-child(3) {
+    grid-column: span 5;
+  }
+  nav button:nth-child(5) {
+    grid-column: span 3;
+  }
+  nav button {
+    grid-column: span 4;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  nav button[aria-current] {
+    background: var(--mint);
+  }
+  nav button[aria-current]:after {
+    display: none;
+  }
+}
+.pill,
+.choose-pair select,
+.trainer-options select {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  border: 1px solid #dce4dd;
+  border-radius: 10px;
+  padding: 8px 13px;
+  color: #43574e;
+  background: #fff;
+  cursor: pointer;
+}
+.pill svg {
+  width: 16px;
+  height: 16px;
+}
+.pill:hover,
+.pill[aria-pressed='true'],
+.hand-switch[aria-expanded='true'] {
+  background: var(--mint);
+  border-color: #a3cdbc;
+  color: var(--green);
+}
+.pill.wrong[aria-pressed='true'] {
+  background: #fff1dd;
+  color: #ac5226;
+  border-color: #edc7a2;
+}
+.workshop {
+  width: min(var(--shell), 1010px);
+  margin: clamp(20px, 3.6vh, 38px) auto 55px;
+}
+.workshop .page-intro {
+  margin-bottom: 0;
+}
+.board-card .card-heading {
+  justify-content: flex-start;
+}
+.board-card .tabs {
+  margin-left: auto;
+}
+.hand-switch {
+  background: #f0f6f0;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  gap: 5px;
+}
+.hands {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+  padding: 15px 0 12px;
+  row-gap: 7px;
+}
+.hands > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+}
+.hands > div + div {
+  border-left: 1px solid var(--line);
+}
+.palm {
+  width: 108px;
+  height: auto;
+}
+.hands b {
+  color: var(--green);
+  font-size: 15px;
+}
+.hands span {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.hands small {
+  grid-column: 1/-1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--gray);
+}
+.wait-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px var(--pad);
+  margin-top: 17px;
+}
+.wait-bar.live {
+  background: #f0faf3;
+  border-color: #b9dfc8;
+}
+.wait-bar strong {
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dark);
+}
+.wait-bar span {
+  font-size: 13px;
+  color: #586d62;
+  margin-left: 16px;
+  line-height: 1.6;
+}
+.wait-bar button {
+  height: 37px;
+}
+.listening-now {
+  border-color: #d7b092;
+  color: #a95825;
+}
+.song-list {
+  display: block;
+  padding: 20px 12px;
+}
+.song-list h2 {
+  margin: 3px 11px 18px;
+}
+.song-option {
+  padding: 12px;
+  display: flex;
+  border-radius: 13px;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  border: 1px solid transparent;
+  margin-top: 3px;
+}
+.song-option:hover,
+.drill-list button:hover {
+  background: #f5f7f2;
+}
+.song-option[aria-pressed='true'] {
+  background: #e8f5ec;
+  border-color: #badbc6;
+  color: var(--dark);
+}
+.cover {
+  width: 65px;
+  border-radius: 11px;
+}
+.song-option b {
+  font-size: 17px;
+  font-weight: 650;
+}
+.song-option small,
+.study-note,
+.change-box > small,
+.trainer-options small {
+  display: block;
+  color: #6b7d73;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.song-option small {
+  font-size: 12px;
+  margin: 4px 0 7px;
+}
+.mini-progress {
+  display: flex;
+  gap: 4px;
+}
+.mini-progress i {
+  height: 4px;
+  width: 21px;
+  background: #d8e1d9;
+  border-radius: 3px;
+}
+.mini-progress i.filled {
+  background: var(--green);
+}
+.song-list p {
+  margin: 14px 11px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  line-height: 1.75;
+  font-size: 13px;
+  color: var(--gray);
+}
+.deck-title,
+.layer-strip,
+.layer-strip > div,
+.phrase-controls,
+.phrase-controls > div,
+.change-pair,
+.choose-pair,
+.change-tools,
+.change-count,
+.mic-line,
+.signal,
+.tune-row,
+.tune-row button,
+.dial-labels,
+.answers,
+.feedback,
+.try-audio {
+  display: flex;
+  align-items: center;
+}
+.deck-title,
+.layer-strip,
+.phrase-controls,
+.dial-labels,
+.feedback {
+  justify-content: space-between;
+  gap: 14px;
+}
+.deck-title p,
+.layer-strip > span,
+.tuner p,
+.change-hint,
+.trainer-options p {
+  color: #5d7065;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 5px;
+}
+.deck-title {
+  margin-bottom: 16px;
+}
+.layer-strip {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.layer-strip > div {
+  background: #e7ebe4;
+  padding: 4px;
+  border-radius: 11px;
+}
+.layer-strip button,
+.drill-list button {
+  height: 35px;
+  padding: 0 13px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #54665c;
+  border-radius: 8px;
+}
+.layer-strip button b,
+.drill-list b {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  background: #fff;
+  color: var(--green);
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+}
+.layer-strip button[aria-pressed='true'],
+.drill-list button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--green);
+  box-shadow: 0 2px 3px #0f372712;
+}
+.layer-strip button b svg,
+.drill-list b svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.6;
+}
+.layer-strip > span {
+  margin-top: 0;
+  font-size: 13px;
+}
+.phrase-controls {
+  margin: 9px 0;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.phrase-controls b {
+  font-size: 14px;
+  margin: 0 6px;
+}
+.phrase-controls small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray);
+}
+.phrase-controls .pill {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.score-card .phrase-controls {
+  margin: 0;
+  gap: 14px;
+}
+.deck .wait-bar {
+  margin-top: 12px;
+}
+.study-note {
+  margin-top: 15px;
+  text-align: center;
+}
+.deck .score-card {
+  padding-top: 14px;
+}
+.deck .instrument {
+  margin-top: 6px;
+}
+.deck .board-card,
+.transitions .board-card {
+  --board-h: clamp(154px, 19.8vh, 200px);
+  padding-top: 15px;
+}
+.deck .note-readout {
+  min-height: 52px;
+}
+.training .page-intro {
+  margin-bottom: 18px;
+}
+.tuner > .tabs button {
+  font-size: 15px;
+  height: 34px;
+  padding: 0 18px;
+}
+.drill-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.drill-list button {
+  background: #fff;
+  height: 43px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.drill-list button {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.drill-list b {
+  background: #eef5ef;
+  width: 24px;
+  height: 24px;
+}
+.chord-diagram {
+  width: 116px;
+}
+.change-box {
+  padding: 18px var(--pad) 22px;
+  margin-bottom: 16px;
+}
+.choose-pair,
+.change-tools,
+.change-count {
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.choose-pair select,
+.trainer-options select {
+  padding: 6px 8px;
+  color: var(--dark);
+  font-weight: 600;
+  background: #f6f9f4;
+  margin: 0 3px;
+}
+.choose-pair label,
+.change-tools label {
+  font-size: 14px;
+}
+.change-pair {
+  margin: 16px 0;
+  position: relative;
+  gap: 32px;
+}
+.change-pair > button {
+  width: 50%;
+  gap: 40px;
+  min-height: 154px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: #fafbf8;
+}
+.change-pair > button.current {
+  border: 1px solid #84b296;
+  background: linear-gradient(125deg, #e1f3e9, #f0f8ef);
+  color: var(--green);
+}
+.change-pair button b,
+.change-pair button small {
+  display: block;
+}
+.change-pair button b {
+  font-size: 40px;
+  line-height: 1.5;
+}
+.change-pair button small {
+  color: #5d7269;
+}
+.change-pair > svg {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--green);
+}
+.change-pair > svg.backwards {
+  transform: translateX(-50%) rotate(180deg);
+}
+.change-count b {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  background: var(--light);
+  color: #718078;
+  font-size: 15px;
+  border-radius: 100%;
+}
+.change-count .on {
+  background: #e67039;
+  color: white;
+}
+.change-hint {
+  text-align: center;
+  margin: 12px 0 16px;
+}
+.change-hint b {
+  color: var(--dark);
+  margin-right: 12px;
+}
+.change-tools label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.change-box > small {
+  margin: 14px auto 0;
+  text-align: center;
+}
+/* 调音刻度为左右各 50 音分，范围以外仍显示实际偏差。 */
+.tuner > .tabs {
+  width: max-content;
+  margin: 20px 0 16px;
+}
+.tune-layout {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 18px;
+  margin-bottom: 17px;
+}
+.dial,
+.tune-strings {
+  padding: var(--pad);
+}
+.dial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  text-align: center;
+  background: linear-gradient(180deg, #eff7ee, #fff 60%);
+}
+.tune-caption {
+  font-size: 15px;
+  color: var(--green);
+  font-weight: 550;
+}
+.note-name {
+  font-size: 78px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  margin: 12px auto;
+}
+.centered .note-name,
+.centered h2 {
+  color: var(--green);
+}
+.dial small,
+.tune-row small {
+  color: #677b70;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.scale-dial,
+.dial-labels {
+  position: relative;
+  width: 91%;
+}
+.scale-dial {
+  margin: 25px auto 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  background: linear-gradient(90deg, transparent 45%, #d9f1e1 45%, #d9f1e1 55%, transparent 55%);
+}
+.scale-dial i {
+  width: 1px;
+  height: 13px;
+  background: #a8bbb0;
+}
+.scale-dial .tick {
+  height: 26px;
+  background: #839e8f;
+}
+.scale-dial .zero {
+  height: 40px;
+  width: 2px;
+  background: var(--green);
+}
+.scale-dial b {
+  position: absolute;
+  top: -5px;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 57px;
+  border-radius: 3px;
+  background: var(--orange);
+  transition: left 0.12s;
+}
+.scale-dial b:before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  background: inherit;
+}
+.centered .scale-dial b {
+  background: var(--green);
+}
+.dial-labels {
+  font-size: 12px;
+  color: #6c8075;
+  margin-bottom: 20px;
+}
+.dial h2 {
+  font-size: 19px;
+}
+.dial p {
+  font-size: 13px;
+}
+.mic-line {
+  margin-top: 22px;
+  gap: 12px;
+}
+.signal {
+  gap: 2px;
+}
+.signal i {
+  height: 20px;
+  width: 4px;
+  border-radius: 2px;
+  background: #d8e9dc;
+}
+.signal i.lit {
+  background: var(--green);
+}
+.dial p[role='alert'] {
+  color: #a44e21;
+  margin-top: 14px;
+}
+.tune-strings > p {
+  margin: 10px 0 14px;
+  font-size: 13px;
+}
+.tune-row {
+  width: 100%;
+  gap: 8px;
+  color: #475f54;
+  border: 1px solid #e9eee8;
+  border-radius: 12px;
+  padding: 4px 8px 4px 12px;
+  margin: 8px 0;
+}
+.tune-row.chosen {
+  background: #e7f5ea;
+  border-color: #a7c9ac;
+  color: #12533f;
+}
+.tune-row button:first-child {
+  flex: 1;
+  gap: 15px;
+  height: 39px;
+}
+.tune-row i {
+  flex: 1;
+  min-width: 14px;
+  background: #becfc2;
+  border-radius: 6px;
+}
+.tune-row.chosen i {
+  background: #6ca181;
+}
+.tune-row b {
+  min-width: 34px;
+}
+.tune-row small {
+  font-size: 13px;
+  width: 70px;
+  text-align: right;
+}
+.tune-row .tool {
+  color: var(--green);
+}
+.possible {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px auto;
+}
+.tune-strings .local-note {
+  margin: 20px auto 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--gray);
+}
+/* 乐理互动和节拍器专项。 */
+.theory-quiz {
+  background: #f6f8f4;
+  border-radius: 13px;
+  padding: 16px 19px;
+  margin: 17px 0;
+}
+.try-audio,
+.answers {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.try-audio {
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.theory-quiz h3 {
+  font-size: 15px;
+  font-weight: 550;
+  margin-bottom: 11px;
+  line-height: 1.7;
+}
+.theory-quiz h3 span {
+  font-size: 13px;
+  color: var(--green);
+  margin-right: 13px;
+}
+.feedback {
+  margin-top: 13px;
+  color: var(--dark);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.trainer-options {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  padding: 20px var(--pad);
+}
+.trainer-options > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: var(--pad);
+}
+.trainer-options p {
+  margin: 12px 0 7px;
+  line-height: 2.8;
+}
+.live-tempo {
+  text-align: center;
+  line-height: 1.6;
+  font-weight: 550;
+  color: var(--green);
+  font-size: 14px;
+}
+.live-tempo.quiet {
+  color: #b55a29;
+}
+@media (max-width: 1100px) {
+  .song-option {
+    padding: 10px 8px;
+  }
+  .cover {
+    width: 55px;
+  }
+  .deck .reading small {
+    font-size: 12px;
+  }
+  .layer-strip > span {
+    font-size: 12px;
+  }
+  .wait-bar span {
+    display: block;
+    margin-left: 0;
+  }
+  .board-card .reset-peek {
+    font-size: 13px;
+  }
+  .trainer-options p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+  .song-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-bottom: 16px;
+  }
+  .song-list h2,
+  .song-list p {
+    display: none;
+  }
+  .song-option {
+    background: white;
+    border-color: var(--line);
+    gap: 8px;
+  }
+  .song-option b {
+    font-size: 14px;
+  }
+  .song-option small {
+    display: none;
+  }
+  .mini-progress {
+    margin-top: 6px;
+  }
+  .mini-progress i {
+    width: 15px;
+  }
+  .cover {
+    width: 40px;
+  }
+  .trainer-options {
+    grid-template-columns: 1fr;
+  }
+  .trainer-options > div + div {
+    margin-top: 20px;
+    padding: 17px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .tune-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .chord-diagram {
+    width: 102px;
+  }
+  .change-pair > button {
+    gap: 25px;
+  }
+}
+@media (max-width: 675px) {
+  .hand-switch {
+    padding: 5px 7px;
+    margin-left: 3px;
+  }
+  .hand-switch span {
+    display: none;
+  }
+  .board-card .reset-peek {
+    position: absolute;
+    top: 48px;
+    left: 3px;
+    z-index: 4;
+    background: #fff;
+    font-size: 0;
+    gap: 0;
+  }
+  .board-card .reset-peek svg {
+    width: 17px;
+    height: 16px;
+  }
+  .hands > div {
+    flex-direction: column;
+    gap: 6px;
+    justify-content: flex-start;
+    text-align: center;
+  }
+  .hands b {
+    font-size: 13px;
+  }
+  .hands span {
+    font-size: 12px;
+  }
+  .palm {
+    width: 83px;
+  }
+  .hands small {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+  .wait-bar {
+    padding: 12px;
+    gap: 6px;
+  }
+  .wait-bar button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 9px;
+  }
+  .wait-bar strong {
+    font-size: 13px;
+  }
+  .wait-bar span {
+    font-size: 12px;
+  }
+  .song-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .song-option {
+    padding: 6px;
+    margin: 0;
+    gap: 9px;
+    border-radius: 11px;
+  }
+  .cover {
+    width: 39px;
+    border-radius: 8px;
+  }
+  .song-option b {
+    font-size: 14px;
+  }
+  .deck-title {
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .deck-title h1 {
+    font-size: 21px;
+  }
+  .deck-title p,
+  .change-hint {
+    font-size: 13px;
+  }
+  .deck-title .mark {
+    height: 33px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .layer-strip {
+    margin: 11px 0;
+  }
+  .layer-strip > div {
+    width: 100%;
+    padding: 3px;
+  }
+  .layer-strip button {
+    font-size: 12px;
+    padding: 0 4px;
+    gap: 4px;
+    flex: 1;
+    height: 33px;
+  }
+  .layer-strip button b {
+    width: 17px;
+    height: 17px;
+    font-size: 11px;
+  }
+  .deck .board-card,
+  .transitions .board-card {
+    --board-h: 148px;
+    padding-top: 12px;
+  }
+  .deck .note-readout {
+    min-height: 59px;
+  }
+  .deck .reading:nth-child(2):has(strong) small {
+    display: none;
+  }
+  .deck .reading:nth-child(2) strong {
+    font-size: 11px;
+  }
+  .phrase-controls b {
+    font-size: 13px;
+    margin: 0 2px;
+  }
+  .phrase-controls .pill {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .phrase-controls .tool {
+    width: 28px;
+  }
+  .study-note {
+    font-size: 12px;
+  }
+  .training .page-intro {
+    margin-bottom: 12px;
+  }
+  .tuner > .tabs button {
+    font-size: 14px;
+    flex: 1;
+    padding: 0 8px;
+  }
+  .drill-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-bottom: 17px;
+  }
+  .drill-list button {
+    gap: 6px;
+    padding: 0 7px;
+    font-size: 13px;
+    height: 36px;
+  }
+  .drill-list b {
+    font-size: 11px;
+    width: 21px;
+    height: 21px;
+  }
+  .chord-diagram {
+    width: 90px;
+  }
+  .change-box {
+    padding: 14px 10px;
+  }
+  .choose-pair,
+  .change-count,
+  .change-tools {
+    gap: 7px;
+  }
+  .change-count b {
+    width: 25px;
+    height: 25px;
+    font-size: 13px;
+  }
+  .choose-pair label {
+    font-size: 12px;
+  }
+  .choose-pair select,
+  .trainer-options select {
+    font-size: 13px;
+    padding: 6px 3px;
+  }
+  .change-pair {
+    gap: 22px;
+  }
+  .change-pair > button {
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 0;
+  }
+  .change-pair button span {
+    order: -1;
+  }
+  .change-pair button b {
+    font-size: 23px;
+  }
+  .change-pair button small {
+    font-size: 12px;
+  }
+  .change-pair > svg {
+    width: 17px;
+  }
+  .change-tools label {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 7px;
+  }
+  .change-tools button {
+    height: 37px;
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .change-box > small,
+  .trainer-options small {
+    font-size: 12px;
+  }
+  .tuner > .tabs {
+    width: 100%;
+    margin: 13px 0;
+  }
+  .tune-layout {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .dial {
+    min-height: 345px;
+    padding: 19px 14px;
+  }
+  .note-name {
+    font-size: 54px;
+    margin: 6px auto;
+  }
+  .scale-dial {
+    margin-top: 15px;
+  }
+  .dial-labels {
+    margin-bottom: 11px;
+  }
+  .mic-line {
+    margin-top: 13px;
+  }
+  .dial h2 {
+    font-size: 17px;
+  }
+  .tune-row button:first-child {
+    gap: 8px;
+  }
+  .theory-quiz {
+    padding: 13px;
+  }
+  .answers .pill {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .feedback {
+    flex-wrap: wrap;
+  }
+  .trainer-options {
+    padding: 15px;
+  }
+}
+@media (max-width: 374px) {
+  .layer-strip button {
+    padding: 0 2px;
+    font-size: 11px;
+  }
+  .phrase-controls .pill {
+    padding: 6px;
+  }
+  .phrase-controls .pill svg,
+  .change-tools button svg:not(.lucide-rotate-ccw) {
+    display: none;
+  }
+  .board-card .card-heading {
+    gap: 2px;
+  }
+  .board-card h2 svg {
+    display: none;
+  }
+  .board-card .chord-tag {
+    margin-left: 0;
+  }
+  .deck .reading:first-child small {
+    font-size: 10px;
+  }
+  .change-tools button {
+    padding: 0 8px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 900px) {
+  .study-layout {
+    padding-top: 16px;
+  }
+  .study-layout .deck-title {
+    margin-bottom: 9px;
+  }
+  .study-layout .layer-strip {
+    margin-bottom: 10px;
+  }
+  .study-layout .board-card {
+    padding-top: 11px;
+  }
+  .study-layout .instrument {
+    margin-bottom: 11px;
+  }
+  .study-layout .score-card {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .study-layout .score-grid {
+    margin-top: 22px;
+    margin-bottom: 44px;
+  }
+  .study-layout .transport {
+    min-height: 68px;
+    margin-top: 43px;
+  }
+}
+@media (max-width: 760px) {
+  .score-card .card-heading:has(.phrase-controls) {
+    flex-wrap: wrap;
+    row-gap: 9px;
+  }
+  .score-card .phrase-controls {
+    order: 3;
+    flex: 0 0 100%;
+    gap: 3px;
+  }
+  .score-card .phrase-controls .pill {
+    padding: 6px 7px;
+  }
+  .score-card .phrase-controls b {
+    font-size: 12px;
+    margin: 0;
+  }
+  .score-card .phrase-controls .tool {
+    width: 25px;
+  }
+}
+
+/* 十个入口在手机上排成两行。小平板先缩小间距，再隐藏品牌图形。 */
+@media (min-width: 991px) and (max-width: 1120px) {
+  nav {
+    gap: 0.8vw;
+  }
+  nav button {
+    padding: 0;
+    font-size: 14px;
+  }
+}
+@media (min-width: 676px) and (max-width: 800px) {
+  nav {
+    gap: min(0.75vw, 14px);
+  }
+  nav button {
+    padding: 0;
+    font-size: 12px;
+  }
+  .nav-inner .brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .nav-inner .brand svg {
+    width: 24px;
+  }
+}
+@media (max-width: 374px) {
+  nav button {
+    padding-inline: 0;
+    font-size: 12px;
+  }
+}

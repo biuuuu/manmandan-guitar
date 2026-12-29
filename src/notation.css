@@ -1,0 +1,435 @@
+/* 标题和模式切换属于同一组，换行时让选段工具整体移到下一行。 */
+.score-card {
+  container: score / inline-size;
+}
+.score-card .card-heading,
+.sol-tab-head {
+  flex-wrap: wrap;
+}
+.score-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+.sol-tab-head .score-title {
+  margin-right: auto;
+}
+.score-modes .tabs {
+  padding: 3px;
+  gap: 2px;
+}
+.score-modes .tabs button {
+  min-width: 45px;
+  padding: 0 10px;
+}
+.score-modes .tabs button[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+  box-shadow: none;
+}
+.score-modes .tabs button[aria-pressed='false']:hover {
+  background: #e1ede6;
+}
+@container score (max-width: 750px) {
+  .score-title {
+    gap: 9px;
+  }
+  .score-card .phrase-controls {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: center;
+  }
+  .score-card .help {
+    gap: 0;
+  }
+  .score-card .help span {
+    display: none;
+  }
+}
+@container score (max-width: 590px) {
+  .score-title h2 .meter {
+    display: none;
+  }
+  .score-title h2 {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .score-modes .tabs button {
+    padding: 0 8px;
+    min-width: 40px;
+    font-size: 12px;
+  }
+}
+@container score (max-width: 430px) {
+  .sol-tab-head .score-title {
+    flex: 0 0 100%;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+  .sol-tab-head .help {
+    margin-left: auto;
+    gap: 3px;
+  }
+  .sol-tab-head .help span {
+    display: inline;
+    font-size: 12px;
+  }
+  .score-card .card-heading {
+    row-gap: 6px;
+  }
+}
+@container score (max-width: 335px) {
+  .score-title h2 svg {
+    display: none;
+  }
+  .score-title {
+    gap: 6px;
+  }
+  .score-modes .tabs button {
+    padding-inline: 6px;
+    min-width: 36px;
+  }
+}
+@container score (max-width: 270px) {
+  .score-card .card-heading .help {
+    margin-left: auto;
+  }
+  .sol-tab-head .help span {
+    display: none;
+  }
+}
+
+/* 和弦页的大屏控制条在谱子上方。列宽不足时保留标题和帮助在首行，播放独占第二行。 */
+@media (min-width: 676px) {
+  .book-page .score-title {
+    grid-area: 1/1;
+  }
+  .book-page .rhythm-readout {
+    grid-area: 3/1/4/-1;
+  }
+  @container score (max-width: 820px) {
+    .book-page .score-card .help span {
+      display: none;
+    }
+    .book-page .score-title h2 .meter {
+      display: none;
+    }
+    .book-page .score-title {
+      gap: 8px;
+    }
+    .book-page .score-modes .tabs button {
+      min-width: 39px;
+      padding-inline: 7px;
+    }
+  }
+  @container score (max-width: 695px) {
+    .book-page .score-card .transport {
+      grid-area: 2/1/3/-1;
+      margin-top: 6px;
+    }
+    .book-page .score-grid.with-chord {
+      grid-area: 3/1/4/-1;
+    }
+    .book-page .rhythm-readout {
+      grid-area: 4/1/5/-1;
+    }
+  }
+}
+
+.rhythmic,
+.key-symbol {
+  --ink: #233b32;
+  --depth: 23px;
+  --stem-width: 1.5px;
+  --center: 50%;
+  --stem-string: 1;
+  --string: 1;
+  --digit: 17px;
+  --dot-gap: 11px;
+  color: var(--ink);
+}
+/* TAB 和拍号单独留白，第一小节不被挤短，跨小节的同拍距和延音线才能对齐。 */
+.rhythmic {
+  --prefix: 48px;
+}
+.rhythmic.incomplete {
+  --prefix: 25px;
+}
+.score-card .score-grid.rhythmic {
+  margin-bottom: 34px;
+  padding-left: var(--prefix);
+}
+.score-card .score-grid.rhythmic.captioned {
+  margin-bottom: 54px;
+}
+.rhythmic .bar {
+  position: relative;
+}
+.rhythmic .tab-label {
+  position: absolute;
+  left: calc(0px - var(--prefix));
+  width: 25px;
+  padding-right: 8px;
+}
+.tab-meter {
+  position: absolute;
+  right: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font:
+    bold 25px/1 Georgia,
+    serif;
+  padding: 0 9px 0 2px;
+}
+.rhythmic .lines i {
+  background: #85988c;
+}
+.rhythmic .bar .staff {
+  border-color: #5e7168;
+  min-width: 0;
+}
+.rhythmic .beat {
+  min-width: 0;
+}
+.rhythmic .beat-label,
+.rhythmic .chord-name,
+.rhythmic .beat-band,
+.rhythmic .tab-number,
+.key-symbol .tab-number {
+  left: var(--center);
+  translate: -50% 0;
+}
+.rhythmic .tab-number,
+.key-symbol .tab-number {
+  min-width: var(--digit);
+  font-size: var(--digit);
+  font-weight: 600;
+  color: var(--ink);
+}
+.rhythmic .beat-band {
+  top: -11px;
+  bottom: calc(0px - var(--depth) - 5px);
+  width: min(42px, calc(90% / var(--span)));
+}
+.rhythmic .selected .tab-number {
+  color: white;
+  width: calc(var(--digit) + 5px);
+  height: calc(var(--digit) + 5px);
+  border-radius: 6px;
+}
+.rhythmic .beat:has(.tab-dot) .tab-number {
+  margin-left: -1px;
+}
+.rhythmic .beat:has(.tab-dot) .tab-number,
+.rhythmic .beat:has(.tab-tie) .tab-number {
+  height: calc(var(--digit) + 1px);
+  width: calc(var(--digit) + 1px);
+}
+.rhythmic .tab-mark {
+  display: contents;
+}
+.rhythm-stem {
+  position: absolute;
+  left: var(--center);
+  top: calc((100% - 1px) * (var(--stem-string) - 1) / 5 + 7px);
+  bottom: calc(0px - var(--depth));
+  width: var(--stem-width);
+  background: var(--ink);
+  pointer-events: none;
+}
+.rhythm-stem.half::before,
+.rhythm-stem.half::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  bottom: 9px;
+  width: 12px;
+  height: 2px;
+  background: var(--ink);
+  transform: skewY(-24deg);
+}
+.rhythm-stem.half::after {
+  bottom: 5px;
+}
+.tab-beam,
+.tab-flag,
+.tab-tie,
+.tab-dot {
+  position: absolute;
+  pointer-events: none;
+  fill: var(--ink);
+}
+.tab-beam,
+.tab-flag {
+  left: var(--center);
+  bottom: calc(0px - var(--depth));
+}
+.tab-beam {
+  width: calc(100% + var(--stem-width));
+  height: 4px;
+  background: var(--ink);
+}
+.tab-flag {
+  width: 12px;
+  height: 19px;
+}
+.tab-tie {
+  left: calc(var(--center) + 4px);
+  width: calc(100% - 8px);
+  top: calc((100% - 1px) * (var(--string) - 1) / 5 + 6px);
+  height: 10px;
+}
+.tab-mark[data-string='1'] .tab-tie {
+  top: -19px;
+  transform: scaleY(-1);
+}
+.tab-dot {
+  width: 4px;
+  height: 4px;
+  left: calc(var(--center) + var(--dot-gap));
+  top: calc((100% - 1px) * (var(--string) - 1) / 5 - 8px);
+  background: var(--ink);
+  border-radius: 50%;
+}
+.score-card .score-grid.rhythmic .beat-label {
+  top: calc(100% + var(--depth) + 10px);
+  color: #68786f;
+  font-variant-numeric: tabular-nums;
+}
+.score-card .score-grid.rhythmic .beat-label.counting {
+  color: #b44516;
+}
+.rhythm-readout {
+  display: flex;
+  gap: 6px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #596c61;
+  line-height: 1.5;
+  margin-bottom: 11px;
+  min-height: 26px;
+}
+.rhythm-readout b {
+  color: var(--dark);
+  font-weight: 600;
+}
+.rhythm-readout button {
+  margin-left: auto;
+  color: var(--green);
+  background: var(--light);
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+.rhythm-readout button[aria-pressed='true'] {
+  background: var(--mint);
+}
+.score-card .rhythm-readout + .transport {
+  margin-top: 0;
+}
+@media (max-width: 675px) {
+  .rhythmic {
+    --prefix: 33px;
+    --digit: 15px;
+    --depth: 21px;
+    --dot-gap: 10px;
+  }
+  .rhythmic.incomplete {
+    --prefix: 16px;
+  }
+  .rhythmic .tab-label {
+    width: 16px;
+    padding-right: 6px;
+  }
+  .tab-meter {
+    font-size: 19px;
+    padding-inline: 0 5px;
+  }
+  .score-grid.rhythmic.long,
+  .sol-tab .score-grid.rhythmic.long {
+    row-gap: 55px;
+  }
+  .score-grid.rhythmic.long.with-chord,
+  .score-grid.rhythmic.long.captioned,
+  .sol-tab .score-grid.rhythmic.long.captioned {
+    row-gap: 74px;
+  }
+  .score-grid.rhythmic.long.with-chord.captioned {
+    row-gap: 94px;
+  }
+  .rhythm-readout {
+    font-size: 12px;
+    column-gap: 6px;
+  }
+  [data-notation='和弦 × 谱'] .rhythm-readout span + span {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+.rhythm-guide {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 12px 0 18px;
+}
+.rhythm-guide h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+.rhythm-guide p {
+  margin: 0;
+  color: #42554c;
+}
+.rhythm-key {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-block: 12px;
+}
+.rhythm-key > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.rhythm-key small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--green);
+}
+.key-symbol {
+  display: block;
+  --digit: 13px;
+  --dot-gap: 8px;
+  --depth: 20px;
+  position: relative;
+  margin: 0 6px 10px;
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+  background: #abb7af;
+  height: 1px;
+}
+.key-symbol:has(.key-second) {
+  --center: 0%;
+}
+.key-symbol .tab-number {
+  line-height: 1;
+}
+.key-second {
+  position: absolute;
+  left: 100%;
+  width: 100%;
+  height: 1px;
+}
+@media (max-width: 500px) {
+  .rhythm-key {
+    grid-template-columns: 1fr 1fr;
+  }
+}

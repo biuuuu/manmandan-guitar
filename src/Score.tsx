@@ -1,0 +1,287 @@
+import { useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
+import {
+  CircleHelp,
+  Minus,
+  Plus,
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  Repeat,
+  Music4,
+  Volume2,
+  VolumeX,
+} from 'lucide-react'
+import { clampBpm, loc, pitch, strings, type Lesson } from './music'
+import { type Player, type Prefs } from './player'
+import { MetronomeIcon } from './Art'
+import { RhythmicTab, ScoreModes } from './RhythmicTab'
+import { tabStyleFor } from './notation'
+
+type ScoreProps = {
+  extra?: ReactNode
+  lesson: Lesson
+  advance?: (direction: number) => void
+  player: Player
+  tempo: number
+  setTempo: (n: number) => void
+  help: () => void
+  prefs: Prefs
+  setPrefs: (p: Prefs) => void
+}
+
+export function Score({
+  lesson,
+  player,
+  tempo,
+  setTempo,
+  help,
+  prefs,
+  setPrefs,
+  advance,
+  extra,
+}: ScoreProps) {
+  const { running, cursor, count, seek, toggle, peek } = player
+  const [popup, setPopup] = useState<'bpm' | 'volume' | null>(null)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const close = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setPopup(null)
+    }
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPopup(null)
+    }
+    document.addEventListener('pointerdown', close)
+    window.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      window.removeEventListener('keydown', esc)
+    }
+  }, [])
+  const speed = (n: number) => setTempo(clampBpm(n))
+  const style = tabStyleFor(lesson, prefs.tabStyle)
+  return (
+    <section className="card score-card" data-notation={style}>
+      <div className="card-heading">
+        <div className="score-title">
+          <h2>
+            <Music4 />
+            六线谱
+            {style === '入门' && lesson.steps.length % (4 * lesson.division) === 0 && (
+              <span className="meter">4/4</span>
+            )}
+          </h2>
+          <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
+        </div>
+        {extra}
+        <button className="help" aria-label="怎么看谱" onClick={help}>
+          <CircleHelp />
+          <span>怎么看谱</span>
+        </button>
+      </div>
+      {style === '入门' ? (
+        <Tablature lesson={lesson} cursor={cursor} peek={peek} seek={seek} />
+      ) : (
+        <RhythmicTab
+          lesson={lesson}
+          cursor={cursor}
+          peek={peek}
+          seek={seek}
+          prefs={prefs}
+          setPrefs={setPrefs}
+        />
+      )}
+      <div className="transport" ref={ref}>
+        <div className="speed-block">
+          <div className="stepper">
+            <button aria-label="减慢 5 BPM" onClick={() => speed(tempo - 5)} disabled={tempo <= 30}>
+              <Minus />
+            </button>
+            <button
+              className="bpm"
+              aria-label="调节速度"
+              title="调节速度"
+              onClick={() => setPopup(popup === 'bpm' ? null : 'bpm')}
+            >
+              {tempo} <span>BPM</span>
+            </button>
+            <button aria-label="加快 5 BPM" onClick={() => speed(tempo + 5)} disabled={tempo >= 140}>
+              <Plus />
+            </button>
+          </div>
+          {popup === 'bpm' && (
+            <div className="bubble">
+              <label>
+                每分钟 {tempo} 拍
+                <input
+                  aria-label="速度"
+                  type="range"
+                  min="30"
+                  max="140"
+                  value={tempo}
+                  onChange={(e) => speed(+e.target.value)}
+                />
+              </label>
+              <button className="text-action" onClick={() => speed(lesson.tempo)}>
+                恢复本课速度
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="center-controls">
+          <button
+            className="skip"
+            title="上一个音（←）"
+            aria-label="上一个音"
+            onClick={() => (advance ? advance(-1) : seek(cursor - 1))}
+          >
+            <SkipBack />
+          </button>
+          <button
+            className="play"
+            title={running ? '暂停（空格）' : '播放（空格）'}
+            aria-label={running ? '暂停' : '播放'}
+            onClick={toggle}
+          >
+            {count ? <strong>{count}</strong> : running ? <Pause /> : <Play />}
+          </button>
+          <button
+            className="skip"
+            title="下一个音（→）"
+            aria-label="下一个音"
+            onClick={() => (advance ? advance(1) : seek(cursor + 1))}
+          >
+            <SkipForward />
+          </button>
+        </div>
+        <div className="sound-controls">
+          <button
+            className="tool"
+            aria-label="循环播放"
+            title="循环播放"
+            aria-pressed={prefs.loop}
+            onClick={() => setPrefs({ ...prefs, loop: !prefs.loop })}
+          >
+            <Repeat />
+          </button>
+          <button
+            className="tool"
+            title="随谱打拍"
+            aria-label="随谱打拍"
+            aria-pressed={prefs.click}
+            onClick={() => setPrefs({ ...prefs, click: !prefs.click })}
+          >
+            <MetronomeIcon />
+          </button>
+          <button
+            className="tool"
+            title="音量"
+            aria-label="音量"
+            aria-expanded={popup === 'volume'}
+            onClick={() => setPopup(popup === 'volume' ? null : 'volume')}
+          >
+            {prefs.volume ? <Volume2 /> : <VolumeX />}
+          </button>
+          {popup === 'volume' && (
+            <div className="bubble">
+              <label>
+                音量 {prefs.volume}%
+                <input
+                  type="range"
+                  aria-label="练习音量"
+                  min="0"
+                  max="100"
+                  value={prefs.volume}
+                  onChange={(e) => setPrefs({ ...prefs, volume: +e.target.value })}
+                />
+              </label>
+              <button
+                className="text-action"
+                onClick={() => setPrefs({ ...prefs, volume: prefs.volume ? 0 : 78 })}
+              >
+                {prefs.volume ? '静音' : '恢复声音'}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// 同一份步骤驱动六根谱线与指板。唱名练习按真实音数分组，末组不足四拍时不补空音。
+export function Tablature({
+  lesson,
+  cursor,
+  peek,
+  seek,
+  syllables = false,
+}: {
+  lesson: Lesson
+  syllables?: boolean
+} & Pick<Player, 'cursor' | 'peek' | 'seek'>) {
+  const division = lesson.division,
+    len = division * 4
+  const bars = Math.ceil(lesson.steps.length / len)
+  return (
+    <div
+      className={
+        'score-grid' + (lesson.steps.length > 8 ? ' long' : '') + (lesson.steps[0].chord ? ' with-chord' : '')
+      }
+    >
+      {Array.from({ length: bars }, (_, bar) => (
+        <div className="bar" key={bar} style={{ flex: Math.min(len, lesson.steps.length - bar * len) }}>
+          <div className="tab-label" aria-hidden="true">
+            <span>T</span>
+            <span>A</span>
+            <span>B</span>
+          </div>
+          <div className="staff">
+            <div className="lines">
+              {strings.map((s) => (
+                <i key={s} />
+              ))}
+            </div>
+            {lesson.steps.slice(bar * len, (bar + 1) * len).map((step, j) => {
+              const i = bar * len + j
+              const playing = cursor === i && !peek
+              return (
+                <button
+                  key={i}
+                  data-beat={i + 1}
+                  className={'beat' + (playing ? ' selected' : '')}
+                  aria-pressed={playing}
+                  aria-label={
+                    step.hold
+                      ? '延音，不再拨弦'
+                      : '第 ' +
+                        (i + 1) +
+                        ' 个音，' +
+                        step.notes.map(loc).join(' 同时拨 ') +
+                        (syllables ? '，' + pitch(step.notes[0]).syllable : '')
+                  }
+                  onClick={() => seek(i)}
+                >
+                  {step.chord && j === 0 && <b className="chord-name">{step.chord}</b>}
+                  <span className="beat-band" />
+                  {(step.hold ? step.notes.slice(0, 1) : step.notes).map((p) => (
+                    <span
+                      key={p.string}
+                      className="tab-number"
+                      style={{ '--string': p.string } as CSSProperties}
+                    >
+                      {step.hold ? '–' : p.fret}
+                    </span>
+                  ))}
+                  <span className="beat-label">
+                    {syllables ? pitch(step.notes[0]).syllable : j % division ? '&' : j / division + 1}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}

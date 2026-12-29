@@ -1,0 +1,29 @@
+{
+  "name": "manmandan-guitar",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check:ui": "node tests/browser.mjs && node tests/metronome.mjs && node tests/workshop.mjs && node --experimental-strip-types tests/chords.mjs && node --experimental-strip-types tests/solfege.mjs && node --experimental-strip-types tests/notation.mjs",
+    "postbuild": "node -e \"require('node:fs').copyFileSync('dist/index.html','慢慢弹.html')\"",
+    "format": "prettier --write src tests/*.mjs vite.config.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}

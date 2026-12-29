@@ -1,0 +1,295 @@
+import { screenPath } from './screenshots.mjs'
+import { chromium } from 'playwright-core'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+import assert from 'node:assert/strict'
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true })
+const page = await browser.newPage({ viewport: { width: 1366, height: 875 } })
+const errors = []
+page.setDefaultTimeout(5500)
+page.on('pageerror', (e) => {
+  console.log(e.message)
+  errors.push(e.message)
+})
+page.on('request', (r) => {
+  if (r.url().startsWith('http')) errors.push(r.url())
+})
+const btn = (name) => page.getByRole('button', { name, exact: true })
+const click = (name) => btn(name).click()
+const at = (s) => page.locator(s)
+const wait = (s) => page.waitForSelector(s)
+const shot = async (name) => {
+  await page.waitForTimeout(100)
+  await page.screenshot({ path: screenPath(name), fullPage: true })
+}
+const tone = (hz) => page.evaluate((hz) => window.tone(hz), hz)
+const ended = async () =>
+  assert.ok(
+    await page.evaluate(() =>
+      window.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended')),
+    ),
+  )
+const sizes = async (label) => {
+  const info = await page.evaluate(() => ({
+    w: innerWidth,
+    total: document.documentElement.scrollWidth,
+    out: [...document.querySelectorAll('button,section,svg,.reading,select')]
+      .filter((e) => e.getBoundingClientRect().right > innerWidth + 1)
+      .map((e) => [e.className, e.textContent.slice(0, 15)]),
+  }))
+  assert.ok(info.total <= info.w, label + JSON.stringify(info))
+}
+try {
+  // 返回只含测试振荡器的媒体流。浏览器无权访问物理麦克风，也没有把模拟输入连接到扬声器。
+  await page.addInitScript(() => {
+    window.streams = []
+    window.notes = []
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (when, ...args) {
+      window.notes.push({ when, long: this.buffer.duration > 1 })
+      start.call(this, when, ...args)
+    }
+    navigator.mediaDevices.getUserMedia = async () => {
+      if (window.fail) throw new DOMException('Denied', 'NotAllowedError')
+      const ctx = (window.fake ??= new AudioContext())
+      await ctx.resume()
+      const dest = ctx.createMediaStreamDestination()
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      gain.gain.value = 0
+      osc.connect(gain).connect(dest)
+      osc.start()
+      window.streams.push(dest.stream)
+      window.tone = (hz) => {
+        osc.frequency.value = hz || 440
+        gain.gain.value = hz ? 0.15 : 0
+      }
+      if (window.delay) await new Promise((resolve) => (window.resolveMic = resolve))
+      return dest.stream
+    }
+  })
+  await page.goto(pathToFileURL(resolve('慢慢弹.html')).href)
+  await page.evaluate(() => {
+    const key = 'manmandan:practice:v1'
+    const data = JSON.parse(localStorage.getItem(key))
+    delete data.study
+    data.done = ['first']
+    data.metronome = { bpm: 61, meter: '4/4', division: 1, accent: true }
+    localStorage.setItem(key, JSON.stringify(data))
+  })
+  await page.reload()
+  await wait('.mark.learned')
+  await click('双手指法')
+  await wait('[data-finger="left-1"][data-state=active]')
+  assert.match(await at('.hands').innerText(), /食指\s*2 弦 1 品/)
+  await wait('[data-finger="right-m"][data-state=active]')
+  await click('下一个音')
+  await wait('[data-finger="left-3"][data-state=active]')
+  await shot('hands')
+  await click('练习曲库')
+  await shot('library')
+  await click('下一个音')
+  await wait('.selected[data-beat="3"]')
+  await click('上一个音')
+  await wait('.selected[data-beat="1"]')
+  await click('下一句')
+  await click('循环这两小节')
+  await at('.layer-strip button').nth(2).click()
+  assert.match(await at('.phrase-controls').innerText(), /3–4/)
+  assert.equal(await at('.position.active').count(), 2)
+  await click('双手指法')
+  await wait('[data-finger="right-p"][data-state=active]')
+  await click('下一个音')
+  await wait('[data-finger="left-1"][data-state=held]')
+  await wait('[data-finger="right-i"][data-state=active]')
+  await click('双手指法')
+  await click('标记掌握')
+  await click('加快 5 BPM')
+  await click('取消单句循环')
+  await at('.layer-strip button').first().click()
+  await click('上一句')
+  await click('弹对再走')
+  await wait('.wait-bar.live')
+  await page.waitForFunction(() => !!window.tone)
+  await tone(329.63)
+  await page.waitForTimeout(330)
+  await wait('.selected[data-beat="1"]')
+  await tone(261.63)
+  await wait('.selected[data-beat="3"]')
+  await page.waitForTimeout(370)
+  await wait('.selected[data-beat="3"]')
+  await tone(0)
+  await page.waitForTimeout(260)
+  await tone(261.63)
+  await wait('.selected[data-beat="5"]')
+  await shot('follow')
+  await click('播放')
+  await ended()
+  await click('暂停')
+  await click('下一句')
+  await click('循环这两小节')
+  await click('调节速度')
+  await page.getByRole('slider', { name: '速度' }).press('End')
+  await page.keyboard.press('Escape')
+  await page.evaluate(() => (window.notes = []))
+  await click('播放')
+  await page.waitForFunction(() => window.notes.length >= 9)
+  await click('暂停')
+  assert.match(await at('.phrase-controls').innerText(), /3–4/)
+  assert.ok(
+    await page.evaluate(() => Math.abs(window.notes[1].when - window.notes[0].when - 60 / 140) < 0.004),
+  )
+  await click('取消单句循环')
+  await at('.beat').last().click()
+  await click('播放')
+  await page.waitForFunction(() => document.querySelector('.phrase-controls').innerText.includes('5–6'))
+  await click('练习设置')
+  await click('关闭')
+  await wait('.play[aria-label=播放]')
+  await page.reload()
+  await click('练习曲库')
+  assert.equal(await at('.mini-progress i.filled').count(), 1)
+  assert.match(await at('.bpm').innerText(), /140/)
+  for (let i = 0; i < 4; i++) {
+    await at('.song-option').nth(i).click()
+    for (let j = 0; j < 3; j++) {
+      await at('.layer-strip button').nth(j).click()
+      assert.equal(await at('.beat').count(), 16)
+    }
+  }
+  console.log('旧进度升级、双手同步、三层切换、逐句循环、整曲翻页和重复音等待通过')
+  await click('我的片段')
+  await click('2 弦 1 品，C4')
+  await click('结束录入')
+  await click('弹对再走')
+  await page.waitForFunction(() => !!window.tone)
+  await tone(261.63)
+  await btn('再练一遍').waitFor()
+  await ended()
+  await click('基本功练习')
+  assert.equal(await at('.drill-list button').count(), 8)
+  assert.equal(await btn('和弦转换').count(), 0)
+  assert.equal(await btn('专项训练').count(), 0)
+  await shot('training')
+  for (let i = 0; i < 8; i++) await at('.drill-list button').nth(i).click()
+  await click('和弦库')
+  for (let i = 0; i < 6; i++) {
+    await at('.book-pick').nth(i).click()
+    await click('和弦试听')
+    await click('分解和弦')
+    await click('逐弦检查')
+  }
+  await click('查看 Am 和弦')
+  await shot('chord-study')
+  await click('和弦转换')
+  await shot('change')
+  await page.getByLabel('换和弦拍数').selectOption('2')
+  await page.getByLabel('转换速度').press('End')
+  await click('开始转换')
+  await wait('button.current[aria-label="练习 C"]')
+  await click('暂停转换')
+  await click('手动换一次')
+  await wait('button.current[aria-label="练习 Am"]')
+  await page.getByLabel('第二个和弦').selectOption('D')
+  await click('手动换一次')
+  await wait('button.current[aria-label="练习 D"]')
+  await click('调音器')
+  await shot('tuner')
+  await click('开启麦克风')
+  await wait('.signal')
+  for (const [hz, note] of [
+    [82.41, 'E2'],
+    [110, 'A2'],
+    [146.83, 'D3'],
+    [196, 'G3'],
+    [246.94, 'B3'],
+    [329.63, 'E4'],
+  ]) {
+    await tone(hz)
+    await page.waitForFunction((n) => document.querySelector('.centered .note-name')?.innerText === n, note)
+  }
+  await shot('tuning')
+  await at('.tune-row button').first().click()
+  await tone(80)
+  await page.waitForFunction(() => document.querySelector('.dial h2').innerText.includes('偏低'))
+  await tone(84)
+  await page.waitForFunction(() => document.querySelector('.dial h2').innerText.includes('偏高'))
+  await click('真琴音符识别')
+  await tone(329.63)
+  await page.waitForFunction(() => document.querySelectorAll('.possible button').length === 2)
+  await shot('recognize')
+  await click('吉他调音')
+  await click('试听 5 弦')
+  await ended()
+  await page.evaluate(() => (window.fail = true))
+  await click('开启麦克风')
+  await wait('[role=alert]')
+  await page.evaluate(() => {
+    window.fail = false
+    window.delay = true
+  })
+  await click('开启麦克风')
+  await page.waitForFunction(() => !!window.resolveMic)
+  await click('乐理手册')
+  await page.evaluate(() => window.resolveMic())
+  await ended()
+  for (let i = 0; i < 7; i++) {
+    if (i) await at('summary').nth(i).click()
+    const quiz = at('details').nth(i)
+    const demo = quiz.locator('.try-audio button')
+    if (await demo.count()) await demo.first().click()
+    await quiz.locator('.answers button').nth([0, 2, 1, 1, 0, 0, 2][i]).click()
+    await quiz.getByRole('button', { name: '下一题' }).click()
+    await quiz.locator('.answers button').nth([1, 0, 2, 1, 1, 1, 1][i]).click()
+    await quiz.getByRole('button', { name: '重新练习' }).waitFor()
+    if (i === 0) await shot('quiz')
+  }
+  console.log('8 个基本功、原有 6 个和弦、定时转换、模拟六弦调音、误差方向、权限回收与 14 道题通过')
+  await click('节拍器')
+  const bpm = page.getByLabel('每分钟拍数')
+  assert.equal(await bpm.inputValue(), '61')
+  await bpm.fill('180')
+  await bpm.press('Enter')
+  await click('2/4')
+  await at('.trainer-options button').first().click()
+  await page.getByLabel('提速间隔').selectOption('1')
+  await page.getByLabel('目标速度').selectOption('200')
+  await at('.trainer-options button').last().click()
+  await page.getByLabel('有声小节').selectOption('1')
+  await page.evaluate(() => (window.notes = []))
+  await click('开始打拍')
+  await wait('.live-tempo.quiet')
+  assert.equal(await at('.metro-number output').innerText(), '182')
+  await shot('ramp')
+  await page.waitForFunction(() => window.notes.length >= 4)
+  await click('停止打拍')
+  const beats = await page.evaluate(() => window.notes)
+  assert.ok(Math.abs(beats[2].when - beats[0].when - 120 / 180 - 120 / 182) < 0.004)
+  assert.ok(Math.abs(beats[3].when - beats[2].when - 60 / 184) < 0.004)
+  for (const width of [320, 365, 390, 430, 675, 680, 768, 860, 900, 930, 1024, 1200, 1366]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const item of ['节拍器', '练习曲库', '基本功练习', '和弦库', '调音器', '乐理手册']) {
+      await click(item)
+      if (item === '练习曲库') {
+        await at('.song-option').first().click()
+        await at('.layer-strip button').last().click()
+        await click('双手指法')
+        await sizes(item + '双手图')
+        await click('双手指法')
+      }
+      if (item === '和弦库') {
+        for (const part of ['逐弦检查', '分解和弦', '扫弦练习', '和弦转换']) {
+          await click(part)
+          await sizes(part)
+        }
+      }
+      await sizes(item)
+      if (width === 390) await shot('mobile-' + item)
+    }
+  }
+  assert.deepEqual(errors, [])
+  console.log('提速、静音小节的真实调度间隔以及新增页面 13 档宽度和离线检查通过')
+} finally {
+  await browser.close()
+}
