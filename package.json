@@ -27,6 +27,8 @@
     ]
   },
   "dependencies": {
+    "@heroui/react": "^3.2.9",
+    "@heroui/styles": "^3.2.9",
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
     "pitchy": "^4.1.0",

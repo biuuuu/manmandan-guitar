@@ -235,8 +235,8 @@ try {
   await page.evaluate(() => window.resolveMic())
   await ended()
   for (let i = 0; i < 7; i++) {
-    if (i) await at('summary').nth(i).click()
-    const quiz = at('details').nth(i)
+    if (i) await at('.guidebook [data-slot="accordion-trigger"]').nth(i).click()
+    const quiz = at('.guidebook [data-slot="accordion-item"]').nth(i)
     const demo = quiz.locator('.try-audio button')
     if (await demo.count()) await demo.first().click()
     await quiz.locator('.answers button').nth([0, 2, 1, 1, 0, 0, 2][i]).click()

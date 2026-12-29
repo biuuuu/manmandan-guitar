@@ -39,7 +39,7 @@ describe('组件与路由交互', () => {
     const setPrefs = vi.fn()
     render(<Settings prefs={{ ...defaults, realGuitar: false }} setPrefs={setPrefs} />)
     const toggle = screen.getByRole('switch', { name: /真钢弦吉他采样/ })
-    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    expect(toggle).not.toBeChecked()
     fireEvent.click(toggle)
     expect(setPrefs).toHaveBeenCalledWith(expect.objectContaining({ realGuitar: true }))
   })

@@ -1,3 +1,4 @@
+import { ToggleButton } from '@heroui/react'
 import { catalog, stringName } from '../lib/chords'
 import { Hands } from './Hands'
 import { useState, useEffect, useRef, memo, type CSSProperties } from 'react'
@@ -37,9 +38,17 @@ export function Tabs<T extends string>({
   return (
     <div className="tabs" role="group" aria-label={label}>
       {items.map((tab) => (
-        <button key={tab} aria-pressed={tab === value} onClick={() => set(tab)}>
+        <ToggleButton
+          key={tab}
+          id={tab}
+          size="sm"
+          variant="ghost"
+          isSelected={tab === value}
+          aria-pressed={tab === value}
+          onChange={() => set(tab)}
+        >
           {tab}
-        </button>
+        </ToggleButton>
       ))}
     </div>
   )

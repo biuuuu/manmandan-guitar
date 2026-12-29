@@ -201,9 +201,12 @@
   font-size: 11px;
   color: #64736c;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px 3px;
+  white-space: normal;
+  line-height: 1.25;
   min-height: 17px;
 }
 .book-pick span svg {

@@ -1,3 +1,4 @@
+import { Alert, Button, Chip, Kbd, ProgressBar, Toast, toast } from '@heroui/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'wouter'
 import {
@@ -73,6 +74,10 @@ function PracticeClock() {
   )
 }
 
+const reportToast = (text: string) => {
+  if (text) toast(text, { timeout: 2600 })
+}
+
 export function App() {
   const [location, navigate] = useLocation()
   const page = pageFromLocation(location)
@@ -94,7 +99,7 @@ export function App() {
   const [metroRunning, setMetroRunning] = useState(false)
   const [studying, setStudying] = useState(false)
   const [modal, show] = useState<Dialog>(null)
-  const [notice, report] = useState('')
+  const report = reportToast
   const lesson = page === 'clips' ? clipLesson(clips[clipIndex]) : lessons[index]
   const tempo = tempos[lesson.id] ?? lesson.tempo
   const doneHere = done.includes(lesson.id)
@@ -126,11 +131,6 @@ export function App() {
     window.scrollTo(0, 0)
   }, [page, pause, jump])
 
-  useEffect(() => {
-    if (!notice) return
-    const id = setTimeout(() => report(''), 2600)
-    return () => clearTimeout(id)
-  }, [notice])
   useEffect(() => {
     // 只累计实际播放或刚进行过拨弦操作的时间，切后台或阅读说明时暂停。
     const id = setInterval(() => {
@@ -221,9 +221,18 @@ export function App() {
         <p>
           已学会 <b>{done.length}</b> / {lessons.length} 课
         </p>
-        <div className="progress">
-          <i style={{ width: (done.length * 100) / lessons.length + '%' }} />
-        </div>
+        <ProgressBar
+          aria-label="学习进度"
+          value={done.length}
+          maxValue={lessons.length}
+          color="accent"
+          size="sm"
+          className="w-[46%]"
+        >
+          <ProgressBar.Track className="bg-white/90">
+            <ProgressBar.Fill />
+          </ProgressBar.Track>
+        </ProgressBar>
       </div>
       <div className="route-list">
         {groups.map((g) => (
@@ -286,9 +295,14 @@ export function App() {
           <Lightbulb />
           点谱上的音试听，按左右键逐音练，空格播放或暂停。音阶和自录片段末尾不足四拍时，按实际长度播放。
         </p>
-        <button className="primary wide" onClick={() => show(null)}>
+        <Button
+          variant="primary"
+          fullWidth
+          className="mt-4 h-12 rounded-[14px] text-[15px] font-semibold"
+          onPress={() => show(null)}
+        >
           试一试
-        </button>
+        </Button>
       </>,
     ],
     achieved: [
@@ -300,13 +314,15 @@ export function App() {
           你已经学会了 {done.length} / {lessons.length} 课。
           {done.length === lessons.length ? '把第 7 课再弹一遍，听听你的指弹。' : lesson.target}
         </p>
-        <button
-          className="primary wide"
-          onClick={() => (index === lessons.length - 1 ? show(null) : select(index + 1))}
+        <Button
+          variant="primary"
+          fullWidth
+          className="mt-4 h-12 rounded-[14px] text-[15px] font-semibold"
+          onPress={() => (index === lessons.length - 1 ? show(null) : select(index + 1))}
         >
           {index === lessons.length - 1 ? '继续练习' : '下一课 · ' + lessons[index + 1].title}
           <ArrowRight />
-        </button>
+        </Button>
       </div>,
     ],
     route: ['选择课程', route],
@@ -330,7 +346,7 @@ export function App() {
   }
   return (
     <>
-      <header>
+      <header className="border-border/80 sticky top-0 z-30 border-b bg-white/85 backdrop-blur-md">
         <div className="nav-inner">
           <button className="brand" onClick={() => goPage('practice')}>
             <Brand />
@@ -353,7 +369,14 @@ export function App() {
           </div>
         </div>
       </header>
-      {blocked && <div className="warning">当前浏览器禁止存储，关闭页面后进度可能丢失。</div>}
+      {blocked && (
+        <Alert status="warning" className="mx-auto mt-3 w-[var(--shell)] rounded-2xl">
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Description>当前浏览器禁止存储，关闭页面后进度可能丢失。</Alert.Description>
+          </Alert.Content>
+        </Alert>
+      )}
       {page === 'practice' ? (
         <main>
           <aside className="card">{route}</aside>
@@ -372,7 +395,9 @@ export function App() {
             <div className="intro">
               <div className="intro-text">
                 <div>
-                  <span className="chip">第 {fmt(index + 1)} 课</span>
+                  <Chip color="accent" variant="soft" size="sm">
+                    第 {fmt(index + 1)} 课
+                  </Chip>
                   <h1>{lesson.title}</h1>
                 </div>
                 <p>
@@ -423,9 +448,9 @@ export function App() {
             />
             <div className="under">
               <span className="shortcut">
-                <kbd>空格</kbd> 播放 / 暂停 <i />
-                <kbd>←</kbd>
-                <kbd>→</kbd> 逐音练习
+                <Kbd>空格</Kbd> 播放 / 暂停 <i />
+                <Kbd>←</Kbd>
+                <Kbd>→</Kbd> 逐音练习
               </span>
               <button className="mobile-help text-action" onClick={() => open('help')}>
                 <CircleHelp />
@@ -510,11 +535,7 @@ export function App() {
           {dialogs[modal][1]}
         </Modal>
       )}
-      {notice && (
-        <div className="notice" role="status">
-          {notice}
-        </div>
-      )}
+      <Toast.Provider placement="bottom" />
     </>
   )
 }

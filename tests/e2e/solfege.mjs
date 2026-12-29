@@ -157,7 +157,7 @@ try {
   assert.equal(await btn('随谱打拍').getAttribute('aria-pressed'), 'true')
   await click('随谱打拍')
   await click('怎么看谱')
-  assert.match(await at('dialog').innerText(), /谱线下方标着唱名/)
+  assert.match(await at('[role="dialog"]').innerText(), /谱线下方标着唱名/)
   await page.keyboard.press('Escape')
   await click('上行')
   console.log('12 组音阶谱逐列核对、唱名与指板联动、回程定位、快捷键和打拍开关通过')

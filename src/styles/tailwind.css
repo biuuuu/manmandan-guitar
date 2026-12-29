@@ -1,5 +1,6 @@
 @layer theme, base, components, utilities;
 @import 'tailwindcss';
+@import '@heroui/styles';
 @import './metronome.css' layer(components);
 @import './strum.css' layer(components);
 @import './style.css' layer(components);
@@ -7,6 +8,43 @@
 @import './chord-book.css' layer(components);
 @import './solfege.css' layer(components);
 @import './notation.css' layer(components);
+
+/* HeroUI v3 语义主题色映射到「慢慢弹」的森林绿与米白纸感配色。 */
+@layer theme {
+  :root,
+  .light,
+  [data-theme='light'] {
+    --background: #f6f7f3;
+    --foreground: #22342f;
+    --surface: #ffffff;
+    --surface-foreground: #22342f;
+    --surface-secondary: #f4f6f3;
+    --surface-secondary-foreground: #22342f;
+    --surface-tertiary: #e6f3ec;
+    --surface-tertiary-foreground: #145844;
+    --overlay: #ffffff;
+    --overlay-foreground: #22342f;
+    --accent: #196a54;
+    --accent-hover: #145844;
+    --accent-foreground: #ffffff;
+    --accent-soft: #e6f3ec;
+    --accent-soft-foreground: #145844;
+    --default: #eef2ed;
+    --default-foreground: #22342f;
+    --segment: #ffffff;
+    --segment-foreground: #145844;
+    --border: #e4e8e2;
+    --separator: #e4e8e2;
+    --muted: #61726a;
+    --warning: #ee743c;
+    --warning-foreground: #ffffff;
+    --success: #196a54;
+    --success-foreground: #ffffff;
+    --focus: #eb9e58;
+    --radius: 0.75rem;
+    --field-radius: 0.75rem;
+  }
+}
 
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;

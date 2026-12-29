@@ -38,7 +38,7 @@ button,
 summary {
   cursor: pointer;
 }
-button {
+:where(button:not([data-slot]):not(.button)) {
   border: 0;
   background: none;
   padding: 0;
@@ -54,15 +54,15 @@ button {
     box-shadow 0.15s,
     transform 0.15s;
 }
-button:disabled {
+:where(button:not([data-slot]):not(.button):disabled) {
   opacity: 0.4;
   cursor: default;
 }
-button:not(:disabled):active {
+:where(button:not([data-slot]):not(.button):not(:disabled):active) {
   transform: scale(0.975);
 }
-button:focus-visible,
-summary:focus-visible {
+:where(button:not([data-slot]):not(.button):focus-visible),
+:where(summary:focus-visible) {
   outline: 3px solid #eb9e58;
   outline-offset: 3px;
   z-index: 8;
@@ -118,7 +118,6 @@ nav,
 .under,
 .next,
 .shortcut,
-.setting,
 .volume-setting,
 .modal-head,
 .goal,
@@ -229,8 +228,13 @@ main {
   padding: clamp(25px, 3.9vh, 42px) 0 42px;
   align-items: start;
 }
-.card,
-.guidebook details {
+/* 避免 HeroUI .card 的 flex-col / gap / p-4 覆盖既有布局容器；显式使用 <Card>（data-slot="card"）仍沿用 HeroUI 样式。 */
+.card:where(:not([data-slot='card'])) {
+  display: block;
+  flex-direction: row;
+  gap: 0;
+  padding: 0;
+  overflow: visible;
   border: 1px solid #e3e7e0;
   border-radius: var(--radius);
   background: white;
@@ -443,27 +447,28 @@ aside {
   gap: 12px;
 }
 .tabs {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 1px;
-  background: #f2f4f0;
+  gap: 2px;
+  background: #eef2ed;
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 11px;
 }
 .tabs button {
   height: 28px;
-  color: #66746d;
+  color: #5b6d64;
   min-width: 56px;
   padding: 0 11px;
   font-size: 13px;
   font-weight: 500;
-  border-radius: 7px;
+  border-radius: 8px;
 }
-.tabs button[aria-pressed='true'] {
+.tabs button[aria-pressed='true'],
+.tabs button[data-selected] {
   background: white;
   color: var(--green);
   font-weight: 650;
-  box-shadow: 0 1px 4px #14271618;
+  box-shadow: 0 1px 4px #1427161a;
 }
 .tabs button:hover {
   color: var(--green);
@@ -1141,56 +1146,18 @@ dialog::backdrop {
   font-size: 15px;
 }
 .setting {
-  padding: 16px 0;
-  text-align: left;
-  width: 100%;
   white-space: normal;
-  line-height: 1.55;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  gap: 20px;
 }
-.setting b {
-  font-size: 15px;
-  font-weight: 550;
-}
-.setting small,
 .settings-note,
 .page-intro p {
   color: var(--gray);
   display: block;
   margin-top: 4px;
 }
-.setting i {
-  flex: none;
-  width: 44px;
-  height: 26px;
-  border-radius: 22px;
-  background: #d6dcd5;
-  position: relative;
-}
-.setting i:after {
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 2px 4px #11281021;
-  transition: left 0.15s;
-}
-.setting[aria-checked='true'] i {
-  background: var(--green);
-}
-.setting[aria-checked='true'] i:after {
-  left: 21px;
-}
 .volume-setting {
   font-size: 15px;
-  gap: 20px;
-  padding: 20px 0;
+  gap: 16px;
+  padding: 18px 0;
   font-weight: 550;
 }
 .volume-setting input {
@@ -1215,26 +1182,6 @@ dialog::backdrop {
 .celebrate p {
   color: var(--gray);
   margin-top: 12px;
-}
-.notice {
-  position: fixed;
-  pointer-events: none;
-  z-index: 50;
-  bottom: 5vh;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 13px 18px;
-  border-radius: 14px;
-  background: #234b40;
-  color: white;
-  min-width: max-content;
-}
-.warning {
-  text-align: center;
-  background: #fff3da;
-  color: #99521d;
-  font-size: 13px;
-  padding: 8px;
 }
 /* 独立看谱和听音区 */
 .guidebook {

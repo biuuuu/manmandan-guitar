@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { X, Check, Lightbulb, BookOpen, Target, ChevronRight } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Accordion, Button, Chip, Kbd, Modal as HeroModal, Slider, Switch as HeroSwitch } from '@heroui/react'
+import { Check, Lightbulb, BookOpen, Target, ChevronRight } from 'lucide-react'
 import { audio, type TimbreStatus } from '../../lib/audio'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
 import { type Prefs } from '../../hooks/player'
@@ -7,31 +8,26 @@ import { TheoryQuiz, useExamples } from './Quiz'
 import { NumberNote } from '../../components/Board'
 
 export function Modal({ children, close, title }: { children: ReactNode; close: () => void; title: string }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const d = dialog.current!
-    d.showModal()
-    return () => d.close()
-  }, [])
   return (
-    <dialog
-      ref={dialog}
-      aria-label={title}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close()
+    <HeroModal.Backdrop
+      variant="blur"
+      isOpen
+      onOpenChange={(open) => {
+        if (!open) close()
       }}
     >
-      <div className="paper">
-        <div className="modal-head">
-          <h2>{title}</h2>
-          <button className="tool" aria-label="关闭" onClick={close}>
-            <X />
-          </button>
-        </div>
-        {children}
-      </div>
-    </dialog>
+      <HeroModal.Container placement="center" scroll="inside" size="md">
+        <HeroModal.Dialog className="bg-surface rounded-[22px] p-6 shadow-2xl max-[675px]:p-5">
+          <HeroModal.CloseTrigger aria-label="关闭" />
+          <HeroModal.Header className="mb-3 pr-8">
+            <HeroModal.Heading className="text-[21px] font-semibold text-[#1a4235] max-[675px]:text-[18px]">
+              {title}
+            </HeroModal.Heading>
+          </HeroModal.Header>
+          <HeroModal.Body className="p-0">{children}</HeroModal.Body>
+        </HeroModal.Dialog>
+      </HeroModal.Container>
+    </HeroModal.Backdrop>
   )
 }
 
@@ -51,10 +47,15 @@ export function Guide({ lesson, close }: { lesson: Lesson; close: () => void }) 
         <Target />
         {lesson.target}
       </div>
-      <button className="primary wide" onClick={close}>
+      <Button
+        variant="primary"
+        fullWidth
+        className="mt-4 h-12 rounded-[14px] text-[15px] font-semibold"
+        onPress={close}
+      >
         回到练习
         <ChevronRight />
-      </button>
+      </Button>
     </>
   )
 }
@@ -71,15 +72,26 @@ export function Switch({
   update: (v: boolean) => void
 }) {
   return (
-    <button className="setting" role="switch" aria-checked={value} onClick={() => update(!value)}>
-      <span>
-        <b>{title}</b>
-        <small>{subtitle}</small>
-      </span>
-      <i />
-    </button>
+    <HeroSwitch
+      isSelected={value}
+      onChange={update}
+      className="setting border-border w-full border-b py-[15px] text-left"
+    >
+      <HeroSwitch.Content className="flex w-full items-center justify-between gap-4">
+        <span className="flex flex-1 flex-col gap-1">
+          <b className="text-foreground text-[15px] font-[550]">{title}</b>
+          <small className="text-muted text-[13px] leading-snug font-normal whitespace-normal">
+            {subtitle}
+          </small>
+        </span>
+        <HeroSwitch.Control className="shrink-0">
+          <HeroSwitch.Thumb />
+        </HeroSwitch.Control>
+      </HeroSwitch.Content>
+    </HeroSwitch>
   )
 }
+
 const timbreHints: Record<TimbreStatus, string> = {
   idle: '首次在线播放时自动下载并缓存采样，未就绪前先用内置音色。',
   loading: '正在加载钢弦木吉他采样，当前先用内置音色发声。',
@@ -117,24 +129,29 @@ export function Settings({ prefs, setPrefs }: { prefs: Prefs; setPrefs: (v: Pref
         value={prefs.realGuitar}
         update={(realGuitar) => setPrefs({ ...prefs, realGuitar })}
       />
-      <div className="volume-setting">
-        练习音量
-        <input
+      <div className="volume-setting flex items-center gap-4 py-5 text-[15px] font-[550]">
+        <span className="shrink-0">练习音量</span>
+        <Slider
           aria-label="练习音量"
-          type="range"
-          min="0"
-          max="100"
+          minValue={0}
+          maxValue={100}
           value={prefs.volume}
-          onChange={(e) => setPrefs({ ...prefs, volume: +e.target.value })}
-        />
-        {prefs.volume}%
+          onChange={(v) => setPrefs({ ...prefs, volume: Array.isArray(v) ? v[0] : v })}
+          className="flex-1"
+        >
+          <Slider.Track>
+            <Slider.Fill />
+            <Slider.Thumb />
+          </Slider.Track>
+        </Slider>
+        <span className="text-green min-w-[42px] text-right tabular-nums">{prefs.volume}%</span>
       </div>
       <p className="settings-note">
         学习记录保存在当前浏览器。今日练习时长统计播放和手动练习的活跃时间。只有主动开启调音或真琴跟练才会申请麦克风，声音仅在本机分析。
       </p>
       <div className="keys">
-        <kbd>空格</kbd> 播放 / 暂停 <kbd>←</kbd>
-        <kbd>→</kbd> 逐音跟练
+        <Kbd>空格</Kbd> 播放 / 暂停 <Kbd>←</Kbd>
+        <Kbd>→</Kbd> 逐音跟练
       </div>
     </>
   )
@@ -230,49 +247,62 @@ export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: P
           <p>遇到不明白的符号，点开看看，再回到琴上试一试。</p>
         </div>
       </div>
-      {concepts.map((item, i) => (
-        <details
-          key={item.title}
-          open={i === 0}
-          onToggle={(e) => {
-            if (!e.currentTarget.open) demo.stop()
-          }}
-        >
-          <summary>
-            <span className="chip">{item.tag}</span>
-            {item.title}
-            <ChevronRight />
-          </summary>
-          <div className="detail">
-            {item.content.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            {i === 2 && (
-              <div className="scale-row">
-                {[a, b, c, d, e, f, g, h].map((pos) => (
-                  <button
-                    key={loc(pos)}
-                    onClick={() => {
-                      demo.stop()
-                      sound([pos])
-                    }}
-                  >
-                    <b>{pitch(pos).full}</b>
-                    <span>{pitch(pos).syllable}</span>
-                    <NumberNote note={pos} />
-                  </button>
+      <Accordion
+        allowsMultipleExpanded
+        defaultExpandedKeys={[concepts[0].title]}
+        variant="surface"
+        hideSeparator
+        className="flex flex-col gap-3"
+        onExpandedChange={() => demo.stop()}
+      >
+        {concepts.map((item, i) => (
+          <Accordion.Item
+            key={item.title}
+            id={item.title}
+            className="bg-surface border-border rounded-[19px] border px-[26px] shadow-[0_2px_10px_rgba(25,106,84,0.04)] max-[675px]:px-3.5"
+          >
+            <Accordion.Heading>
+              <Accordion.Trigger className="flex w-full items-center gap-[15px] py-[21px] text-left text-[17px] font-semibold max-[675px]:gap-2.5 max-[675px]:py-4 max-[675px]:text-[15px]">
+                <Chip size="sm" color="accent" variant="soft" className="shrink-0">
+                  {item.tag}
+                </Chip>
+                <span className="flex-1">{item.title}</span>
+                <Accordion.Indicator className="text-gray shrink-0" />
+              </Accordion.Trigger>
+            </Accordion.Heading>
+            <Accordion.Panel>
+              <Accordion.Body className="detail p-0 pb-5">
+                {item.content.map((p) => (
+                  <p key={p}>{p}</p>
                 ))}
-              </div>
-            )}
-            <TheoryQuiz index={i} play={(n) => demo.play(i, n)} />
-            {demo.error && <p>{demo.error}</p>}
-            <button className="text-action" onClick={() => go(item.link)}>
-              <Check />
-              去练第 {item.link + 1} 课<ChevronRight />
-            </button>
-          </div>
-        </details>
-      ))}
+                {i === 2 && (
+                  <div className="scale-row">
+                    {[a, b, c, d, e, f, g, h].map((pos) => (
+                      <button
+                        key={loc(pos)}
+                        onClick={() => {
+                          demo.stop()
+                          sound([pos])
+                        }}
+                      >
+                        <b>{pitch(pos).full}</b>
+                        <span>{pitch(pos).syllable}</span>
+                        <NumberNote note={pos} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <TheoryQuiz index={i} play={(n) => demo.play(i, n)} />
+                {demo.error && <p>{demo.error}</p>}
+                <button className="text-action" onClick={() => go(item.link)}>
+                  <Check />
+                  去练第 {item.link + 1} 课<ChevronRight />
+                </button>
+              </Accordion.Body>
+            </Accordion.Panel>
+          </Accordion.Item>
+        ))}
+      </Accordion>
     </div>
   )
 }
