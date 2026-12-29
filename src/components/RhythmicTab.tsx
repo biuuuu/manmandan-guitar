@@ -105,8 +105,26 @@ function StrumArrow({ up = false }: { up?: boolean }) {
   )
 }
 
-function RestMark({ half = false }: { half?: boolean }) {
-  return half ? (
+function RestMark({ duration }: { duration: Duration }) {
+  if (duration <= 1.5) {
+    const hooks = duration === 0.25 ? [6, 13, 20] : duration === 0.5 ? [9, 17] : [13]
+    return (
+      <svg aria-hidden className="tab-rest-svg" viewBox="0 0 14 28">
+        <path d="M12 6 5 26" stroke="currentColor" strokeWidth="1.8" />
+        {hooks.map((y) => (
+          <path
+            key={y}
+            d={`M3 ${y - 2} C0 ${y - 2} 1 ${y + 6} 11 ${y - 1}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+        ))}
+      </svg>
+    )
+  }
+  return duration >= 4 ? (
     <svg aria-hidden className="tab-rest-svg half" viewBox="0 0 18 10">
       <rect x="2" y="2" width="14" height="5" rx="1" fill="currentColor" />
     </svg>
@@ -401,7 +419,8 @@ export function RhythmicTab({
                     )}
                     {isRest ? (
                       <span className="tab-rest" aria-hidden>
-                        <RestMark half={duration >= 4} />
+                        <RestMark duration={duration} />
+                        {(duration === 1.5 || duration === 3 || duration === 6) && <i className="rest-dot" />}
                       </span>
                     ) : isStrum && !original ? (
                       <span

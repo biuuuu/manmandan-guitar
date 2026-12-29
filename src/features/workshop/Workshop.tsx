@@ -180,11 +180,15 @@ function Cover({ id }: { id: string }) {
 }
 const librarySongs = [...songs, ...localSongs]
 
+function hasLayers(song: Song): boolean {
+  return !song.score || !!song.scoreLayers
+}
+
 export function Library(props: StudyProps) {
   const { study, change } = props
   const selected = librarySongs[study.song] ? study.song : 0
   const song = librarySongs[selected]
-  const layer = song.score ? 0 : study.layer
+  const layer = hasLayers(song) ? study.layer : 0
   const lesson = useMemo(() => arrange(song, layer), [song, layer])
   return (
     <main className="study-layout">
@@ -199,14 +203,14 @@ export function Library(props: StudyProps) {
             className="song-option"
             aria-pressed={selected === i}
             onClick={() =>
-              change({ song: i, layer: s.score ? 0 : selected === i ? layer : (s.defaultLayer ?? 0) })
+              change({ song: i, layer: hasLayers(s) ? (selected === i ? layer : (s.defaultLayer ?? 0)) : 0 })
             }
           >
             <Cover id={s.id} />
             <span>
               <b>{s.name}</b>
               <small>{s.detail}</small>
-              {!s.score && (
+              {hasLayers(s) && (
                 <span
                   className="mini-progress"
                   aria-label={
@@ -266,6 +270,7 @@ export function Deck(
   const { lesson, song, chordHeader, study, change, mode, setMode, prefs, setPrefs, touch, report, help } =
     props
   const isChord = !!chordHeader
+  const usesWrittenScore = !!(song?.score || song?.scoreLayers)
   const originalCapo = lesson.capo ?? 0
   const usesCapo = originalCapo > 0 && !study.practiceWithoutCapo.includes(song?.id ?? '')
   // 原谱的品号始终以琴枕或变调夹为起点。练习设置只改变发声与识别的音高。
@@ -360,6 +365,7 @@ export function Deck(
   function selectLayer(n: number) {
     if (n === study.layer) return
     pause()
+    // 三层共用同一拍点，保留当前游标，局部循环时仍留在所选小节。
     jump(cursor)
     change({ layer: n })
   }
@@ -385,7 +391,7 @@ export function Deck(
     move(i - offset)
   }
   function hand(pos: Position) {
-    if (song?.score) {
+    if (usesWrittenScore) {
       // 同一弦位可能出现多次，从当前谱面位置向后寻找，再回到本页开头。
       const matches = (step: Lesson['steps'][number]) => !step.hold && step.notes.some((p) => equal(p, pos))
       const next = visible.steps.findIndex((step, i) => i >= scoreCursor && matches(step))
@@ -436,7 +442,7 @@ export function Deck(
           <Stamp {...props} id={lesson.id} />
         </div>
       )}
-      {song && !song.score && (
+      {song && hasLayers(song) && (
         <div className="layer-strip">
           <div role="group" aria-label="指弹分层">
             {(song.layerLabels ?? layers).map((label, n) => (
@@ -502,7 +508,7 @@ export function Deck(
         kept={peek || step?.rest ? undefined : step?.kept}
         maxFret={maxFret}
         capo={practiceLesson.capo}
-        showFrets={!!song?.score}
+        showFrets={usesWrittenScore}
       />
       <Score
         transportAbove={!!song && barCount > 2}

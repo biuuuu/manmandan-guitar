@@ -39,6 +39,8 @@ export type Song = {
   layerLabels?: readonly [string, string, string]
   layerTips?: readonly [string, string, string]
   score?: ScoreMeasure[]
+  // 三套谱共用小节和拍点，各层可以独立编写伴奏与时值。
+  scoreLayers?: readonly [ScoreMeasure[], ScoreMeasure[], ScoreMeasure[]]
 }
 const starA = ['1-1-5-5-', '6-6-5---', '4-4-3-3-', '2-2-1---']
 const starB = ['5-5-4-4-', '3-3-2---']
@@ -773,9 +775,11 @@ function parseFullBar(barText: string, layer: number, section?: string): Step[] 
 }
 
 export function arrange(song: Song, layer: number): Lesson {
-  if (song.score) {
+  const scoreLayer = song.scoreLayers?.[layer]
+  const score = scoreLayer ?? song.scoreLayers?.[0] ?? song.score
+  if (score) {
     return {
-      id: song.id + '-0',
+      id: song.id + '-' + (scoreLayer ? layer : 0),
       title: song.name,
       intro: song.focus,
       guide: [],
@@ -784,9 +788,10 @@ export function arrange(song: Song, layer: number): Lesson {
       tempo: song.bpm,
       capo: song.capo,
       division: scoreDivision,
-      beatsPerBar: song.score[0].beats,
-      barBeats: song.score.map((measure) => measure.beats),
-      steps: scoreSteps(song.score),
+      beatsPerBar: score[0]?.beats,
+      barBeats: score.map((measure) => measure.beats),
+      steps: scoreSteps(score),
+      vocalLyrics: song.vocalLyrics,
     }
   }
   if (song.simpleTab) {
