@@ -14,7 +14,7 @@ import {
 import { barPlan, defaultMetronome } from '../../src/lib/rhythm.ts'
 
 test('三层指弹共用每个旋律落点，双音可实际按出，延音保留原位置', () => {
-  for (const song of songs.filter((s) => !s.fullTab)) {
+  for (const song of songs.filter((s) => !s.fullTab && !s.strumTab)) {
     const [melody, bass, full] = [0, 1, 2].map((i) => arrange(song, i).steps)
     assert.equal(melody.length, song.bars.length * 8)
     assert.equal(melody.length % 16, 0)
@@ -71,6 +71,32 @@ test('完整指弹曲《胡广生》72 小节均严格为 4/4，三层时间线�
     [49, '副歌再现'],
     [65, '间奏2'],
     [69, '尾声'],
+  ])
+})
+test('弹唱曲《不分手的恋爱》59 小节均为 2/4，三层时长对齐且不含空小节', () => {
+  const song = songs.find((s) => s.id === 'breakup')
+  assert.ok(song)
+  assert.equal(song.bars.length, 59)
+  assert.equal(song.beatsPerBar, 2)
+  assert.equal(song.capo, 2)
+  assert.equal(song.bpm, 85)
+  for (const layerIdx of [0, 1, 2]) {
+    const lesson = arrange(song, layerIdx)
+    assert.equal(lesson.division, 4)
+    assert.equal(lesson.beatsPerBar, 2)
+    assert.equal(lesson.steps.length, 59 * 8)
+    assert.ok(lesson.steps.every((s) => s.notes.length > 0))
+    assert.ok(lesson.steps.every((s) => s.notes.every((p) => p.string >= 1 && p.string <= 6 && p.fret <= 5)))
+  }
+  const full = arrange(song, 2)
+  const sections = full.steps.flatMap((s, i) => (s.section ? [[Math.floor(i / 8) + 1, s.section]] : []))
+  assert.deepEqual(sections, [
+    [1, '前奏'],
+    [9, '扫弦起'],
+    [17, '主歌'],
+    [39, '过渡'],
+    [41, '副歌'],
+    [57, '尾奏'],
   ])
 })
 test('练习有完整拍数、和弦分解避开禁用弦、转换保留固定手指', () => {

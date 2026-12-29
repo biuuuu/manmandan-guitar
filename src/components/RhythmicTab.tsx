@@ -77,11 +77,16 @@ function ArpWave() {
   )
 }
 
-function StrumArrow() {
+function StrumArrow({ up = false }: { up?: boolean }) {
   return (
-    <svg aria-hidden className="tab-strum" viewBox="0 0 12 36" preserveAspectRatio="none">
+    <svg
+      aria-hidden
+      className={'tab-strum' + (up ? ' up' : '')}
+      viewBox="0 0 12 36"
+      preserveAspectRatio="none"
+    >
       <path
-        d="M6 34 L6 6 M2 10 L6 2 L10 10"
+        d={up ? 'M6 2 L6 30 M2 26 L6 34 L10 26' : 'M6 34 L6 6 M2 10 L6 2 L10 10'}
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"
@@ -110,10 +115,12 @@ export function RhythmicTab({
   syllables = false,
 }: ScoreOptions & Pick<Player, 'cursor' | 'peek' | 'seek'> & { syllables?: boolean }) {
   const { steps, division } = lesson
+  const beatsPerBar = lesson.beatsPerBar ?? 4
+  const perBar = division * beatsPerBar
   const bars = notate(lesson)
   const crosses = tabStyleFor(lesson, prefs.tabStyle) === '和弦 × 谱'
   const counts = prefs.tabCounts && !syllables
-  const complete = steps.length % (division * 4) === 0
+  const complete = steps.length % perBar === 0
   const symbols = bars.flat()
   const active = !peek && symbols.find((n) => n.index <= cursor && cursor < n.index + n.span)
   const label = active && values[active.duration]
@@ -128,25 +135,21 @@ export function RhythmicTab({
           'score-grid rhythmic' +
           (complete ? '' : ' incomplete') +
           (steps.length > 8 ? ' long' : '') +
-          (division === 4 ? ' dense' : '') +
+          (perBar >= 16 ? ' dense' : '') +
           (steps[0].chord ? ' with-chord' : '') +
           (counts || syllables ? ' captioned' : '')
         }
       >
         {bars.map((bar, b) => (
-          <div
-            className="bar"
-            key={b}
-            style={{ flex: Math.min(4 * division, steps.length - b * 4 * division) }}
-          >
+          <div className="bar" key={b} style={{ flex: Math.min(perBar, steps.length - b * perBar) }}>
             <div aria-hidden className="tab-label">
               <span>T</span>
               <span>A</span>
               <span>B</span>
             </div>
             {b === 0 && complete && (
-              <div className="tab-meter" aria-label="四四拍">
-                <span>4</span>
+              <div className="tab-meter" aria-label={beatsPerBar === 2 ? '二四拍' : '四四拍'}>
+                <span>{beatsPerBar}</span>
                 <span>4</span>
               </div>
             )}
@@ -172,11 +175,19 @@ export function RhythmicTab({
                         : !fromTie && technique === 'hammer'
                           ? '，击弦'
                           : ''
+                const isStrum = !!steps[attack].stroke && technique !== 'strum'
+                const strokeText =
+                  isStrum && steps[attack].stroke === 'up'
+                    ? '，上扫'
+                    : isStrum && technique === 'arp'
+                      ? '，琶音扫弦'
+                      : isStrum
+                        ? '，下扫'
+                        : ''
                 const hint =
                   (fromTie ? '延音，不再拨弦。点此试听起音。' : '') +
                   (chord ? chord + ' 和弦，' : '') +
-                  notes.map(loc).join(' 同时拨 ') +
-                  techHint +
+                  (isStrum ? strokeText.slice(1) : notes.map(loc).join(' 同时拨 ') + techHint) +
                   '，' +
                   value.name +
                   '，' +
@@ -203,16 +214,23 @@ export function RhythmicTab({
                     title={hint}
                     onClick={() => seek(attack)}
                   >
-                    {chord && !fromTie && (j === 0 || chord !== steps[index - 1].chord) && (
-                      <b className="chord-name">{chord}</b>
-                    )}
+                    {(() => {
+                      const label = steps[attack].chordLabel ?? chord
+                      const prevLabel =
+                        j > 0
+                          ? (steps[bar[j - 1].attack].chordLabel ?? steps[bar[j - 1].attack].chord)
+                          : undefined
+                      return label && !fromTie && label !== prevLabel ? (
+                        <b className="chord-name">{label}</b>
+                      ) : null
+                    })()}
                     {step.section && <b className="tab-section">{step.section}</b>}
                     {step.fermata && (
                       <span aria-hidden className="tab-fermata">
                         𝄐
                       </span>
                     )}
-                    {!fromTie && technique === 'arp' && <ArpWave />}
+                    {!fromTie && !isStrum && technique === 'arp' && <ArpWave />}
                     {!fromTie && technique === 'strum' && (
                       <>
                         <span aria-hidden className="tab-tech strum-star">
@@ -233,22 +251,41 @@ export function RhythmicTab({
                     )}
                     <span className="beat-band" />
                     <Stem duration={duration} beam={beam} beam16={beam16} />
-                    {notes.map((p) => (
+                    {isStrum ? (
                       <span
-                        key={p.string}
-                        className="tab-mark"
-                        data-string={p.string}
-                        style={{ '--string': p.string } as CSSProperties}
+                        className={'tab-strum-span' + (steps[attack].stroke === 'up' ? ' up' : '')}
+                        aria-hidden
+                        style={{ '--string': 3 } as CSSProperties}
                       >
-                        <span className="tab-number" data-fret={p.fret}>
-                          {crosses ? '×' : p.fret}
-                        </span>
+                        {!fromTie &&
+                          (technique === 'arp' ? (
+                            <ArpWave />
+                          ) : (
+                            <StrumArrow up={steps[attack].stroke === 'up'} />
+                          ))}
                         {(duration === 1.5 || duration === 3 || duration === 6) && (
                           <span aria-hidden className="tab-dot" />
                         )}
                         {toTie && <Tie />}
                       </span>
-                    ))}
+                    ) : (
+                      notes.map((p) => (
+                        <span
+                          key={p.string}
+                          className="tab-mark"
+                          data-string={p.string}
+                          style={{ '--string': p.string } as CSSProperties}
+                        >
+                          <span className="tab-number" data-fret={p.fret}>
+                            {crosses ? '×' : p.fret}
+                          </span>
+                          {(duration === 1.5 || duration === 3 || duration === 6) && (
+                            <span aria-hidden className="tab-dot" />
+                          )}
+                          {toTie && <Tie />}
+                        </span>
+                      ))
+                    )}
                     {syllables && (
                       <span className={'beat-label' + (playing ? ' counting' : '')}>
                         {pitch(notes[0]).syllable}
@@ -256,7 +293,7 @@ export function RhythmicTab({
                     )}
                     {counts &&
                       Array.from({ length: span }, (_, k) => {
-                        const offset = (index + k) % (division * 4)
+                        const offset = (index + k) % perBar
                         const sub =
                           division === 4
                             ? ['' + (Math.floor(offset / 4) + 1), 'e', '&', 'a'][offset % 4]

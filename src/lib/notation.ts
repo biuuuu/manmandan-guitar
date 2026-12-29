@@ -57,9 +57,9 @@ function sixteenthsAt(offset: number, remaining: number): number {
   return remaining >= 2 ? 2 : 1
 }
 
-export function notate(lesson: Pick<Lesson, 'division' | 'steps'>) {
+export function notate(lesson: Pick<Lesson, 'division' | 'steps' | 'beatsPerBar'>) {
   const { steps, division } = lesson
-  const perBar = 4 * division
+  const perBar = (lesson.beatsPerBar ?? 4) * division
   const sixteenthUnit = 4 / division
   const bars: NotatedNote[][] = Array.from({ length: Math.ceil(steps.length / perBar) }, () => [])
   // 连续的 hold 只占时值。若跨小节或需拆分时值，点击续音仍回到最初拨响的那一格。

@@ -4,6 +4,7 @@ export type Technique = 'arp' | 'strum' | 'slide' | 'hammer'
 export type Step = {
   notes: Position[]
   chord?: ShapeName
+  chordLabel?: string
   hold?: boolean
   kept?: Position[]
   startNote?: Position
@@ -20,6 +21,7 @@ export type Lesson = {
   target: string
   steps: Step[]
   division: 1 | 2 | 4
+  beatsPerBar?: 2 | 4
   tempo: number
   tip: string
   capo?: number

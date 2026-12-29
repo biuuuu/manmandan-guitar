@@ -41,6 +41,8 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
   const prefsRef = useRef(prefs)
   prefsRef.current = prefs
   const steps = lesson.steps
+  const beatsPerBar = lesson.beatsPerBar ?? 4
+  const perBar = beatsPerBar * lesson.division
   const capo = lesson.capo ?? 0
   const gate = useRef(noteGate())
   const [completed, setCompleted] = useState(false)
@@ -142,6 +144,9 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     } else if (technique === 'strum') {
       const ordered = [...notes].sort((a, b) => b.string - a.string)
       audio.pluck(ordered, time, 'down', 0.015, capo)
+    } else if (stroke === 'up' && notes.length > 1 && notes[0].string > notes.at(-1)!.string) {
+      const ordered = [...notes].filter((p) => p.string <= 4).reverse()
+      audio.pluck(ordered, time, 'up', 0.018, capo)
     } else {
       audio.pluck(notes, time, stroke, undefined, capo)
     }
@@ -214,7 +219,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
             } else end = true
           }
           if (!end) {
-            if (options.click && i % lesson.division === 0) audio.click(i % (4 * lesson.division) === 0, next)
+            if (options.click && i % lesson.division === 0) audio.click(i % perBar === 0, next)
             if (!options.muteNotes && !steps[i].hold)
               playStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
             queue.push({ at: next, index: i++, count: 0, round })
@@ -242,7 +247,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       cancelAnimationFrame(frame)
       if (!clock.finished) audio.stop()
     }
-  }, [running, steps, bpm, lesson.division, capo])
+  }, [running, steps, bpm, lesson.division, perBar, capo])
   useEffect(() => {
     function visibility() {
       if (document.hidden) pause()

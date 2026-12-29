@@ -119,6 +119,15 @@
   white-space: nowrap;
   pointer-events: none;
 }
+.score-grid.with-chord .tab-section {
+  top: -50px;
+}
+.score-grid.with-chord:has(.tab-section) {
+  margin-top: 60px;
+}
+.score-grid.rhythmic.dense .tab-section {
+  top: -38px;
+}
 .tab-tech {
   position: absolute;
   top: -21px;
@@ -161,6 +170,43 @@
 }
 .tab-strum {
   width: 10px;
+}
+.tab-strum-span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tab-strum-span .tab-strum,
+.tab-strum-span .tab-arp {
+  left: var(--center, 50%);
+  translate: -50% 0;
+  top: calc((100% - 1px) * (var(--stem-string, 1) - 1) / 5 - 2px);
+  height: calc(max(26px, (100% - 1px) * (var(--max-string, 6) - var(--stem-string, 1)) / 5 + 4px));
+  width: 12px;
+}
+.tab-strum-span.up .tab-strum {
+  top: calc((100% - 1px) * (var(--stem-string, 1) - 1) / 5 + 2px);
+  height: calc(max(26px, (100% - 1px) * (var(--max-string, 6) - var(--stem-string, 1)) / 5 * 0.72));
+}
+.beat.selected .tab-strum-span .tab-strum,
+.beat.selected .tab-strum-span .tab-arp {
+  color: #b44516;
+}
+.tab-strum-span .tab-tie {
+  top: calc((100% - 1px) * 2 / 5 + 6px);
+}
+.tab-stroke-cell {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink, #233b32);
+  pointer-events: none;
+}
+.beat.selected .tab-stroke-cell {
+  color: #b44516;
 }
 .score-grid.rhythmic.dense .tab-number {
   font-size: 14px;

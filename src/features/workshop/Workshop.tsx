@@ -106,16 +106,17 @@ function Cover({ n }: { n: number }) {
     ['#cde7d2', '#70ad89', '#347f68'],
     ['#d5e4f1', '#8cb3c8', '#436883'],
     ['#2b3441', '#485666', '#6d7b89'],
+    ['#39364f', '#645473', '#9e7c8a'],
   ]
   const colors = palette[n % palette.length]
   return (
     <svg className="cover" viewBox="0 0 80 80" aria-hidden="true">
       <rect width="80" height="80" fill={colors[0]} />
       <circle
-        cx={n === 1 ? 46 : n === 4 ? 54 : 25}
-        cy={n === 4 ? 26 : 29}
-        r={n === 1 ? 18 : n === 4 ? 9 : 11}
-        fill={n === 4 ? '#f6d79c' : '#fff3cb'}
+        cx={n === 1 ? 46 : n === 4 ? 54 : n === 5 ? 36 : 25}
+        cy={n === 4 ? 26 : n === 5 ? 24 : 29}
+        r={n === 1 ? 18 : n === 4 ? 9 : n === 5 ? 12 : 11}
+        fill={n === 4 ? '#f6d79c' : n === 5 ? '#f8d2ba' : '#fff3cb'}
       />
       {n === 0 && (
         <>
@@ -155,6 +156,14 @@ function Cover({ n }: { n: number }) {
           <path d="M10 47h60" stroke="#ffffff33" strokeWidth="3" strokeLinecap="round" />
         </g>
       )}
+      {n === 5 && (
+        <g fill="#ffe4cc" opacity="0.85">
+          <circle cx="18" cy="18" r="1.5" />
+          <circle cx="60" cy="15" r="1.2" />
+          <circle cx="65" cy="31" r="1.6" />
+          <path d="M0 64q20-6 40 0t40 0" fill="none" stroke="#f8d2ba88" strokeWidth="1.5" />
+        </g>
+      )}
     </svg>
   )
 }
@@ -183,10 +192,12 @@ export function Library(props: StudyProps) {
               <span
                 className="mini-progress"
                 aria-label={
-                  '掌握 ' + layers.filter((_, l) => study.done.includes(s.id + '-' + l)).length + ' 层'
+                  '掌握 ' +
+                  (s.layerLabels ?? layers).filter((_, l) => study.done.includes(s.id + '-' + l)).length +
+                  ' 层'
                 }
               >
-                {layers.map((level, l) => (
+                {(s.layerLabels ?? layers).map((level, l) => (
                   <i key={level} className={study.done.includes(s.id + '-' + l) ? 'filled' : ''} />
                 ))}
               </span>
@@ -221,7 +232,7 @@ export function Deck(
   const isChord = !!chordHeader
   const song = songs[study.song] ?? songs[0]
   const [repeatAt, repeat] = useState<number | null>(null)
-  const perBar = lesson.division * 4
+  const perBar = lesson.division * (lesson.beatsPerBar ?? 4)
   const pageSize = perBar * (songMode ? prefs.tabPageSize : 2)
   const isolated = repeatAt !== null
   const actual = useMemo(
@@ -344,14 +355,14 @@ export function Deck(
       {songMode && (
         <div className="layer-strip">
           <div role="group" aria-label="指弹分层">
-            {layers.map((label, n) => (
+            {(song.layerLabels ?? layers).map((label, n) => (
               <button key={label} aria-pressed={study.layer === n} onClick={() => selectLayer(n)}>
                 <b>{study.done.includes(song.id + '-' + n) ? <Check /> : n + 1}</b>
                 {label}
               </button>
             ))}
           </div>
-          <span>{(song.fullTab ? fullTips : tips)[study.layer]}</span>
+          <span>{(song.layerTips ?? (song.fullTab ? fullTips : tips))[study.layer]}</span>
         </div>
       )}
       <Board

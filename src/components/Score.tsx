@@ -83,9 +83,10 @@ export function Score({
           <h2>
             <Music4 />
             六线谱
-            {style === '入门' && lesson.steps.length % (4 * lesson.division) === 0 && (
-              <span className="meter">4/4</span>
-            )}
+            {style === '入门' &&
+              lesson.steps.length % ((lesson.beatsPerBar ?? 4) * lesson.division) === 0 && (
+                <span className="meter">{lesson.beatsPerBar ?? 4}/4</span>
+              )}
             {!!lesson.capo && <span className="meter capo-pill">Capo {lesson.capo}</span>}
           </h2>
           <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
@@ -220,14 +221,15 @@ export function Tablature({
   syllables?: boolean
 } & Pick<Player, 'cursor' | 'peek' | 'seek'>) {
   const division = lesson.division,
-    len = division * 4
+    beatsPerBar = lesson.beatsPerBar ?? 4,
+    len = division * beatsPerBar
   const bars = Math.ceil(lesson.steps.length / len)
   return (
     <div
       className={
         'score-grid' +
         (lesson.steps.length > 8 ? ' long' : '') +
-        (division === 4 ? ' dense' : '') +
+        (len >= 16 ? ' dense' : '') +
         (lesson.steps[0].chord ? ' with-chord' : '')
       }
     >
@@ -264,7 +266,9 @@ export function Tablature({
                   }
                   onClick={() => seek(i)}
                 >
-                  {step.chord && j === 0 && <b className="chord-name">{step.chord}</b>}
+                  {(step.chordLabel ?? step.chord) && j === 0 && (
+                    <b className="chord-name">{step.chordLabel ?? step.chord}</b>
+                  )}
                   {step.section && <b className="tab-section">{step.section}</b>}
                   {step.fermata && (
                     <span className="tab-fermata" title="延长音">
@@ -292,15 +296,21 @@ export function Tablature({
                     </span>
                   )}
                   <span className="beat-band" />
-                  {(step.hold ? step.notes.slice(0, 1) : step.notes).map((p) => (
-                    <span
-                      key={p.string}
-                      className="tab-number"
-                      style={{ '--string': p.string } as CSSProperties}
-                    >
-                      {step.hold ? '–' : p.fret}
+                  {step.stroke && step.technique !== 'strum' ? (
+                    <span className={'tab-stroke-cell' + (step.stroke === 'up' ? ' up' : '')} aria-hidden>
+                      {step.hold ? '–' : step.technique === 'arp' ? '⇪' : step.stroke === 'up' ? '↓' : '↑'}
                     </span>
-                  ))}
+                  ) : (
+                    (step.hold ? step.notes.slice(0, 1) : step.notes).map((p) => (
+                      <span
+                        key={p.string}
+                        className="tab-number"
+                        style={{ '--string': p.string } as CSSProperties}
+                      >
+                        {step.hold ? '–' : p.fret}
+                      </span>
+                    ))
+                  )}
                   <span className={'beat-label' + (division === 4 && j % 2 ? ' sub' : '')}>
                     {syllables
                       ? pitch(step.notes[0]).syllable
