@@ -50,9 +50,11 @@ export function Score({
   const [popup, setPopup] = useState<'bpm' | 'volume' | null>(null)
   const [expanded, setExpanded] = useState(false)
   const [zoom, setZoom] = useState<1 | 1.2 | 1.4>(1.2)
+  const [cardWidth, setCardWidth] = useState(0)
   // 播放器会随谱页长度变换位置。歌词开关放在外层，避免翻页时重新开启。
   const [showLyrics, setShowLyrics] = useState(true)
   const ref = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLElement>(null)
   useEffect(() => {
     const close = (e: PointerEvent) => {
       if (!ref.current?.contains(e.target as Node)) setPopup(null)
@@ -73,10 +75,22 @@ export function Score({
     if (!expanded) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const el = cardRef.current
+    const update = () => {
+      if (el) {
+        const cs = getComputedStyle(el)
+        setCardWidth(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))
+      }
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    if (el) observer.observe(el)
     return () => {
+      observer.disconnect()
       document.body.style.overflow = prev
     }
   }, [expanded])
+  const wideExpanded = expanded && cardWidth > 0 && cardWidth / zoom >= 1020
   const speed = (n: number) => setTempo(clampBpm(n))
   const style = tabStyleFor(lesson, prefs.tabStyle)
   const tab =
@@ -92,13 +106,15 @@ export function Score({
         setPrefs={setPrefs}
         showLyrics={showLyrics}
         onShowLyrics={setShowLyrics}
+        wideExpanded={wideExpanded}
       />
     )
   return (
     <>
       {expanded && <div aria-hidden className="score-backdrop" onClick={() => setExpanded(false)} />}
       <section
-        className={'card score-card' + (expanded ? ' expanded' : '')}
+        ref={cardRef}
+        className={'card score-card' + (expanded ? ' expanded' : '') + (wideExpanded ? ' wide-expanded' : '')}
         data-notation={style}
         style={expanded ? ({ '--score-zoom': zoom } as CSSProperties) : undefined}
       >

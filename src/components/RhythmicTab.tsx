@@ -190,11 +190,13 @@ export function RhythmicTab({
   syllables = false,
   showLyrics,
   onShowLyrics,
+  wideExpanded = false,
 }: ScoreOptions &
   Pick<Player, 'cursor' | 'peek' | 'seek'> & {
     syllables?: boolean
     showLyrics?: boolean
     onShowLyrics?: (visible: boolean) => void
+    wideExpanded?: boolean
   }) {
   const { steps, division } = lesson
   const beatsPerBar = lesson.beatsPerBar ?? 4
@@ -508,10 +510,11 @@ export function RhythmicTab({
       </div>
     )
   }
-  // 原谱按整首统一排版：twoBarsPerRow 为真时宽屏固定两小节同行，否则整首一行一小节。
+  // 原谱按整首统一排版：twoBarsPerRow 或宽屏放大模式下固定两小节同行，否则整首一行一小节。
+  const twoPerRow = !!lesson.twoBarsPerRow || wideExpanded
   const barRows: { bar: (typeof bars)[number]; index: number }[][] = []
   if (original) {
-    const step = lesson.twoBarsPerRow ? 2 : 1
+    const step = twoPerRow ? 2 : 1
     for (let i = 0; i < bars.length; i += step) {
       const pair = [{ bar: bars[i], index: i }]
       if (step === 2 && bars[i + 1]) pair.push({ bar: bars[i + 1], index: i + 1 })
@@ -536,7 +539,7 @@ export function RhythmicTab({
       >
         {original
           ? barRows.map((row, ri) => (
-              <div className={'original-row' + (lesson.twoBarsPerRow ? ' two-per-row' : '')} key={ri}>
+              <div className={'original-row' + (twoPerRow ? ' two-per-row' : '')} key={ri}>
                 {row.map(({ bar, index }) => renderBar(bar, index))}
               </div>
             ))

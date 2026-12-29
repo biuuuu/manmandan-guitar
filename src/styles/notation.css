@@ -46,6 +46,28 @@
 .score-card.expanded > .score-grid {
   zoom: var(--score-zoom, 1.2);
 }
+/* 宽屏放大模式（有效宽度 ÷ 缩放 ≥ 1020px）下密排曲目与原谱也统一 50%/50% 两小节同行。 */
+.study-layout .score-card.expanded.wide-expanded .score-grid.dense,
+.study-layout .score-card.expanded.wide-expanded .score-grid.dense:has(> .bar:nth-child(3)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.study-layout .score-card.expanded.wide-expanded .score-grid.dense .bar .staff {
+  min-width: 0;
+}
+.study-layout .score-card.expanded.wide-expanded .score-grid.dense .bar:nth-child(even) .tab-label {
+  display: none;
+}
+.study-layout
+  .score-card.expanded.wide-expanded
+  .score-grid.dense
+  .bar:nth-child(odd):not(:last-child)
+  .staff {
+  border-right: 1px solid #88958c;
+}
+.study-layout .score-card.expanded.wide-expanded .score-grid.dense .bar:nth-child(even) .staff {
+  border-right: 0;
+}
 @media (max-width: 675px) {
   .score-card.expanded {
     inset: 6px;
