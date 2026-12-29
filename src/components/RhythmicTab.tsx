@@ -238,7 +238,7 @@ export function RhythmicTab({
     active.toTie &&
     symbols.filter((n) => n.attack === active.attack).reduce((sum, n) => sum + n.span, 0) / division
   const renderBar = ({ notes: bar, start, end, beats }: (typeof bars)[number], b: number) => (
-    <div className="bar" key={b} style={{ flex: original ? bar.length : end - start }}>
+    <div className="bar" key={b} style={{ flex: original ? 1 : end - start }}>
       <div aria-hidden className="tab-label">
         <span>T</span>
         <span>A</span>
@@ -523,13 +523,14 @@ export function RhythmicTab({
           (steps.length > 8 ? ' long' : '') +
           (!original && perBar >= 16 ? ' dense' : '') +
           (steps[0]?.chord || (original && steps.some((s) => !!s.chordShape)) ? ' with-chord' : '') +
+          (!original && steps.some((s) => !!s.chordShape) ? ' has-diagrams' : '') +
           (counts || syllables ? ' captioned' : '') +
           (lyricsOn && hasLyrics ? ' with-lyrics' : '')
         }
       >
         {original
           ? barRows.map((row, ri) => (
-              <div className="original-row" key={ri}>
+              <div className={'original-row' + (lesson.twoBarsPerRow ? ' two-per-row' : '')} key={ri}>
                 {row.map(({ bar, index }) => renderBar(bar, index))}
               </div>
             ))

@@ -228,6 +228,38 @@ const g69Shape: Position[] = [
   { string: 2, fret: 0, finger: 0 },
 ]
 
+const extraChordDiagrams: Record<string, { chordShape: string; chordBarre?: Step['chordBarre'] }> = {
+  Em7: { chordShape: '020030' },
+  'Em/B': { chordShape: 'x22000' },
+  G69: { chordShape: '300000' },
+  'Bm7/D': { chordShape: 'xx020x' },
+  D5: { chordShape: 'xx023x' },
+  'D(no5)': { chordShape: 'x54xxx' },
+  'D/F#': { chordShape: '2x023x' },
+  'C/E': { chordShape: '032010' },
+  'G(no5)': { chordShape: 'xxx00x' },
+  F: { chordShape: '133211', chordBarre: { fret: 1, from: 6, to: 1 } },
+}
+
+function shapeToString(positions: Position[]): string {
+  return [6, 5, 4, 3, 2, 1]
+    .map((s) => {
+      const p = positions.find((n) => n.string === s)
+      return p ? String(p.fret) : 'x'
+    })
+    .join('')
+}
+
+function chordDiagram(
+  name: string,
+  preferExtra = false,
+): { chordShape?: string; chordBarre?: Step['chordBarre'] } {
+  if (preferExtra && extraChordDiagrams[name]) return extraChordDiagrams[name]
+  if (extraChordDiagrams[name]?.chordBarre) return extraChordDiagrams[name]
+  if (name in shapes) return { chordShape: shapeToString(shapes[name as ShapeName]) }
+  return extraChordDiagrams[name] ?? {}
+}
+
 function parseBreakupBar(spec: string, layer: number, section?: string): Step[] {
   const steps: Step[] = []
   const push = (
@@ -246,19 +278,24 @@ function parseBreakupBar(spec: string, layer: number, section?: string): Step[] 
     }
   }
   const strum = (chord: ShapeName, stroke: 'down' | 'up', len: number, technique?: Technique) =>
-    push(shapes[chord], len, { chord, stroke, ...(technique ? { technique } : {}) })
+    push(shapes[chord], len, { chord, ...chordDiagram(chord), stroke, ...(technique ? { technique } : {}) })
   const pickChord = (name: string, order: string, lastLen = 4) => {
     const src = name === 'G69' ? g69Shape : shapes[name as ShapeName]
     const chord = name === 'G69' ? undefined : (name as ShapeName)
     const labelProp = name === 'G69' ? { chordLabel: 'G69' } : {}
+    const diagram = chordDiagram(name)
     if (layer === 0) {
       const total = order.length - 1 + lastLen
-      push(src, total, { ...(chord ? { chord } : {}), ...labelProp, stroke: 'down' })
+      push(src, total, { ...(chord ? { chord } : {}), ...labelProp, ...diagram, stroke: 'down' })
       return
     }
     const seq = [...order].map((s) => src.find((p) => p.string === Number(s))!)
     seq.forEach((p, idx) =>
-      push([p], idx === seq.length - 1 ? lastLen : 1, { ...(chord ? { chord } : {}), ...labelProp }),
+      push([p], idx === seq.length - 1 ? lastLen : 1, {
+        ...(chord ? { chord } : {}),
+        ...labelProp,
+        ...diagram,
+      }),
     )
   }
 
@@ -269,11 +306,12 @@ function parseBreakupBar(spec: string, layer: number, section?: string): Step[] 
     pickChord('Fmaj7', '4321', 1)
     pickChord('G69', '6432', 1)
   } else if (spec === 'pickC') {
-    if (layer === 0) push(shapes.C, 8, { chord: 'C', stroke: 'down' })
+    if (layer === 0) push(shapes.C, 8, { chord: 'C', ...chordDiagram('C'), stroke: 'down' })
     else {
-      for (const s of [5, 4, 3, 2]) push([shapes.C.find((p) => p.string === s)!], 1, { chord: 'C' })
-      push([shapes.C.find((p) => p.string === 1)!], 2, { chord: 'C' })
-      push([{ string: 2, fret: 3, finger: 4 }], 2, { chord: 'C' })
+      for (const s of [5, 4, 3, 2])
+        push([shapes.C.find((p) => p.string === s)!], 1, { chord: 'C', ...chordDiagram('C') })
+      push([shapes.C.find((p) => p.string === 1)!], 2, { chord: 'C', ...chordDiagram('C') })
+      push([{ string: 2, fret: 3, finger: 4 }], 2, { chord: 'C', ...chordDiagram('C') })
     }
   } else if (spec.startsWith('S:')) {
     const c = spec.slice(2) as ShapeName
@@ -496,10 +534,11 @@ const emOverBShape: Position[] = [
 ]
 
 function simpleShapeOf(name: string): { notes: Position[]; meta: Partial<Step> } {
-  if (name === 'Em7') return { notes: em7AltShape, meta: { chordLabel: 'Em7' } }
-  if (name === 'Em/B') return { notes: emOverBShape, meta: { chordLabel: 'Em/B' } }
+  if (name === 'Em7') return { notes: em7AltShape, meta: { chordLabel: 'Em7', ...chordDiagram('Em7', true) } }
+  if (name === 'Em/B')
+    return { notes: emOverBShape, meta: { chordLabel: 'Em/B', ...chordDiagram('Em/B', true) } }
   const chord = name as ShapeName
-  return { notes: shapes[chord], meta: { chord } }
+  return { notes: shapes[chord], meta: { chord, ...chordDiagram(chord) } }
 }
 
 function parseHgsSimpleBar(spec: string, layer: number, section?: string): Step[] {
@@ -547,9 +586,10 @@ function parseHgsSimpleBar(spec: string, layer: number, section?: string): Step[
       push(notes, 6, { ...meta, stroke: 'down' })
       rest(2)
     } else {
+      const { meta } = simpleShapeOf('Am7')
       pickSeq('Am7', '54', 1)
-      push([{ string: 2, fret: 0 }], 1, { chord: 'Am7' })
-      push([{ string: 2, fret: 1 }], 3, { chord: 'Am7' })
+      push([{ string: 2, fret: 0 }], 1, meta)
+      push([{ string: 2, fret: 1 }], 3, meta)
       rest(2)
     }
   } else if (spec === 'I2') {
@@ -566,41 +606,45 @@ function parseHgsSimpleBar(spec: string, layer: number, section?: string): Step[
     halfPattern(a)
     halfPattern(b)
   } else if (spec === 'EAm') {
+    const { meta } = simpleShapeOf('Am')
     halfPattern('Em')
     push([shapes.Am[0], shapes.Am[1], shapes.Am[2], shapes.Am[3]].filter(Boolean), 2, {
-      chord: 'Am',
+      ...meta,
       ...(layer === 0 ? { stroke: 'down' as const } : {}),
     })
     rest(2)
   } else if (spec === 'Asus2R') {
     pickSeq('Asus2', '5423')
-    push(shapes.Am, 2, { chord: 'Am', technique: 'arp' })
+    push(shapes.Am, 2, { ...simpleShapeOf('Am').meta, technique: 'arp' })
     rest(2)
   } else if (spec === 'A1') {
+    const { meta } = simpleShapeOf('Asus2')
     if (layer === 0) {
-      push(shapes.Asus2, 6, { chord: 'Asus2', stroke: 'down' })
+      push(shapes.Asus2, 6, { ...meta, stroke: 'down' })
       rest(2)
     } else {
       pickSeq('Asus2', '5423')
-      push([{ string: 2, fret: 1 }], 2, { chord: 'Asus2' })
+      push([{ string: 2, fret: 1 }], 2, meta)
       rest(2)
     }
   } else if (spec === 'C1') {
+    const { meta } = simpleShapeOf('C')
     if (layer === 0) {
-      push(shapes.C, 6, { chord: 'C', stroke: 'down' })
+      push(shapes.C, 6, { ...meta, stroke: 'down' })
       rest(2)
     } else {
       pickSeq('C', '5423')
-      push([{ string: 1, fret: 0 }], 2, { chord: 'C' })
+      push([{ string: 1, fret: 0 }], 2, meta)
       rest(2)
     }
   } else if (spec === 'Am1') {
+    const { meta } = simpleShapeOf('Am')
     if (layer === 0) {
-      push(shapes.Am, 6, { chord: 'Am', stroke: 'down' })
+      push(shapes.Am, 6, { ...meta, stroke: 'down' })
       rest(2)
     } else {
       pickSeq('Am', '5423')
-      push([{ string: 1, fret: 0 }], 2, { chord: 'Am' })
+      push([{ string: 1, fret: 0 }], 2, meta)
       rest(2)
     }
   } else if (spec === 'EndF') {
@@ -799,7 +843,10 @@ export function arrange(song: Song, layer: number): Lesson {
       division: scoreDivision,
       beatsPerBar: score[0]?.beats,
       barBeats: score.map((measure) => measure.beats),
-      steps: scoreSteps(score),
+      steps: scoreSteps(score).map((step) => {
+        const name = step.chordLabel ?? step.chord
+        return name && !step.chordShape ? { ...step, ...chordDiagram(name) } : step
+      }),
       vocalLyrics: song.vocalLyrics,
       twoBarsPerRow,
     }

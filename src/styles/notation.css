@@ -763,6 +763,9 @@
   padding-top: 88px;
   padding-bottom: 68px;
 }
+.study-layout .score-grid.rhythmic.original-tab:has(.tab-section) {
+  padding-top: 112px;
+}
 .study-layout .score-grid.rhythmic.original-tab .tab-label {
   display: flex;
 }
@@ -776,29 +779,75 @@
 .original-tab .beat:has(.chord-name:not(.tab-chord)) .tab-section {
   top: -56px;
 }
+.original-tab .beat:has(.tab-chord) .tab-section {
+  top: -102px;
+}
+.score-grid.rhythmic.has-diagrams {
+  padding-top: 84px;
+  margin-top: 8px;
+}
+.score-grid.rhythmic.has-diagrams:has(.tab-section) {
+  padding-top: 102px;
+  margin-top: 8px;
+}
+.score-grid.rhythmic.has-diagrams .tab-section {
+  top: -98px;
+}
+.score-grid.rhythmic.has-diagrams.with-chord .tab-section {
+  top: -98px;
+}
+@media (min-width: 676px) {
+  .study-layout .score-grid.rhythmic.has-diagrams:has(> .bar:nth-child(3)) {
+    row-gap: 126px;
+  }
+  .study-layout .score-grid.rhythmic.has-diagrams.captioned:has(> .bar:nth-child(3)),
+  .study-layout .score-grid.rhythmic.has-diagrams.with-lyrics:has(> .bar:nth-child(3)) {
+    row-gap: 146px;
+  }
+  .study-layout .score-grid.rhythmic.has-diagrams.captioned.with-lyrics:has(> .bar:nth-child(3)) {
+    row-gap: 168px;
+  }
+}
+@media (max-width: 675px) {
+  .score-grid.rhythmic.has-diagrams.long,
+  .score-grid.rhythmic.has-diagrams.long.with-chord {
+    row-gap: 126px;
+  }
+  .score-grid.rhythmic.has-diagrams.long.captioned,
+  .score-grid.rhythmic.has-diagrams.long.with-lyrics,
+  .score-grid.rhythmic.has-diagrams.long.with-chord.with-lyrics,
+  .score-grid.rhythmic.has-diagrams.long.with-chord.captioned {
+    row-gap: 146px;
+  }
+  .score-grid.rhythmic.has-diagrams.long.with-chord.captioned.with-lyrics {
+    row-gap: 168px;
+  }
+}
 .original-row {
   display: contents;
 }
-/* 整首统一两小节同行时按事件比例分配宽度；行内变拍为第二小节的拍号留出间距，窄屏统一回落为一小节一行。 */
+/* 整首统一两小节同行时固定 50%/50% 平分；行内变拍为第二小节的拍号留出间距，窄屏统一回落为一小节一行。 */
 @container score (min-width: 720px) {
-  .original-row {
-    display: flex;
+  .original-row.two-per-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     min-width: 0;
   }
-  .original-row > .bar:first-child:not(:last-child) .staff {
+  .original-row.two-per-row > .bar:first-child:not(:last-child) .staff {
     border-right: 1px solid #5e7168;
   }
-  .original-row > .bar:nth-child(2):has(.tab-meter) {
+  .original-row.two-per-row > .bar:nth-child(2):has(.tab-meter) {
     margin-left: 34px;
   }
-  .study-layout .score-grid.rhythmic.original-tab .original-row > .bar:nth-child(2) .tab-label {
+  .study-layout .score-grid.rhythmic.original-tab .original-row.two-per-row > .bar:nth-child(2) .tab-label {
     display: none;
   }
 }
 .original-tab .beat {
   outline-offset: 3px !important;
 }
-.original-tab .tab-chord {
+.original-tab .tab-chord,
+.has-diagrams .tab-chord {
   top: auto;
   bottom: calc(100% + 28px);
   display: grid;
@@ -808,6 +857,9 @@
   line-height: 1.05;
   white-space: nowrap;
   pointer-events: none;
+}
+.has-diagrams .tab-chord {
+  bottom: calc(100% + 20px);
 }
 .tab-chord svg {
   width: 36px;
