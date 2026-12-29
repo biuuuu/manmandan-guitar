@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss';
+@import './metronome.css' layer(components);
+@import './strum.css' layer(components);
+@import './style.css' layer(components);
+@import './workshop.css' layer(components);
+@import './chord-book.css' layer(components);
+@import './solfege.css' layer(components);
+@import './notation.css' layer(components);
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --color-green: #196a54;
+  --color-green-dark: #145844;
+  --color-mint: #e6f3ec;
+  --color-line: #e4e8e2;
+  --color-light: #f4f6f3;
+  --color-gray: #718078;
+  --color-orange: #ee743c;
+  --color-ink: #22342f;
+  --color-paper: #f6f7f3;
+  --color-root: #295fa6;
+  --color-root-pale: #eaf3ff;
+  --radius-card: 19px;
+}

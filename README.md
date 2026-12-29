@@ -145,7 +145,7 @@
 
 ## 开发和验证
 
-工程使用 Vite、React、TypeScript、Lucide 和 Web Audio。本机环境为 Node.js 24 与 npm。课程与和弦按法在 src/music.ts，和弦分类与搜索在 src/chords.ts，和弦库在 src/ChordBook.tsx，共用试听控件在 src/ChordTools.tsx，扫弦图示和跟拍练习在 src/Strumming.tsx。唱名练习在 src/SolfegePage.tsx、src/SingingQuiz.tsx 和 src/solfege.ts，入门谱在 src/Score.tsx，时值换算与进阶谱绘制在 src/notation.ts 和 src/RhythmicTab.tsx。曲库和练习内容在 src/repertoire.ts，播放调度在 src/player.ts，音高检测在 src/listening.ts，音频输入在 src/useInput.ts，节拍逻辑在 src/rhythm.ts。
+工程使用 Vite、React、TypeScript、Tailwind CSS v4、Lucide 和 Web Audio。本机环境为 Node.js 24 与 npm。应用壳与本地存储迁移在 `src/app/`，通用组件（指板、六线谱、和弦图、手形图示）在 `src/components/`，按功能拆分的页面在 `src/features/`（`chords/`、`clips/`、`explore/`、`guide/`、`metronome/`、`solfege/`、`tuner/`、`workshop/`），Hooks 在 `src/hooks/`（`player.ts`、`useInput.ts`），纯乐理与音频算法在 `src/lib/`（`music.ts`、`chords.ts`、`repertoire.ts`、`notation.ts`、`solfege.ts`、`rhythm.ts`、`listening.ts`、`audio.ts`），Tailwind CSS v4 与分层样式在 `src/styles/`。测试分为单元测试（`tests/unit/`）与 Playwright 端到端检查（`tests/e2e/`）。
 
 ```sh
 npm ci
