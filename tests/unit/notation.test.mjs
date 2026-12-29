@@ -53,6 +53,30 @@ test('半拍按拍连杠，落单的音使用符尾，点后半拍和跨小节�
     notate(lessons[3])[0].map((n) => n.beam),
     Array(4).fill(['start', 'end']).flat(),
   )
+  const hgs = arrange(
+    songs.find((s) => s.id === 'huguangsheng'),
+    2,
+  )
+  const hgsBars = notate(hgs)
+  assert.equal(hgsBars.length, 72)
+  // 第 12 小节第 4 拍：八分 + 十六分 + 十六分
+  assert.deepEqual(
+    hgsBars[11].slice(-3).map((n) => [n.duration, n.beam, n.beam16]),
+    [
+      [1, 'start', undefined],
+      [0.5, 'middle', 'start'],
+      [0.5, 'end', 'end'],
+    ],
+  )
+  // 第 30 小节第 1 拍：十六分 + 十六分 + 八分
+  assert.deepEqual(
+    hgsBars[29].slice(0, 3).map((n) => [n.duration, n.beam, n.beam16]),
+    [
+      [0.5, 'start', 'start'],
+      [0.5, 'middle', 'end'],
+      [1, 'end', undefined],
+    ],
+  )
   const dotted = notate(exercise('x--xx---'))[0]
   assert.deepEqual(
     dotted.map((n) => n.duration),

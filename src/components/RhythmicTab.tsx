@@ -28,19 +28,67 @@ export function ScoreModes({ lesson, prefs, setPrefs }: ScoreOptions) {
   )
 }
 
-// 符干从最高的音向下穿过谱线。两个八分音符共用一条符杠，单独出现时改画符尾。
-function Stem({ duration, beam }: { duration: Duration; beam?: Beam }) {
+// 符干从最高的音向下穿过谱线。同拍内八分与十六分音符共用主符杠，连续十六分音符另画副符杠。
+function Stem({
+  duration,
+  beam,
+  beam16,
+}: {
+  duration: Duration
+  beam?: Beam
+  beam16?: 'start' | 'end' | 'left' | 'right' | 'flag'
+}) {
   if (duration === 8) return null
   return (
     <>
       <span aria-hidden className={'rhythm-stem' + (duration === 4 || duration === 6 ? ' half' : '')} />
-      {beam === 'start' && <span aria-hidden className="tab-beam" />}
+      {(beam === 'start' || beam === 'middle') && <span aria-hidden className="tab-beam" />}
+      {beam16 === 'start' && <span aria-hidden className="tab-beam secondary" />}
+      {beam16 === 'left' && <span aria-hidden className="tab-beam secondary stub-left" />}
+      {beam16 === 'right' && <span aria-hidden className="tab-beam secondary stub-right" />}
       {beam === 'flag' && (
         <svg aria-hidden className="tab-flag" viewBox="0 0 13 21">
           <path d="M0 21 C2 15 13 13 9 0 C17 13 5 18 1 21Z" />
+          {beam16 === 'flag' && <path d="M0 15 C2 9 13 7 9 -4 C17 7 5 12 1 15Z" />}
         </svg>
       )}
     </>
+  )
+}
+
+function ArpWave() {
+  return (
+    <svg aria-hidden className="tab-arp" viewBox="0 0 10 40" preserveAspectRatio="none">
+      <path
+        d="M5 39 L5 7 M2 9 L5 2 L8 9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M5 37 Q1 34 5 31 Q9 28 5 25 Q1 22 5 19 Q9 16 5 13 Q2 11 5 8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+    </svg>
+  )
+}
+
+function StrumArrow() {
+  return (
+    <svg aria-hidden className="tab-strum" viewBox="0 0 12 36" preserveAspectRatio="none">
+      <path
+        d="M6 34 L6 6 M2 10 L6 2 L10 10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
 
@@ -80,6 +128,7 @@ export function RhythmicTab({
           'score-grid rhythmic' +
           (complete ? '' : ' incomplete') +
           (steps.length > 8 ? ' long' : '') +
+          (division === 4 ? ' dense' : '') +
           (steps[0].chord ? ' with-chord' : '') +
           (counts || syllables ? ' captioned' : '')
         }
@@ -108,24 +157,38 @@ export function RhythmicTab({
                 ))}
               </div>
               {bar.map((note, j) => {
-                const { index, span, duration, attack, fromTie, toTie, beam } = note
-                const { notes, chord } = steps[attack]
+                const { index, span, duration, attack, fromTie, toTie, beam, beam16 } = note
+                const step = steps[index]
+                const { notes, chord, technique } = steps[attack]
                 const playing = note === active
                 const value = values[duration]
+                const techHint =
+                  !fromTie && technique === 'arp'
+                    ? '，琶音'
+                    : !fromTie && technique === 'strum'
+                      ? '，AM 技巧 / 扫弦'
+                      : !fromTie && technique === 'slide'
+                        ? '，滑音'
+                        : !fromTie && technique === 'hammer'
+                          ? '，击弦'
+                          : ''
                 const hint =
                   (fromTie ? '延音，不再拨弦。点此试听起音。' : '') +
                   (chord ? chord + ' 和弦，' : '') +
                   notes.map(loc).join(' 同时拨 ') +
+                  techHint +
                   '，' +
                   value.name +
                   '，' +
-                  value.beats
+                  value.beats +
+                  (step.fermata ? '，延长音' : '')
                 // 长音占满原有时长，品号仍在第一格的中心，后续拍点与播放器的网格严格对齐。
                 const layout = {
                   flex: span,
                   '--span': span,
                   '--center': 50 / span + '%',
                   '--stem-string': Math.min(...notes.map((p) => p.string)),
+                  '--max-string': Math.max(...notes.map((p) => p.string)),
                 } as CSSProperties
                 return (
                   <button
@@ -143,8 +206,33 @@ export function RhythmicTab({
                     {chord && !fromTie && (j === 0 || chord !== steps[index - 1].chord) && (
                       <b className="chord-name">{chord}</b>
                     )}
+                    {step.section && <b className="tab-section">{step.section}</b>}
+                    {step.fermata && (
+                      <span aria-hidden className="tab-fermata">
+                        𝄐
+                      </span>
+                    )}
+                    {!fromTie && technique === 'arp' && <ArpWave />}
+                    {!fromTie && technique === 'strum' && (
+                      <>
+                        <span aria-hidden className="tab-tech strum-star">
+                          *
+                        </span>
+                        <StrumArrow />
+                      </>
+                    )}
+                    {!fromTie && technique === 'slide' && (
+                      <span aria-hidden className="tab-tech slide">
+                        sl.
+                      </span>
+                    )}
+                    {!fromTie && technique === 'hammer' && (
+                      <span aria-hidden className="tab-tech hammer">
+                        H
+                      </span>
+                    )}
                     <span className="beat-band" />
-                    <Stem duration={duration} beam={beam} />
+                    <Stem duration={duration} beam={beam} beam16={beam16} />
                     {notes.map((p) => (
                       <span
                         key={p.string}
@@ -155,7 +243,9 @@ export function RhythmicTab({
                         <span className="tab-number" data-fret={p.fret}>
                           {crosses ? '×' : p.fret}
                         </span>
-                        {(duration === 3 || duration === 6) && <span aria-hidden className="tab-dot" />}
+                        {(duration === 1.5 || duration === 3 || duration === 6) && (
+                          <span aria-hidden className="tab-dot" />
+                        )}
                         {toTie && <Tie />}
                       </span>
                     ))}
@@ -167,13 +257,23 @@ export function RhythmicTab({
                     {counts &&
                       Array.from({ length: span }, (_, k) => {
                         const offset = (index + k) % (division * 4)
+                        const sub =
+                          division === 4
+                            ? ['' + (Math.floor(offset / 4) + 1), 'e', '&', 'a'][offset % 4]
+                            : offset % division
+                              ? '&'
+                              : offset / division + 1
                         return (
                           <span
                             key={k}
-                            className={'beat-label' + (playing && cursor === index + k ? ' counting' : '')}
+                            className={
+                              'beat-label' +
+                              (playing && cursor === index + k ? ' counting' : '') +
+                              (division === 4 && offset % 2 ? ' sub' : '')
+                            }
                             style={{ left: ((k + 0.5) * 100) / span + '%' }}
                           >
-                            {offset % division ? '&' : offset / division + 1}
+                            {sub}
                           </span>
                         )
                       })}
@@ -208,23 +308,31 @@ export function RhythmicTab({
 export function RhythmKey() {
   return (
     <div className="rhythm-key">
-      {([2, 1, 4, 8, 3, 6] as const).map((d) => (
+      {([2, 1, 0.5, 4, 8, 1.5, 3, 6] as const).map((d) => (
         <div key={d}>
           <span className="key-symbol" aria-hidden>
             <span className="tab-number">0</span>
-            <Stem duration={d} beam={d === 1 ? 'start' : undefined} />
-            {d === 1 && (
+            <Stem
+              duration={d}
+              beam={d === 1 || d === 0.5 ? 'start' : undefined}
+              beam16={d === 0.5 ? 'start' : undefined}
+            />
+            {(d === 1 || d === 0.5) && (
               <span className="key-second">
                 <span className="tab-number">0</span>
-                <Stem duration={1} />
+                <Stem
+                  duration={d}
+                  beam={d === 0.5 ? 'end' : undefined}
+                  beam16={d === 0.5 ? 'end' : undefined}
+                />
               </span>
             )}
-            {(d === 3 || d === 6) && <span className="tab-dot" />}
+            {(d === 1.5 || d === 3 || d === 6) && <span className="tab-dot" />}
           </span>
           <span>
             {values[d].name}
             <small>
-              {d === 1 ? '每音' : ''}
+              {d === 1 || d === 0.5 ? '每音' : ''}
               {values[d].beats}
             </small>
           </span>

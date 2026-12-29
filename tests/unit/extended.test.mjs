@@ -14,7 +14,7 @@ import {
 import { barPlan, defaultMetronome } from '../../src/lib/rhythm.ts'
 
 test('三层指弹共用每个旋律落点，双音可实际按出，延音保留原位置', () => {
-  for (const song of songs) {
+  for (const song of songs.filter((s) => !s.fullTab)) {
     const [melody, bass, full] = [0, 1, 2].map((i) => arrange(song, i).steps)
     assert.equal(melody.length, song.bars.length * 8)
     assert.equal(melody.length % 16, 0)
@@ -34,6 +34,44 @@ test('三层指弹共用每个旋律落点，双音可实际按出，延音保�
       assert.ok(notes.every((p) => p.fret <= 5 && p.string <= 6))
     }
   }
+})
+test('完整指弹曲《胡广生》72 小节均严格为 4/4，三层时间线对齐且弦品合法', () => {
+  const song = songs.find((s) => s.id === 'huguangsheng')
+  assert.ok(song)
+  assert.equal(song.bars.length, 72)
+  assert.equal(song.capo, 2)
+  assert.equal(song.bpm, 80)
+  const [melody, bass, full] = [0, 1, 2].map((i) => arrange(song, i))
+  for (const layer of [melody, bass, full]) {
+    assert.equal(layer.division, 4)
+    assert.equal(layer.steps.length, 72 * 16)
+    assert.equal(layer.capo, 2)
+  }
+  for (const [i, s] of full.steps.entries()) {
+    assert.equal(melody.steps[i].hold, s.hold)
+    assert.equal(bass.steps[i].hold, s.hold)
+    assert.equal(melody.steps[i].notes.length, 1)
+    assert.ok(bass.steps[i].notes.length <= 2)
+    assert.equal(new Set(s.notes.map((p) => p.string)).size, s.notes.length)
+    assert.ok(s.notes.every((p) => p.string >= 1 && p.string <= 6 && p.fret >= 0 && p.fret <= 13))
+    if (!s.hold) {
+      assert.equal(melody.steps[i].notes[0].string, Math.min(...s.notes.map((p) => p.string)))
+      if (s.notes.length >= 2) {
+        assert.equal(bass.steps[i].notes.at(-1).string, Math.max(...s.notes.map((p) => p.string)))
+      }
+    }
+  }
+  const sections = full.steps.flatMap((s, i) => (s.section ? [[Math.floor(i / 16) + 1, s.section]] : []))
+  assert.deepEqual(sections, [
+    [1, '前奏'],
+    [7, '主歌'],
+    [25, '副歌'],
+    [32, '间奏'],
+    [41, '主歌再现'],
+    [49, '副歌再现'],
+    [65, '间奏2'],
+    [69, '尾声'],
+  ])
 })
 test('练习有完整拍数、和弦分解避开禁用弦、转换保留固定手指', () => {
   for (const lesson of drills) assert.equal(lesson.steps.length % (4 * lesson.division), 0)

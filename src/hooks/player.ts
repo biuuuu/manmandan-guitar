@@ -41,11 +41,14 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
   const prefsRef = useRef(prefs)
   prefsRef.current = prefs
   const steps = lesson.steps
+  const capo = lesson.capo ?? 0
   const gate = useRef(noteGate())
   const [completed, setCompleted] = useState(false)
   const mic = useInput((input) => {
     const i = state.current.index
-    if (!steps[i] || !gate.current(input, pitch(steps[i].notes[0]).frequency)) return
+    if (!steps[i]) return
+    const target = steps[i].notes[0]
+    if (!gate.current(input, pitch({ string: target.string, fret: target.fret + capo }).frequency)) return
     let next = i + 1
     while (steps[next]?.hold) next++
     if (next === steps.length) {
@@ -127,12 +130,28 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       report('无法播放，请检查浏览器声音权限。')
     }
   }
-  function sound(notes: Position[], stroke?: Step['stroke']) {
+  function playStep(
+    notes: Position[],
+    time: number | undefined,
+    stroke?: Step['stroke'],
+    technique?: Step['technique'],
+  ) {
+    if (technique === 'arp') {
+      const ordered = [...notes].sort((a, b) => b.string - a.string)
+      audio.pluck(ordered, time, undefined, 0.025, capo)
+    } else if (technique === 'strum') {
+      const ordered = [...notes].sort((a, b) => b.string - a.string)
+      audio.pluck(ordered, time, 'down', 0.015, capo)
+    } else {
+      audio.pluck(notes, time, stroke, undefined, capo)
+    }
+  }
+  function sound(notes: Position[], stroke?: Step['stroke'], technique?: Step['technique']) {
     const seq = state.current.seq
     audio
       .enable()
       .then(() => {
-        if (seq === state.current.seq) audio.pluck(notes, undefined, stroke)
+        if (seq === state.current.seq) playStep(notes, undefined, stroke, technique)
       })
       .catch(() => report('声音未开启，请检查浏览器的声音权限。'))
   }
@@ -140,7 +159,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     pause()
     const next = (index + steps.length) % steps.length
     jump(next)
-    if (listen && !steps[next].hold) sound(steps[next].notes, steps[next].stroke)
+    if (listen && !steps[next].hold) sound(steps[next].notes, steps[next].stroke, steps[next].technique)
   }
   function explore(pos: Position) {
     pause()
@@ -196,7 +215,8 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
           }
           if (!end) {
             if (options.click && i % lesson.division === 0) audio.click(i % (4 * lesson.division) === 0, next)
-            if (!options.muteNotes && !steps[i].hold) audio.pluck(steps[i].notes, next, steps[i].stroke)
+            if (!options.muteNotes && !steps[i].hold)
+              playStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
             queue.push({ at: next, index: i++, count: 0, round })
             next += duration(bpm, lesson.division)
           }
@@ -222,7 +242,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       cancelAnimationFrame(frame)
       if (!clock.finished) audio.stop()
     }
-  }, [running, steps, bpm, lesson.division])
+  }, [running, steps, bpm, lesson.division, capo])
   useEffect(() => {
     function visibility() {
       if (document.hidden) pause()

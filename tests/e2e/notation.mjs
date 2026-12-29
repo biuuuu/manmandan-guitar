@@ -104,7 +104,7 @@ try {
   assert.equal(await mode(), '进阶')
   assert.equal(await at('.beat-label').count(), 8)
   await click('怎么看谱')
-  assert.equal(await at('[role="dialog"] .rhythm-key>div').count(), 6)
+  assert.equal(await at('[role="dialog"] .rhythm-key>div').count(), 8)
   await snap('key', '[role="dialog"]')
   await page.keyboard.press('Escape')
   await pick(5)

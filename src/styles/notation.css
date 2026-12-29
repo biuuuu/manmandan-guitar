@@ -38,7 +38,7 @@
   white-space: nowrap;
 }
 
-/* 曲库一行最多排两小节。手机沿用单小节布局，避免半拍的品号和符尾挤在一起。 */
+/* 曲库一行最多排两小节。手机沿用单小节布局，十六分音符密排曲目改为每行一小节，避免品号和符尾拥挤。 */
 @media (min-width: 676px) {
   .study-layout .score-grid:has(> .bar:nth-child(3)) {
     display: grid;
@@ -48,6 +48,16 @@
   .study-layout .score-grid.rhythmic.captioned:has(> .bar:nth-child(3)) {
     row-gap: 72px;
   }
+  .study-layout .score-grid.dense,
+  .study-layout .score-grid.dense:has(> .bar:nth-child(3)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 66px;
+  }
+  .study-layout .score-grid.dense.rhythmic.captioned,
+  .study-layout .score-grid.dense.rhythmic.captioned:has(> .bar:nth-child(3)) {
+    row-gap: 80px;
+  }
   .study-layout .score-grid:not(.rhythmic):has(> .bar:nth-child(3)) {
     --prefix: 32px;
     padding-left: var(--prefix);
@@ -55,7 +65,8 @@
   .study-layout .score-grid:not(.rhythmic):has(> .bar:nth-child(3)) .bar {
     position: relative;
   }
-  .study-layout .score-grid:has(> .bar:nth-child(3)) .bar:nth-child(odd) .tab-label {
+  .study-layout .score-grid:has(> .bar:nth-child(3)) .bar:nth-child(odd) .tab-label,
+  .study-layout .score-grid.dense .bar .tab-label {
     position: absolute;
     left: calc(0px - var(--prefix));
     display: flex;
@@ -63,6 +74,103 @@
   .study-layout .score-grid:has(> .bar:nth-child(3)) .bar:nth-child(even):not(:last-child) .staff {
     border-right: 1px solid #88958c;
   }
+  .study-layout .score-grid.dense .bar:not(:last-child) .staff {
+    border-right: 1px solid #88958c;
+  }
+}
+.score-grid.dense {
+  overflow-x: auto;
+  padding-top: 46px;
+  padding-bottom: 36px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+.score-grid.rhythmic.dense,
+.score-card .score-grid.rhythmic.dense {
+  margin-bottom: 14px;
+}
+.score-grid.rhythmic.dense.captioned,
+.score-card .score-grid.rhythmic.dense.captioned {
+  padding-bottom: 58px;
+  margin-bottom: 14px;
+}
+.score-grid.dense .staff {
+  min-width: 480px;
+}
+.score-grid.dense .beat-label.sub {
+  font-size: 10px;
+  opacity: 0.55;
+}
+.capo-pill {
+  background: #e9f3ed;
+  color: var(--green);
+}
+.tab-section {
+  position: absolute;
+  top: -38px;
+  left: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--green);
+  background: #ebf5ee;
+  border-radius: 5px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tab-tech {
+  position: absolute;
+  top: -21px;
+  left: var(--center, 50%);
+  translate: -50% 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #8f471e;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tab-tech.slide {
+  font-style: italic;
+  font-weight: 600;
+}
+.tab-tech.strum-star {
+  top: -24px;
+  font-size: 15px;
+}
+.tab-fermata {
+  position: absolute;
+  top: -26px;
+  left: var(--center, 50%);
+  translate: -50% 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+  pointer-events: none;
+}
+.tab-arp,
+.tab-strum {
+  position: absolute;
+  left: calc(var(--center, 50%) - 19px);
+  top: calc((100% - 1px) * (var(--stem-string, 1) - 1) / 5 - 3px);
+  height: calc(max(22px, (100% - 1px) * (var(--max-string, 6) - var(--stem-string, 1)) / 5 + 10px));
+  width: 9px;
+  color: var(--ink);
+  pointer-events: none;
+}
+.tab-strum {
+  width: 10px;
+}
+.score-grid.rhythmic.dense .tab-number {
+  font-size: 14px;
+  min-width: 14px;
+}
+.score-grid.rhythmic.dense .beat-band {
+  width: min(26px, calc(90% / var(--span)));
+}
+.score-grid:not(.rhythmic).dense .tab-number {
+  font-size: 13px;
 }
 /* 多行谱的播放器紧跟标题，展开六小节也能直接调速和播放。 */
 .study-layout .score-card > .card-heading + .transport {
@@ -308,6 +416,18 @@
   height: 4px;
   background: var(--ink);
 }
+.tab-beam.secondary {
+  bottom: calc(0px - var(--depth) + 6px);
+  height: 3.5px;
+}
+.tab-beam.secondary.stub-right {
+  width: min(11px, 50%);
+}
+.tab-beam.secondary.stub-left {
+  width: min(11px, 50%);
+  left: auto;
+  right: calc(100% - var(--center) - var(--stem-width));
+}
 .tab-flag {
   width: 12px;
   height: 19px;
@@ -420,7 +540,7 @@
 }
 .rhythm-key {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
   margin-block: 12px;
 }

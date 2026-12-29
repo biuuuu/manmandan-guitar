@@ -86,6 +86,7 @@ export function Score({
             {style === '入门' && lesson.steps.length % (4 * lesson.division) === 0 && (
               <span className="meter">4/4</span>
             )}
+            {!!lesson.capo && <span className="meter capo-pill">Capo {lesson.capo}</span>}
           </h2>
           <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
         </div>
@@ -224,7 +225,10 @@ export function Tablature({
   return (
     <div
       className={
-        'score-grid' + (lesson.steps.length > 8 ? ' long' : '') + (lesson.steps[0].chord ? ' with-chord' : '')
+        'score-grid' +
+        (lesson.steps.length > 8 ? ' long' : '') +
+        (division === 4 ? ' dense' : '') +
+        (lesson.steps[0].chord ? ' with-chord' : '')
       }
     >
       {Array.from({ length: bars }, (_, bar) => (
@@ -261,6 +265,32 @@ export function Tablature({
                   onClick={() => seek(i)}
                 >
                   {step.chord && j === 0 && <b className="chord-name">{step.chord}</b>}
+                  {step.section && <b className="tab-section">{step.section}</b>}
+                  {step.fermata && (
+                    <span className="tab-fermata" title="延长音">
+                      𝄐
+                    </span>
+                  )}
+                  {step.technique === 'slide' && (
+                    <span className="tab-tech slide" title="滑音">
+                      sl.
+                    </span>
+                  )}
+                  {step.technique === 'hammer' && (
+                    <span className="tab-tech hammer" title="击弦">
+                      H
+                    </span>
+                  )}
+                  {step.technique === 'arp' && (
+                    <span className="tab-tech arp" title="琶音（自低向高）">
+                      ⇪
+                    </span>
+                  )}
+                  {step.technique === 'strum' && (
+                    <span className="tab-tech strum" title="AM 技巧 / 扫弦">
+                      *↑
+                    </span>
+                  )}
                   <span className="beat-band" />
                   {(step.hold ? step.notes.slice(0, 1) : step.notes).map((p) => (
                     <span
@@ -271,8 +301,14 @@ export function Tablature({
                       {step.hold ? '–' : p.fret}
                     </span>
                   ))}
-                  <span className="beat-label">
-                    {syllables ? pitch(step.notes[0]).syllable : j % division ? '&' : j / division + 1}
+                  <span className={'beat-label' + (division === 4 && j % 2 ? ' sub' : '')}>
+                    {syllables
+                      ? pitch(step.notes[0]).syllable
+                      : division === 4
+                        ? ['' + (Math.floor(j / 4) + 1), 'e', '&', 'a'][j % 4]
+                        : j % division
+                          ? '&'
+                          : j / division + 1}
                   </span>
                 </button>
               )

@@ -487,6 +487,14 @@ aside {
   -webkit-user-select: none;
   --cols: 8.5% 20.3% 19.2% 18.25% 17.25% 16.5%;
 }
+.instrument.extended {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.instrument.extended .instrument-inner {
+  padding-left: 25px;
+  margin-left: -25px;
+}
 .fret-numbers,
 .wires,
 .string-row {
@@ -559,8 +567,15 @@ aside {
   background: linear-gradient(90deg, #967e65, #fffae4 20%, #e3cfa9 76%, #a28a70 95%, #4c3f39);
   box-shadow: 2px 0 5px #1d0a06;
 }
-.fret-5:after {
+.fret-5:after,
+.fret-end:after {
   right: 0;
+}
+.fret.double-dot i:first-child {
+  top: 29%;
+}
+.fret.double-dot i:last-child {
+  top: 71%;
 }
 .fret i {
   width: 12px;

@@ -20,9 +20,11 @@ export function tabStyleFor(lesson: Lesson, style: TabStyle): TabStyle {
   return style === '和弦 × 谱' && !canUseCrosses(lesson) ? '进阶' : style
 }
 
-// 统一用八分音符作时值单位，原始 step 仍按原课的一拍或半拍计。
+// 统一用八分音符作时值单位（十六分音符记为 0.5），原始 step 仍按原课的拍或细分格计。
 export const values = {
+  0.5: { name: '十六分音符', beats: '四分之一拍' },
   1: { name: '八分音符', beats: '半拍' },
+  1.5: { name: '附点八分音符', beats: '四分之三拍' },
   2: { name: '四分音符', beats: '1 拍' },
   3: { name: '附点四分音符', beats: '1 拍半' },
   4: { name: '二分音符', beats: '2 拍' },
@@ -30,7 +32,7 @@ export const values = {
   8: { name: '全音符', beats: '4 拍' },
 } as const
 export type Duration = keyof typeof values
-export type Beam = 'start' | 'end' | 'flag'
+export type Beam = 'start' | 'middle' | 'end' | 'flag'
 export type NotatedNote = {
   index: number
   attack: number
@@ -39,22 +41,26 @@ export type NotatedNote = {
   fromTie: boolean
   toTie: boolean
   beam?: Beam
+  beam16?: 'start' | 'end' | 'left' | 'right' | 'flag'
 }
 
-function durationAt(offset: number, remaining: number): Duration {
-  // 后半拍开始的长音在下一拍拆开，用延音线跨过拍点，读者能看清切分的位置。
-  if (offset % 2) return 1
+// 内部用十六分音符（每拍 4 格、每小节 16 格）对齐，兼容 1、2、4 细分。
+function sixteenthsAt(offset: number, remaining: number): number {
+  if (offset % 2 === 1) return 1
+  if (offset % 4 === 2) return remaining >= 2 ? 2 : 1
+  if (remaining >= 16) return 16
+  if (remaining >= 12) return 12
   if (remaining >= 8) return 8
   if (remaining >= 6) return 6
   if (remaining >= 4) return 4
   if (remaining >= 3) return 3
-  return remaining === 2 ? 2 : 1
+  return remaining >= 2 ? 2 : 1
 }
 
 export function notate(lesson: Pick<Lesson, 'division' | 'steps'>) {
   const { steps, division } = lesson
   const perBar = 4 * division
-  const unit = 2 / division
+  const sixteenthUnit = 4 / division
   const bars: NotatedNote[][] = Array.from({ length: Math.ceil(steps.length / perBar) }, () => [])
   // 连续的 hold 只占时值。若跨小节或需拆分时值，点击续音仍回到最初拨响的那一格。
   for (let attack = 0; attack < steps.length;) {
@@ -63,8 +69,12 @@ export function notate(lesson: Pick<Lesson, 'division' | 'steps'>) {
     for (let index = attack; index < end;) {
       const offset = index % perBar
       const bar = bars[Math.floor(index / perBar)]
-      const duration = durationAt(offset * unit, Math.min(end - index, perBar - offset) * unit)
-      const span = duration / unit
+      const units = sixteenthsAt(
+        offset * sixteenthUnit,
+        Math.min(end - index, perBar - offset) * sixteenthUnit,
+      )
+      const duration = (units / 2) as Duration
+      const span = units / sixteenthUnit
       const note: NotatedNote = {
         index,
         attack,
@@ -73,17 +83,47 @@ export function notate(lesson: Pick<Lesson, 'division' | 'steps'>) {
         fromTie: index > attack,
         toTie: index + span < end,
       }
-      if (duration === 1) {
-        const previous = bar.at(-1)
-        if (offset % 2 && previous?.duration === 1) {
-          previous.beam = 'start'
-          note.beam = 'end'
-        } else note.beam = 'flag'
-      }
       bar.push(note)
       index += span
     }
     attack = end
+  }
+  // 按拍内分组生成单杠（八分/十六分共用主符杠）和双杠（连续十六分副符杠）。
+  for (const bar of bars) {
+    let gStart = 0
+    while (gStart < bar.length) {
+      const first = bar[gStart]
+      if (first.duration !== 0.5 && first.duration !== 1) {
+        gStart++
+        continue
+      }
+      const beat = Math.floor((first.index % perBar) / division)
+      let gEnd = gStart + 1
+      while (gEnd < bar.length) {
+        const next = bar[gEnd]
+        const nextBeat = Math.floor((next.index % perBar) / division)
+        if ((next.duration !== 0.5 && next.duration !== 1) || nextBeat !== beat) break
+        gEnd++
+      }
+      const count = gEnd - gStart
+      if (count === 1) {
+        first.beam = 'flag'
+        if (first.duration === 0.5) first.beam16 = 'flag'
+      } else {
+        for (let k = 0; k < count; k++) {
+          const note = bar[gStart + k]
+          note.beam = k === 0 ? 'start' : k === count - 1 ? 'end' : 'middle'
+          if (note.duration === 0.5) {
+            const prevIs16 = k > 0 && bar[gStart + k - 1].duration === 0.5
+            const nextIs16 = k < count - 1 && bar[gStart + k + 1].duration === 0.5
+            if (nextIs16) note.beam16 = 'start'
+            else if (prevIs16) note.beam16 = 'end'
+            else note.beam16 = k === 0 ? 'right' : 'left'
+          }
+        }
+      }
+      gStart = gEnd
+    }
   }
   return bars
 }

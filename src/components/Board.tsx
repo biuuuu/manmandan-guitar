@@ -4,7 +4,7 @@ import { Hands } from './Hands'
 import { useState, useEffect, useRef, memo, type CSSProperties } from 'react'
 import { Guitar, Hand, Music2, AudioLines, CornerUpLeft } from 'lucide-react'
 import {
-  frets,
+  fretRange,
   strings,
   right,
   left,
@@ -118,6 +118,8 @@ type Props = {
   all?: boolean
   hold?: boolean
   kept?: Position[]
+  maxFret?: number
+  capo?: number
 }
 export function Board({
   notes,
@@ -131,6 +133,8 @@ export function Board({
   all,
   hold,
   kept = [],
+  maxFret = 5,
+  capo,
 }: Props) {
   const [hands, showHands] = useState(false)
   const high = notes[0]
@@ -205,6 +209,7 @@ export function Board({
         <h2>
           <Guitar />
           互动指板{chord && <span className="chord-tag">{chord}</span>}
+          {!!capo && <span className="chord-tag">Capo {capo}</span>}
         </h2>
         <button
           className="text-action hand-switch"
@@ -232,6 +237,7 @@ export function Board({
         all={all}
         startNote={startNote}
         onPluck={onPluck}
+        maxFret={maxFret}
       />
       <div className="note-readout">
         {info.map((item) => (
@@ -249,125 +255,169 @@ export function Board({
 }
 
 // 练习页和所有课程共用同一块指板。盲练时同时隐藏圆点、悬停提示和无障碍名称里的答案。
-type FretboardProps = Pick<Props, 'notes' | 'marks' | 'chord' | 'kept' | 'all' | 'startNote' | 'onPluck'> & {
+type FretboardProps = Pick<
+  Props,
+  'notes' | 'marks' | 'chord' | 'kept' | 'all' | 'startNote' | 'onPluck' | 'maxFret'
+> & {
   mode: Display | '隐藏'
 }
-export function Fretboard({ notes, marks, chord, kept = [], all, startNote, onPluck, mode }: FretboardProps) {
+export function Fretboard({
+  notes,
+  marks,
+  chord,
+  kept = [],
+  all,
+  startNote,
+  onPluck,
+  mode,
+  maxFret = 5,
+}: FretboardProps) {
+  const frets = fretRange(maxFret)
+  const extended = maxFret > 5
+  const boardStyle = extended
+    ? ({
+        '--cols': `46px repeat(${maxFret}, minmax(40px, 1fr))`,
+        minWidth: `${46 + maxFret * 40 + 25}px`,
+      } as CSSProperties)
+    : undefined
   const chordTones = chord && shapes[chord]
   const rootNotes = chord ? catalog[chord].rootNotes : []
+  const inlays = [3, 5, 7, 9, 12]
   return (
-    <div className="instrument" data-mode={mode}>
-      <div className="fret-numbers" aria-hidden="true">
-        {frets.map((f) => (
-          <span key={f}>{f ? f + ' 品' : '空弦'}</span>
-        ))}
-      </div>
-      <div className="board">
-        <div className="wood">
-          <Wood />
-          <div className="finish" />
-        </div>
-        <div className="wires" aria-hidden="true">
+    <div className={'instrument' + (extended ? ' extended' : '')} data-mode={mode}>
+      <div className="instrument-inner" style={boardStyle}>
+        <div className="fret-numbers" aria-hidden="true">
           {frets.map((f) => (
-            <span className={'fret fret-' + f} key={f}>
-              {[3, 5].includes(f) && <i />}
-            </span>
+            <span key={f}>{f ? f + ' 品' : '空弦'}</span>
           ))}
         </div>
-        <div className="strings">
-          {strings.map((s) => (
-            <div
-              key={s}
-              className={'string-row' + (notes.some((n) => n.string === s) ? ' sounding' : '')}
-              style={{ '--n': s } as CSSProperties}
-            >
-              <span className="string-id">{s}</span>
-              <div className={'wire wire-' + s} />
-              {frets.map((f) => {
-                const p = { string: s, fret: f }
-                const active = notes.find((v) => equal(v, p))
-                // 仅标出当前按法实际发声的根音，包括未按品的空弦。
-                const root = rootNotes.find((n) => equal(n, p))
-                const start = startNote && equal(startNote, p)
-                const keep = kept.find((v) => equal(v, p))
-                const mark = keep ?? root ?? (start ? startNote : undefined) ?? marks.find((v) => equal(v, p))
-                const pos = active ?? mark ?? p
-                const tone = pitch(p)
-                const noteName =
-                  chord && chordTones?.some((n) => equal(n, p)) ? stringName(chord, p) : tone.name
-                const syllable = sungName(noteName)
-                const open = f === 0
-                const shown =
-                  active || mark || all || (mode === '唱名' && chordTones?.some((n) => equal(n, p)))
-                const muted = !active && open && !!chordTones && !chordTones.some((n) => n.string === s)
-                return (
-                  <button
-                    key={f}
-                    className={
-                      'position' +
-                      (active
-                        ? ' active'
-                        : muted
-                          ? ' muted'
-                          : keep || (mark && chord)
-                            ? ' held'
-                            : shown
-                              ? ' ghost'
-                              : '') +
-                      (open ? ' open' : '')
-                    }
-                    disabled={muted}
-                    data-root={root?.string}
-                    data-start={start ? s : undefined}
-                    aria-description={start ? (root ? '起拨根音' : '起拨音') : root ? '和弦根音' : undefined}
-                    onClick={() => onPluck(pos)}
-                    aria-label={
-                      mode === '隐藏'
-                        ? loc(p)
-                        : muted
-                          ? s + ' 弦不拨'
-                          : loc(p) + '，' + noteName + tone.octave + (mode === '唱名' ? '，' + syllable : '')
-                    }
-                    aria-pressed={!!active}
-                    title={
-                      mode === '隐藏'
-                        ? loc(p)
-                        : muted
-                          ? '这个和弦不拨此弦'
-                          : loc(p) +
-                            ' · ' +
-                            noteName +
-                            tone.octave +
-                            ' · ' +
-                            syllable +
-                            (root ? ' · 根音' : '') +
-                            (start ? ' · 起拨' : '')
-                    }
-                  >
-                    <span className="dot" data-wide={(mode === '唱名' && syllable.length > 2) || undefined}>
-                      {muted ? (
-                        '×'
-                      ) : mode === '隐藏' ? (
-                        active ? (
-                          '?'
+        <div className="board">
+          <div className="wood">
+            <Wood />
+            <div className="finish" />
+          </div>
+          <div className="wires" aria-hidden="true">
+            {frets.map((f) => (
+              <span
+                className={
+                  'fret fret-' + f + (f === maxFret ? ' fret-end' : '') + (f === 12 ? ' double-dot' : '')
+                }
+                key={f}
+              >
+                {inlays.includes(f) &&
+                  (f === 12 ? (
+                    <>
+                      <i />
+                      <i />
+                    </>
+                  ) : (
+                    <i />
+                  ))}
+              </span>
+            ))}
+          </div>
+          <div className="strings">
+            {strings.map((s) => (
+              <div
+                key={s}
+                className={'string-row' + (notes.some((n) => n.string === s) ? ' sounding' : '')}
+                style={{ '--n': s } as CSSProperties}
+              >
+                <span className="string-id">{s}</span>
+                <div className={'wire wire-' + s} />
+                {frets.map((f) => {
+                  const p = { string: s, fret: f }
+                  const active = notes.find((v) => equal(v, p))
+                  // 仅标出当前按法实际发声的根音，包括未按品的空弦。
+                  const root = rootNotes.find((n) => equal(n, p))
+                  const start = startNote && equal(startNote, p)
+                  const keep = kept.find((v) => equal(v, p))
+                  const mark =
+                    keep ?? root ?? (start ? startNote : undefined) ?? marks.find((v) => equal(v, p))
+                  const pos = active ?? mark ?? p
+                  const tone = pitch(p)
+                  const noteName =
+                    chord && chordTones?.some((n) => equal(n, p)) ? stringName(chord, p) : tone.name
+                  const syllable = sungName(noteName)
+                  const open = f === 0
+                  const shown =
+                    active || mark || all || (mode === '唱名' && chordTones?.some((n) => equal(n, p)))
+                  const muted = !active && open && !!chordTones && !chordTones.some((n) => n.string === s)
+                  return (
+                    <button
+                      key={f}
+                      className={
+                        'position' +
+                        (active
+                          ? ' active'
+                          : muted
+                            ? ' muted'
+                            : keep || (mark && chord)
+                              ? ' held'
+                              : shown
+                                ? ' ghost'
+                                : '') +
+                        (open ? ' open' : '')
+                      }
+                      disabled={muted}
+                      data-root={root?.string}
+                      data-start={start ? s : undefined}
+                      aria-description={
+                        start ? (root ? '起拨根音' : '起拨音') : root ? '和弦根音' : undefined
+                      }
+                      onClick={() => onPluck(pos)}
+                      aria-label={
+                        mode === '隐藏'
+                          ? loc(p)
+                          : muted
+                            ? s + ' 弦不拨'
+                            : loc(p) +
+                              '，' +
+                              noteName +
+                              tone.octave +
+                              (mode === '唱名' ? '，' + syllable : '')
+                      }
+                      aria-pressed={!!active}
+                      title={
+                        mode === '隐藏'
+                          ? loc(p)
+                          : muted
+                            ? '这个和弦不拨此弦'
+                            : loc(p) +
+                              ' · ' +
+                              noteName +
+                              tone.octave +
+                              ' · ' +
+                              syllable +
+                              (root ? ' · 根音' : '') +
+                              (start ? ' · 起拨' : '')
+                      }
+                    >
+                      <span className="dot" data-wide={(mode === '唱名' && syllable.length > 2) || undefined}>
+                        {muted ? (
+                          '×'
+                        ) : mode === '隐藏' ? (
+                          active ? (
+                            '?'
+                          ) : (
+                            '·'
+                          )
+                        ) : mode === '唱名' ? (
+                          syllable
+                        ) : mode === '音名' ? (
+                          noteName
+                        ) : mode === '简谱' ? (
+                          <NumberNote note={pos} />
                         ) : (
-                          '·'
-                        )
-                      ) : mode === '唱名' ? (
-                        syllable
-                      ) : mode === '音名' ? (
-                        noteName
-                      ) : mode === '简谱' ? (
-                        <NumberNote note={pos} />
-                      ) : (
-                        fingerOf(pos)
-                      )}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          ))}
+                          fingerOf(pos)
+                        )}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -68,6 +68,11 @@ const tips = [
   '每小节第一拍同时拨两根弦，拇指轻一点。',
   '在有空隙的后半拍轻拨 3 弦，突出主旋律。',
 ]
+const fullTips = [
+  '从原谱提取最高音主旋律，节奏与完整版一致。',
+  '保留主旋律与最低音骨架，适合先抓和声与换把位。',
+  '原谱完整指弹：⇪ 为琶音，*↑ 为 AM 技巧/扫弦，sl. 滑音，H 击弦，𝄐 延长音。',
+]
 export function useActivity(player: Player, props: StudyProps) {
   const active = player.running || player.mic.status === 'live'
   useEffect(() => {
@@ -95,16 +100,23 @@ export function Stamp({ id, study, change }: Pick<StudyProps, 'study' | 'change'
 
 // 每幅小图的构图对应一首练习曲，使用内嵌路径以便离线打开。
 function Cover({ n }: { n: number }) {
-  const colors = [
+  const palette = [
     ['#234e53', '#35686c', '#51868a'],
     ['#fce8ba', '#edb565', '#d98645'],
     ['#cde7d2', '#70ad89', '#347f68'],
     ['#d5e4f1', '#8cb3c8', '#436883'],
-  ][n]
+    ['#2b3441', '#485666', '#6d7b89'],
+  ]
+  const colors = palette[n % palette.length]
   return (
     <svg className="cover" viewBox="0 0 80 80" aria-hidden="true">
       <rect width="80" height="80" fill={colors[0]} />
-      <circle cx={n === 1 ? 46 : 25} cy="29" r={n === 1 ? 18 : 11} fill="#fff3cb" />
+      <circle
+        cx={n === 1 ? 46 : n === 4 ? 54 : 25}
+        cy={n === 4 ? 26 : 29}
+        r={n === 1 ? 18 : n === 4 ? 9 : 11}
+        fill={n === 4 ? '#f6d79c' : '#fff3cb'}
+      />
       {n === 0 && (
         <>
           <circle cx="30" cy="24" r="10.5" fill={colors[0]} />
@@ -133,12 +145,22 @@ function Cover({ n }: { n: number }) {
           <path d="M0 58H80M21 65h20m-10 6h21" stroke="#d3e4e9" strokeWidth="2" />
         </>
       )}
+      {n === 4 && (
+        <g fill="#f7c873">
+          <circle cx="17" cy="61" r="1.8" />
+          <circle cx="25" cy="64" r="1.4" />
+          <circle cx="34" cy="59" r="1.6" />
+          <circle cx="48" cy="63" r="1.5" />
+          <circle cx="62" cy="58" r="1.9" />
+          <path d="M10 47h60" stroke="#ffffff33" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      )}
     </svg>
   )
 }
 export function Library(props: StudyProps) {
   const { study, change } = props
-  const song = songs[study.song]
+  const song = songs[study.song] ?? songs[0]
   const lesson = useMemo(() => arrange(song, study.layer), [song, study.layer])
   return (
     <main className="study-layout">
@@ -152,7 +174,7 @@ export function Library(props: StudyProps) {
             key={s.id}
             className="song-option"
             aria-pressed={study.song === i}
-            onClick={() => change({ song: i, layer: study.song === i ? study.layer : 0 })}
+            onClick={() => change({ song: i, layer: study.song === i ? study.layer : (s.defaultLayer ?? 0) })}
           >
             <Cover n={i} />
             <span>
@@ -197,7 +219,7 @@ export function Deck(
     help,
   } = props
   const isChord = !!chordHeader
-  const song = songs[study.song]
+  const song = songs[study.song] ?? songs[0]
   const [repeatAt, repeat] = useState<number | null>(null)
   const perBar = lesson.division * 4
   const pageSize = perBar * (songMode ? prefs.tabPageSize : 2)
@@ -223,6 +245,7 @@ export function Deck(
   const barCount = endBar - startBar + 1
   const offset = isolated ? 0 : pageStart
   const visible = { ...actual, steps: actual.steps.slice(offset, offset + pageSize) }
+  const maxFret = Math.max(5, ...visible.steps.flatMap((s) => s.notes.map((p) => p.fret)))
   const step = actual.steps[cursor]
   const shape = step.chord
   // 试听只借用逐弦谱的高亮，不移动跟练进度。分解和弦的顺序不同，试听时暂时取消选中。
@@ -328,7 +351,7 @@ export function Deck(
               </button>
             ))}
           </div>
-          <span>{tips[study.layer]}</span>
+          <span>{(song.fullTab ? fullTips : tips)[study.layer]}</span>
         </div>
       )}
       <Board
@@ -342,6 +365,8 @@ export function Deck(
         resetPeek={peek ? () => seek(cursor, false) : undefined}
         hold={!player.preview && !peek && step.hold}
         kept={peek ? undefined : step.kept}
+        maxFret={maxFret}
+        capo={lesson.capo}
       />
       <Score
         transportAbove={songMode && barCount > 2}
@@ -415,7 +440,7 @@ export function Deck(
       />
       {(!isChord || study.chordMode === '分解和弦') && <WaitBar lesson={actual} player={player} />}
       <div className="study-note">
-        {songMode ? song.source + '　·　C 大调入门改编' : lesson.target}　
+        {songMode ? song.source + '　·　' + (song.subtitle ?? 'C 大调入门改编') : lesson.target}　
         {songMode || isChord
           ? prefs.tabStyle === '入门'
             ? '「–」延音，不用再拨。'

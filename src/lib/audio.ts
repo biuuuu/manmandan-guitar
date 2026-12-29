@@ -3,8 +3,8 @@ import { pitch, type Position, type Step } from './music.ts'
 
 export type TimbreStatus = 'idle' | 'loading' | 'ready' | 'error'
 
-// 民谣吉他常用音域（6 弦空弦 E2 到 1 弦高把位），按需加载加快首屏采样准备。
-const GUITAR_MIDI_RANGE = Array.from({ length: 37 }, (_, i) => 40 + i)
+// 民谣吉他常用音域（6 弦空弦 E2 到 1 弦高把位含变调夹），按需加载加快首屏采样准备。
+const GUITAR_MIDI_RANGE = Array.from({ length: 41 }, (_, i) => 40 + i)
 
 const isWebOrigin = () => typeof location !== 'undefined' && /^https?:$/.test(location.protocol)
 
@@ -95,8 +95,8 @@ class GuitarAudio {
   get now() {
     return this.ctx?.currentTime ?? 0
   }
-  private sample(pos?: Position, accent = false, sub = false) {
-    const tone = pos && pitch(pos)
+  private sample(pos?: Position, accent = false, sub = false, capo = 0) {
+    const tone = pos && pitch({ string: pos.string, fret: pos.fret + capo })
     const id = tone?.midi ?? (sub ? -3 : accent ? -2 : -1)
     const cached = this.cache.get(id)
     if (cached) return cached
@@ -172,10 +172,10 @@ class GuitarAudio {
     }
     node.start(time)
   }
-  private realPluck(note: Position, time: number, stroke?: Step['stroke']) {
+  private realPluck(note: Position, time: number, stroke?: Step['stroke'], capo = 0) {
     const sampler = this.sampler!
     const velocity = stroke === 'up' ? 68 : stroke === 'down' ? 96 : 112
-    const midi = pitch(note).midi
+    const midi = pitch({ string: note.string, fret: note.fret + capo }).midi
     const handle = sampler.start({
       note: midi,
       time,
@@ -192,7 +192,7 @@ class GuitarAudio {
     list.push({ handle, start: time })
     this.sampleVoices.set(note.string, list)
   }
-  pluck(notes: Position[], time = this.now, stroke?: Step['stroke'], gap = stroke ? 0.018 : 0) {
+  pluck(notes: Position[], time = this.now, stroke?: Step['stroke'], gap = stroke ? 0.018 : 0, capo = 0) {
     // 扫弦按右手经过琴弦的顺序依次发声，上扫更轻。指弹双音仍在同一时刻响起。
     const level = stroke === 'up' ? 0.5 : stroke === 'down' ? 0.8 : 1
     const useSampler = this.realGuitar && this.timbreStatus === 'ready' && !!this.sampler
@@ -200,8 +200,8 @@ class GuitarAudio {
       const at = time + i * gap
       // 一根弦重新拨响时消掉之前的余音，其他弦保留共鸣。
       this.damp(n.string, at)
-      if (useSampler) this.realPluck(n, at, stroke)
-      else this.sound(n.string, this.sample(n), at, level)
+      if (useSampler) this.realPluck(n, at, stroke, capo)
+      else this.sound(n.string, this.sample(n, false, false, capo), at, level)
     })
   }
   click(accent: boolean, time: number, sub = false) {

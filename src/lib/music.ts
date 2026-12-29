@@ -1,5 +1,6 @@
 export type Position = { string: number; fret: number; finger?: number }
 export type ShapeName = keyof typeof shapes
+export type Technique = 'arp' | 'strum' | 'slide' | 'hammer'
 export type Step = {
   notes: Position[]
   chord?: ShapeName
@@ -7,6 +8,9 @@ export type Step = {
   kept?: Position[]
   startNote?: Position
   stroke?: 'down' | 'up'
+  technique?: Technique
+  section?: string
+  fermata?: boolean
 }
 export type Lesson = {
   id: string
@@ -15,12 +19,14 @@ export type Lesson = {
   guide: string[]
   target: string
   steps: Step[]
-  division: 1 | 2
+  division: 1 | 2 | 4
   tempo: number
   tip: string
+  capo?: number
 }
 export const strings = [1, 2, 3, 4, 5, 6]
 export const frets = [0, 1, 2, 3, 4, 5]
+export const fretRange = (maxFret = 5) => Array.from({ length: maxFret + 1 }, (_, i) => i)
 export const right = ['', '无名指', '中指', '食指', '拇指', '拇指', '拇指']
 export const rightCode = ['', 'a', 'm', 'i', 'p', 'p', 'p']
 export const left = ['放松', '食指', '中指', '无名指', '小指']
