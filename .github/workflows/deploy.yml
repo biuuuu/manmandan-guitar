@@ -34,11 +34,17 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Test
+      - name: Unit tests
         run: npm test
 
-      - name: Build
+      - name: Component tests
+        run: npm run test:components
+
+      - name: Verify offline singlefile build
         run: npm run build
+
+      - name: Build PWA for GitHub Pages
+        run: npm run build:web
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
