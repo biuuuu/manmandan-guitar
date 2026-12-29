@@ -773,6 +773,25 @@
 .original-tab .bar .staff {
   min-width: calc(var(--event-count) * 32px);
 }
+.original-tab .beat:has(.chord-name:not(.tab-chord)) .tab-section {
+  top: -56px;
+}
+.original-row {
+  display: contents;
+}
+/* 宽屏按事件密度将相邻同拍号小节并排（最多两小节），窄屏自动回落为一小节一行。 */
+@container score (min-width: 720px) {
+  .original-row {
+    display: flex;
+    min-width: 0;
+  }
+  .original-row > .bar:first-child:not(:last-child) .staff {
+    border-right: 1px solid #5e7168;
+  }
+  .study-layout .score-grid.rhythmic.original-tab .original-row > .bar:nth-child(2) .tab-label {
+    display: none;
+  }
+}
 .original-tab .beat {
   outline-offset: 3px !important;
 }

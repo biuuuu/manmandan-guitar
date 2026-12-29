@@ -237,6 +237,288 @@ export function RhythmicTab({
     active &&
     active.toTie &&
     symbols.filter((n) => n.attack === active.attack).reduce((sum, n) => sum + n.span, 0) / division
+  const renderBar = ({ notes: bar, start, end, beats }: (typeof bars)[number], b: number) => (
+    <div className="bar" key={b} style={{ flex: original ? bar.length : end - start }}>
+      <div aria-hidden className="tab-label">
+        <span>T</span>
+        <span>A</span>
+        <span>B</span>
+      </div>
+      {complete && (b === 0 || (original && beats !== ranges[b - 1].beats)) && (
+        <div className="tab-meter" role="img" aria-label={beats === 2 ? '二四拍' : '四四拍'}>
+          <span>{beats}</span>
+          <span>4</span>
+        </div>
+      )}
+      <div
+        className="staff"
+        style={original ? ({ '--event-count': bar.length } as CSSProperties) : undefined}
+      >
+        <div aria-hidden className="lines">
+          {strings.map((s) => (
+            <i key={s} />
+          ))}
+        </div>
+        {bar.map((note, j) => {
+          const { index, span, duration, attack, fromTie, toTie, beam, beam16, beam32, tuplet } = note
+          const step = steps[index]
+          const source = steps[attack]
+          const { notes, chord, technique } = source
+          const playing = note === active
+          const value = values[duration]
+          const chordName = source.chordLabel ?? chord
+          const previous = j > 0 ? steps[bar[j - 1].attack] : undefined
+          const showChord =
+            chordName &&
+            !fromTie &&
+            (chordName !== (previous?.chordLabel ?? previous?.chord) ||
+              source.chordShape !== previous?.chordShape)
+          const next = bar[j + 1] && steps[bar[j + 1].attack]
+          const linkNote =
+            original &&
+            !fromTie &&
+            (technique === 'slide' || technique === 'hammer' || technique === 'pull') &&
+            next
+              ? notes.find((p) => next.notes.some((q) => q.string === p.string && q.fret !== p.fret))
+              : undefined
+          const techHint =
+            !fromTie && technique === 'arp'
+              ? '，琶音'
+              : !fromTie && technique === 'strum'
+                ? '，AM 技巧 / 扫弦'
+                : !fromTie && technique === 'slide'
+                  ? '，滑音'
+                  : !fromTie && technique === 'hammer'
+                    ? '，击弦'
+                    : !fromTie && technique === 'pull'
+                      ? '，勾弦'
+                      : !fromTie && technique === 'roll'
+                        ? '，轮扫'
+                        : ''
+          const isRest = !!source.rest
+          const isStrum = !isRest && !!source.stroke && technique !== 'strum'
+          const strokeText =
+            isStrum && source.stroke === 'up'
+              ? '，上扫'
+              : isStrum && technique === 'arp'
+                ? '，琶音扫弦'
+                : isStrum
+                  ? '，下扫'
+                  : ''
+          const hint =
+            (isRest
+              ? '休止，'
+              : (fromTie ? '延音，不再拨弦。点此试听起音。' : '') +
+                (chordName ? chordName + ' 和弦，' : '') +
+                (isStrum && !original
+                  ? strokeText.slice(1)
+                  : notes.map(loc).join(' 同时拨 ') + techHint + (fromTie ? '' : strokeText)) +
+                '，') +
+            value.name +
+            '，' +
+            value.beats +
+            (lyricsOn && source.lyric ? '，歌词：' + source.lyric : '') +
+            (step.fermata ? '，延长音' : '')
+          // 原谱以音符为列，短时值仍完整播放，但不会把两枚三十二分音挤在一起。
+          const layout = {
+            flex: original ? 1 : span,
+            '--span': original ? 1 : span,
+            '--center': original ? '50%' : 50 / span + '%',
+            '--stem-string': Math.min(...notes.map((p) => p.string)),
+            '--max-string': Math.max(...notes.map((p) => p.string)),
+          } as CSSProperties
+          return (
+            <button
+              key={index}
+              data-beat={index + 1}
+              data-duration={duration}
+              data-span={span}
+              data-tuplet={tuplet}
+              className={'beat' + (playing ? ' selected' : '')}
+              style={layout}
+              aria-pressed={playing}
+              aria-label={hint}
+              title={hint}
+              onClick={() => seek(attack)}
+            >
+              {showChord && <TabChord name={chordName} shape={source.chordShape} barre={source.chordBarre} />}
+              {step.section && <b className="tab-section">{step.section}</b>}
+              {step.fermata && (
+                <span aria-hidden className="tab-fermata">
+                  𝄐
+                </span>
+              )}
+              {!fromTie && ((!isStrum && technique === 'arp') || technique === 'roll') && <ArpWave />}
+              {!fromTie && technique === 'strum' && (
+                <>
+                  <span aria-hidden className="tab-tech strum-star">
+                    *
+                  </span>
+                  <StrumArrow />
+                </>
+              )}
+              {!fromTie && technique === 'slide' && (
+                <span aria-hidden className="tab-tech slide">
+                  sl.
+                </span>
+              )}
+              {!fromTie && technique === 'hammer' && (
+                <span aria-hidden className="tab-tech hammer">
+                  H
+                </span>
+              )}
+              {!fromTie && technique === 'pull' && (
+                <span aria-hidden className="tab-tech">
+                  P
+                </span>
+              )}
+              {!fromTie && technique === 'roll' && (
+                <span aria-hidden className="tab-tech">
+                  轮扫
+                </span>
+              )}
+              {linkNote && (
+                <svg
+                  aria-hidden
+                  className={'tab-connection' + (technique === 'slide' ? ' is-slide' : '')}
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                  style={{ '--string': linkNote.string } as CSSProperties}
+                >
+                  <path d={technique === 'slide' ? 'M0 9 L100 1' : 'M0 9 Q50 -6 100 9'} />
+                </svg>
+              )}
+              <span className="beat-band" />
+              {!isRest && !simple && <Stem duration={duration} beam={beam} beam16={beam16} beam32={beam32} />}
+              {!simple && tuplet && (
+                <span aria-hidden className={'tab-tuplet ' + tuplet}>
+                  {tuplet === 'middle' && <b>3</b>}
+                </span>
+              )}
+              {!fromTie && original && isStrum && technique !== 'roll' && (
+                <StrumArrow up={source.stroke === 'up'} />
+              )}
+              {isRest ? (
+                <span className="tab-rest" aria-hidden>
+                  <RestMark duration={duration} />
+                  {(duration === 1.5 || duration === 3 || duration === 6) && <i className="rest-dot" />}
+                </span>
+              ) : isStrum && !original ? (
+                <span
+                  className={'tab-strum-span' + (steps[attack].stroke === 'up' ? ' up' : '')}
+                  aria-hidden
+                  style={{ '--string': 3 } as CSSProperties}
+                >
+                  {!fromTie &&
+                    (technique === 'arp' ? <ArpWave /> : <StrumArrow up={steps[attack].stroke === 'up'} />)}
+                  {(duration === 1.5 || duration === 3 || duration === 6) && (
+                    <span aria-hidden className="tab-dot" />
+                  )}
+                  {toTie && <Tie />}
+                </span>
+              ) : (
+                notes.map((p) => (
+                  <span
+                    key={p.string}
+                    className="tab-mark"
+                    data-string={p.string}
+                    style={{ '--string': p.string } as CSSProperties}
+                  >
+                    <span className="tab-number" data-fret={p.fret}>
+                      {crosses ? '×' : p.fret}
+                    </span>
+                    {(duration === 1.5 || duration === 3 || duration === 6) && (
+                      <span aria-hidden className="tab-dot" />
+                    )}
+                    {toTie && <Tie />}
+                  </span>
+                ))
+              )}
+              {syllables && (
+                <span className={'beat-label' + (playing ? ' counting' : '')}>
+                  {pitch(notes[0]).syllable}
+                </span>
+              )}
+              {lyricsOn && !fromTie && source.lyric && (
+                <span className={'tab-lyric' + (playing ? ' counting' : '')} aria-hidden>
+                  {source.lyric}
+                </span>
+              )}
+              {counts && original && (index - start) % division === 0 && (
+                <span className={'beat-label' + (playing ? ' counting' : '')}>
+                  {(index - start) / division + 1}
+                </span>
+              )}
+              {counts &&
+                !original &&
+                Array.from({ length: span }, (_, k) => {
+                  const offset = index + k - start
+                  const sub =
+                    division === 4
+                      ? ['' + (Math.floor(offset / 4) + 1), 'e', '&', 'a'][offset % 4]
+                      : offset % division
+                        ? '&'
+                        : offset / division + 1
+                  return (
+                    <span
+                      key={k}
+                      className={
+                        'beat-label' +
+                        (playing && cursor === index + k ? ' counting' : '') +
+                        (division === 4 && offset % 2 ? ' sub' : '')
+                      }
+                      style={{ left: ((k + 0.5) * 100) / span + '%' }}
+                    >
+                      {sub}
+                    </span>
+                  )
+                })}
+            </button>
+          )
+        })}
+        {lyricsOn &&
+          lesson.vocalLyrics &&
+          (() => {
+            const barItems = lesson.vocalLyrics.filter((v) => v.bar === b)
+            if (!barItems.length) return null
+            return (
+              <div className="vocal-row" aria-hidden>
+                {barItems.map((item, k) => {
+                  const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : perBar
+                  const playing = !peek && cursor >= start + item.at && cursor < start + nextAt
+                  return (
+                    <span
+                      key={`${item.at}-${k}`}
+                      className={'tab-lyric vocal-lyric' + (playing ? ' counting' : '')}
+                      style={{ left: ((item.at + 0.5) * 100) / perBar + '%' }}
+                    >
+                      {item.text}
+                    </span>
+                  )
+                })}
+              </div>
+            )
+          })()}
+      </div>
+    </div>
+  )
+  // 原谱宽屏按拍号与音符密度自动两小节同行；变拍或过密的小节单独占满一行。
+  const barRows: { bar: (typeof bars)[number]; index: number }[][] = []
+  if (original) {
+    for (let i = 0; i < bars.length; i++) {
+      const first = bars[i]
+      const second = bars[i + 1]
+      if (second && first.beats === second.beats && first.notes.length + second.notes.length <= 16) {
+        barRows.push([
+          { bar: first, index: i },
+          { bar: second, index: i + 1 },
+        ])
+        i++
+      } else {
+        barRows.push([{ bar: first, index: i }])
+      }
+    }
+  }
   return (
     <>
       <div
@@ -252,279 +534,13 @@ export function RhythmicTab({
           (lyricsOn && hasLyrics ? ' with-lyrics' : '')
         }
       >
-        {bars.map(({ notes: bar, start, end, beats }, b) => (
-          <div className="bar" key={b} style={{ flex: end - start }}>
-            <div aria-hidden className="tab-label">
-              <span>T</span>
-              <span>A</span>
-              <span>B</span>
-            </div>
-            {complete && (b === 0 || (original && beats !== ranges[b - 1].beats)) && (
-              <div className="tab-meter" role="img" aria-label={beats === 2 ? '二四拍' : '四四拍'}>
-                <span>{beats}</span>
-                <span>4</span>
+        {original
+          ? barRows.map((row, ri) => (
+              <div className="original-row" key={ri}>
+                {row.map(({ bar, index }) => renderBar(bar, index))}
               </div>
-            )}
-            <div
-              className="staff"
-              style={original ? ({ '--event-count': bar.length } as CSSProperties) : undefined}
-            >
-              <div aria-hidden className="lines">
-                {strings.map((s) => (
-                  <i key={s} />
-                ))}
-              </div>
-              {bar.map((note, j) => {
-                const { index, span, duration, attack, fromTie, toTie, beam, beam16, beam32, tuplet } = note
-                const step = steps[index]
-                const source = steps[attack]
-                const { notes, chord, technique } = source
-                const playing = note === active
-                const value = values[duration]
-                const chordName = source.chordLabel ?? chord
-                const previous = j > 0 ? steps[bar[j - 1].attack] : undefined
-                const showChord =
-                  chordName &&
-                  !fromTie &&
-                  (chordName !== (previous?.chordLabel ?? previous?.chord) ||
-                    source.chordShape !== previous?.chordShape)
-                const next = bar[j + 1] && steps[bar[j + 1].attack]
-                const linkNote =
-                  original &&
-                  !fromTie &&
-                  (technique === 'slide' || technique === 'hammer' || technique === 'pull') &&
-                  next
-                    ? notes.find((p) => next.notes.some((q) => q.string === p.string && q.fret !== p.fret))
-                    : undefined
-                const techHint =
-                  !fromTie && technique === 'arp'
-                    ? '，琶音'
-                    : !fromTie && technique === 'strum'
-                      ? '，AM 技巧 / 扫弦'
-                      : !fromTie && technique === 'slide'
-                        ? '，滑音'
-                        : !fromTie && technique === 'hammer'
-                          ? '，击弦'
-                          : !fromTie && technique === 'pull'
-                            ? '，勾弦'
-                            : !fromTie && technique === 'roll'
-                              ? '，轮扫'
-                              : ''
-                const isRest = !!source.rest
-                const isStrum = !isRest && !!source.stroke && technique !== 'strum'
-                const strokeText =
-                  isStrum && source.stroke === 'up'
-                    ? '，上扫'
-                    : isStrum && technique === 'arp'
-                      ? '，琶音扫弦'
-                      : isStrum
-                        ? '，下扫'
-                        : ''
-                const hint =
-                  (isRest
-                    ? '休止，'
-                    : (fromTie ? '延音，不再拨弦。点此试听起音。' : '') +
-                      (chordName ? chordName + ' 和弦，' : '') +
-                      (isStrum && !original
-                        ? strokeText.slice(1)
-                        : notes.map(loc).join(' 同时拨 ') + techHint + (fromTie ? '' : strokeText)) +
-                      '，') +
-                  value.name +
-                  '，' +
-                  value.beats +
-                  (lyricsOn && source.lyric ? '，歌词：' + source.lyric : '') +
-                  (step.fermata ? '，延长音' : '')
-                // 原谱以音符为列，短时值仍完整播放，但不会把两枚三十二分音挤在一起。
-                const layout = {
-                  flex: original ? 1 : span,
-                  '--span': original ? 1 : span,
-                  '--center': original ? '50%' : 50 / span + '%',
-                  '--stem-string': Math.min(...notes.map((p) => p.string)),
-                  '--max-string': Math.max(...notes.map((p) => p.string)),
-                } as CSSProperties
-                return (
-                  <button
-                    key={index}
-                    data-beat={index + 1}
-                    data-duration={duration}
-                    data-span={span}
-                    data-tuplet={tuplet}
-                    className={'beat' + (playing ? ' selected' : '')}
-                    style={layout}
-                    aria-pressed={playing}
-                    aria-label={hint}
-                    title={hint}
-                    onClick={() => seek(attack)}
-                  >
-                    {showChord && (
-                      <TabChord name={chordName} shape={source.chordShape} barre={source.chordBarre} />
-                    )}
-                    {step.section && <b className="tab-section">{step.section}</b>}
-                    {step.fermata && (
-                      <span aria-hidden className="tab-fermata">
-                        𝄐
-                      </span>
-                    )}
-                    {!fromTie && ((!isStrum && technique === 'arp') || technique === 'roll') && <ArpWave />}
-                    {!fromTie && technique === 'strum' && (
-                      <>
-                        <span aria-hidden className="tab-tech strum-star">
-                          *
-                        </span>
-                        <StrumArrow />
-                      </>
-                    )}
-                    {!fromTie && technique === 'slide' && (
-                      <span aria-hidden className="tab-tech slide">
-                        sl.
-                      </span>
-                    )}
-                    {!fromTie && technique === 'hammer' && (
-                      <span aria-hidden className="tab-tech hammer">
-                        H
-                      </span>
-                    )}
-                    {!fromTie && technique === 'pull' && (
-                      <span aria-hidden className="tab-tech">
-                        P
-                      </span>
-                    )}
-                    {!fromTie && technique === 'roll' && (
-                      <span aria-hidden className="tab-tech">
-                        轮扫
-                      </span>
-                    )}
-                    {linkNote && (
-                      <svg
-                        aria-hidden
-                        className={'tab-connection' + (technique === 'slide' ? ' is-slide' : '')}
-                        viewBox="0 0 100 10"
-                        preserveAspectRatio="none"
-                        style={{ '--string': linkNote.string } as CSSProperties}
-                      >
-                        <path d={technique === 'slide' ? 'M0 9 L100 1' : 'M0 9 Q50 -6 100 9'} />
-                      </svg>
-                    )}
-                    <span className="beat-band" />
-                    {!isRest && !simple && (
-                      <Stem duration={duration} beam={beam} beam16={beam16} beam32={beam32} />
-                    )}
-                    {!simple && tuplet && (
-                      <span aria-hidden className={'tab-tuplet ' + tuplet}>
-                        {tuplet === 'middle' && <b>3</b>}
-                      </span>
-                    )}
-                    {!fromTie && original && isStrum && technique !== 'roll' && (
-                      <StrumArrow up={source.stroke === 'up'} />
-                    )}
-                    {isRest ? (
-                      <span className="tab-rest" aria-hidden>
-                        <RestMark duration={duration} />
-                        {(duration === 1.5 || duration === 3 || duration === 6) && <i className="rest-dot" />}
-                      </span>
-                    ) : isStrum && !original ? (
-                      <span
-                        className={'tab-strum-span' + (steps[attack].stroke === 'up' ? ' up' : '')}
-                        aria-hidden
-                        style={{ '--string': 3 } as CSSProperties}
-                      >
-                        {!fromTie &&
-                          (technique === 'arp' ? (
-                            <ArpWave />
-                          ) : (
-                            <StrumArrow up={steps[attack].stroke === 'up'} />
-                          ))}
-                        {(duration === 1.5 || duration === 3 || duration === 6) && (
-                          <span aria-hidden className="tab-dot" />
-                        )}
-                        {toTie && <Tie />}
-                      </span>
-                    ) : (
-                      notes.map((p) => (
-                        <span
-                          key={p.string}
-                          className="tab-mark"
-                          data-string={p.string}
-                          style={{ '--string': p.string } as CSSProperties}
-                        >
-                          <span className="tab-number" data-fret={p.fret}>
-                            {crosses ? '×' : p.fret}
-                          </span>
-                          {(duration === 1.5 || duration === 3 || duration === 6) && (
-                            <span aria-hidden className="tab-dot" />
-                          )}
-                          {toTie && <Tie />}
-                        </span>
-                      ))
-                    )}
-                    {syllables && (
-                      <span className={'beat-label' + (playing ? ' counting' : '')}>
-                        {pitch(notes[0]).syllable}
-                      </span>
-                    )}
-                    {lyricsOn && !fromTie && source.lyric && (
-                      <span className={'tab-lyric' + (playing ? ' counting' : '')} aria-hidden>
-                        {source.lyric}
-                      </span>
-                    )}
-                    {counts && original && (index - start) % division === 0 && (
-                      <span className={'beat-label' + (playing ? ' counting' : '')}>
-                        {(index - start) / division + 1}
-                      </span>
-                    )}
-                    {counts &&
-                      !original &&
-                      Array.from({ length: span }, (_, k) => {
-                        const offset = index + k - start
-                        const sub =
-                          division === 4
-                            ? ['' + (Math.floor(offset / 4) + 1), 'e', '&', 'a'][offset % 4]
-                            : offset % division
-                              ? '&'
-                              : offset / division + 1
-                        return (
-                          <span
-                            key={k}
-                            className={
-                              'beat-label' +
-                              (playing && cursor === index + k ? ' counting' : '') +
-                              (division === 4 && offset % 2 ? ' sub' : '')
-                            }
-                            style={{ left: ((k + 0.5) * 100) / span + '%' }}
-                          >
-                            {sub}
-                          </span>
-                        )
-                      })}
-                  </button>
-                )
-              })}
-              {lyricsOn &&
-                lesson.vocalLyrics &&
-                (() => {
-                  const barItems = lesson.vocalLyrics.filter((v) => v.bar === b)
-                  if (!barItems.length) return null
-                  return (
-                    <div className="vocal-row" aria-hidden>
-                      {barItems.map((item, k) => {
-                        const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : perBar
-                        const playing = !peek && cursor >= start + item.at && cursor < start + nextAt
-                        return (
-                          <span
-                            key={`${item.at}-${k}`}
-                            className={'tab-lyric vocal-lyric' + (playing ? ' counting' : '')}
-                            style={{ left: ((item.at + 0.5) * 100) / perBar + '%' }}
-                          >
-                            {item.text}
-                          </span>
-                        )
-                      })}
-                    </div>
-                  )
-                })()}
-            </div>
-          </div>
-        ))}
+            ))
+          : bars.map(renderBar)}
       </div>
       <div className="rhythm-readout">
         {label ? (
