@@ -753,6 +753,9 @@
 
 /* 原谱一行一小节。上下为和弦图、三连音括号和歌词各留一行，窄屏只横向滚动谱面。 */
 .study-layout .score-grid.rhythmic.original-tab,
+.study-layout .score-grid.rhythmic.original-tab.long,
+.study-layout .score-grid.rhythmic.original-tab.long.with-chord,
+.study-layout .score-grid.rhythmic.original-tab.long.with-chord.with-lyrics,
 .study-layout .score-grid.rhythmic.original-tab:has(> .bar:nth-child(3)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -763,18 +766,29 @@
   padding-top: 88px;
   padding-bottom: 68px;
 }
-.study-layout .score-grid.rhythmic.original-tab:has(.tab-section) {
+.study-layout .score-grid.rhythmic.original-tab:has(.tab-section),
+.study-layout .score-grid.rhythmic.original-tab.long.with-chord:has(.tab-section),
+.study-layout .score-grid.rhythmic.original-tab.long.with-chord.with-lyrics:has(.tab-section) {
   padding-top: 112px;
 }
 .study-layout .score-grid.rhythmic.original-tab .tab-label {
   display: flex;
 }
-.study-layout .score-grid.rhythmic.original-tab.captioned.with-lyrics {
+.study-layout .score-grid.rhythmic.original-tab.captioned.with-lyrics,
+.study-layout .score-grid.rhythmic.original-tab.long.with-chord.captioned.with-lyrics {
   row-gap: 176px;
   padding-bottom: 78px;
 }
+.original-tab {
+  --anchor: 14px;
+}
 .original-tab .bar .staff {
-  min-width: calc(var(--event-count) * 32px);
+  min-width: var(--min-staff-w, calc(var(--event-count) * 32px));
+}
+@media (max-width: 675px) {
+  .original-tab {
+    --anchor: 12px;
+  }
 }
 .original-tab .beat:has(.chord-name:not(.tab-chord)) .tab-section {
   top: -56px;
@@ -841,6 +855,9 @@
   }
   .study-layout .score-grid.rhythmic.original-tab .original-row.two-per-row > .bar:nth-child(2) .tab-label {
     display: none;
+  }
+  .original-row.two-per-row .bar .staff {
+    min-width: 0;
   }
 }
 .original-tab .beat {
