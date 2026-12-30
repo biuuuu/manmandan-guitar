@@ -6,6 +6,7 @@ import { defaults, type Prefs } from '../hooks/player'
 import { lessons, shapes, type ShapeName } from '../lib/music'
 import { tabPageSizes, type TabStyle } from '../lib/notation'
 import { strumPatterns, type StrumPattern } from '../lib/repertoire'
+import { clickSounds } from '../lib/click'
 import { defaultMetronome, signatures, type MetronomeSettings } from '../lib/rhythm'
 import { directions, initialSinging, modes, prompts, ranges } from '../lib/solfege'
 
@@ -86,9 +87,12 @@ const prefsSchema = z.object({
 })
 
 const metronomeSchema = z.object({
+  sound: z.enum(clickSounds).catch(defaultMetronome.sound),
+  clickVolume: z.number().finite().min(0).max(100).catch(defaultMetronome.clickVolume),
+  clickMuted: z.boolean().catch(defaultMetronome.clickMuted),
   bpm: z.number().finite().min(30).max(240).catch(defaultMetronome.bpm),
   meter: z.enum(signatures).catch(defaultMetronome.meter),
-  division: z.number().int().min(1).max(3).catch(defaultMetronome.division),
+  division: z.number().int().min(1).max(4).catch(defaultMetronome.division),
   accent: z.boolean().catch(defaultMetronome.accent),
   ramp: z.boolean().catch(defaultMetronome.ramp),
   every: z.number().int().min(1).catch(defaultMetronome.every),
@@ -120,6 +124,9 @@ const studySchema = z.object({
   done: z.array(z.string()).catch(initialStudy.done),
   practiceWithoutCapo: z.array(z.string()).catch(initialStudy.practiceWithoutCapo),
   drill: z.number().int().min(0).catch(initialStudy.drill),
+  recentSongs: z.array(z.string()).catch([]),
+  savedSongs: z.array(z.string()).catch([]),
+  songLayers: z.record(z.string(), z.number().int().min(0).max(2)).catch({}),
   favorites: z.array(shapeNameSchema).catch(initialStudy.favorites),
   chord: shapeNameSchema.optional(),
   second: shapeNameSchema.optional(),
@@ -145,7 +152,7 @@ const savedEnvelopeSchema = z.object({
   times: z.record(z.string(), z.number().finite().min(0)).catch(initial.times),
   prefs: prefsSchema.catch(defaults),
   metronome: metronomeSchema.catch(defaultMetronome),
-  tempos: z.record(z.string(), z.number().finite()).catch(initial.tempos),
+  tempos: z.record(z.string(), z.number().finite().min(30).max(240)).catch(initial.tempos),
   clips: z.array(clipSchema).min(1).catch(initial.clips),
   clipIndex: z.number().int().min(0).catch(initial.clipIndex),
   singing: singingSchema.catch(initialSinging),
@@ -202,6 +209,8 @@ export function parseSaved(raw: unknown): Saved {
     study: {
       ...initialStudy,
       ...studyRest,
+      drill: studyRest.drill < 8 ? studyRest.drill : 0,
+      layer: studyRest.layer < 3 ? studyRest.layer : 0,
       chord,
       chordMode,
       second,

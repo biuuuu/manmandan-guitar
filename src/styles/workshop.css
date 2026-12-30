@@ -1,86 +1,3 @@
-/* 工具增多后，先收起导航图标。窄屏分两行展示，保留所有入口。 */
-nav {
-  margin-left: 0;
-  gap: clamp(8px, 1.1vw, 17px);
-}
-nav button {
-  font-size: 15px;
-  gap: 6px;
-}
-@media (min-width: 1316px) {
-  nav {
-    gap: min(0.75vw, 14px);
-  }
-  nav button {
-    padding: 0 1px;
-    gap: 4px;
-    font-size: 14px;
-  }
-}
-@media (max-width: 1315px) {
-  nav button svg {
-    display: none;
-  }
-  nav {
-    gap: 1.1vw;
-  }
-}
-@media (max-width: 990px) {
-  nav {
-    gap: 1vw;
-  }
-  nav button {
-    padding: 0 1px;
-    font-size: 14px;
-  }
-  .nav-end {
-    gap: 8px;
-  }
-}
-@media (min-width: 676px) and (max-width: 990px) {
-  .nav-end .time,
-  .nav-end i {
-    display: none;
-  }
-  .nav-inner {
-    width: 96vw;
-  }
-  nav button {
-    font-size: 13px;
-  }
-}
-@media (max-width: 675px) {
-  .nav-inner {
-    grid-template-rows: 49px 68px;
-  }
-  nav {
-    display: grid;
-    grid-template-columns: repeat(20, minmax(0, 1fr));
-    gap: 0;
-    width: 100%;
-    height: 100%;
-    padding-bottom: 5px;
-  }
-
-  /* 首行给五字的基本功练习留出一格，调音器仍可完整显示。 */
-  nav button:nth-child(3) {
-    grid-column: span 5;
-  }
-  nav button:nth-child(5) {
-    grid-column: span 3;
-  }
-  nav button {
-    grid-column: span 4;
-    font-size: 13px;
-    border-radius: 8px;
-  }
-  nav button[aria-current] {
-    background: var(--mint);
-  }
-  nav button[aria-current]:after {
-    display: none;
-  }
-}
 .pill,
 .choose-pair select,
 .trainer-options select {
@@ -332,7 +249,7 @@ nav button {
 .layer-strip > span,
 .tuner p,
 .change-hint,
-.trainer-options p {
+.trainer-options .trainer-line {
   color: #5d7065;
   font-size: 14px;
   line-height: 1.65;
@@ -782,7 +699,7 @@ nav button {
   border-left: 1px solid var(--line);
   padding-left: var(--pad);
 }
-.trainer-options p {
+.trainer-options .trainer-line {
   margin: 12px 0 7px;
   line-height: 2.8;
 }
@@ -816,7 +733,7 @@ nav button {
   .board-card .reset-peek {
     font-size: 13px;
   }
-  .trainer-options p {
+  .trainer-options .trainer-line {
     font-size: 13px;
   }
 }
@@ -1228,38 +1145,5 @@ nav button {
   }
   .score-card .phrase-controls .tool {
     width: 25px;
-  }
-}
-
-/* 十个入口在手机上排成两行。小平板先缩小间距，再隐藏品牌图形。 */
-@media (min-width: 991px) and (max-width: 1120px) {
-  nav {
-    gap: 0.8vw;
-  }
-  nav button {
-    padding: 0;
-    font-size: 14px;
-  }
-}
-@media (min-width: 676px) and (max-width: 800px) {
-  nav {
-    gap: min(0.75vw, 14px);
-  }
-  nav button {
-    padding: 0;
-    font-size: 12px;
-  }
-  .nav-inner .brand {
-    font-size: 17px;
-    gap: 4px;
-  }
-  .nav-inner .brand svg {
-    width: 24px;
-  }
-}
-@media (max-width: 374px) {
-  nav button {
-    padding-inline: 0;
-    font-size: 12px;
   }
 }

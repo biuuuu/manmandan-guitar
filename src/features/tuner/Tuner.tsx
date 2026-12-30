@@ -1,6 +1,6 @@
 import { Button, ToggleButton } from '@heroui/react'
-import { useEffect, useState } from 'react'
-import { AudioLines, Check, Mic, MicOff, Volume2, CheckCircle2 } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Check, Mic, MicOff, Volume2, CheckCircle2 } from 'lucide-react'
 import { Board, Tabs, type Display } from '../../components/Board'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
 import { centsBetween, closestString, locations, nearestNote, tuning } from '../../lib/listening'
@@ -28,16 +28,65 @@ function MicButton({
     </Button>
   )
 }
-export function WaitBar({ lesson, player }: { lesson: Lesson; player: Player }) {
+export function WaitBar({
+  lesson,
+  player,
+  compact = false,
+}: {
+  lesson: Lesson
+  player: Player
+  compact?: boolean
+}) {
   const { mic, follow, cursor, completed } = player
-  if (lesson.steps.some((s) => !s.hold && s.notes.length !== 1)) return null
-  const pos = lesson.steps[cursor].notes[0]
+  // 跟练时麦克风会不断更新。每份谱只扫描一次，提前记下各格之前有多少个起音。
+  const attacks = useMemo(() => {
+    const counts = [0]
+    for (const step of lesson.steps) {
+      if (step.rest || !step.notes.length || (!step.hold && step.notes.length !== 1)) return null
+      counts.push(counts[counts.length - 1] + (step.hold ? 0 : 1))
+    }
+    return counts
+  }, [lesson.steps])
+  if (!attacks) return null
+  const pos = lesson.steps[cursor]?.notes[0]
+  if (!pos) return null
   const target = pitch(pos, lesson.capo),
     hz = mic.value.hz
   const dev = hz ? centsBetween(hz, target.frequency) : 0
   const same = Math.abs(dev) <= 40
-  const passed = lesson.steps.slice(0, cursor).filter((s) => !s.hold).length
-  const total = lesson.steps.filter((s) => !s.hold).length
+  const passed = attacks[cursor] - attacks[player.startIndex]
+  const total = attacks[player.stopIndex] - attacks[player.startIndex]
+  if (compact)
+    return (
+      <div className="listen-mode">
+        <div role="group" aria-label="练习方式">
+          <button aria-pressed={!mic.active} onClick={player.demo}>
+            听示范
+          </button>
+          <MicButton mic={mic} toggle={follow} caption="弹对再走" />
+        </div>
+        {(completed || mic.active || mic.error) && (
+          <small role="status">
+            {mic.error ||
+              (completed
+                ? '这一遍弹完了'
+                : mic.status === 'asking'
+                  ? '请允许麦克风权限'
+                  : '请弹 ' +
+                    loc(pos) +
+                    ' · ' +
+                    target.full +
+                    '　' +
+                    passed +
+                    ' / ' +
+                    total +
+                    (hz
+                      ? '　听到 ' + nearestNote(hz).full + (same ? '' : dev < 0 ? '，偏低' : '，偏高')
+                      : '　同音先消音再拨'))}
+          </small>
+        )}
+      </div>
+    )
   return (
     <div className={'wait-bar card' + (mic.active ? ' live' : '')}>
       <div>
@@ -76,9 +125,9 @@ export function WaitBar({ lesson, player }: { lesson: Lesson; player: Player }) 
   )
 }
 
-type TunerProps = { blocked: boolean; sound: (p: Position[]) => void; touch: () => void }
+type TunerProps = { sound: (p: Position[]) => void; touch: () => void }
 const kinds = ['吉他调音', '真琴音符识别'] as const
-export function Tuner({ blocked, sound, touch }: TunerProps) {
+export function Tuner({ sound, touch }: TunerProps) {
   const [kind, setKind] = useState<(typeof kinds)[number]>(kinds[0])
   const [lock, setLock] = useState(0)
   const [mode, setMode] = useState<Display>('音名')
@@ -93,9 +142,6 @@ export function Tuner({ blocked, sound, touch }: TunerProps) {
       setMatching((n) => Math.min(4, n + 1))
     else setMatching(0)
   })
-  useEffect(() => {
-    if (blocked) mic.stop()
-  }, [blocked])
   useEffect(() => {
     if (!mic.value.hz) setMatching(0)
   }, [mic.value.hz])
@@ -138,13 +184,6 @@ export function Tuner({ blocked, sound, touch }: TunerProps) {
               : '偏高'
   return (
     <div className="workshop tuner">
-      <div className="page-intro">
-        <AudioLines />
-        <div>
-          <h1>调音器</h1>
-          <p>标准调弦 · A4 = 440 Hz　一次只拨一根弦，轻轻止住其余弦。</p>
-        </div>
-      </div>
       <Tabs
         items={kinds}
         value={kind}
@@ -242,7 +281,7 @@ export function Tuner({ blocked, sound, touch }: TunerProps) {
                   自动选弦
                 </ToggleButton>
               </div>
-              <p>从粗到细排列。点弦号锁定目标，喇叭可试听。</p>
+              <p>标准调弦 · A4 = 440 Hz。点弦号锁定，点喇叭试听。</p>
               {tuning.map((t) => (
                 <div
                   key={t.string}
@@ -274,7 +313,7 @@ export function Tuner({ blocked, sound, touch }: TunerProps) {
               ))}
             </>
           )}
-          <p className="local-note">仅在本机分析声音，不录音、不上传。试听或离开页面会关闭麦克风。</p>
+          <p className="local-note">仅在本机分析声音，不录音、不上传。试听或关闭调音窗口会关闭麦克风。</p>
         </section>
       </div>
       {listening && !!current.length && (

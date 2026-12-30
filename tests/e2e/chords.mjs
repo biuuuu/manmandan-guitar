@@ -1,7 +1,6 @@
+import { startPage, actions, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import { chromium } from 'playwright-core'
-import { pathToFileURL } from 'node:url'
-import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import { pitch, shapes } from '../../src/lib/music.ts'
 import { catalog, chordNames } from '../../src/lib/chords.ts'
@@ -16,11 +15,11 @@ page.on('pageerror', (e) => {
   console.log(e.message)
 })
 page.on('request', (r) => {
-  if (r.url().startsWith('http')) errors.push(r.url())
+  if (unexpectedRequest(r.url())) errors.push(r.url())
 })
 const at = (s) => page.locator(s)
 const btn = (name) => page.getByRole('button', { name, exact: true })
-const click = (name) => btn(name).click()
+const click = actions(page)
 const choose = (name) => click('查看 ' + name + ' 和弦')
 const snap = async (name) => {
   await page.waitForTimeout(120)
@@ -134,7 +133,7 @@ try {
   }
   const selectValue = async (label) =>
     (await page.getByRole('button', { name: new RegExp(label) }).innerText()).trim()
-  await page.goto(pathToFileURL(resolve('慢慢弹.html')).href)
+  await startPage(page)
   await click('和弦库')
   assert.equal(await at('.book-tile').count(), 54)
   // 查阅与跟练同时出现在同一个页面上，只有一套试听、指板、六线谱和播放器。
@@ -149,6 +148,7 @@ try {
   await snap('chord-root')
   await click('收起说明')
   assert.equal(await at('#root-guide').isVisible(), false)
+  await click('全部和弦')
   await click('新手常用')
   assert.equal(await at('.book-tile').count(), 12)
   await click('横按')
@@ -156,19 +156,24 @@ try {
   await pickOption('按根音筛选', 'F')
   await pickOption('按和弦类型筛选', '大三和弦')
   assert.equal(await at('.book-tile').count(), 1)
-  assert.equal(await at('.book-panel h2 strong').innerText(), 'F')
+  assert.equal(await at('.book-pick strong').innerText(), 'F')
   await click('收藏 F')
   await click('重置')
   await click('我的收藏 1')
   assert.equal(await at('.book-tile').count(), 1)
   await page.reload()
   await click('和弦库')
+  await click('全部和弦')
   assert.equal(await btn('取消收藏 F').count(), 1)
   const search = page.getByLabel('搜索和弦')
   await search.fill('A#')
+  await search.press('Enter')
   assert.equal(await at('.book-panel h2 strong').innerText(), 'B♭')
+  await click('全部和弦')
   await search.fill('CM7')
+  await search.press('Enter')
   assert.equal(await at('.book-panel h2 strong').innerText(), 'Cmaj7')
+  await click('全部和弦')
   await search.fill('xyz')
   await click('查看全部和弦')
   await click('取消收藏 F')
@@ -297,7 +302,7 @@ try {
   await page.waitForFunction(() => window.tracks.length === 3)
   await choose('F')
   await noMic()
-  assert.equal(await at('nav [aria-current=page]').innerText(), '和弦库')
+  assert.equal(await at('nav [aria-current=page]').innerText(), '和弦')
   await click('分解和弦')
   assert.match(await at('.book-instruction').innerText(), /63231343/)
   await click('加快 5 BPM')
@@ -313,7 +318,7 @@ try {
   assert.equal(await btn('标记掌握').count(), 1)
   await click('基本功练习')
   await click('和弦库')
-  assert.equal(await at('nav [aria-current=page]').innerText(), '和弦库')
+  assert.equal(await at('nav [aria-current=page]').innerText(), '和弦')
   assert.equal(await at('.chord-tag').innerText(), 'F')
   await verifySounds('F')
   await at('.position.active[aria-label="6 弦 1 品，F2"]').waitFor()
@@ -338,7 +343,7 @@ try {
   await btn('播放').waitFor()
   assert.equal(await at('.chord-tag').innerText(), 'C')
   await click('和弦转换')
-  assert.equal(await at('nav [aria-current=page]').innerText(), '和弦库')
+  assert.equal(await at('nav [aria-current=page]').innerText(), '和弦')
   assert.equal(await selectValue('第一个和弦'), 'C')
   assert.notEqual(await selectValue('第二个和弦'), 'C')
   // 转换时仍能使用目录。点到第二个和弦就交换，首尾不允许相同。
@@ -352,7 +357,7 @@ try {
   assert.equal(await selectValue('第一个和弦'), 'C')
   assert.equal(await selectValue('第二个和弦'), 'Am')
   await pickOption('第一个和弦', 'G')
-  assert.equal(await at('.book-pick[aria-pressed=true] strong').innerText(), 'G')
+  assert.equal(await at('.quick-choice[aria-pressed=true]').innerText(), 'G')
   await click('开始转换')
   await btn('暂停转换').waitFor()
   await click('分解和弦')
@@ -408,7 +413,9 @@ try {
       await click('分解和弦')
     }
     assert.equal(await btn('分解和弦').getAttribute('aria-pressed'), 'true')
+    await click('全部和弦')
     assert.equal(await btn('取消收藏 F').count(), 1)
+    await click('收起目录')
     await choose('F')
     assert.equal(await btn('已掌握').count(), 1)
     assert.match(await at('.bpm').innerText(), /53/)
@@ -477,11 +484,11 @@ try {
     await click('指板探索')
     assert.equal(await btn('常用和弦').count(), 0)
     assert.equal(await at('[data-root]').count(), 0)
-    assert.equal(await at('.explore > .tabs button').count(), 2)
+    assert.equal(await at('.explore > .tabs button').count(), 3)
     await fits('指板探索')
   }
   assert.deepEqual(errors, [])
-  console.log('和弦库 22 档屏幕宽度、转换练习与精简后的指板自适应、离线访问通过')
+  console.log('和弦库 22 档屏幕宽度、转换练习与精简后的指板自适应、无外部请求通过')
 } finally {
   await browser.close()
 }

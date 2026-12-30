@@ -1,7 +1,6 @@
+import { startPage, actions, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import { chromium } from 'playwright-core'
-import { pathToFileURL } from 'node:url'
-import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
@@ -13,10 +12,10 @@ page.on('pageerror', (e) => {
   errors.push(e.message)
 })
 page.on('request', (r) => {
-  if (r.url().startsWith('http')) errors.push(r.url())
+  if (unexpectedRequest(r.url())) errors.push(r.url())
 })
 const btn = (name) => page.getByRole('button', { name, exact: true })
-const click = (name) => btn(name).click()
+const click = actions(page)
 const at = (s) => page.locator(s)
 const wait = (s) => page.waitForSelector(s)
 const shot = async (name) => {
@@ -69,7 +68,7 @@ try {
       return dest.stream
     }
   })
-  await page.goto(pathToFileURL(resolve('慢慢弹.html')).href)
+  await startPage(page)
   await page.evaluate(() => {
     const key = 'manmandan:practice:v1'
     const data = JSON.parse(localStorage.getItem(key))
@@ -88,6 +87,7 @@ try {
   await wait('[data-finger="left-3"][data-state=active]')
   await shot('hands')
   await click('练习曲库')
+  await at('.song-option').first().click()
   await shot('library')
   await click('下一个音')
   await wait('.selected[data-beat="3"]')
@@ -110,7 +110,7 @@ try {
   await at('.layer-strip button').first().click()
   await click('上一句')
   await click('弹对再走')
-  await wait('.wait-bar.live')
+  await wait('.listen-mode [role=status]')
   await page.waitForFunction(() => !!window.tone)
   await tone(329.63)
   await page.waitForTimeout(330)
@@ -149,9 +149,11 @@ try {
   await wait('.play[aria-label=播放]')
   await page.reload()
   await click('练习曲库')
-  assert.equal(await at('.mini-progress i.filled').count(), 1)
+  assert.match(await at('.song-option').first().innerText(), /已掌握 1 层/)
+  await at('.song-option').first().click()
   assert.match(await at('.bpm').innerText(), /140/)
   for (let i = 0; i < 3; i++) {
+    await click('返回曲库')
     await at('.song-option').nth(i).click()
     for (let j = 0; j < 3; j++) {
       await at('.layer-strip button').nth(j).click()
@@ -160,6 +162,7 @@ try {
   }
   console.log('旧进度升级、双手同步、三层切换、逐句循环、整曲翻页和重复音等待通过')
 
+  await click('返回曲库')
   await at('.song-option').nth(1).click()
   const pageLength = (n) =>
     page
@@ -191,7 +194,8 @@ try {
   await expectBars('5–6', 2)
   await wait('.selected[data-beat="3"]')
   assert.equal(await at('.position.active').getAttribute('aria-label'), selectedNote)
-  await click('取消单句循环')
+  await click('循环播放')
+  await click('关闭循环')
 
   // 整曲播放到第 5 小节时放大视野，仍应继续向前播放。
   await at('[data-beat="5"]').click()
@@ -202,7 +206,7 @@ try {
   await wait('.selected[data-beat="39"]')
   await click('暂停')
   await page.reload()
-  await click('练习曲库')
+  await wait('.song-desk')
   assert.equal(await pageLength(6).getAttribute('aria-pressed'), 'true')
   await expectBars('1–6', 6)
   await click('进阶')
@@ -225,13 +229,17 @@ try {
   await btn('再练一遍').waitFor()
   await ended()
   await click('基本功练习')
-  assert.equal(await at('.drill-list button').count(), 8)
+  assert.equal(await at('.drill-groups button').count(), 8)
   assert.equal(await btn('和弦转换').count(), 0)
   assert.equal(await btn('专项训练').count(), 0)
   await shot('training')
-  for (let i = 0; i < 8; i++) await at('.drill-list button').nth(i).click()
+  for (let i = 0; i < 8; i++) {
+    await at('.drill-picker summary').click()
+    await at('.drill-groups button').nth(i).click()
+  }
   await click('和弦库')
   for (let i = 0; i < 6; i++) {
+    await click('全部和弦')
     await at('.book-pick').nth(i).click()
     await click('和弦试听')
     await click('分解和弦')
@@ -255,7 +263,7 @@ try {
   await pickOption('第二个和弦', 'D')
   await click('手动换一次')
   await wait('button.current[aria-label="练习 D"]')
-  await click('调音器')
+  await click('快速调音')
   await shot('tuner')
   await click('开启麦克风')
   await wait('.signal')
@@ -292,6 +300,9 @@ try {
   })
   await click('开启麦克风')
   await page.waitForFunction(() => !!window.resolveMic)
+  // 关闭弹窗后才取得权限时，新到的麦克风也必须立即释放。
+  await click('关闭')
+  await page.getByRole('dialog').waitFor({ state: 'hidden' })
   await click('乐理手册')
   await page.evaluate(() => window.resolveMic())
   await ended()
@@ -313,6 +324,7 @@ try {
   await bpm.fill('180')
   await bpm.press('Enter')
   await click('2/4')
+  await at('.advanced-tempo summary').click()
   await at('.trainer-options .pill').first().click()
   await pickOption('提速间隔', '1')
   await pickOption('目标速度', '200')
@@ -330,7 +342,7 @@ try {
   assert.ok(Math.abs(beats[3].when - beats[2].when - 60 / 184) < 0.004)
   for (const width of [320, 365, 390, 430, 675, 680, 768, 860, 900, 930, 1024, 1200, 1366]) {
     await page.setViewportSize({ width, height: 844 })
-    for (const item of ['节拍器', '练习曲库', '基本功练习', '和弦库', '调音器', '乐理手册']) {
+    for (const item of ['节拍器', '练习曲库', '基本功练习', '和弦库', '快速调音', '乐理手册']) {
       await click(item)
       if (item === '练习曲库') {
         await at('.song-option').first().click()
@@ -347,10 +359,14 @@ try {
       }
       await sizes(item)
       if (width === 390) await shot('mobile-' + item)
+      if (item === '快速调音') {
+        await click('关闭')
+        await page.getByRole('dialog').waitFor({ state: 'hidden' })
+      }
     }
   }
   assert.deepEqual(errors, [])
-  console.log('提速、静音小节的真实调度间隔以及新增页面 13 档宽度和离线检查通过')
+  console.log('提速、静音小节的真实调度间隔以及新增页面 13 档宽度和外部请求检查通过')
 } finally {
   await browser.close()
 }

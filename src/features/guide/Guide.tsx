@@ -6,9 +6,28 @@ import { audio, type TimbreStatus } from '../../lib/audio'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
 import { type Prefs } from '../../hooks/player'
 import { TheoryQuiz, useExamples } from './Quiz'
+import { Tablature } from '../../components/Score'
+import { lessons } from '../../lib/music'
 import { NumberNote } from '../../components/Board'
 
-export function Modal({ children, close, title }: { children: ReactNode; close: () => void; title: string }) {
+const dialogStyles = {
+  compact: '',
+  reading: 'max-w-[640px]',
+  notation: 'max-w-[800px] notation-help',
+  tuner: 'max-w-[800px] tuning-overlay',
+}
+
+export function Modal({
+  children,
+  close,
+  title,
+  layout = 'compact',
+}: {
+  layout?: keyof typeof dialogStyles
+  children: ReactNode
+  close: () => void
+  title: string
+}) {
   return (
     <HeroModal.Backdrop
       variant="blur"
@@ -17,8 +36,10 @@ export function Modal({ children, close, title }: { children: ReactNode; close: 
         if (!open) close()
       }}
     >
-      <HeroModal.Container placement="center" scroll="inside" size="md">
-        <HeroModal.Dialog className="bg-surface rounded-[22px] p-6 shadow-2xl max-[675px]:p-5">
+      <HeroModal.Container placement="center" scroll="inside" className="sm:py-6">
+        <HeroModal.Dialog
+          className={'bg-surface rounded-[12px] p-6 shadow-xl max-[675px]:p-5 ' + dialogStyles[layout]}
+        >
           <HeroModal.CloseTrigger aria-label="关闭" />
           <HeroModal.Header className="mb-3 pr-8">
             <HeroModal.Heading className="text-[21px] font-semibold text-[#1a4235] max-[675px]:text-[18px]">
@@ -112,7 +133,7 @@ export function Settings({ prefs, setPrefs }: { prefs: Prefs; setPrefs: (v: Pref
       />
       <Switch
         title="随谱打拍"
-        subtitle="随谱播放时每拍响一次。单独打拍请用顶部的节拍器。"
+        subtitle="随谱播放时每拍响一次。单独打拍请用「工具」里的节拍器。"
         value={prefs.click}
         update={(click) => setPrefs({ ...prefs, click })}
       />
@@ -228,6 +249,7 @@ const concepts = [
   },
 ]
 export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: Position[]) => void }) {
+  const [examplePoint, showExample] = useState(0)
   const demo = useExamples()
   const [a, b, c, d, e, f, g, h] = ['53', '40', '42', '43', '30', '32', '20', '21'].map((n) => ({
     string: +n[0],
@@ -247,15 +269,11 @@ export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: P
         defaultExpandedKeys={[concepts[0].title]}
         variant="surface"
         hideSeparator
-        className="flex flex-col gap-3"
+        className="guide-index flex flex-col"
         onExpandedChange={() => demo.stop()}
       >
         {concepts.map((item, i) => (
-          <Accordion.Item
-            key={item.title}
-            id={item.title}
-            className="bg-surface border-border rounded-[19px] border px-[26px] shadow-[0_2px_10px_rgba(25,106,84,0.04)] max-[675px]:px-3.5"
-          >
+          <Accordion.Item key={item.title} id={item.title} className="guide-topic">
             <Accordion.Heading>
               <Accordion.Trigger className="flex w-full items-center gap-[15px] py-[21px] text-left text-[17px] font-semibold max-[675px]:gap-2.5 max-[675px]:py-4 max-[675px]:text-[15px]">
                 <Chip size="sm" color="accent" variant="soft" className="shrink-0">
@@ -267,6 +285,21 @@ export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: P
             </Accordion.Heading>
             <Accordion.Panel>
               <Accordion.Body className="detail p-0 pb-5">
+                {i === 0 && (
+                  <div className="guide-example">
+                    <span>第 1 课 · 点数字试听</span>
+                    <Tablature
+                      lesson={lessons[0]}
+                      cursor={examplePoint}
+                      peek={null}
+                      seek={(n) => {
+                        demo.stop()
+                        showExample(n)
+                        sound(lessons[0].steps[n].notes)
+                      }}
+                    />
+                  </div>
+                )}
                 {item.content.map((p) => (
                   <p key={p}>{p}</p>
                 ))}

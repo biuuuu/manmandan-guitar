@@ -1,6 +1,6 @@
+import { startPage, actions, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
 import { directions, ranges, scaleLesson } from '../../src/lib/solfege.ts'
 import { pitch } from '../../src/lib/music.ts'
@@ -11,15 +11,18 @@ page.setDefaultTimeout(6000)
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 page.on('request', (req) => {
-  if (req.url().startsWith('http')) errors.push(req.url())
+  if (unexpectedRequest(req.url())) errors.push(req.url())
 })
 const at = (s) => page.locator(s)
 const btn = (name) => page.getByRole('button', { name, exact: true })
-const click = (name) => btn(name).click()
-const pick = (i) =>
-  at('aside .lesson')
+const click = actions(page)
+const pick = async (i) => {
+  await at('.choose-course').click()
+  await at('.lesson:visible')
     .nth(i - 1)
     .click()
+  await page.getByRole('dialog').waitFor({ state: 'hidden' })
+}
 const mode = () => at('.score-card').getAttribute('data-notation')
 const selected = () => at('.beat.selected').getAttribute('data-beat')
 const size = (width) => page.setViewportSize({ width, height: 844 })
@@ -78,7 +81,7 @@ try {
       return start.call(this, when, ...rest)
     }
   })
-  await page.goto(pathToFileURL('慢慢弹.html').href)
+  await startPage(page)
   assert.equal(await mode(), '入门')
   await pick(4)
   await at('[data-beat="3"]').click()
@@ -175,7 +178,7 @@ try {
   assert.equal(await at('.tab-flag').count(), 0)
   assert.equal(await at('.tab-beam').count(), 1)
   await click('隐藏拍数')
-  await click('Do Re Mi')
+  await click('唱名练习')
   assert.equal(await mode(), '进阶')
   assert.equal(await at('.sol-tab .beat-label').count(), 0)
   await click('显示唱名')

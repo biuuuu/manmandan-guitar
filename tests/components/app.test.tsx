@@ -15,6 +15,26 @@ describe('工具函数与本地存储校验', () => {
     expect(cn('px-2 py-1', active && 'px-4', hidden && 'hidden')).toBe('py-1 px-4')
   })
 
+  it('旧的节拍设置补齐音色与音量，四细分和总静音保持原值', () => {
+    const old = {
+      index: 0,
+      done: [],
+      prefs: { volume: 0 },
+      metronome: { bpm: 96, division: 4, accent: false },
+    }
+    const migrated = parseSaved(old)
+    expect(migrated.prefs.volume).toBe(0)
+    expect(migrated.metronome).toMatchObject({
+      ...old.metronome,
+      sound: '电子',
+      clickVolume: 80,
+      clickMuted: false,
+    })
+    expect(
+      parseSaved({ ...old, metronome: { ...old.metronome, sound: '未知', clickVolume: 256 } }).metronome,
+    ).toEqual(migrated.metronome)
+  })
+
   it('parseSaved 安全拒绝损坏数据并迁移旧版和弦字段', () => {
     const fallback = parseSaved({ index: 999, done: 'bad' })
     expect(fallback.index).toBe(0)
@@ -54,6 +74,8 @@ describe('组件与路由交互', () => {
     const chordsButton = screen.getByRole('button', { name: '和弦库' })
     fireEvent.click(chordsButton)
     expect(chordsButton).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByPlaceholderText(/搜索和弦/)).toBeInTheDocument()
+    expect(screen.getByPlaceholderText(/搜索和弦/)).not.toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '全部和弦' }))
+    expect(screen.getByPlaceholderText(/搜索和弦/)).toBeVisible()
   })
 })

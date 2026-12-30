@@ -15,7 +15,6 @@ import {
   Guitar,
   Headphones,
   Mic,
-  Music2,
   Pause,
   Play,
   Repeat,
@@ -51,10 +50,7 @@ export function Solfege(props: SingingProps) {
     <div className="sol-page">
       <div className="sol-title">
         <div>
-          <h1>
-            <Music2 />
-            Do Re Mi <span>唱名练习</span>
-          </h1>
+          <h1>唱名练习</h1>
           <p>
             {mode === '音阶跟练'
               ? 'C 大调 · C 唱 Do，简谱记作 1。先听，再唱，最后在琴弦上找。'
@@ -85,20 +81,23 @@ export function Solfege(props: SingingProps) {
               )
             })}
           </div>
-          <div className="sol-record" title="首次答对的题数及历史最高连对数。使用提示或重试后不计入首答。">
-            <Trophy />
-            <span>
-              首答正确{' '}
-              <b>
-                {correct} / {answered}
-              </b>
-            </span>
-            <span>
-              最高连对 <b>{best}</b>
-            </span>
-          </div>
+          {mode !== '音阶跟练' && (
+            <div className="sol-record" title="首次答对的题数及历史最高连对数。使用提示或重试后不计入首答。">
+              <Trophy />
+              <span>
+                首答正确{' '}
+                <b>
+                  {correct} / {answered}
+                </b>
+              </span>
+              <span>
+                最高连对 <b>{best}</b>
+              </span>
+            </div>
+          )}
         </div>
         <div className="sol-stage">
+          {mode !== '音阶跟练' && <div className="task-reminder">{menu[modes.indexOf(mode)].text}</div>}
           {/* 切换练习时丢弃原来的题目与音频排程，计时器和麦克风由对应组件回收。 */}
           {mode === '音阶跟练' ? (
             <Scale key={range + direction} {...props} />
@@ -262,13 +261,6 @@ function Scale(props: SingingProps) {
           </div>
         </div>
       </section>
-      <Board
-        notes={[current]}
-        marks={scale.map((d) => d.pos)}
-        mode={mode}
-        setMode={setMode}
-        onPluck={choose}
-      />
       <section ref={tabRef} className="card score-card sol-tab" aria-label="音阶六线谱" data-notation={style}>
         <div className="sol-tab-head">
           <div className="score-title">
@@ -330,6 +322,13 @@ function Scale(props: SingingProps) {
           />
         )}
       </section>
+      <Board
+        notes={[current]}
+        marks={scale.map((d) => d.pos)}
+        mode={mode}
+        setMode={setMode}
+        onPluck={choose}
+      />
       <WaitBar player={player} lesson={lesson} />
       <button className="text-action sol-next" onClick={() => update({ mode: '看音认唱名' })}>
         记住了，试试认唱名 <ArrowRight />

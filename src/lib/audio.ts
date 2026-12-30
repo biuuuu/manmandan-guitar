@@ -1,4 +1,6 @@
 import { CacheStorage, Soundfont, type NoteHandle } from 'smplr'
+import { createClick, type ClickSound } from './click.ts'
+import { defaultMetronome } from './rhythm.ts'
 import { pitch, type Position, type Step } from './music.ts'
 
 export type TimbreStatus = 'idle' | 'loading' | 'ready' | 'error'
@@ -13,6 +15,10 @@ const isWebOrigin = () => typeof location !== 'undefined' && /^https?:$/.test(lo
 class GuitarAudio {
   ctx?: AudioContext
   output?: GainNode
+  private clickOutput?: GainNode
+  private clickVolume = defaultMetronome.clickVolume / 100
+  private clickSound: ClickSound = defaultMetronome.sound
+  private clicks = new Map<string, AudioBuffer>()
   volume = 0.78
   realGuitar = isWebOrigin()
   timbreStatus: TimbreStatus = 'idle'
@@ -75,18 +81,27 @@ class GuitarAudio {
     return this.loadPromise
   }
 
-  enable() {
+  enable({ guitar = true } = {}) {
     if (!this.ctx) {
       this.ctx = new AudioContext()
       this.output = this.ctx.createGain()
       this.output.gain.value = this.volume
       this.output.connect(this.ctx.destination)
+      // 节拍单独调节后再经过总音量。吉他不经过这个节点，原来的总静音仍然有效。
+      this.clickOutput = this.ctx.createGain()
+      this.clickOutput.gain.value = this.clickVolume
+      this.clickOutput.connect(this.output)
     }
     const resumed = this.ctx.state !== 'running' ? this.ctx.resume() : Promise.resolve()
-    if (this.realGuitar && this.timbreStatus === 'idle') {
+    if (guitar && this.realGuitar && this.timbreStatus === 'idle') {
       void this.ensureSampler()
     }
     return resumed
+  }
+  setClick(sound: ClickSound, volume: number) {
+    this.clickSound = sound
+    this.clickVolume = volume
+    this.clickOutput?.gain.setTargetAtTime(volume, this.now, 0.006)
   }
   setVolume(n: number) {
     this.volume = n
@@ -95,45 +110,35 @@ class GuitarAudio {
   get now() {
     return this.ctx?.currentTime ?? 0
   }
-  private sample(pos?: Position, accent = false, sub = false, capo = 0) {
-    const tone = pos && pitch(pos, capo)
-    const id = tone?.midi ?? (sub ? -3 : accent ? -2 : -1)
+  private sample(pos: Position, capo = 0) {
+    const tone = pitch(pos, capo)
+    const id = tone.midi
     const cached = this.cache.get(id)
     if (cached) return cached
     const ctx = this.ctx!
     const rate = ctx.sampleRate
-    const buffer = ctx.createBuffer(1, Math.ceil(rate * (tone ? 3.3 : 0.06)), rate)
+    const buffer = ctx.createBuffer(1, Math.ceil(rate * 3.3), rate)
     const data = buffer.getChannelData(0)
-    if (!tone) {
-      // 细分音更轻、更短，方便练八分音符时听清每个正拍。
-      const frequency = sub ? 730 : accent ? 1460 : 980
+    // 拨弦练习音由一组衰减速度不同的泛音组成。递推正弦，避免每个采样点都调用三角函数。
+    const f = tone.frequency
+    for (let h = 1; h <= 17; h++) {
+      const w = (2 * Math.PI * f * h * Math.sqrt(1 + 0.000026 * h * h)) / rate
+      const decay = Math.exp(-(1.42 + f * 0.0015 + h * 0.54) / rate)
+      const k = 2 * decay * Math.cos(w)
+      let a = 0,
+        b = (0.36 * Math.sin(0.64 * h) * Math.sin(w)) / h ** 1.25
       for (let i = 0; i < data.length; i++) {
-        const t = i / rate
-        data[i] =
-          (sub ? 0.13 : 0.22) * Math.sin(2 * Math.PI * frequency * t) * Math.exp(-(sub ? 145 : 105) * t)
+        data[i] += b
+        const next = k * b - decay * decay * a
+        a = b
+        b = next
       }
-    } else {
-      // 拨弦练习音由一组衰减速度不同的泛音组成。递推正弦，避免每个采样点都调用三角函数。
-      const f = tone.frequency
-      for (let h = 1; h <= 17; h++) {
-        const w = (2 * Math.PI * f * h * Math.sqrt(1 + 0.000026 * h * h)) / rate
-        const decay = Math.exp(-(1.42 + f * 0.0015 + h * 0.54) / rate)
-        const k = 2 * decay * Math.cos(w)
-        let a = 0,
-          b = (0.36 * Math.sin(0.64 * h) * Math.sin(w)) / h ** 1.25
-        for (let i = 0; i < data.length; i++) {
-          data[i] += b
-          const next = k * b - decay * decay * a
-          a = b
-          b = next
-        }
-      }
-      // 起音带一点拨片摩擦声，尾部渐弱，避免循环时产生咔哒声。
-      for (let i = 0; i < data.length; i++) {
-        const t = i / rate
-        if (t < 0.025) data[i] += (Math.random() - 0.5) * 0.066 * Math.exp(-170 * t)
-        data[i] *= Math.min(1, t * 470, (data.length - i) / (0.1 * rate))
-      }
+    }
+    // 起音带一点拨片摩擦声，尾部渐弱，避免循环时产生咔哒声。
+    for (let i = 0; i < data.length; i++) {
+      const t = i / rate
+      if (t < 0.025) data[i] += (Math.random() - 0.5) * 0.066 * Math.exp(-170 * t)
+      data[i] *= Math.min(1, t * 470, (data.length - i) / (0.1 * rate))
     }
     this.cache.set(id, buffer)
     return buffer
@@ -161,7 +166,7 @@ class GuitarAudio {
     node.buffer = buffer
     const gain = ctx.createGain()
     gain.gain.value = level
-    node.connect(gain).connect(this.output!)
+    node.connect(gain).connect(key === 0 ? this.clickOutput! : this.output!)
     const list = this.voices.get(key) ?? []
     const voice = { node, gain, start: time }
     list.push(voice)
@@ -201,11 +206,24 @@ class GuitarAudio {
       // 一根弦重新拨响时消掉之前的余音，其他弦保留共鸣。
       this.damp(n.string, at)
       if (useSampler) this.realPluck(n, at, stroke, capo)
-      else this.sound(n.string, this.sample(n, false, false, capo), at, level)
+      else this.sound(n.string, this.sample(n, capo), at, level)
     })
   }
-  click(accent: boolean, time: number, sub = false) {
-    this.sound(0, this.sample(undefined, accent, sub), time)
+  click(accent: boolean, time: number, sub = false, sound = this.clickSound) {
+    const kind = sub ? 'sub' : accent ? 'accent' : 'beat'
+    const key = sound + ':' + kind
+    let buffer = this.clicks.get(key)
+    if (!buffer) {
+      const ctx = this.ctx!
+      const data = createClick(ctx.sampleRate, sound, kind)
+      buffer = ctx.createBuffer(1, data.length, ctx.sampleRate)
+      buffer.getChannelData(0).set(data)
+      this.clicks.set(key, buffer)
+    }
+    this.sound(0, buffer, time)
+  }
+  stopClicks() {
+    this.damp(0, this.now)
   }
   stop() {
     const keys = new Set([...this.voices.keys(), ...this.sampleVoices.keys()])

@@ -8,37 +8,39 @@
 @import './chord-book.css' layer(components);
 @import './solfege.css' layer(components);
 @import './notation.css' layer(components);
+@import './room.css' layer(components);
+@import './pages.css' layer(components);
 
 /* HeroUI v3 语义主题色映射到「慢慢弹」的森林绿与米白纸感配色。 */
 @layer theme {
   :root,
   .light,
   [data-theme='light'] {
-    --background: #f6f7f3;
-    --foreground: #22342f;
+    --background: #fbfaf5;
+    --foreground: #212923;
     --surface: #ffffff;
-    --surface-foreground: #22342f;
+    --surface-foreground: #212923;
     --surface-secondary: #f4f6f3;
-    --surface-secondary-foreground: #22342f;
-    --surface-tertiary: #e6f3ec;
-    --surface-tertiary-foreground: #145844;
+    --surface-secondary-foreground: #212923;
+    --surface-tertiary: #e6ede5;
+    --surface-tertiary-foreground: #133e30;
     --overlay: #ffffff;
-    --overlay-foreground: #22342f;
-    --accent: #196a54;
-    --accent-hover: #145844;
+    --overlay-foreground: #212923;
+    --accent: #175640;
+    --accent-hover: #133e30;
     --accent-foreground: #ffffff;
-    --accent-soft: #e6f3ec;
-    --accent-soft-foreground: #145844;
+    --accent-soft: #e6ede5;
+    --accent-soft-foreground: #133e30;
     --default: #eef2ed;
-    --default-foreground: #22342f;
+    --default-foreground: #212923;
     --segment: #ffffff;
-    --segment-foreground: #145844;
-    --border: #e4e8e2;
-    --separator: #e4e8e2;
+    --segment-foreground: #133e30;
+    --border: #dbdcd2;
+    --separator: #dbdcd2;
     --muted: #61726a;
-    --warning: #ee743c;
+    --warning: #b24225;
     --warning-foreground: #ffffff;
-    --success: #196a54;
+    --success: #175640;
     --success-foreground: #ffffff;
     --focus: #eb9e58;
     --radius: 0.75rem;
@@ -48,16 +50,16 @@
 
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --color-green: #196a54;
-  --color-green-dark: #145844;
-  --color-mint: #e6f3ec;
-  --color-line: #e4e8e2;
+  --color-green: #175640;
+  --color-green-dark: #133e30;
+  --color-mint: #e6ede5;
+  --color-line: #dbdcd2;
   --color-light: #f4f6f3;
-  --color-gray: #718078;
-  --color-orange: #ee743c;
-  --color-ink: #22342f;
-  --color-paper: #f6f7f3;
+  --color-gray: #616b63;
+  --color-orange: #b24225;
+  --color-ink: #212923;
+  --color-paper: #fbfaf5;
   --color-root: #295fa6;
   --color-root-pale: #eaf3ff;
-  --radius-card: 19px;
+  --radius-card: 9px;
 }

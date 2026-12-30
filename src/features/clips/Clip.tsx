@@ -21,6 +21,7 @@ export function clipLesson(clip: Clip): Lesson {
   return { ...clip, intro: '', guide: [], tip: '', target: '', tempo: 48 }
 }
 type Props = {
+  browse: () => void
   clips: Clip[]
   index: number
   replace: (next: Clip[], index: number) => void
@@ -36,6 +37,7 @@ type Props = {
   lesson: Lesson
 }
 export function ClipStudio({
+  browse,
   clips,
   index,
   replace,
@@ -61,13 +63,14 @@ export function ClipStudio({
   const full = steps.length >= limit
 
   function patch(data: Partial<Clip>) {
+    if ((data.steps || data.division) && player.loop) player.chooseLoop(null)
     replace(
       clips.map((v, i) => (i === index ? { ...v, ...data } : v)),
       index,
     )
   }
   function change(next: Clip[], n: number) {
-    player.pause()
+    player.chooseLoop(null)
     player.jump(0)
     setRenaming(false)
     setBass(0)
@@ -109,12 +112,19 @@ export function ClipStudio({
   }
   const active = player.peek ? [player.peek] : (selected?.notes ?? [{ string: 2, fret: 1 }])
   return (
-    <div className="studio">
+    <div className={'studio ' + (editing ? 'writing' : 'listening')}>
+      <button className="text-action clip-back" onClick={browse}>
+        ‹　返回曲库
+      </button>
       <div className="page-intro">
         <Music />
         <div>
           <h1>我的片段</h1>
-          <p>把喜欢的旋律拆成两小节。按顺序点指板录入，每列长度相同，自动保存在本机。</p>
+          <p>
+            {editing
+              ? '录入中 · 依次点指板添加音符，自动保存在本机。'
+              : '试听中 · 点谱逐音听，或按播放键连起来听。'}
+          </p>
         </div>
       </div>
       <div className="clip-tools">
@@ -183,6 +193,7 @@ export function ClipStudio({
         </Button>
       </div>
       <div className="clip-edit">
+        <strong>{editing ? '录入' : '试听'}</strong>
         <AppSelect
           label="每列时值"
           value={String(division)}
@@ -216,6 +227,20 @@ export function ClipStudio({
           {full ? '已录满' : editing ? '结束录入' : '继续录入'}
         </button>
       </div>
+      {editing && (
+        <div className="clip-cells" aria-label="已录入的音">
+          {Array.from({ length: limit }, (_, i) => (
+            <button
+              key={i}
+              disabled={i >= steps.length}
+              aria-current={i === player.cursor && !!steps[i] ? 'step' : undefined}
+              onClick={() => player.seek(i)}
+            >
+              {steps[i]?.notes.map((p) => p.fret).join('+') ?? '·'}
+            </button>
+          ))}
+        </div>
+      )}
       {editing && !full && (
         <div className="bass-tools">
           下一音

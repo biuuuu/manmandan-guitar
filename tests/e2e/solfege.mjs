@@ -1,6 +1,6 @@
+import { startPage, actions, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
 import { degrees, scaleLesson, ranges, directions } from '../../src/lib/solfege.ts'
 import { detect, nearestNote, locations } from '../../src/lib/listening.ts'
@@ -14,12 +14,12 @@ page.on('pageerror', (e) => {
   console.log(e.message)
 })
 page.on('request', (r) => {
-  if (r.url().startsWith('http')) errors.push(r.url())
+  if (unexpectedRequest(r.url())) errors.push(r.url())
 })
 page.setDefaultTimeout(5800)
 const at = (s) => page.locator(s)
 const btn = (name) => page.getByRole('button', { name, exact: true })
-const click = (name) => btn(name).click()
+const click = actions(page)
 const snap = async (name) => {
   await page.waitForTimeout(140)
   await page.screenshot({ fullPage: true, path: screenPath(name) })
@@ -43,7 +43,7 @@ async function fits(label) {
   const result = await page.evaluate(() => {
     const over = [
       ...document.querySelectorAll(
-        'nav button, .sol-menu button, .sol-ladder button, .sol-choices button, .sol-stage .tabs button, .sol-controls, .sol-tab-head, .board-card .card-heading, .nav-inner',
+        'nav button, .sol-menu button, .sol-ladder button, .sol-choices button, .sol-stage .tabs button, .sol-controls, .sol-tab-head, .board-card .card-heading, .site-row',
       ),
     ].filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth + 2)
     return {
@@ -91,7 +91,7 @@ try {
       return dest.stream
     }
   })
-  await page.goto(pathToFileURL('慢慢弹.html').href)
+  await startPage(page)
   await click('唱名')
   assert.equal(await at('.position.active').innerText(), 'Do')
   await click('指板探索')
@@ -104,7 +104,7 @@ try {
   await click('和弦库')
   await click('查看 Bb 和弦')
   assert.equal(await at('.position[data-start]').innerText(), '♭Si')
-  await click('Do Re Mi')
+  await click('唱名练习')
   assert.equal(await at('.sol-menu button').count(), 6)
   assert.deepEqual(
     await at('.sol-stem b').allTextContents(),
@@ -291,7 +291,7 @@ try {
   await click('关闭')
   const record = await at('.sol-record').innerText()
   await page.reload()
-  await click('Do Re Mi')
+  await click('唱名练习')
   assert.equal(await at('.sol-record').innerText(), record)
   assert.equal(await btn('跟唱校音').getAttribute('aria-pressed'), 'true')
   console.log('听辨与四音记忆实际声音判题、模拟跟唱跨八度、拒绝授权、关闭收音和进度重开通过')
@@ -318,7 +318,7 @@ try {
     await click('音阶跟练')
   }
   assert.deepEqual(errors, [])
-  console.log('唱名练习 25 种屏幕宽度与离线检查通过')
+  console.log('唱名练习 25 种屏幕宽度与外部请求检查通过')
 } finally {
   await browser.close()
 }

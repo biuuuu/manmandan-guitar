@@ -1,30 +1,22 @@
-import { Alert, Button, Chip, Kbd, ProgressBar, Toast, toast } from '@heroui/react'
+import { Navigation } from './Navigation'
+import { pathByPage, pageFromLocation, type Page } from './routes'
+import { Alert, Button, Kbd, ProgressBar, Toast, toast } from '@heroui/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'wouter'
 import {
   ArrowRight,
   AudioLines,
-  BookMarked,
-  BookOpen,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
-  CircleHelp,
-  Flame,
-  Grid2X2,
-  Guitar,
-  LibraryBig,
   Lightbulb,
   List,
   ListMusic,
-  Music2,
   PartyPopper,
-  Radio,
-  Settings2,
-  Target,
 } from 'lucide-react'
-import { Brand, CourseArt, MetronomeIcon } from '../components/Art'
+import { CourseArt } from '../components/Art'
 import { Board, type Display } from '../components/Board'
 import { RhythmKey } from '../components/RhythmicTab'
 import { Score } from '../components/Score'
@@ -37,35 +29,27 @@ import { Solfege } from '../features/solfege/SolfegePage'
 import { Tuner, WaitBar } from '../features/tuner/Tuner'
 import { Fundamentals, initialStudy, Library } from '../features/workshop/Workshop'
 import { usePlayer, type Prefs } from '../hooks/player'
+import { audio } from '../lib/audio'
 import { equal, groups, lessons, shapes, type Position } from '../lib/music'
 import { day, fmt } from './storage'
 import { usePracticeStore } from './store'
 
-const pages = [
-  { id: 'practice', path: '/', title: '练习室', icon: Guitar },
-  { id: 'library', path: '/library', title: '练习曲库', icon: LibraryBig },
-  { id: 'training', path: '/training', title: '基本功练习', icon: Target },
-  { id: 'chords', path: '/chords', title: '和弦库', icon: BookMarked },
-  { id: 'tuner', path: '/tuner', title: '调音器', icon: Radio },
-  { id: 'metronome', path: '/metronome', title: '节拍器', icon: MetronomeIcon },
-  { id: 'solfege', path: '/solfege', title: 'Do Re Mi', icon: Music2 },
-  { id: 'explore', path: '/explore', title: '指板探索', icon: Grid2X2 },
-  { id: 'guide', path: '/guide', title: '乐理手册', icon: BookOpen },
-  { id: 'clips', path: '/clips', title: '我的片段', icon: ListMusic },
-] as const
-
-type Page = (typeof pages)[number]['id']
-type Dialog = 'settings' | 'help' | 'lesson' | 'achieved' | 'route' | null
-
-const pathByPage = Object.fromEntries(pages.map((p) => [p.id, p.path])) as Record<Page, string>
-const pageFromLocation = (location: string): Page => pages.find((p) => p.path === location)?.id ?? 'practice'
+// 文字说明、带图例的帮助和短提示各用合适的宽度，避免放大所有弹窗。
+const dialogLayout = {
+  settings: 'reading',
+  help: 'notation',
+  lesson: 'reading',
+  achieved: 'compact',
+  route: 'reading',
+  tune: 'tuner',
+} as const
+type Dialog = keyof typeof dialogLayout | null
 
 // 单独订阅今日计时，每秒更新只重渲染这一小块数字，不触发整棵页面重渲染。
 function PracticeClock() {
   const clock = usePracticeStore((s) => s.saved.times[day()] ?? 0)
   return (
     <span className="time" title="播放和手动跟练的活跃时间">
-      <Flame />
       今日练习{' '}
       <b>
         {fmt(Math.floor(clock / 60))}:{fmt(clock % 60)}
@@ -91,6 +75,10 @@ export function App() {
   const study = usePracticeStore((s) => s.saved.study)
   const singing = usePracticeStore((s) => s.saved.singing)
   const metronome = usePracticeStore((s) => s.saved.metronome)
+  // 在应用层同步，直接进入任一练习页也能沿用上次选择的节拍音色。
+  useEffect(() => {
+    audio.setClick(metronome.sound, metronome.clickMuted ? 0 : metronome.clickVolume / 100)
+  }, [metronome.sound, metronome.clickMuted, metronome.clickVolume])
   const blocked = usePracticeStore((s) => s.storageBlocked)
   const save = usePracticeStore((s) => s.patch)
   const updateSaved = usePracticeStore((s) => s.update)
@@ -105,9 +93,14 @@ export function App() {
   const doneHere = done.includes(lesson.id)
   const activeUntil = useRef(0)
   const tabFocus = useRef(false)
-  const player = usePlayer(lesson, tempo, prefs, report)
-  const { cursor, peek, running, seek, pause, toggle, explore, jump } = player
+  const player = usePlayer(lesson, tempo, prefs, report, page === 'clips' ? undefined : 'course:' + lesson.id)
+  const { cursor, peek, running, seek, pause, toggle, explore } = player
   const step = lesson.steps[cursor]
+  // 调音器在原页面上方打开，关闭时不更换路由，也不重新挂载曲谱。
+  function closeDialog() {
+    if (modal === 'tune') pause()
+    show(null)
+  }
   const active = running || studying || player.mic.status === 'live' || metroRunning
   const open = (what: Dialog) => {
     setMetroRunning(false)
@@ -122,14 +115,16 @@ export function App() {
   // 浏览器前进/后退切换 hash 路由时，也要停止播放和节拍并关闭弹层。
   const prevPage = useRef(page)
   useEffect(() => {
-    if (prevPage.current === page) return
+    // 旧书签复用顶栏调音弹窗，关闭后留在练习室，不再维护第二个调音页面。
+    const tunerLink = location === '/tuner'
+    if (prevPage.current === page && !tunerLink) return
     prevPage.current = page
     setMetroRunning(false)
     pause()
-    jump(0)
-    show(null)
+    show(tunerLink ? 'tune' : null)
+    if (tunerLink) navigate(pathByPage.practice, { replace: true })
     window.scrollTo(0, 0)
-  }, [page, pause, jump])
+  }, [page, pause, location, navigate])
 
   useEffect(() => {
     // 只累计实际播放或刚进行过拨弦操作的时间，切后台或阅读说明时暂停。
@@ -142,7 +137,6 @@ export function App() {
 
   const select = (n: number) => {
     pause()
-    jump(0)
     save({ index: n })
     navigate(pathByPage.practice)
     show(null)
@@ -152,7 +146,6 @@ export function App() {
     if (page === n) return
     setMetroRunning(false)
     pause()
-    jump(0)
     navigate(pathByPage[n])
     show(null)
     window.scrollTo(0, 0)
@@ -190,6 +183,8 @@ export function App() {
         e.metaKey ||
         e.ctrlKey ||
         e.altKey ||
+        document.querySelector('[role="dialog"],.section-list,.loop-panel') ||
+        e.target instanceof HTMLSelectElement ||
         e.target instanceof HTMLInputElement
       )
         return
@@ -200,10 +195,14 @@ export function App() {
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault()
         touch()
-        seek(cursor + (e.key === 'ArrowRight' ? 1 : -1))
+        const { startIndex, stopIndex } = player
+        const delta = e.key === 'ArrowRight' ? 1 : -1
+        seek(
+          startIndex + ((cursor - startIndex + delta + (stopIndex - startIndex)) % (stopIndex - startIndex)),
+        )
       } else if (e.key === 'Home') {
         e.preventDefault()
-        seek(0, false)
+        seek(player.startIndex, false)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -261,6 +260,7 @@ export function App() {
   )
 
   const dialogs: Record<NonNullable<Dialog>, [string, ReactNode]> = {
+    tune: ['快速调音', <Tuner sound={player.sound} touch={touch} />],
     settings: ['练习设置', <Settings prefs={prefs} setPrefs={changePrefs} />],
     lesson: [lesson.title, <Guide lesson={lesson} close={() => show(null)} />],
     help: [
@@ -282,6 +282,9 @@ export function App() {
             </li>
           )}
         </ol>
+        {page !== 'solfege' && (
+          <p className="hint">点底栏的循环图标，选起止小节和提速方式。电脑上也可以用鼠标拖过几个小节选段。</p>
+        )}
         <div className="rhythm-guide">
           <h3>进阶谱怎么数拍？</h3>
           <p>
@@ -325,7 +328,7 @@ export function App() {
         </Button>
       </div>,
     ],
-    route: ['选择课程', route],
+    route: ['课程目录', route],
   }
 
   const studyProps = {
@@ -343,32 +346,17 @@ export function App() {
     help: () => open('help'),
     report,
     onActive: setStudying,
+    go: goPage,
   }
   return (
     <>
-      <header className="border-border/80 sticky top-0 z-30 border-b bg-white/85 backdrop-blur-md">
-        <div className="nav-inner">
-          <button className="brand" onClick={() => goPage('practice')}>
-            <Brand />
-            慢慢弹
-          </button>
-          <nav>
-            {pages.map(({ id, title, icon: Icon }) => (
-              <button key={id} aria-current={page === id ? 'page' : undefined} onClick={() => goPage(id)}>
-                <Icon />
-                {title}
-              </button>
-            ))}
-          </nav>
-          <div className="nav-end">
-            <PracticeClock />
-            <i />
-            <button aria-label="练习设置" title="练习设置" className="tool" onClick={() => open('settings')}>
-              <Settings2 />
-            </button>
-          </div>
-        </div>
-      </header>
+      <Navigation
+        page={page}
+        go={goPage}
+        tune={() => open('tune')}
+        settings={() => open('settings')}
+        clock={<PracticeClock />}
+      />
       {blocked && (
         <Alert status="warning" className="mx-auto mt-3 w-[var(--shell)] rounded-2xl">
           <Alert.Indicator />
@@ -378,59 +366,43 @@ export function App() {
         </Alert>
       )}
       {page === 'practice' ? (
-        <main>
-          <aside className="card">{route}</aside>
+        <main className="lesson-room">
           <div className="practice">
-            <div className="mobile-route">
-              <button className="text-action" onClick={() => open('route')}>
+            <div className="lesson-line">
+              <button className="choose-course" onClick={() => open('route')} aria-haspopup="dialog">
                 <List />
-                学习路线 · {index + 1} / {lessons.length}
+                课程目录
+                <span>第 {fmt(index + 1)} 课</span>
+                <ChevronDown />
+              </button>
+              <button onClick={() => open('lesson')}>
+                本课讲解
                 <ChevronRight />
               </button>
-              <button className="text-action" onClick={() => open('lesson')}>
-                <BookOpen />
-                本课讲解
-              </button>
             </div>
-            <div className="intro">
-              <div className="intro-text">
-                <div>
-                  <Chip color="accent" variant="soft" size="sm">
-                    第 {fmt(index + 1)} 课
-                  </Chip>
-                  <h1>{lesson.title}</h1>
-                </div>
-                <p>
-                  {lesson.intro}
-                  <button className="text-action" onClick={() => open('lesson')}>
-                    <BookOpen />
-                    本课讲解
-                  </button>
-                </p>
-              </div>
-              <button
-                className={'mark' + (doneHere ? ' learned' : '')}
-                title={doneHere ? '取消学会标记' : lesson.target}
-                onClick={mark}
-              >
-                {doneHere ? <CircleCheck /> : <Check />}
-                {doneHere ? '已学会' : '标记学会'}
-              </button>
+            <div className="lesson-head">
+              <h1>{lesson.title}</h1>
+              <WaitBar compact lesson={lesson} player={player} />
             </div>
-            <Board
-              notes={peek ? [peek] : step.notes}
-              marks={
-                step.chord ? shapes[step.chord].filter((p) => p.fret) : lesson.steps.flatMap((s) => s.notes)
-              }
-              mode={mode}
-              setMode={(next) => save({ mode: next })}
-              onPluck={tryPosition}
-              chord={step.chord}
-              startNote={step.startNote}
-              kept={peek ? undefined : step.kept}
-              resetPeek={peek ? () => seek(cursor) : undefined}
-            />
             <Score
+              board={
+                <Board
+                  collapsible
+                  notes={peek ? [peek] : step.notes}
+                  marks={
+                    step.chord
+                      ? shapes[step.chord].filter((p) => p.fret)
+                      : lesson.steps.flatMap((s) => s.notes)
+                  }
+                  mode={mode}
+                  setMode={(next) => save({ mode: next })}
+                  onPluck={tryPosition}
+                  chord={step.chord}
+                  startNote={step.startNote}
+                  kept={peek ? undefined : step.kept}
+                  resetPeek={peek ? () => seek(cursor) : undefined}
+                />
+              }
               key={lesson.id}
               lesson={lesson}
               player={{
@@ -452,9 +424,13 @@ export function App() {
                 <Kbd>←</Kbd>
                 <Kbd>→</Kbd> 逐音练习
               </span>
-              <button className="mobile-help text-action" onClick={() => open('help')}>
-                <CircleHelp />
-                跟练帮助
+              <button
+                className={'mark' + (doneHere ? ' learned' : '')}
+                title={doneHere ? '取消学会标记' : lesson.target}
+                onClick={mark}
+              >
+                {doneHere ? <CircleCheck /> : <Check />}
+                {doneHere ? '已学会' : '标记学会'}
               </button>
               <div className="next">
                 {index > 0 && (
@@ -476,7 +452,7 @@ export function App() {
                 )}
               </div>
             </div>
-            <WaitBar lesson={lesson} player={player} />
+
             <div className="goal-line">
               <ListMusic />
               <strong>本课目标</strong>
@@ -484,14 +460,12 @@ export function App() {
             </div>
           </div>
         </main>
-      ) : page === 'library' ? (
-        <Library {...studyProps} />
+      ) : page === 'library' || page === 'song' ? (
+        <Library {...studyProps} playing={page === 'song'} />
       ) : page === 'training' ? (
         <Fundamentals {...studyProps} />
       ) : page === 'chords' ? (
         <ChordBook {...studyProps} />
-      ) : page === 'tuner' ? (
-        <Tuner sound={player.sound} touch={touch} blocked={!!modal} />
       ) : page === 'metronome' ? (
         <Metronome
           options={metronome}
@@ -525,13 +499,14 @@ export function App() {
           replace={(nextClips, nextIndex) => save({ clips: nextClips, clipIndex: nextIndex })}
           prefs={prefs}
           setPrefs={changePrefs}
+          browse={() => goPage('library')}
           tempo={tempo}
           setTempo={(n) => save({ tempos: { ...tempos, [lesson.id]: n } })}
           help={() => open('help')}
         />
       )}
       {modal && (
-        <Modal title={dialogs[modal][0]} close={() => show(null)}>
+        <Modal layout={dialogLayout[modal]} title={dialogs[modal][0]} close={closeDialog}>
           {dialogs[modal][1]}
         </Modal>
       )}

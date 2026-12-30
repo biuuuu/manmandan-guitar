@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { usePracticePoint } from './usePracticePoint'
+import { practiceTempo, type LoopRange } from '../lib/practice'
+import { useLayoutEffect, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { noteGate } from '../lib/listening'
@@ -30,29 +32,59 @@ export const defaults: Prefs = {
   volume: 78,
 }
 type ChordPreview = { kind: 'single' | 'down' | 'up' | 'slow'; pos: Position }
-export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s: string) => void) {
+export function usePlayer(
+  lesson: Lesson,
+  bpm: number,
+  prefs: Prefs,
+  report: (s: string) => void,
+  memoryKey?: string,
+) {
   const [preview, setPreview] = useState<ChordPreview | null>(null)
   const previewFrame = useRef(0)
   const [running, setRunning] = useState(false)
-  const [cursor, setCursor] = useState(0)
+  const { steps, division, barBeats, beatsPerBar: meter } = lesson
+  const measures = useMemo(
+    () => measureRanges({ steps, division, barBeats, beatsPerBar: meter }),
+    [steps, division, barBeats, meter],
+  )
+  const { point, current, setCursor, setLoop } = usePracticePoint(memoryKey, measures, running)
+  const cursor = Math.min(point.cursor, Math.max(0, lesson.steps.length - 1))
+  const loop = point.loop && measures[point.loop.last - 1] ? point.loop : null
+  const startIndex = loop ? measures[loop.first - 1].start : 0
+  const stopIndex = loop ? measures[loop.last - 1].end : lesson.steps.length
   const [laps, setLaps] = useState(0)
   const [count, setCount] = useState(0)
   const [peek, setPeek] = useState<Position | null>(null)
-  const state = useRef({ index: 0, finished: false, seq: 0, lead: false })
-  const prefsRef = useRef(prefs)
-  prefsRef.current = prefs
-  const { steps, division, barBeats } = lesson
+  const state = useRef({
+    index: cursor,
+    finished: false,
+    seq: 0,
+    lead: false,
+    demo: false,
+    round: 0,
+    fullLap: false,
+  })
+  // 切换曲目后，排音时钟和屏幕游标要一起恢复，避免播放从旧的音开始。
+  useLayoutEffect(() => {
+    state.current.index = current.current.cursor
+    state.current.finished = false
+    state.current.round = 0
+    state.current.fullLap = false
+    setLaps(0)
+    setPeek(null)
+  }, [memoryKey, current])
+  const currentPrefs = useEffectEvent(() => prefs)
   const beatsPerBar = lesson.beatsPerBar ?? 4
   const perBar = beatsPerBar * division
   // 变拍谱用真实小节边界标记重音，固定拍号课程继续沿用等长小节。
   const barStarts = useMemo(
-    () =>
-      barBeats ? new Set(measureRanges({ steps, division, barBeats }).map(({ start }) => start)) : undefined,
-    [steps, division, barBeats],
+    () => (barBeats ? new Set(measures.map(({ start }) => start)) : undefined),
+    [measures, barBeats],
   )
   const capo = lesson.capo ?? 0
   const gate = useRef(noteGate())
-  const [completed, setCompleted] = useState(false)
+  const [completedLesson, setCompletedLesson] = useState<string | null>(null)
+  const completed = completedLesson === lesson.id
   const mic = useInput((input) => {
     const i = state.current.index
     const target = steps[i]?.notes[0]
@@ -60,10 +92,19 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     if (!gate.current(input, pitch(target, capo).frequency)) return
     let next = i + 1
     while (steps[next]?.hold) next++
-    if (next === steps.length) {
+    if (next >= stopIndex && loop) {
+      // 真琴跟练只等待起音，不把延音当成需要再拨的目标。
+      let first = startIndex
+      while (first < stopIndex && steps[first].hold) first++
+      if (first < stopIndex) {
+        jump(first)
+        return
+      }
+    }
+    if (next >= stopIndex) {
       mic.stop()
       state.current.finished = true
-      setCompleted(true)
+      setCompletedLesson(lesson.id)
     } else jump(next)
   })
   function follow() {
@@ -74,14 +115,16 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     if (!steps.length) return
     pause()
     gate.current = noteGate()
-    let i = state.current.finished ? 0 : state.current.index
-    while (i > 0 && steps[i].hold) i--
+    let i = state.current.finished ? startIndex : state.current.index
+    while (i > startIndex && steps[i].hold) i--
+    while (i < stopIndex && steps[i].hold) i++
+    if (i >= stopIndex) {
+      report('这段只有延音，请把起音所在的小节也选上。')
+      return
+    }
     jump(i)
     void mic.start()
   }
-  useEffect(() => {
-    setCompleted(false)
-  }, [lesson.id])
 
   useEffect(() => {
     audio.setVolume(prefs.volume / 100)
@@ -100,18 +143,29 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     audio.stop()
   }
   function jump(index: number) {
-    setCompleted(false)
+    setCompletedLesson(null)
     setLaps(0)
+    state.current.round = 0
+    state.current.fullLap = false
     state.current.index = index
     state.current.finished = false
     setCursor(index)
     setPeek(null)
   }
+  function chooseLoop(range: LoopRange | null) {
+    pause()
+    setLoop(range)
+    if (range) {
+      const first = measures[range.first - 1].start
+      const end = measures[range.last - 1].end
+      jump(cursor >= first && cursor < end ? cursor : first)
+    } else jump(cursor)
+  }
   async function previewChord(notes: Position[], kind: ChordPreview['kind']) {
     pause()
     if (!notes.length || (preview?.kind === kind && kind !== 'single')) return
     setPeek(null)
-    setCompleted(false)
+    setCompletedLesson(null)
     const id = state.current.seq
     try {
       await audio.enable()
@@ -176,6 +230,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     pause()
     if (!steps.length) return
     const next = (index + steps.length) % steps.length
+    if (loop && (next < startIndex || next >= stopIndex)) setLoop(null)
     jump(next)
     if (listen && !steps[next].hold && !steps[next].rest)
       sound(steps[next].notes, steps[next].stroke, steps[next].technique)
@@ -186,14 +241,20 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     sound([pos])
   }
   function toggle() {
-    if (running) {
-      pause()
-      return
-    }
+    if (running) pause()
+    else begin(false)
+  }
+  function demo() {
+    // “跟谱自弹”仅静音普通播放。主动听示范不会改动用户保存的偏好。
+    if (running) state.current.demo = true
+    else begin(true)
+  }
+  function begin(demo: boolean) {
     if (!steps.length) return
     pause()
+    state.current.demo = demo
     const seq = ++state.current.seq
-    if (state.current.finished) jump(0)
+    if (state.current.finished) jump(startIndex)
     setPeek(null)
     audio
       .enable()
@@ -205,41 +266,47 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       .catch(() => report('声音未开启，请检查浏览器的声音权限。'))
   }
 
+  // 拍内读取实时参数，只有速度、谱或循环区间变化时才重排时钟。
+  const scheduleStep = useEffectEvent(playStep)
+  const showCursor = useEffectEvent(setCursor)
   useEffect(() => {
     if (!running || !steps.length) return
     const clock = state.current
     let i = clock.index
-    let round = laps
+    let round = clock.round
+    // 从中间起播的残段不算完整一遍，暂停续播时保留已经开始的整遍。
+    let fullLap = clock.fullLap || i === startIndex
     let beats = clock.lead ? 4 : 0
     let next = audio.now + 0.055
     let end = false
     let frame = 0
-    const queue: { at: number; index: number; count: number; round: number }[] = []
+    const queue: { at: number; index: number; count: number; round: number; fullLap: boolean }[] = []
     // 只提前 90 ms 排音。调整速度、暂停或切课时可以立刻取消尚未到达的音。
     function tick() {
       const now = audio.now
       if (next < now - 0.15) next = now + 0.025
       // 每拍 24 格时，一帧可以排多个时间点，否则快于刷新率的细分会被拖慢。
       while (!end && next <= now + 0.09) {
-        const options = prefsRef.current
+        const options = currentPrefs()
         if (beats > 0) {
           audio.click(beats === 4, next)
-          queue.push({ at: next, index: i, count: beats, round })
-          next += 60 / bpm
+          queue.push({ at: next, index: i, count: beats, round, fullLap })
+          next += 60 / practiceTempo(bpm, round, loop)
           beats--
         } else {
-          if (i >= steps.length) {
-            if (options.loop) {
-              i = 0
-              round++
+          if (i >= stopIndex) {
+            if (loop || options.loop) {
+              i = startIndex
+              if (fullLap || !loop) round++
+              fullLap = true
             } else end = true
           }
           if (!end) {
             if (options.click && i % division === 0) audio.click(barStarts?.has(i) ?? i % perBar === 0, next)
-            if (!options.muteNotes && !steps[i].hold && !steps[i].rest)
-              playStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
-            queue.push({ at: next, index: i++, count: 0, round })
-            next += duration(bpm, division)
+            if ((clock.demo || !options.muteNotes) && !steps[i].hold && !steps[i].rest)
+              scheduleStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
+            queue.push({ at: next, index: i++, count: 0, round, fullLap })
+            next += duration(practiceTempo(bpm, round, loop), division)
           }
         }
       }
@@ -247,7 +314,9 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
         const item = queue.shift()!
         clock.index = item.index
         clock.lead = item.count > 0
-        setCursor(item.index)
+        clock.round = item.round
+        clock.fullLap = item.fullLap
+        showCursor(item.index)
         setCount(item.count)
         setLaps(item.round)
       }
@@ -263,21 +332,29 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
       cancelAnimationFrame(frame)
       if (!clock.finished) audio.stop()
     }
-  }, [running, steps, bpm, division, perBar, barStarts, capo])
+  }, [running, steps, bpm, division, perBar, barStarts, capo, loop, startIndex, stopIndex])
+  const pauseWhenHidden = useEffectEvent(pause)
   useEffect(() => {
+    const clock = state.current
     function visibility() {
-      if (document.hidden) pause()
+      if (document.hidden) pauseWhenHidden()
     }
     document.addEventListener('visibilitychange', visibility)
     return () => {
       document.removeEventListener('visibilitychange', visibility)
       // 离开练习页时，一并撤销未完成的音频解锁和已排队的试听。
-      state.current.seq++
+      clock.seq++
       cancelAnimationFrame(previewFrame.current)
       audio.stop()
     }
   }, [])
   return {
+    measures,
+    loop,
+    chooseLoop,
+    startIndex,
+    stopIndex,
+    effectiveTempo: practiceTempo(bpm, laps, loop),
     muted: prefs.volume === 0,
     preview,
     previewChord,
@@ -292,6 +369,7 @@ export function usePlayer(lesson: Lesson, bpm: number, prefs: Prefs, report: (s:
     seek,
     explore,
     toggle,
+    demo,
     pause,
     jump,
     sound,

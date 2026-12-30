@@ -1,7 +1,6 @@
+import { startPage, actions } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import { chromium } from 'playwright-core'
-import { pathToFileURL } from 'node:url'
-import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
@@ -9,22 +8,45 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 page.setDefaultTimeout(5000)
-const click = (name) => page.getByRole('button', { name, exact: true }).click()
+const click = actions(page)
 const snap = (name, fullPage = false) => page.screenshot({ path: screenPath(name), fullPage })
 try {
   // 注入只记录排音的时间和音频参数，核对重拍、细分、测速及停止后的行为。
   await page.addInitScript(() => {
     window.clicks = []
+    // 顺着真实 Web Audio 连接读取增益，避免只验证滑杆显示的百分比。
+    const destinations = new WeakMap()
+    const connect = AudioNode.prototype.connect
+    AudioNode.prototype.connect = function (to, ...args) {
+      destinations.set(this, to)
+      return connect.call(this, to, ...args)
+    }
     const start = AudioBufferSourceNode.prototype.start
     AudioBufferSourceNode.prototype.start = function (when, ...args) {
       const data = this.buffer.getChannelData(0)
       let cycles = 0
       for (let i = 1; i < data.length; i++) if (data[i - 1] <= 0 && data[i] > 0) cycles++
-      window.clicks.push({ when, cycles, duration: this.buffer.duration })
+      const nodes = []
+      let current = destinations.get(this)
+      while (current instanceof GainNode) {
+        nodes.push(current)
+        current = destinations.get(current)
+      }
+      // start 调用时只是排音，平滑音量还没生效。音频时钟实际经过起音以后再采样。
+      const entry = { when, cycles, duration: this.buffer.duration, signature: data[100], gains: [] }
+      window.clicks.push(entry)
+      const sample = () => {
+        if (this.context.currentTime < when + 0.04) {
+          requestAnimationFrame(sample)
+          return
+        }
+        entry.gains = nodes.map((n) => n.gain.value)
+      }
+      requestAnimationFrame(sample)
       return start.call(this, when, ...args)
     }
   })
-  await page.goto(pathToFileURL(resolve('慢慢弹.html')).href)
+  await startPage(page)
   await click('节拍器')
   await snap('metro')
   await click('开始打拍')
@@ -89,6 +111,62 @@ try {
   await click('练习设置')
   await click('关闭')
   assert.ok(await page.getByRole('button', { name: '开始打拍' }).isVisible())
+  await click('1 下')
+  const slider = page.getByRole('slider', { name: '节拍音量' })
+  const master = page.getByRole('slider', { name: '总音量' })
+  await slider.press('End')
+  assert.equal(await master.inputValue(), '78')
+  const sounds = ['电子', '木鱼', '鼓棒', '牛铃', '踩镲']
+  const accents = [],
+    normal = []
+  for (const name of sounds) {
+    await page.evaluate(() => (window.clicks = []))
+    await click(name)
+    await page.waitForFunction(() => window.clicks.length === 2)
+    const [strong, beat] = await page.evaluate(() => window.clicks)
+    accents.push(strong.signature)
+    normal.push(beat.signature)
+    assert.ok(Math.abs(beat.when - strong.when - 0.31) < 0.001)
+  }
+  assert.equal(new Set(accents).size, 5)
+  await click('静音节拍')
+  assert.equal(await slider.inputValue(), '0')
+  await page.reload()
+  await page.getByRole('button', { name: '恢复节拍声音' }).waitFor()
+  assert.equal(await page.getByRole('button', { name: '踩镲' }).getAttribute('aria-pressed'), 'true')
+  await click('恢复节拍声音')
+  assert.equal(await slider.inputValue(), '100')
+  await bpm.fill('180')
+  await bpm.press('Enter')
+  await click('开始打拍')
+  await page.waitForFunction(() => window.clicks.length > 0)
+  await click('木鱼')
+  await page.waitForFunction(() => window.clicks.length >= 5)
+  await click('停止打拍')
+  const live = await page.evaluate(() => window.clicks)
+  assert.equal(live[0].signature, accents[4])
+  assert.equal(live[3].signature, normal[1])
+  assert.equal(live[4].signature, accents[1])
+  for (let n = 1; n < live.length; n++) assert.ok(Math.abs(live[n].when - live[n - 1].when - 1 / 3) < 0.002)
+  // 换到课谱，确认节拍的音色和增益沿用，吉他仍然直达总音量。
+  await slider.press('ArrowLeft')
+  assert.equal(await slider.inputValue(), '99')
+  await click('练习室')
+  await click('随谱打拍')
+  await page.evaluate(() => (window.clicks = []))
+  await click('播放')
+  await page.waitForFunction(
+    () => window.clicks.length >= 2 && window.clicks.every((e) => e.gains.length > 0),
+  )
+  await click('暂停')
+  const events = await page.evaluate(() => window.clicks)
+  const tick = events.find((e) => e.duration < 0.1)
+  const guitar = events.find((e) => e.duration > 1)
+  assert.equal(tick.signature, accents[1])
+  assert.ok(Math.abs(tick.gains[1] - 0.99) < 0.001, JSON.stringify(tick))
+  assert.equal(tick.gains[2], guitar.gains[1])
+  assert.ok(Math.abs(guitar.gains[1] - 0.78) < 0.001)
+  console.log('五种音色、静音恢复、记忆音量、切换不重置节奏和随谱增益通过')
   assert.deepEqual(errors, [])
   console.log('设置保存、点按测速、12 种窗口宽度、弹层停止通过')
 } finally {

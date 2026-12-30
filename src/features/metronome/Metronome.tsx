@@ -1,5 +1,5 @@
 import { Button, Input, ToggleButton } from '@heroui/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Hand, Minus, Plus, Play, Square, Volume2, VolumeX, SlidersHorizontal, Guitar } from 'lucide-react'
 import { AppSelect } from '../../components/ui/AppSelect'
 import { AppSlider } from '../../components/ui/AppSlider'
@@ -7,8 +7,10 @@ import { cn } from '../../lib/cn'
 import { MetronomeIcon } from '../../components/Art'
 import { Switch } from '../guide/Guide'
 import { audio } from '../../lib/audio'
+import { clickSounds, type ClickSound } from '../../lib/click'
 import {
   barPlan,
+  defaultMetronome,
   maxBpm,
   meterGrid,
   minBpm,
@@ -30,8 +32,7 @@ type Props = {
 }
 
 function useBeatClock(options: MetronomeSettings, running: boolean) {
-  const latest = useRef(options)
-  latest.current = options
+  const getSettings = useEffectEvent(() => options)
   const [pulse, setPulse] = useState(0)
   const arm = useRef<SVGGElement>(null)
   const { parts } = meterGrid(options)
@@ -44,23 +45,24 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
     let step = 0
     let next = audio.now + 0.06
     let previous = -1
-    let period = 60 / latest.current.bpm / parts
+    let period = 60 / getSettings().bpm / parts
     let last = { when: next, step: 0 }
     // 音频提前排队，画面按同一个 AudioContext 时钟追踪。速度调整不重置小节。
     function schedule() {
+      const latest = getSettings()
       const now = audio.now
       // 跨小节的最后一段间隔仍采用上一小节速度，新速度从下一小节第一拍起生效。
-      const desired = 60 / barPlan(Math.max(0, step - 1), latest.current).bpm / parts
+      const desired = 60 / barPlan(Math.max(0, step - 1), latest).bpm / parts
       if (desired !== period) {
         if (previous >= 0) next = Math.max(now + 0.012, previous + desired)
         period = desired
       }
       if (next < now - 0.05) next = now + 0.018
       while (next <= now + 0.09) {
-        const type = pulseType(step, latest.current)
-        const plan = barPlan(step, latest.current)
+        const type = pulseType(step, latest)
+        const plan = barPlan(step, latest)
         period = 60 / plan.bpm / parts
-        if (!plan.quiet) audio.click(type === 'accent', next, type === 'sub')
+        if (!plan.quiet) audio.click(type === 'accent', next, type === 'sub', latest.sound)
         pending.push({ when: next, step })
         previous = next
         next += period
@@ -90,7 +92,7 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
       window.clearInterval(id)
       cancelAnimationFrame(frame)
       node?.removeAttribute('transform')
-      audio.stop()
+      audio.stopClicks()
     }
   }, [running, options.meter, parts])
   return { pulse: pulse % meterGrid(options).total, arm, plan: barPlan(pulse, options) }
@@ -162,9 +164,11 @@ export function Metronome({
   const { beats, parts } = meterGrid(options)
   const { pulse, arm, plan } = useBeatClock(options, running)
   const taps = useRef<number[]>([])
+  const [advanced, setAdvanced] = useState(options.ramp || options.gaps)
   const [tapping, setTapping] = useState(false)
   const tapTimeout = useRef<number>(0)
   const serial = useRef(0)
+  const clickLevel = options.clickMuted ? 0 : options.clickVolume
   const isPattern = meter === '4/4' && parts === 2
   const change = (patch: Partial<MetronomeSettings>) => update({ ...options, ...patch })
   function speed(n: number) {
@@ -178,6 +182,26 @@ export function Metronome({
     window.clearTimeout(tapTimeout.current)
     tapTimeout.current = window.setTimeout(() => setTapping(false), 2200)
   }
+  async function selectSound(sound: ClickSound) {
+    change({ sound })
+    // 打拍过程中沿用原时钟，新的音色从下一次排音生效，不额外插入试听拍。
+    if (running) return
+    const id = ++serial.current
+    audio.stopClicks()
+    if (!volume || !clickLevel) {
+      report(!volume ? '总音量已静音，请先恢复总音量。' : '节拍已静音，请先调高节拍音量。')
+      return
+    }
+    try {
+      await audio.enable({ guitar: false })
+      if (id !== serial.current || document.hidden) return
+      const start = audio.now + 0.02
+      audio.click(accent, start, false, sound)
+      audio.click(false, start + 0.31, false, sound)
+    } catch {
+      report('无法试听，请检查浏览器的声音权限。')
+    }
+  }
   async function toggle() {
     const id = ++serial.current
     if (running) {
@@ -185,22 +209,31 @@ export function Metronome({
       return
     }
     try {
-      await audio.enable()
+      audio.stopClicks()
+      await audio.enable({ guitar: false })
       if (id === serial.current && !document.hidden) setRunning(true)
     } catch {
       report('无法开启声音，请检查浏览器的声音权限。')
     }
   }
   useEffect(() => {
+    if (blocked) {
+      serial.current++
+      audio.stopClicks()
+    }
+  }, [blocked])
+  useEffect(() => {
     const visibility = () => {
       if (document.hidden) {
         serial.current++
+        audio.stopClicks()
         setRunning(false)
       }
     }
     document.addEventListener('visibilitychange', visibility)
     return () => {
       serial.current++
+      audio.stopClicks()
       window.clearTimeout(tapTimeout.current)
       document.removeEventListener('visibilitychange', visibility)
     }
@@ -238,7 +271,7 @@ export function Metronome({
       </div>
       <div className="metro-layout grid grid-cols-[1.18fr_1fr] gap-5 max-[780px]:contents">
         <section className="card metro-main flex flex-col overflow-hidden">
-          <div className="metro-face flex justify-center bg-gradient-to-b from-[#ebf6ee] to-white pt-[15px] max-[780px]:pt-2.5">
+          <div className="metro-face flex justify-center pt-[15px] max-[780px]:pt-2.5">
             <svg
               className="pendulum h-[clamp(108px,16vh,148px)] w-full max-[780px]:h-24"
               viewBox="0 0 360 146"
@@ -387,9 +420,62 @@ export function Metronome({
                 {tapping ? '再点一下' : '点按测速'}
               </button>
             </div>
+            <div className="metro-sound">
+              <div className="sound-heading">
+                <h3>节拍音色</h3>
+                <small>
+                  {!volume
+                    ? '总音量已静音'
+                    : !clickLevel
+                      ? '节拍已静音'
+                      : running
+                        ? '随时切换，节奏不变'
+                        : '点选试听重拍和正拍'}
+                </small>
+              </div>
+              <div className="sound-choices" role="group" aria-label="节拍音色">
+                {clickSounds.map((sound) => (
+                  <button
+                    key={sound}
+                    type="button"
+                    aria-pressed={options.sound === sound}
+                    onClick={() => void selectSound(sound)}
+                  >
+                    {sound}
+                  </button>
+                ))}
+              </div>
+              <div className="volume-setting">
+                <button
+                  className="tool"
+                  aria-label={clickLevel ? '静音节拍' : '恢复节拍声音'}
+                  onClick={() =>
+                    change(
+                      clickLevel
+                        ? { clickMuted: true }
+                        : {
+                            clickMuted: false,
+                            clickVolume: options.clickVolume || defaultMetronome.clickVolume,
+                          },
+                    )
+                  }
+                >
+                  {clickLevel ? <Volume2 /> : <VolumeX />}
+                </button>
+                节拍音量
+                <AppSlider
+                  label="节拍音量"
+                  min={0}
+                  max={100}
+                  value={clickLevel}
+                  onChange={(n) => change({ clickVolume: n, clickMuted: false })}
+                />
+                <span>{clickLevel}%</span>
+              </div>
+            </div>
           </div>
         </section>
-        <section className="card metro-settings flex flex-col justify-between px-[clamp(20px,2.5vw,34px)] pt-[25px] pb-3.5 max-[780px]:order-3 max-[780px]:mt-3.5 max-[780px]:p-[18px]">
+        <section className="card metro-settings flex flex-col justify-between px-[clamp(20px,2.5vw,34px)] pt-[25px] pb-3.5 max-[780px]:mt-3.5 max-[780px]:p-[18px]">
           <h2>
             <SlidersHorizontal />
             节拍设置
@@ -443,7 +529,7 @@ export function Metronome({
           </div>
           <Switch
             title="第一拍重音"
-            subtitle="用较高的声音提示新一小节。"
+            subtitle="用更明亮、更响的一拍提示新小节。"
             value={accent}
             update={(v) => change({ accent: v })}
           />
@@ -455,91 +541,102 @@ export function Metronome({
             >
               {volume ? <Volume2 /> : <VolumeX />}
             </button>
-            音量
-            <AppSlider label="练习音量" min={0} max={100} value={volume} onChange={setVolume} />
+            总音量
+            <AppSlider label="总音量" min={0} max={100} value={volume} onChange={setVolume} />
             <span>{volume}%</span>
           </div>
+          <p className="text-gray mt-1 text-[13px] leading-[1.6]">
+            总音量控制吉他和节拍。随谱打拍沿用这里的音色和节拍音量。
+          </p>
         </section>
       </div>
-      <section className="card trainer-options">
-        <div>
-          <ToggleButton
-            size="sm"
-            variant="ghost"
-            className="pill"
-            isSelected={options.ramp}
-            aria-pressed={options.ramp}
-            onChange={() => change({ ramp: !options.ramp })}
-          >
-            自动提速　{options.ramp ? '已开' : '关闭'}
-          </ToggleButton>
-          <p>
-            每{' '}
-            <Choice
-              label="提速间隔"
-              value={options.every}
-              values={[1, 2, 4, 8]}
-              set={(every) => change({ every })}
-            />{' '}
-            小节加{' '}
-            <Choice
-              label="每次增加速度"
-              value={options.increment}
-              values={[1, 2, 3, 5, 10]}
-              set={(increment) => change({ increment })}
-            />{' '}
-            拍/分，最多
-            <Choice
-              label="目标速度"
-              value={options.limit}
-              values={[
-                ...new Set(
-                  [bpm, options.limit, 60, 70, 80, 90, 100, 110, 120, 140, 160, 180, 200, 220, 240].filter(
-                    (n) => n >= bpm,
+      <details className="advanced-tempo" open={advanced} onToggle={(e) => setAdvanced(e.currentTarget.open)}>
+        <summary>
+          进阶练习
+          <span>
+            自动提速　{options.ramp ? '已开' : '关闭'}　　 静音小节　{options.gaps ? '已开' : '关闭'}
+          </span>
+        </summary>
+        <section className="card trainer-options">
+          <div>
+            <ToggleButton
+              size="sm"
+              variant="ghost"
+              className="pill"
+              isSelected={options.ramp}
+              aria-pressed={options.ramp}
+              onChange={() => change({ ramp: !options.ramp })}
+            >
+              自动提速　{options.ramp ? '已开' : '关闭'}
+            </ToggleButton>
+            <div className="trainer-line">
+              每{' '}
+              <Choice
+                label="提速间隔"
+                value={options.every}
+                values={[1, 2, 4, 8]}
+                set={(every) => change({ every })}
+              />{' '}
+              小节加{' '}
+              <Choice
+                label="每次增加速度"
+                value={options.increment}
+                values={[1, 2, 3, 5, 10]}
+                set={(increment) => change({ increment })}
+              />{' '}
+              拍/分，最多
+              <Choice
+                label="目标速度"
+                value={options.limit}
+                values={[
+                  ...new Set(
+                    [bpm, options.limit, 60, 70, 80, 90, 100, 110, 120, 140, 160, 180, 200, 220, 240].filter(
+                      (n) => n >= bpm,
+                    ),
                   ),
-                ),
-              ].sort((a, b) => a - b)}
-              set={(limit) => change({ limit })}
-            />{' '}
-            BPM
-          </p>
-          <small>
-            {options.ramp && bpm === options.limit
-              ? '调高目标速度，或降低起始速度。'
-              : '先弹稳再加速，停止后回到起始速度。'}
-          </small>
-        </div>
-        <div>
-          <ToggleButton
-            size="sm"
-            variant="ghost"
-            className="pill"
-            isSelected={options.gaps}
-            aria-pressed={options.gaps}
-            onChange={() => change({ gaps: !options.gaps })}
-          >
-            静音小节　{options.gaps ? '已开' : '关闭'}
-          </ToggleButton>
-          <p>
-            响{' '}
-            <Choice
-              label="有声小节"
-              value={options.audible}
-              values={[1, 2, 3, 4, 8]}
-              set={(audible) => change({ audible })}
-            />{' '}
-            小节，默数{' '}
-            <Choice
-              label="静音小节"
-              value={options.silent}
-              values={[1, 2, 3, 4]}
-              set={(silent) => change({ silent })}
-            />{' '}
-            小节
-          </p>
-          <small>静音时拍点照常走。听听声音回来时能否对齐。</small>
-        </div>
-      </section>
+                ].sort((a, b) => a - b)}
+                set={(limit) => change({ limit })}
+              />{' '}
+              BPM
+            </div>
+            <small>
+              {options.ramp && bpm === options.limit
+                ? '调高目标速度，或降低起始速度。'
+                : '先弹稳再加速，停止后回到起始速度。'}
+            </small>
+          </div>
+          <div>
+            <ToggleButton
+              size="sm"
+              variant="ghost"
+              className="pill"
+              isSelected={options.gaps}
+              aria-pressed={options.gaps}
+              onChange={() => change({ gaps: !options.gaps })}
+            >
+              静音小节　{options.gaps ? '已开' : '关闭'}
+            </ToggleButton>
+            <div className="trainer-line">
+              响{' '}
+              <Choice
+                label="有声小节"
+                value={options.audible}
+                values={[1, 2, 3, 4, 8]}
+                set={(audible) => change({ audible })}
+              />{' '}
+              小节，默数{' '}
+              <Choice
+                label="静音小节"
+                value={options.silent}
+                values={[1, 2, 3, 4]}
+                set={(silent) => change({ silent })}
+              />{' '}
+              小节
+            </div>
+            <small>静音时拍点照常走。听听声音回来时能否对齐。</small>
+          </div>
+        </section>
+      </details>
       <section className="card arp mt-5 px-7 pt-[19px] pb-[22px] max-[780px]:mt-3.5 max-[780px]:p-[15px]">
         <div className="arp-head flex min-h-[34px] items-center justify-between">
           <h2 className="max-[780px]:text-[15px] max-[365px]:[&_svg]:hidden">

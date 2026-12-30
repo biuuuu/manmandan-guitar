@@ -121,6 +121,7 @@ type Props = {
   maxFret?: number
   capo?: number
   showFrets?: boolean
+  collapsible?: boolean
 }
 export function Board({
   notes,
@@ -137,7 +138,23 @@ export function Board({
   maxFret = 5,
   capo,
   showFrets,
+  collapsible = false,
 }: Props) {
+  const [folded, fold] = useState(() => {
+    try {
+      return collapsible && localStorage.getItem('manmandan:folded') === '1'
+    } catch {
+      return false
+    }
+  })
+  function toggleBoard() {
+    fold(!folded)
+    try {
+      localStorage.setItem('manmandan:folded', folded ? '0' : '1')
+    } catch {
+      /* 无存储权限时保持本页选择。 */
+    }
+  }
   const [hands, showHands] = useState(false)
   const high = notes[0]
   const low = notes.length === 2 ? notes[1] : undefined
@@ -219,56 +236,92 @@ export function Board({
             },
           ]
   return (
-    <section className="card board-card">
-      <div className="card-heading">
-        <h2>
-          <Guitar />
-          互动指板{chord && <span className="chord-tag">{chord}</span>}
-          {!!capo && <span className="chord-tag">夹第 {capo} 品</span>}
-        </h2>
-        {!showFrets && (
-          <button
-            className="text-action hand-switch"
-            aria-label="双手指法"
-            aria-expanded={hands}
-            onClick={() => showHands(!hands)}
-          >
-            <Hand />
-            <span>双手指法</span>
-          </button>
-        )}
-        {resetPeek && (
-          <button className="text-action reset-peek" onClick={resetPeek}>
-            <CornerUpLeft />
-            回到曲谱
-          </button>
-        )}
-        <Tabs label="指板标注" items={displayModes} value={mode} set={setMode} />
-      </div>
-      <Fretboard
-        mode={mode}
-        notes={notes}
-        marks={marks}
-        chord={chord}
-        kept={kept}
-        all={all}
-        startNote={startNote}
-        onPluck={onPluck}
-        maxFret={maxFret}
-        showFrets={showFrets}
-        pitchOffset={capo}
-      />
-      <div className="note-readout">
-        {info.map((item) => (
-          <div key={item.label} className="reading">
-            {item.icon}
-            <span>{item.label}</span>
-            <strong>{item.value}</strong>
-            {item.suffix && <small>{item.suffix}</small>}
+    <section
+      className={'card board-card' + (collapsible ? ' playing-board' : '') + (folded ? ' folded' : '')}
+    >
+      {collapsible && (
+        <div className="finger-readout">
+          <div className="finger-position">
+            <strong>
+              {info[0].value}
+              {info[0].suffix}
+            </strong>
+            {tone && notes.length === 1 && <em>{tone.full}</em>}
+            {chord && <strong>{chord}</strong>}
           </div>
-        ))}
-      </div>
-      {hands && high && !showFrets && <Hands notes={notes} chord={chord} hold={hold} kept={kept} />}
+          {!showFrets && info.length > 2 && (
+            <span>
+              {hold ? (
+                '延音，保持手形'
+              ) : (
+                <>
+                  左手{info[1].value}
+                  {high?.fret && notes.length === 1 ? '按弦' : ''}，右手{info[2].value}
+                  {notes.length <= 2 ? '拨弦' : ''}
+                </>
+              )}
+            </span>
+          )}
+          <button className="text-action" aria-expanded={!folded} onClick={toggleBoard}>
+            {folded ? '展开指板' : '收起指板'}
+          </button>
+        </div>
+      )}
+      {!folded && (
+        <>
+          <div className="card-heading">
+            <h2>
+              <Guitar />
+              互动指板{chord && <span className="chord-tag">{chord}</span>}
+              {!!capo && <span className="chord-tag">夹第 {capo} 品</span>}
+            </h2>
+            {!showFrets && (
+              <button
+                className="text-action hand-switch"
+                aria-label="双手指法"
+                aria-expanded={hands}
+                onClick={() => showHands(!hands)}
+              >
+                <Hand />
+                <span>双手指法</span>
+              </button>
+            )}
+            {resetPeek && (
+              <button className="text-action reset-peek" onClick={resetPeek}>
+                <CornerUpLeft />
+                回到曲谱
+              </button>
+            )}
+            <Tabs label="指板标注" items={displayModes} value={mode} set={setMode} />
+          </div>
+          <Fretboard
+            mode={mode}
+            notes={notes}
+            marks={marks}
+            chord={chord}
+            kept={kept}
+            all={all}
+            startNote={startNote}
+            onPluck={onPluck}
+            maxFret={maxFret}
+            showFrets={showFrets}
+            pitchOffset={capo}
+          />
+          {!collapsible && (
+            <div className="note-readout">
+              {info.map((item) => (
+                <div key={item.label} className="reading">
+                  {item.icon}
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                  {item.suffix && <small>{item.suffix}</small>}
+                </div>
+              ))}
+            </div>
+          )}
+          {hands && high && !showFrets && <Hands notes={notes} chord={chord} hold={hold} kept={kept} />}
+        </>
+      )}
     </section>
   )
 }
@@ -304,7 +357,7 @@ export function Fretboard({
     : undefined
   const chordTones = chord && shapes[chord]
   const rootNotes = chord ? catalog[chord].rootNotes : []
-  const inlays = [3, 5, 7, 9, 12]
+  const inlays = [3, 5, 7, 9, 12, 15, 17, 19, 21]
   return (
     <div className={'instrument' + (extended ? ' extended' : '')} data-mode={mode}>
       <div className="instrument-inner" style={boardStyle}>

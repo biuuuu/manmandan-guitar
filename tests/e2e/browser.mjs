@@ -1,7 +1,6 @@
+import { startPage, actions, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import { chromium } from 'playwright-core'
-import { pathToFileURL } from 'node:url'
-import { resolve } from 'node:path'
 import { strict as assert } from 'node:assert'
 import { lessons, loc, pitch } from '../../src/lib/music.ts'
 
@@ -10,10 +9,10 @@ const errors = []
 const page = await browser.newPage({ viewport: { width: 1366, height: 840 } })
 page.on('pageerror', (e) => errors.push(e.message))
 page.on('request', (req) => {
-  if (req.url().startsWith('http')) errors.push(req.url())
+  if (unexpectedRequest(req.url())) errors.push(req.url())
 })
 page.setDefaultTimeout(5000)
-const click = (name) => page.getByRole('button', { name, exact: true }).first().click()
+const click = actions(page)
 const screenshot = async (name) => {
   await page.waitForTimeout(195)
   await page.screenshot({ path: screenPath(name) })
@@ -26,12 +25,12 @@ const measure = async (label) => {
   assert.ok(result.width <= result.view, label + ' 超出屏幕 ' + JSON.stringify(result))
 }
 const lesson = async (i) => {
-  if (!(await page.locator('aside').isVisible())) await page.locator('.mobile-route button').first().click()
+  await page.locator('.choose-course').click()
   await page.locator('.lesson:visible').nth(i).click()
   assert.equal(await page.locator('h1').innerText(), lessons[i].title)
 }
 try {
-  // 直接在离线文件里检查 Web Audio 的波形和调度时间，不请求麦克风。
+  // 检查 Web Audio 的波形和调度时间，不请求麦克风。
   await page.addInitScript(() => {
     window.played = []
     const original = AudioBufferSourceNode.prototype.start
@@ -43,7 +42,7 @@ try {
       return original.call(this, when, ...args)
     }
   })
-  await page.goto(pathToFileURL(resolve('慢慢弹.html')).href)
+  await startPage(page)
   await screenshot('practice')
   await click('本课讲解')
   assert.ok(await page.getByRole('dialog').isVisible())
@@ -58,7 +57,7 @@ try {
   await click('下一个音')
   assert.ok(
     await page
-      .locator('.reading')
+      .locator('.finger-position')
       .nth(0)
       .innerText()
       .then((t) => t.includes('2 弦 3 品')),
@@ -99,6 +98,7 @@ try {
   }
   console.log('已逐列检查 8 课的指板和六线谱')
   await lesson(5)
+  await page.keyboard.press('Home')
   await page.evaluate(() => (window.played = []))
   await click('播放')
   await page.waitForTimeout(180)
@@ -111,11 +111,13 @@ try {
   await screenshot('settings')
   await click('关闭')
   await lesson(3)
+  await page.keyboard.press('Home')
   await click('调节速度')
   const speed = page.getByRole('slider', { name: '速度' })
   await speed.press('End')
   await page.keyboard.press('Escape')
   await click('循环播放')
+  await click('应用循环')
   await click('随谱打拍')
   await page.evaluate(() => (window.played = []))
   await click('播放')
@@ -132,6 +134,7 @@ try {
   await screenshot('explore')
   assert.deepEqual(await page.getByLabel('探索方式').locator('button').allTextContents(), [
     '自由拨弦',
+    '音阶分布',
     '找音练习',
   ])
   await click('2 弦 3 品，D4')
@@ -198,7 +201,7 @@ try {
     await click('练习室')
   }
   assert.deepEqual(errors, [])
-  console.log('离线无外部请求，课程进度、找音、手册及 11 档屏幕宽度通过')
+  console.log('无外部请求，课程进度、找音、手册及 11 档屏幕宽度通过')
 } finally {
   await browser.close()
 }

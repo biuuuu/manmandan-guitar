@@ -1,6 +1,11 @@
+import type { ClickSound } from './click.ts'
+
 export const signatures = ['2/4', '3/4', '4/4', '6/8'] as const
 export type Meter = (typeof signatures)[number]
 export type MetronomeSettings = {
+  sound: ClickSound
+  clickVolume: number
+  clickMuted: boolean
   bpm: number
   meter: Meter
   division: number
@@ -14,6 +19,9 @@ export type MetronomeSettings = {
   silent: number
 }
 export const defaultMetronome: MetronomeSettings = {
+  sound: '电子',
+  clickVolume: 80,
+  clickMuted: false,
   bpm: 60,
   meter: '4/4',
   division: 1,

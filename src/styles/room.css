@@ -1,0 +1,1119 @@
+/* 练习室、曲库和工具共用同一套纸面、墨色与播放器语义。 */
+:root {
+  --paper: #fbfaf5;
+  --ink: #212923;
+  --soft-ink: #626860;
+  --player: #173c31;
+  --green: #175640;
+  --dark: #133e30;
+  --orange: #b24225;
+  --mint: #e6ede5;
+  --light: #f3f3eb;
+  --line: #dbdcd2;
+  --gray: #616b63;
+  --radius: 9px;
+  --body-width: min(1120px, 90vw);
+  --room-width: min(1060px, 88vw);
+  --headline: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  --dock: clamp(72px, 9.5dvh, 86px);
+  --safe: env(safe-area-inset-bottom, 0px);
+  --board-h: clamp(154px, 20dvh, 195px);
+  background: var(--paper);
+  color: var(--ink);
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+body:has(.play-dock) #root {
+  padding-bottom: calc(var(--dock) + var(--safe) + 16px);
+}
+h1,
+.page-intro h1,
+.deck-title h1,
+.book-top h1,
+.sol-title h1 {
+  font: 700 clamp(26px, 2.55vw, 36px)/1.35 var(--headline);
+  color: var(--ink);
+  letter-spacing: 0.035em;
+}
+h2 {
+  color: var(--ink);
+}
+.page-intro > svg,
+.book-top h1 svg {
+  display: none;
+}
+.page-intro p,
+.deck-title p {
+  color: var(--soft-ink);
+}
+.card:where(:not([data-slot='card'])) {
+  border-color: var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.mark,
+.primary,
+.pill {
+  border-radius: 7px;
+}
+.site-head {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.site-row,
+.site-row .wordmark,
+.sections,
+.head-actions,
+.section-picker,
+.lesson-line,
+.lesson-head,
+.text-tabs,
+.listen-mode > div,
+.finger-readout,
+.finger-position {
+  display: flex;
+  align-items: center;
+}
+.site-row {
+  width: var(--body-width);
+  margin: auto;
+  gap: clamp(42px, 6vw, 88px);
+  height: 64px;
+}
+.site-row .wordmark {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.05em;
+  gap: 8px;
+}
+.wordmark svg {
+  width: 31px;
+  height: 34px;
+}
+.site-row .sections {
+  margin: 0;
+  display: flex;
+  gap: clamp(22px, 3vw, 44px);
+  height: 100%;
+  width: auto;
+  padding: 0;
+  flex: 1;
+}
+.section-picker {
+  height: 100%;
+  position: relative;
+}
+.site-row .sections button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--soft-ink);
+  height: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 0 2px;
+  gap: 4px;
+  border-radius: 0;
+}
+.site-row .sections button:is(:hover, [aria-current], [aria-expanded='true']) {
+  background: none;
+  color: var(--green);
+  font-weight: 650;
+}
+.site-row .sections button[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--green);
+  display: block;
+  height: 2px;
+  bottom: 0;
+  border-radius: 0;
+}
+.section-picker > button svg {
+  display: block;
+  width: 14px;
+}
+.section-list {
+  position: absolute;
+  left: -18px;
+  top: calc(100% - 2px);
+  min-width: 162px;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px #1e2e2317;
+  border-radius: 8px;
+}
+.sections .section-list button {
+  display: flex;
+  height: 44px;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: 5px;
+}
+.sections .section-list button:is([aria-current], :hover) {
+  background: var(--mint);
+}
+.sections .section-list button[aria-current]::after {
+  display: none;
+}
+.head-actions {
+  gap: 20px;
+  margin-left: auto;
+}
+.head-actions button {
+  min-height: 44px;
+  min-width: 36px;
+  font-weight: 550;
+  color: var(--green);
+}
+.head-actions .time {
+  color: var(--soft-ink);
+  font-size: 13px;
+}
+.head-actions .time b {
+  font:
+    500 14px/1.2 -apple-system,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-room,
+.study-layout.song-desk,
+.training.workshop {
+  width: var(--room-width);
+  margin: 0 auto;
+  padding: 12px 0 22px;
+  display: block;
+}
+.lesson-line,
+.lesson-head {
+  justify-content: space-between;
+  gap: 14px;
+}
+.lesson-line button {
+  font-size: 14px;
+  min-height: 40px;
+  font-weight: 500;
+  color: var(--soft-ink);
+}
+.lesson-room .lesson-line {
+  padding-bottom: 5px;
+}
+.lesson-line .choose-course {
+  min-height: 40px;
+  padding-inline: 12px 10px;
+  gap: 6px;
+  border: 1px solid #adc6b7;
+  border-radius: 7px;
+  background: var(--mint);
+  font-weight: 650;
+  color: var(--green);
+}
+.choose-course span {
+  padding-left: 10px;
+  margin-left: 4px;
+  border-left: 1px solid #adc6b7;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-line .choose-course:is(:hover, :focus-visible) {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+.lesson-line svg {
+  width: 16px;
+}
+.lesson-head {
+  margin: 3px 0 10px;
+  flex-wrap: wrap;
+}
+.listen-mode > div,
+.text-tabs {
+  gap: 22px;
+}
+.listen-mode > div button,
+.text-tabs button {
+  min-height: 42px;
+  position: relative;
+  font-size: 15px;
+  color: var(--soft-ink);
+  font-weight: 500;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.listen-mode > div button[aria-pressed='true'],
+.text-tabs button[aria-pressed='true'] {
+  color: var(--green);
+  font-weight: 650;
+  box-shadow: inset 0 -2px var(--green);
+}
+.listen-mode > div button:hover,
+.text-tabs button:hover {
+  color: var(--green);
+  background: var(--mint);
+}
+.listen-mode small {
+  max-width: 340px;
+  display: block;
+  margin-top: 5px;
+  color: var(--green);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.under {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.under .mark {
+  margin-left: auto;
+}
+.goal-line {
+  margin: 0;
+  color: var(--soft-ink);
+}
+/* 纸面上的谱与指法是一块连续区域，专注时复用相同的组件和播放时钟。 */
+.score-card.score-workspace,
+.score-workspace .playing-board.card {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+.score-workspace > .card-heading {
+  justify-content: flex-start;
+  gap: 8px 18px;
+  min-height: 42px;
+}
+.score-workspace .score-title {
+  gap: 12px;
+}
+.score-workspace .score-title h2 {
+  font-size: 14px;
+  gap: 7px;
+  font-weight: 550;
+  color: var(--soft-ink);
+}
+.score-workspace .score-title h2 svg,
+.playing-board .card-heading h2 {
+  display: none;
+}
+.score-workspace .meter {
+  background: transparent;
+  color: var(--soft-ink);
+  font-size: 14px;
+  padding: 0 2px;
+  border-radius: 0;
+}
+.score-workspace .score-actions {
+  margin-left: auto;
+  gap: 10px;
+}
+.score-workspace .score-actions .help {
+  min-width: 36px;
+  height: 40px;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--soft-ink);
+}
+.score-workspace .score-actions .help:hover {
+  color: var(--green);
+}
+.score-workspace .tabs,
+.tabs,
+.score-workspace .score-zoom {
+  background: #eeeee7;
+  padding: 2px;
+  border-radius: 6px;
+  gap: 2px;
+}
+.score-workspace .tabs button,
+.tabs button,
+.score-workspace .score-zoom button {
+  color: #565c56;
+  box-shadow: none;
+  border-radius: 5px;
+  min-width: 44px;
+  height: 30px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+.tabs button[aria-pressed='true'],
+.tabs button[data-selected],
+.score-workspace .tabs button[aria-pressed='true'],
+.score-workspace .score-zoom button[aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: 0 1px 3px #21312626;
+  color: var(--green);
+  font-weight: 650;
+}
+.score-workspace .score-grid {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.score-workspace .score-grid:not(.rhythmic, .dense, .long) {
+  margin: clamp(24px, 4vh, 65px) 6px clamp(50px, 6.6vh, 90px) 0;
+}
+.score-workspace .score-grid:not(.long) .staff {
+  height: clamp(94px, 14.3vh, 145px);
+}
+.score-workspace .score-grid:not(.long) .tab-number {
+  font-size: 23px;
+  min-width: 30px;
+}
+.score-workspace .score-grid:not(.long) .selected .tab-number {
+  height: 31px;
+  width: 31px;
+  font-size: 21px;
+}
+.score-workspace .score-grid:not(.long) .beat-band {
+  top: -19px;
+  bottom: -19px;
+  width: min(50%, 54px);
+}
+.score-workspace .score-grid:not(.long, .rhythmic) .beat-label {
+  font-size: 14px;
+  top: calc(100% + 26px);
+}
+.score-workspace .lines i,
+.guide-example .lines i {
+  background: #858982;
+}
+.score-workspace .staff {
+  border-color: #50564e;
+}
+.score-workspace .tab-number,
+.guide-example .tab-number {
+  background: var(--paper);
+  color: var(--ink);
+}
+.score-workspace .beat.selected .tab-number,
+.guide-example .beat.selected .tab-number {
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: none;
+  color: #fff;
+}
+.score-workspace .beat-band,
+.guide-example .beat-band {
+  border-radius: 0;
+}
+.score-workspace .selected .beat-band,
+.guide-example .selected .beat-band {
+  background: #ebad8136;
+  box-shadow: inset 0 3px var(--orange);
+}
+.score-workspace .beat-label {
+  color: var(--soft-ink);
+}
+.score-workspace .selected .beat-label {
+  color: var(--orange);
+}
+.score-workspace .loop-selected .staff {
+  background: #2263460c;
+}
+.score-workspace .loop-muted .staff {
+  opacity: 0.58;
+}
+.score-workspace .bar {
+  scroll-margin-block: 110px;
+}
+.score-workspace .playing-board.card {
+  border-top: 1px solid var(--line);
+}
+.finger-readout {
+  padding: 8px 0;
+  gap: 20px;
+  min-height: 54px;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+.finger-position {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.finger-position strong {
+  font-weight: 650;
+  font-size: 21px;
+  line-height: 1.35;
+}
+.finger-position em {
+  font:
+    italic 19px Georgia,
+    serif;
+  color: var(--soft-ink);
+}
+.finger-readout button {
+  margin-left: auto;
+  font-size: 13px;
+  min-height: 38px;
+}
+.playing-board .card-heading {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.playing-board .hand-switch,
+.playing-board .reset-peek {
+  margin: 0;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  height: 34px;
+  position: static;
+  gap: 5px;
+}
+.playing-board .hand-switch span {
+  display: inline;
+}
+.playing-board .instrument,
+.deck .playing-board .instrument {
+  margin: 8px 0 0;
+}
+.board {
+  border-radius: 4px;
+  box-shadow: none;
+  background: #382c24;
+}
+.wood canvas {
+  opacity: 0.3;
+}
+.wood .finish {
+  background: linear-gradient(#261e195e, #79625122 48%, #21171344);
+  box-shadow: none;
+}
+.fret:after {
+  width: 3px;
+  right: -1.5px;
+  box-shadow: none;
+  background: linear-gradient(90deg, #968777, #e9dfcb, #8a7864);
+}
+.fret-0:after {
+  width: 7px;
+  right: -3px;
+  background: #e6d9be;
+}
+.fret i {
+  width: 10px;
+  background: #d7c6a9;
+  box-shadow: none;
+}
+.wire {
+  background: #dfcfad;
+  box-shadow: 0 1px #24190f77;
+}
+.wire-4,
+.wire-5,
+.wire-6 {
+  height: 2.4px;
+}
+.wire-6 {
+  height: 3px;
+}
+.active .dot,
+.active:hover .dot {
+  background: #ee8b59;
+  color: #2d2119;
+  box-shadow: none;
+  width: 27px;
+  height: 27px;
+}
+.fret-numbers,
+.string-id {
+  color: var(--soft-ink);
+}
+.sounding .string-id {
+  color: var(--orange);
+}
+.score-card.score-workspace.expanded {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  z-index: 40;
+  padding: 24px max(4vw, 24px) calc(var(--dock) + var(--safe) + 28px);
+  background: var(--paper);
+  overscroll-behavior: contain;
+}
+.score-workspace.expanded > .card-heading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.focus-title {
+  font: 700 20px var(--headline);
+}
+.score-workspace.expanded .score-grid:not(.long) .staff {
+  height: clamp(116px, 19vh, 205px);
+}
+.score-workspace.expanded:has(.folded) .score-grid:not(.long) {
+  margin-top: clamp(60px, 15vh, 200px);
+}
+.score-workspace.expanded:has(.folded) .score-grid:not(.long) .staff {
+  height: clamp(140px, 26vh, 320px);
+}
+/* 播放键固定在视口中部，速度与循环面板向屏内展开。 */
+.transport.play-dock {
+  position: fixed;
+  z-index: 28;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: calc(var(--dock) + var(--safe));
+  margin: 0;
+  border: 0;
+  padding: 0 max(calc((100vw - 1060px) / 2), 6vw) var(--safe);
+  background: var(--player);
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.play-dock.in-focus {
+  z-index: 42;
+}
+.play-dock .stepper {
+  border: 0;
+  background: none;
+  height: 44px;
+  margin-left: -10px;
+}
+.play-dock .stepper button,
+.play-dock .skip,
+.play-dock .sound-controls > .tool {
+  width: 44px;
+  height: 44px;
+  color: var(--paper);
+  border-radius: 6px;
+}
+.play-dock .stepper .bpm {
+  font-size: 22px;
+  width: auto;
+  gap: 5px;
+  font-weight: 550;
+}
+.play-dock .stepper .bpm span {
+  color: #c9dace;
+  font-size: 11px;
+  font-weight: 500;
+}
+.play-dock .stepper svg,
+.play-dock .skip svg,
+.play-dock .sound-controls svg {
+  width: 18px;
+  height: 18px;
+}
+.play-dock .play {
+  width: 54px;
+  height: 54px;
+  color: var(--player);
+  background: var(--paper);
+  box-shadow: none;
+}
+.play-dock .play:hover {
+  background: #e4eadb;
+}
+.play-dock .center-controls {
+  gap: 10px;
+}
+.play-dock .sound-controls {
+  gap: 6px;
+}
+.play-dock .sound-controls > .tool:first-child {
+  width: auto;
+  padding: 0 8px;
+}
+.play-dock .skip:hover,
+.play-dock .stepper button:hover,
+.play-dock .sound-controls > .tool:is(:hover, [aria-pressed='true'], [aria-expanded='true']) {
+  background: #ffffff20;
+  color: #fff;
+}
+.play-dock .sound-controls > .tool[aria-pressed='true'] {
+  box-shadow: inset 0 -2px #edbb8c;
+}
+.play-dock .bubble {
+  background: var(--paper);
+  border-radius: 9px;
+  color: var(--ink);
+  text-align: left;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 108px);
+  overflow: auto;
+}
+.play-dock .sound-controls .bubble {
+  right: 0;
+}
+.play-dock .speed-block .bubble {
+  left: 0;
+}
+.play-dock .loop-panel {
+  width: 282px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+.loop-panel strong {
+  font-size: 17px;
+}
+.loop-panel label,
+.loop-quick,
+.range-line,
+.loop-submit {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.loop-panel .range-line {
+  justify-content: space-between;
+}
+.loop-panel .loop-quick button {
+  padding: 8px 10px;
+  background: var(--light);
+  color: var(--green);
+  border-radius: 5px;
+}
+.loop-panel select,
+.explore-scope select {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 6px;
+  min-width: 54px;
+  padding: 5px;
+  height: 38px;
+}
+.loop-panel input[type='checkbox'] {
+  accent-color: var(--green);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.loop-submit {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.loop-submit .primary {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  :root {
+    --body-width: 93vw;
+    --room-width: 92vw;
+  }
+  .site-row {
+    height: 58px;
+    gap: 5vw;
+  }
+  .head-actions .time {
+    display: none;
+  }
+  .lesson-room .practice {
+    width: 100%;
+  }
+  .play-dock .sound-controls {
+    gap: 1px;
+  }
+  .play-dock .sound-controls > .tool:first-child {
+    padding: 0;
+    width: 44px;
+  }
+  .play-dock .loop-label {
+    display: none;
+  }
+}
+@media (max-width: 675px) {
+  :root {
+    --body-width: calc(100% - 24px);
+    --room-width: calc(100% - 32px);
+    --board-h: 158px;
+    --dock: 68px;
+  }
+  .site-row {
+    gap: 0;
+    justify-content: space-between;
+    height: 54px;
+  }
+  .site-row .wordmark {
+    min-height: 44px;
+    font-size: 17px;
+    gap: 4px;
+    letter-spacing: 0;
+  }
+  .wordmark svg {
+    width: 24px;
+    height: 26px;
+  }
+  .site-row .sections {
+    gap: 0;
+    justify-content: space-evenly;
+    padding: 0 2px;
+  }
+  .site-row .sections button {
+    font-size: 14px;
+    min-width: 44px;
+  }
+  .section-picker > button svg,
+  .quick-tune span {
+    display: none;
+  }
+  .section-picker:last-child .section-list {
+    left: auto;
+    right: -14px;
+  }
+  .head-actions {
+    margin: 0;
+    gap: 0;
+  }
+  .head-actions button {
+    width: 44px;
+  }
+  .lesson-room,
+  .study-layout.song-desk,
+  .training.workshop {
+    padding-top: 4px;
+  }
+  .lesson-line button {
+    font-size: 13px;
+    height: 40px;
+  }
+  .lesson-line .choose-course {
+    padding-inline: 9px 7px;
+    gap: 5px;
+  }
+  .lesson-head {
+    margin: 3px 0 4px;
+    gap: 4px;
+  }
+  .lesson-head h1 {
+    font-size: 25px;
+  }
+  .listen-mode > div button {
+    font-size: 14px;
+    height: 40px;
+  }
+  .listen-mode > div {
+    gap: 20px;
+  }
+  .lesson-head .listen-mode {
+    width: 100%;
+  }
+  .under {
+    gap: 6px;
+  }
+  .under .mark {
+    margin: 0;
+    height: 39px;
+  }
+  .under .next {
+    margin-left: auto;
+  }
+  .score-workspace > .card-heading {
+    gap: 2px 6px;
+    padding: 0;
+    min-height: 40px;
+  }
+  .score-workspace .score-title {
+    gap: 8px;
+  }
+  .score-workspace .score-title h2 {
+    font-size: 0;
+    gap: 0;
+  }
+  .score-workspace .score-title .meter {
+    font-size: 13px;
+  }
+  .score-workspace .score-actions {
+    gap: 0;
+  }
+  .score-workspace .score-actions .help {
+    width: 40px;
+    min-height: 40px;
+  }
+  .score-workspace .score-actions .help svg {
+    width: 18px;
+    height: 18px;
+  }
+  .score-workspace .tabs button,
+  .score-workspace .score-zoom button {
+    padding: 0 6px;
+    font-size: 12px;
+    min-width: 38px;
+    height: 31px;
+  }
+  .score-workspace .score-grid:not(.long) .staff {
+    height: clamp(88px, 11.6svh, 112px);
+  }
+  .score-workspace .score-grid:not(.long, .rhythmic) {
+    margin: 29px 3px 46px 0;
+  }
+  .score-workspace .score-grid:not(.long) .tab-number,
+  .score-workspace .score-grid:not(.long) .selected .tab-number {
+    font-size: 18px;
+    min-width: 22px;
+  }
+  .score-workspace .score-grid:not(.long) .selected .tab-number {
+    width: 25px;
+    height: 25px;
+  }
+  .score-workspace .score-grid:not(.long, .rhythmic) .beat-label {
+    top: calc(100% + 19px);
+    font-size: 13px;
+  }
+  .score-workspace .score-grid:not(.long) .beat-band {
+    top: -14px;
+    bottom: -14px;
+    width: 78%;
+  }
+  .finger-readout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 6px;
+    padding: 5px 0;
+    font-size: 14px;
+  }
+  .finger-readout > span {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .finger-position {
+    gap: 6px;
+  }
+  .finger-position strong {
+    font-size: 18px;
+  }
+  .finger-position em {
+    font-size: 16px;
+  }
+  .finger-readout .text-action {
+    font-size: 13px;
+  }
+  .playing-board .card-heading {
+    gap: 4px;
+    padding: 0;
+  }
+  .playing-board .hand-switch {
+    font-size: 12px;
+  }
+  .playing-board .reset-peek {
+    font-size: 0;
+    width: 28px;
+  }
+  .playing-board .instrument,
+  .deck .playing-board .instrument {
+    margin: 2px 0 0;
+  }
+  .playing-board .fret-numbers {
+    margin-bottom: 5px;
+  }
+  .active .dot,
+  .active:hover .dot {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+  .score-card.score-workspace.expanded {
+    padding: 10px 14px calc(var(--dock) + var(--safe) + 26px);
+  }
+  .focus-title {
+    width: 100%;
+    font-size: 18px;
+  }
+  .score-workspace.expanded > .card-heading {
+    gap: 4px 8px;
+  }
+  .transport.play-dock {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px var(--safe);
+  }
+  .play-dock .stepper {
+    margin: 0;
+  }
+  .play-dock .stepper button,
+  .play-dock .stepper .bpm {
+    min-width: 34px;
+    width: 36px;
+    min-height: 44px;
+  }
+  .play-dock .stepper .bpm {
+    font-size: 17px;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.1;
+  }
+  .play-dock .stepper .bpm span {
+    font-size: 10px;
+    display: block;
+  }
+  .play-dock .sound-controls > .tool,
+  .play-dock .sound-controls > .tool:first-child,
+  .play-dock .skip {
+    width: 36px;
+  }
+  .play-dock .center-controls {
+    gap: 0;
+  }
+  .play-dock .play {
+    width: 46px;
+    height: 46px;
+  }
+  .play-dock .speed-block .bubble {
+    left: 0;
+  }
+}
+/* 窄屏为调音和设置保留完整的触控宽度，优先精简站标。 */
+@media (min-width: 350px) and (max-width: 380px) {
+  .site-row .wordmark svg {
+    display: none;
+  }
+}
+@media (max-width: 349px) {
+  .site-row .wordmark span {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .transport.play-dock {
+    padding-inline: 4px;
+  }
+  .play-dock .stepper button:not(.bpm),
+  .play-dock .sound-controls > .tool,
+  .play-dock .sound-controls > .tool:first-child,
+  .play-dock .skip {
+    width: 31px;
+    min-width: 30px;
+  }
+  .play-dock .play {
+    width: 44px;
+    height: 44px;
+  }
+  .play-dock .sound-controls {
+    gap: 0;
+  }
+  .playing-board .hand-switch span {
+    display: none;
+  }
+  .score-workspace .tabs button {
+    min-width: 33px;
+  }
+  .score-workspace .score-actions .help {
+    min-width: 34px;
+    width: 34px;
+  }
+}
+@media (max-height: 740px) and (max-width: 675px) {
+  :root {
+    --dock: 62px;
+  }
+  .site-row {
+    height: 48px;
+  }
+  .lesson-head .listen-mode > div button {
+    height: 35px;
+    min-height: 35px;
+  }
+  .lesson-room .score-workspace .score-grid:not(.long, .rhythmic) .staff {
+    height: 76px;
+  }
+  .lesson-head h1 {
+    font-size: 22px;
+  }
+  .lesson-head,
+  .lesson-room {
+    margin-block: 0;
+  }
+  .lesson-line button {
+    min-height: 32px;
+    height: 32px;
+  }
+  /* 短屏保留目录按钮的触控高度，稍微压缩指板，避免播放栏挡住第 6 弦。 */
+  .lesson-room .lesson-line {
+    padding-bottom: 2px;
+  }
+  .lesson-room .score-workspace:not(.expanded) .playing-board {
+    --board-h: clamp(138px, 21dvh, 146px);
+  }
+  .score-workspace .score-grid:not(.long, .rhythmic) {
+    margin-block: 21px 38px;
+  }
+  .finger-readout {
+    padding-block: 2px;
+    min-height: 46px;
+  }
+  .finger-readout .text-action {
+    min-height: 32px;
+  }
+  .score-workspace .playing-board {
+    --board-h: 146px;
+  }
+}
+
+/* 短屏保留六根琴弦，歌词与节奏符号另外留出行距。 */
+@media (min-width: 676px) and (max-height: 780px) {
+  .lesson-room .score-workspace:not(.expanded) .score-grid:not(.long, .rhythmic) .staff {
+    height: clamp(76px, 12.4vh, 98px);
+  }
+  .lesson-room .playing-board {
+    --board-h: clamp(138px, 19vh, 154px);
+  }
+}
+.song-desk .score-grid.long.with-lyrics:not(.rhythmic) {
+  row-gap: 90px;
+}
+.song-desk .score-grid.rhythmic.with-lyrics {
+  row-gap: 94px;
+}
+.song-desk .score-grid.rhythmic.with-lyrics.captioned {
+  row-gap: 112px;
+}
+
+.range-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--green);
+  padding-top: 5px;
+}
+.range-status svg {
+  width: 15px;
+  height: 15px;
+}
+
+.range-short {
+  display: none;
+}
+.card-heading .range-status {
+  padding: 0;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .card-heading .range-status {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .card-heading .range-status .range-full {
+    display: none;
+  }
+  .card-heading .range-status .range-short {
+    display: inline;
+  }
+}

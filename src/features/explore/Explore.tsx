@@ -2,10 +2,10 @@ import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { Dices, Grid2X2, Volume2, Lightbulb, RefreshCw } from 'lucide-react'
 import { Board, Tabs, type Display } from '../../components/Board'
-import { frets, strings, pitch, loc, type Position } from '../../lib/music'
+import { frets, fretRange, strings, pitch, loc, type Position } from '../../lib/music'
 import type { Player } from '../../hooks/player'
 
-const modes = ['自由拨弦', '找音练习'] as const
+const modes = ['自由拨弦', '音阶分布', '找音练习'] as const
 const initial = { string: 2, fret: 1 }
 const tasks = strings
   .flatMap((s) => frets.map((f) => ({ string: s, fret: f })))
@@ -23,6 +23,21 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
   const [result, setResult] = useState<'hit' | 'miss' | 'tip' | null>(null)
   const [hintUsed, setHintUsed] = useState(false)
   const [hits, setHits] = useState(0)
+  const [maxFret, setMaxFret] = useState(5)
+  const [root, setRoot] = useState(0)
+  const scale = section === '音阶分布'
+  const positions = strings.flatMap((string) => fretRange(maxFret).map((fret) => ({ string, fret })))
+  // 主音优先落在当前把位附近，切调后高亮不应停在原调的音上。
+  function tonic(key: number, limit = maxFret) {
+    return (
+      positions
+        .filter((p) => p.fret <= limit && pitch(p).midi % 12 === key)
+        .sort(
+          (a, b) => Math.abs(pitch(a).midi - pitch(pos).midi) - Math.abs(pitch(b).midi - pitch(pos).midi),
+        )[0] ?? initial
+    )
+  }
+  const scalePositions = positions.filter((p) => [0, 2, 4, 5, 7, 9, 11].includes((pitch(p).midi - root) % 12))
   const inQuiz = section === '找音练习'
   const tone = pitch(task)
   function pluck(p: Position) {
@@ -60,8 +75,8 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
         value={section}
         set={(v) => {
           setSection(v)
-          setMode(v === '自由拨弦' ? '音名' : '指法')
-          setPos(initial)
+          setMode(v === '找音练习' ? '指法' : '音名')
+          setPos(v === '音阶分布' ? tonic(root) : initial)
           next()
           player.pause()
         }}
@@ -95,7 +110,51 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
           <span className="text-gray ml-auto text-[14px] font-medium">独立答对 {hits} 次</span>
         </div>
       )}
-      <Board mode={mode} setMode={setMode} notes={[pos]} marks={[]} all={!inQuiz} onPluck={pluck} />
+      <div className="explore-scope">
+        <div className="text-tabs">
+          {[5, 12, 20].map((n) => (
+            <button
+              key={n}
+              aria-pressed={maxFret === n}
+              onClick={() => {
+                setMaxFret(n)
+                if (pos.fret > n) setPos(scale ? tonic(root, n) : initial)
+              }}
+            >
+              0–{n} 品
+            </button>
+          ))}
+        </div>
+        {scale && (
+          <label>
+            大调
+            <select
+              aria-label="音阶调性"
+              value={root}
+              onChange={(e) => {
+                setRoot(+e.target.value)
+                setPos(tonic(+e.target.value))
+              }}
+            >
+              {['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'].map((name, i) => (
+                <option value={i} key={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+      <Board
+        mode={mode}
+        setMode={setMode}
+        notes={[pos]}
+        marks={scale ? scalePositions : []}
+        all={!inQuiz && !scale}
+        onPluck={pluck}
+        maxFret={maxFret}
+        showFrets={maxFret > 5}
+      />
       <div className="card explorer-info mx-auto my-[18px] flex flex-wrap items-center justify-between gap-3.5 px-[var(--pad)] py-[22px] text-[15px] leading-[1.75] text-[#53635b] max-[675px]:mt-[13px] max-[675px]:p-3.5 max-[675px]:text-[14px]">
         {inQuiz ? (
           <>
@@ -116,6 +175,10 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
         ) : (
           <>
             <span>
+              {scale &&
+                (scalePositions.some((p) => p.string === pos.string && p.fret === pos.fret)
+                  ? '圆点标出调内音。'
+                  : '这个音在当前大调之外。')}
               {loc(pos)} 的音是 <b>{pitch(pos).full}</b>，频率约 {pitch(pos).frequency.toFixed(1)} Hz。
               {mode === '唱名'
                 ? '唱作 ' + pitch(pos).syllable + '。♯ 表示升高半音。'
@@ -123,7 +186,14 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
                   ? '数字下每个小点代表降低一个八度。'
                   : ''}
             </span>
-            <button className="text-action" onClick={() => pluck(randomTask(pos))}>
+            <button
+              className="text-action"
+              onClick={() =>
+                pluck(
+                  scale ? scalePositions[Math.floor(Math.random() * scalePositions.length)] : randomTask(pos),
+                )
+              }
+            >
               <Dices />
               随机听一个
             </button>

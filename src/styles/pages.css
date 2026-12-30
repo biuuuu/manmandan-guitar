@@ -1,0 +1,709 @@
+/* 选曲与跟练使用不同页面。列表用曲名、版本和练习状态对齐，收藏按钮独立可点。 */
+.catalogue,
+.guidebook,
+.studio,
+.sol-page,
+.book-page {
+  width: var(--room-width);
+  margin: clamp(18px, 3.5vh, 40px) auto 46px;
+}
+.catalogue {
+  max-width: 940px;
+}
+.catalogue-head,
+.catalogue-tools,
+.song-row,
+.catalogue-tools label,
+.drill-groups,
+.explore-scope,
+.advanced-tempo summary,
+.clip-cells {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.catalogue-tools {
+  margin: 24px 0 4px;
+  flex-wrap: wrap;
+}
+.catalogue-tools label {
+  border-bottom: 1px solid var(--line);
+  height: 42px;
+  color: var(--gray);
+  gap: 8px;
+}
+.catalogue-tools input {
+  background: transparent;
+  width: 184px;
+  min-width: 0;
+}
+.song-table {
+  border-top: 1px solid var(--line);
+}
+.song-table > p {
+  color: var(--gray);
+  padding: 36px 0;
+}
+.song-table .text-action {
+  margin-left: 12px;
+}
+.song-row {
+  border-bottom: 1px solid var(--line);
+}
+.song-row .song-option {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  margin: 0;
+  border: 0;
+  text-align: left;
+  background: none;
+}
+.song-row .song-option:hover {
+  background: var(--light);
+}
+.song-row .cover {
+  width: 55px;
+  height: 55px;
+  border-radius: 5px;
+  flex: none;
+}
+.song-row .song-option b {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 600;
+}
+.song-row .song-option small {
+  display: block;
+  color: var(--gray);
+  line-height: 1.6;
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+.song-row .song-option > span {
+  min-width: 0;
+  flex: 1;
+  white-space: normal;
+}
+.song-row .song-option > small {
+  color: var(--green);
+}
+.star-song {
+  width: 44px;
+  height: 44px;
+  color: var(--gray);
+}
+.star-song[aria-pressed='true'] svg {
+  color: var(--green);
+  fill: currentColor;
+}
+.song-desk .deck-title,
+.training .deck-title {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.deck-title .listen-mode,
+.deck-title > .mark {
+  margin-left: auto;
+}
+.deck-title .listen-mode + .mark {
+  margin-left: 0;
+}
+.deck-title > div:first-child {
+  flex: 1;
+  min-width: 240px;
+}
+.deck-title p {
+  max-width: 55em;
+}
+.song-desk .layer-strip {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.song-desk .layer-strip > div {
+  background: var(--light);
+  border-radius: 6px;
+}
+.layer-strip button[aria-pressed='true'] {
+  border-radius: 5px;
+}
+.song-desk .capo-guide {
+  background: transparent;
+  border-block: 1px solid var(--line);
+  border-inline: 0;
+  padding: 8px 0;
+  border-radius: 0;
+}
+.capo-guide summary,
+.drill-picker summary {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 2.2;
+}
+.song-desk .score-workspace > .card-heading {
+  justify-content: space-between;
+  height: auto;
+  flex-wrap: wrap;
+}
+.song-desk .score-workspace .score-actions {
+  margin: 0;
+}
+.drill-picker {
+  padding: 4px 0 18px;
+}
+.drill-groups {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  margin-top: 8px;
+}
+.drill-groups > div {
+  flex: 1;
+}
+.drill-groups strong {
+  display: block;
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 4px;
+}
+.drill-groups button {
+  display: flex;
+  min-height: 40px;
+  font-size: 15px;
+}
+.drill-groups button[aria-pressed='true'] {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.study-note {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 20px;
+}
+/* 和弦目录只在主动查找时展开，目录打开期间暂停真琴识别及跟练。 */
+.book-page {
+  display: block;
+  max-width: 1060px;
+  margin-top: 16px;
+}
+.book-page .book-library {
+  position: static;
+  max-height: none;
+  margin-bottom: 15px;
+}
+.book-page .book-top {
+  margin-bottom: 10px;
+}
+.book-page .book-expand {
+  display: flex;
+  margin-left: auto;
+}
+.book-page .book-quick {
+  display: flex;
+  overflow: auto;
+  gap: 10px;
+  padding: 2px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.book-page .book-quick button {
+  min-width: 54px;
+  height: 39px;
+  border: 0;
+  border-radius: 4px;
+  padding: 0 10px;
+}
+.book-page .book-quick button:not([aria-pressed='true']) {
+  background: var(--light);
+}
+.book-page .book-directory[hidden],
+.book-page.browsing .book-quick,
+.book-practice[hidden],
+.book-page.browsing .play-dock,
+body:has(.book-page.browsing) .play-dock {
+  display: none;
+}
+.book-page.browsing .book-directory {
+  display: flex;
+  margin-top: 10px;
+}
+.book-page.browsing .book-grid {
+  max-height: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+}
+.book-page .book-tile {
+  border-radius: 5px;
+}
+.book-page .book-panel {
+  background: transparent;
+  border-radius: 0;
+  border-inline: 0;
+  padding: 16px 0;
+}
+.book-page .book-practice-head .tabs {
+  background: var(--light);
+}
+.book-page .book-practice-head h2 {
+  font-size: 17px;
+}
+.book-page .book-practice-head {
+  gap: 12px;
+}
+.book-page .score-workspace {
+  display: block;
+  padding: 0;
+  margin-top: 10px;
+}
+.book-page .score-workspace .playing-board {
+  padding: 0;
+  margin-top: 0;
+}
+.book-page .score-workspace > .card-heading {
+  display: flex;
+  flex-wrap: wrap;
+}
+.book-page .score-workspace > .score-grid {
+  margin-block: 48px 52px;
+}
+.book-page .score-workspace .score-grid .staff {
+  height: 100px;
+}
+.book-page .score-workspace .score-actions {
+  display: flex;
+}
+.book-page .score-workspace .score-grid .beat-label {
+  display: block;
+}
+/* 按课程组分栏，弹窗窄时仍按原来的顺序纵向阅读。 */
+.route {
+  container-type: inline-size;
+}
+@container (min-width: 540px) {
+  .route-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    padding: 0;
+  }
+  .route-list .group h3 {
+    margin-block: 6px;
+  }
+}
+/* 调音弹窗根据实际内容宽度在单列和双列之间切换。 */
+.tuner .dial {
+  background: #efefe6;
+  border: 0;
+  min-height: 420px;
+}
+.tuner .tune-strings {
+  border: none;
+  padding-inline: 12px;
+  background: transparent;
+}
+.tuner .tune-row {
+  border-radius: 3px;
+  border-inline: none;
+}
+.tuner .note-name {
+  font:
+    550 clamp(76px, 8vw, 104px)/1.1 'Helvetica Neue',
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.tuner .dial.centered {
+  background: #e2eee0;
+}
+.tuner .scale-dial b {
+  background: var(--orange);
+}
+.tuning-overlay .tuner {
+  width: 100%;
+  margin: 0;
+  container-type: inline-size;
+}
+.tuning-overlay .tuner > .tabs {
+  margin-top: 0;
+}
+.tuning-overlay .tune-layout {
+  grid-template-columns: 1fr;
+}
+@container (min-width: 640px) {
+  .tuning-overlay .tune-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+.tuning-overlay .tune-strings {
+  padding: 16px 0;
+}
+.tuning-overlay .dial {
+  min-height: 300px;
+  padding: 16px;
+}
+.tuning-overlay .note-name {
+  font-size: 56px;
+}
+.tuning-overlay .tune-row {
+  min-height: 36px;
+  margin: 0;
+}
+.tuning-overlay .scale-dial {
+  margin-top: 18px;
+}
+.metronome .metro-main,
+.metronome .metro-settings,
+.metronome .arp {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.metronome .metro-main {
+  background: #efefe6;
+  border-radius: 8px;
+}
+.metronome .metro-face {
+  background: none;
+}
+.metronome .pendulum {
+  height: 94px;
+}
+.metronome .metro-number input {
+  font-size: 70px;
+  color: var(--green);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+.metronome .beat-indicators > div {
+  border-radius: 4px;
+}
+.advanced-tempo {
+  border-block: 1px solid var(--line);
+  margin-top: 22px;
+}
+.advanced-tempo summary {
+  padding: 17px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.advanced-tempo summary span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray);
+  margin-left: auto;
+}
+.advanced-tempo summary:after {
+  content: '＋';
+  color: var(--green);
+}
+.advanced-tempo[open] summary:after {
+  content: '−';
+}
+.advanced-tempo .trainer-options {
+  margin: 0;
+  padding: 5px 0 22px;
+  border: none;
+}
+.sol-layout {
+  display: block;
+}
+.sol-layout .sol-side {
+  padding: 0;
+  background: none;
+  border: 0;
+  margin-bottom: 16px;
+}
+.sol-side .sol-menu {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+.sol-side .sol-menu button {
+  padding: 10px 4px;
+  border-radius: 0;
+  justify-content: center;
+  min-height: 44px;
+}
+.sol-side .sol-menu button b {
+  font-size: 15px;
+  font-weight: 500;
+}
+.sol-side .sol-menu button svg,
+.sol-side .sol-menu button small,
+.sol-side .sol-record svg {
+  display: none;
+}
+.sol-side .sol-menu button[aria-pressed='true'] {
+  color: var(--green);
+  background: transparent;
+  box-shadow: inset 0 -2px var(--green);
+}
+.sol-side .sol-menu button[aria-pressed='true'] b {
+  font-weight: 650;
+}
+.sol-side .sol-record {
+  border: 0;
+  padding: 0;
+  justify-content: flex-end;
+  margin: 9px 0;
+  font-size: 13px;
+  gap: 14px;
+}
+.sol-stage .task-reminder {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--soft-ink);
+}
+.sol-stage .sol-scale,
+.sol-stage .board-card,
+.sol-stage .sol-tab {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 0;
+}
+.sol-stage .sol-ladder {
+  border-radius: 5px;
+}
+.explore-scope {
+  margin-top: 12px;
+}
+.explore-scope select {
+  margin-left: 10px;
+}
+.explore .board-card,
+.studio .board-card {
+  background: none;
+  border-radius: 0;
+  border-inline: 0;
+  padding-inline: 0;
+}
+.explore .explorer-info,
+.studio .explorer-info {
+  border: 0;
+  border-radius: 0;
+  color: var(--soft-ink);
+  padding: 12px 0;
+}
+.guidebook {
+  max-width: 830px;
+}
+.guidebook .guide-index {
+  gap: 0;
+}
+.guidebook .guide-topic {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding-inline: 0;
+}
+.guidebook .guide-topic p {
+  max-width: 48em;
+  line-height: 1.9;
+}
+.guide-example {
+  padding-block: 8px 16px;
+  background: var(--paper);
+}
+.guide-example > span {
+  font-size: 13px;
+  color: var(--soft-ink);
+}
+.studio .clip-back {
+  min-height: 38px;
+  margin-bottom: 10px;
+}
+.clip-edit {
+  border-block: 1px solid var(--line);
+  padding: 9px 0;
+  flex-wrap: wrap;
+}
+.clip-edit > strong {
+  color: var(--green);
+  font-weight: 650;
+}
+.clip-cells {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin: 8px 0 18px;
+  gap: 4px;
+}
+.clip-cells button {
+  height: 36px;
+  background: var(--light);
+  font-size: 14px;
+  min-width: 0;
+}
+.clip-cells [aria-current] {
+  color: var(--orange);
+  box-shadow: inset 0 -2px;
+}
+@media (min-width: 801px) {
+  .clip-cells:has(button:nth-child(9)) {
+    grid-template-columns: repeat(16, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .sol-side .sol-menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sol-side .sol-menu button b {
+    font-size: 14px;
+  }
+  .sol-side .sol-menu button[aria-pressed='true'] {
+    background: var(--mint);
+  }
+  .song-desk .score-workspace .phrase-controls {
+    order: 3;
+    width: 100%;
+  }
+  .song-desk .score-workspace .score-actions {
+    margin-left: auto;
+  }
+  .song-desk .deck-title,
+  .training .deck-title {
+    gap: 5px;
+  }
+  .deck-title > div:first-child {
+    width: 100%;
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  .deck-title .listen-mode {
+    margin: 0;
+  }
+  .deck-title .listen-mode + .mark {
+    margin-left: auto;
+  }
+  .drill-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .book-page .book-practice-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .book-page .book-practice-head .tabs button {
+    padding-inline: 6px;
+  }
+  .book-page .book-quick button {
+    min-width: 46px;
+    height: 40px;
+  }
+  .book-page.browsing .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .book-page .score-workspace > .score-grid {
+    margin-block: 40px 44px;
+  }
+  .tuner .dial {
+    min-height: 310px;
+  }
+  .tuner .note-name {
+    font-size: 65px;
+  }
+  .tuning-overlay .tune-row {
+    height: 40px;
+  }
+  .metronome .metro-settings {
+    padding-inline: 0;
+  }
+  .metronome .metro-number input {
+    font-size: 56px;
+  }
+  .advanced-tempo summary {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .advanced-tempo summary span {
+    font-size: 11px;
+  }
+  .catalogue-tools {
+    margin: 12px 0;
+    gap: 5px;
+  }
+  .catalogue-tools label,
+  .catalogue-tools input {
+    width: 100%;
+  }
+  .catalogue-tools input {
+    font-size: 16px;
+  }
+  .song-row .song-option,
+  .song-row {
+    gap: 10px;
+  }
+  .song-row .cover {
+    height: 42px;
+    width: 42px;
+  }
+  .song-row .song-option b {
+    font-size: 16px;
+  }
+  .song-row .song-option small {
+    font-size: 12px;
+  }
+  .song-row .song-option > svg {
+    display: none;
+  }
+  .explore-scope,
+  .clip-tools {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .clip-edit .edit-status {
+    margin-left: 0;
+  }
+}
+
+/* 音阶跟练不显示答题统计，让谱面、指板和音阶都能留在桌面首屏。 */
+.sol-side .sol-record b {
+  display: inline;
+  margin-left: 4px;
+  font-size: 14px;
+}
+@media (min-width: 961px) and (max-height: 920px) {
+  .sol-page:has(.sol-scale) .sol-side {
+    margin-bottom: 8px;
+  }
+  .sol-stage .sol-scale,
+  .sol-stage:has(.sol-scale) .board-card,
+  .sol-stage .sol-tab {
+    padding-block: 3px;
+    margin-top: 5px;
+  }
+  .sol-stage .sol-tab .score-grid:not(.long) {
+    margin-block: 16px 38px;
+  }
+  .sol-stage .sol-scale .sol-ladder {
+    margin-block: 5px;
+    padding-bottom: 5px;
+  }
+  .sol-stage .sol-scale .sol-stem {
+    height: 74px;
+  }
+  .sol-stage:has(.sol-scale) .board-card {
+    --board-h: 144px;
+  }
+  .sol-stage .note-readout {
+    min-height: 36px;
+  }
+}

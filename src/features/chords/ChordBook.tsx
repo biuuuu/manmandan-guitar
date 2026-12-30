@@ -137,17 +137,17 @@ export function ChordBook(props: StudyProps) {
   function refine(patch: Partial<typeof defaults>) {
     const next = { ...criteria, ...patch }
     setCriteria(next)
-    // 桌面可直接预览搜索命中项。窄屏展开目录时先保留手上的和弦，点选后才切换。
-    const list = results(next, favorites)
-    if (!open && !switching && list.length && (next.query.trim() || !list.includes(chord)))
-      change({ chord: list[0] })
+    // 搜索只更新候选，点选或回车才更换正在练习的和弦。
     if (grid.current) grid.current.scrollTop = 0
   }
   function pick(name: ShapeName) {
     // 目录负责选起始和弦。若点中目标和弦就交换两者，不会出现相同手形互换。
     change({ chord: name, second: switching && name === second ? chord : second })
     if (!matches.includes(name)) setCriteria(defaults)
-    if (open) expand(false)
+    if (open) {
+      expand(false)
+      window.scrollTo(0, 0)
+    }
   }
   function selectMode(mode: typeof chordMode) {
     // 单和弦练习中可能刚好选中了上次的目标和弦。
@@ -186,7 +186,12 @@ export function ChordBook(props: StudyProps) {
   }, [chord, open, criteria])
 
   return (
-    <div className="book-page">
+    <div
+      className={'book-page' + (open ? ' browsing' : '')}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') expand(false)
+      }}
+    >
       <section className="book-library" aria-label="和弦目录">
         <div className="book-top">
           <h1>
@@ -197,7 +202,7 @@ export function ChordBook(props: StudyProps) {
               {chordNames.length}
             </small>
           </h1>
-          {filtered && (
+          {filtered && open && (
             <button className="text-action" onClick={() => refine(defaults)}>
               重置
             </button>
@@ -227,7 +232,7 @@ export function ChordBook(props: StudyProps) {
             </button>
           ))}
         </div>
-        <div id="book-directory" className={'book-directory' + (open ? ' expanded' : '')}>
+        <div hidden={!open} id="book-directory" className={'book-directory' + (open ? ' expanded' : '')}>
           <SearchField
             value={query}
             onChange={(value) => refine({ query: value })}
@@ -346,7 +351,7 @@ export function ChordBook(props: StudyProps) {
           )}
         </div>
       </section>
-      <div className="book-practice">
+      <div className="book-practice" hidden={open}>
         <div className="book-practice-head">
           <h2>和弦练习</h2>
           <Tabs label="和弦练法" items={chordModes} value={chordMode} set={selectMode} />

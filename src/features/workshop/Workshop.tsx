@@ -1,5 +1,6 @@
+import type { Page } from '../../app/routes'
 import { Button, ToggleButton } from '@heroui/react'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from 'react'
 import { AppSelect } from '../../components/ui/AppSelect'
 import { AppSlider } from '../../components/ui/AppSlider'
 import {
@@ -7,12 +8,12 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Music4,
+  Star,
+  Search,
   Repeat,
   Pause,
   Play,
   RotateCcw,
-  Target,
   CircleCheck,
 } from 'lucide-react'
 import { Board, type Display } from '../../components/Board'
@@ -39,6 +40,9 @@ import { localSongs } from './localLibrary'
 export const chordModes = ['逐弦检查', '分解和弦', '扫弦练习', '和弦转换'] as const
 export const initialStudy = {
   song: 0,
+  recentSongs: [] as string[],
+  savedSongs: [] as string[],
+  songLayers: {} as Record<string, number>,
   layer: 0,
   done: [] as string[],
   practiceWithoutCapo: [] as string[],
@@ -53,6 +57,7 @@ export const initialStudy = {
 }
 type Study = typeof initialStudy
 export type StudyProps = {
+  go: (page: Page) => void
   study: Study
   change: (patch: Partial<Study>) => void
   blocked: boolean
@@ -79,13 +84,15 @@ const fullTips = [
 ]
 export function useActivity(player: Player, props: StudyProps) {
   const active = player.running || player.mic.status === 'live'
+  const { onActive, blocked } = props
+  const pause = useEffectEvent(player.pause)
   useEffect(() => {
-    props.onActive(active)
-    return () => props.onActive(false)
-  }, [active, props.onActive])
+    onActive(active)
+    return () => onActive(false)
+  }, [active, onActive])
   useEffect(() => {
-    if (props.blocked) player.pause()
-  }, [props.blocked])
+    if (blocked) pause()
+  }, [blocked])
 }
 export function Stamp({ id, study, change }: Pick<StudyProps, 'study' | 'change'> & { id: string }) {
   const { done } = study
@@ -184,53 +191,149 @@ function hasLayers(song: Song): boolean {
   return !song.score || !!song.scoreLayers
 }
 
-export function Library(props: StudyProps) {
-  const { study, change } = props
+export function Library(props: StudyProps & { playing: boolean }) {
+  const { study, change, go, playing } = props
+  const [search, setSearch] = useState('')
+  const [filter, filterBy] = useState('全部曲目')
   const selected = librarySongs[study.song] ? study.song : 0
   const song = librarySongs[selected]
   const layer = hasLayers(song) ? study.layer : 0
   const lesson = useMemo(() => arrange(song, layer), [song, layer])
-  return (
-    <main className="study-layout">
-      <aside className="card song-list">
-        <h2>
-          <Music4 />
-          新手练习曲库
-        </h2>
-        {librarySongs.map((s, i) => (
-          <button
-            key={s.id}
-            className="song-option"
-            aria-pressed={selected === i}
-            onClick={() =>
-              change({ song: i, layer: hasLayers(s) ? (selected === i ? layer : (s.defaultLayer ?? 0)) : 0 })
-            }
-          >
-            <Cover id={s.id} />
-            <span>
-              <b>{s.name}</b>
-              <small>{s.detail}</small>
-              {hasLayers(s) && (
-                <span
-                  className="mini-progress"
-                  aria-label={
-                    '掌握 ' +
-                    (s.layerLabels ?? layers).filter((_, l) => study.done.includes(s.id + '-' + l)).length +
-                    ' 层'
-                  }
-                >
-                  {(s.layerLabels ?? layers).map((level, l) => (
-                    <i key={level} className={study.done.includes(s.id + '-' + l) ? 'filled' : ''} />
-                  ))}
-                </span>
-              )}
-            </span>
+  function start(s: Song) {
+    const id = s.id
+    // 曲目最近记录按稳定 ID 去重，保留每首歌各自的练习层级。
+    change({
+      song: librarySongs.indexOf(s),
+      layer: hasLayers(s) ? (s === song ? layer : (study.songLayers[id] ?? s.defaultLayer ?? 0)) : 0,
+      recentSongs: [id, ...study.recentSongs.filter((k) => k !== id)].slice(0, 32),
+    })
+    go('song')
+  }
+  function favorite(s: Song) {
+    const active = study.savedSongs.includes(s.id)
+    return (
+      <button
+        className="star-song"
+        aria-label={(active ? '取消收藏 ' : '收藏 ') + s.name}
+        aria-pressed={active}
+        onClick={() =>
+          change({
+            savedSongs: active ? study.savedSongs.filter((k) => k !== s.id) : [...study.savedSongs, s.id],
+          })
+        }
+      >
+        <Star />
+      </button>
+    )
+  }
+  if (playing)
+    return (
+      <main className="study-layout song-desk">
+        <div className="lesson-line">
+          <button onClick={() => go('library')}>
+            <ChevronLeft />
+            返回曲库
           </button>
-        ))}
-        <p>每层独立记录。先拿下最喜欢的一句，再往下练。</p>
-      </aside>
-      <Deck key={song.id} {...props} lesson={lesson} song={song} />
-    </main>
+          {favorite(song)}
+        </div>
+        <Deck key={song.id} {...props} lesson={lesson} song={song} />
+      </main>
+    )
+  const list = librarySongs.filter((s) =>
+    (s.name + ' ' + s.detail).toLowerCase().includes(search.trim().toLowerCase()),
+  )
+  const results =
+    filter === '最近练习'
+      ? list
+          .filter((s) => study.recentSongs.includes(s.id))
+          .sort((a, b) => study.recentSongs.indexOf(a.id) - study.recentSongs.indexOf(b.id))
+      : filter === '收藏'
+        ? list.filter((s) => study.savedSongs.includes(s.id))
+        : list
+  // 同曲的不同版本排在一起，最近练习则严格保持用户打开的先后顺序。
+  const title = (s: Song) => s.name.split('（')[0]
+  const rows =
+    filter === '最近练习'
+      ? results
+      : results.flatMap((s, i) =>
+          results.findIndex((t) => title(t) === title(s)) === i
+            ? results.filter((t) => title(t) === title(s))
+            : [],
+        )
+  return (
+    <div className="catalogue">
+      <div className="catalogue-head">
+        <h1>练习曲库</h1>
+        <button className="text-action" onClick={() => go('clips')}>
+          我的片段
+          <ChevronRight />
+        </button>
+      </div>
+      <div className="catalogue-tools">
+        <div className="text-tabs">
+          {['全部曲目', '最近练习', '收藏'].map((t) => (
+            <button key={t} aria-pressed={t === filter} onClick={() => filterBy(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+        <label>
+          <Search />
+          <input
+            type="search"
+            aria-label="搜索曲目"
+            placeholder="搜索曲名或弹法"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
+      </div>
+      <div className="song-table">
+        {rows.map((s) => {
+          const count = (s.layerLabels ?? layers).filter((_, n) => study.done.includes(s.id + '-' + n)).length
+          return (
+            <div className="song-row" key={s.id}>
+              <button className="song-option" onClick={() => start(s)}>
+                <Cover id={s.id} />
+                <span>
+                  <b>{s.name}</b>
+                  <small>{s.detail}</small>
+                </span>
+                <small>
+                  {count
+                    ? hasLayers(s)
+                      ? '已掌握 ' + count + ' 层'
+                      : '已掌握'
+                    : study.recentSongs[0] === s.id
+                      ? '继续练习'
+                      : ''}
+                </small>
+                <ChevronRight />
+              </button>
+              {favorite(s)}
+            </div>
+          )
+        })}
+        {!rows.length && (
+          <p role="status">
+            {search
+              ? '没有匹配的曲目。'
+              : filter === '收藏'
+                ? '点曲名右侧的星标，把常练的曲子放到这里。'
+                : '还没有练过的曲目。'}
+            <button
+              className="text-action"
+              onClick={() => {
+                filterBy('全部曲目')
+                setSearch('')
+              }}
+            >
+              查看全部曲目
+            </button>
+          </p>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -278,39 +381,28 @@ export function Deck(
     () => (originalCapo && !usesCapo ? { ...lesson, capo: undefined } : lesson),
     [lesson, originalCapo, usesCapo],
   )
-  const [repeatBar, repeat] = useState<number | null>(null)
-  const measures = useMemo(() => measureRanges(lesson), [lesson])
   const pageBars = song ? prefs.tabPageSize : 2
-  const isolated = repeatBar !== null
-  const actual = useMemo(
-    () =>
-      repeatBar === null
-        ? practiceLesson
-        : sliceLesson(practiceLesson, measures, repeatBar, repeatBar + pageBars),
-    [practiceLesson, measures, repeatBar, pageBars],
-  )
   const speedKey = song?.id ?? lesson.id
   const tempo = props.tempos[speedKey] ?? lesson.tempo
-  const options = isolated ? { ...prefs, loop: true } : prefs
-  const player = usePlayer(actual, tempo, options, report)
+  const player = usePlayer(practiceLesson, tempo, prefs, report, (song ? 'song:' : 'study:') + speedKey)
   useActivity(player, props)
-  const { cursor, peek, seek, pause, jump } = player
-  const absoluteCursor = cursor + (isolated ? measures[repeatBar].start : 0)
+  const { cursor, peek, seek, pause, jump, measures, loop } = player
   const currentBar = Math.max(
     0,
-    measures.findIndex(({ end }) => absoluteCursor < end),
+    measures.findIndex((m) => cursor < m.end),
   )
   const phrase = Math.floor(currentBar / pageBars)
   const total = Math.ceil(measures.length / pageBars)
   const firstBar = phrase * pageBars
-  const pageStart = measures[firstBar]?.start ?? 0
   const startBar = firstBar + 1
   const endBar = Math.min(firstBar + pageBars, measures.length)
   const barCount = endBar - firstBar
-  const offset = isolated ? 0 : pageStart
+  const offset = measures[firstBar]?.start ?? 0
+  const isolated = loop?.first === startBar && loop.last === endBar
+  // 只切分显示内容。音频时钟、循环起止和持久化始终使用整曲坐标。
   const visible = useMemo(
-    () => (isolated ? actual : sliceLesson(practiceLesson, measures, firstBar, endBar)),
-    [actual, endBar, firstBar, isolated, practiceLesson, measures],
+    () => sliceLesson(practiceLesson, measures, firstBar, endBar),
+    [practiceLesson, measures, firstBar, endBar],
   )
   const { pageMarks, maxFret } = useMemo(() => {
     // 原谱会将长音拆成多个播放格。每个弦位只标一次，并忽略休止格。
@@ -326,7 +418,7 @@ export function Deck(
     }
     return { pageMarks: [...positions.values()], maxFret }
   }, [visible])
-  const step = actual.steps[cursor]
+  const step = practiceLesson.steps[cursor]
   const shape = step?.rest ? undefined : step?.chord
   // 试听只借用逐弦谱的高亮，不移动跟练进度。分解和弦的顺序不同，试听时暂时取消选中。
   const preview = player.preview
@@ -336,38 +428,34 @@ export function Deck(
         ? -1
         : visible.steps.findIndex((s) => !s.hold && s.notes[0]?.string === preview.pos.string)
       : cursor - offset
-  // 整曲播放时谱面跟随游标翻页。局部循环用当前页的切片，游标改用切片内的位置。
   function focus(on: boolean) {
-    pause()
-    jump(on ? absoluteCursor - pageStart : absoluteCursor)
-    repeat(on ? firstBar : null)
+    player.chooseLoop(
+      on
+        ? {
+            first: startBar,
+            last: endBar,
+            every: loop?.every ?? 0,
+            increment: loop?.increment ?? 5,
+            ceiling: loop?.ceiling ?? Math.min(140, tempo + 30),
+          }
+        : null,
+    )
   }
   function resizePage(tabPageSize: TabPageSize) {
-    if (tabPageSize === prefs.tabPageSize) return
-    if (isolated) {
-      // 先用整曲位置确定新循环区间，再换算成片内游标，缩小范围也不会跳回开头。
-      const nextFirstBar = Math.floor(currentBar / tabPageSize) * tabPageSize
-      const nextStart = measures[nextFirstBar].start
-      pause()
-      jump(absoluteCursor - nextStart)
-      repeat(nextFirstBar)
-    }
     setPrefs({ ...prefs, tabPageSize })
   }
   function go(n: number) {
-    const bar = n * pageBars
-    pause()
-    if (isolated) {
-      repeat(bar)
-      jump(0)
-    } else jump(measures[bar].start)
+    const target = n * pageBars
+    if (loop && isolated) {
+      player.chooseLoop({ ...loop, first: target + 1, last: Math.min(target + pageBars, measures.length) })
+    } else seek(measures[target].start, false)
   }
   function selectLayer(n: number) {
     if (n === study.layer) return
     pause()
     // 三层共用同一拍点，保留当前游标，局部循环时仍留在所选小节。
     jump(cursor)
-    change({ layer: n })
+    change({ layer: n, songLayers: { ...study.songLayers, [speedKey]: n } })
   }
   function selectCapo(on: boolean) {
     if (!song || on === usesCapo) return
@@ -383,11 +471,13 @@ export function Deck(
   }
   // 方向键和逐音按钮跨过延音格，点谱仍可从任意半拍开始。
   function advance(delta: number) {
-    if (!actual.steps.length) return
+    const { startIndex, stopIndex } = player
+    const length = stopIndex - startIndex
+    if (!length) return
     let i = cursor
     do {
-      i = (i + delta + actual.steps.length) % actual.steps.length
-    } while (actual.steps[i].hold && i !== cursor)
+      i = startIndex + ((i - startIndex + delta + length) % length)
+    } while (practiceLesson.steps[i].hold && i !== cursor)
     move(i - offset)
   }
   function hand(pos: Position) {
@@ -408,6 +498,7 @@ export function Deck(
     function key(e: KeyboardEvent) {
       if (
         props.blocked ||
+        document.querySelector('.section-list,.loop-panel,[role="dialog"]') ||
         e.altKey ||
         e.ctrlKey ||
         e.metaKey ||
@@ -439,6 +530,7 @@ export function Deck(
             <h1>{lesson.title}</h1>
             <p>{song?.focus ?? lesson.intro}</p>
           </div>
+          <WaitBar compact lesson={practiceLesson} player={player} />
           <Stamp {...props} id={lesson.id} />
         </div>
       )}
@@ -482,36 +574,45 @@ export function Deck(
               </ToggleButton>
             </div>
           </div>
-          {usesCapo ? (
-            <p>
-              先取下夹子做标准调弦。从琴头数第 {originalCapo} 格，在格内靠近琴身一侧的金属品丝旁，压住六根弦。
-              <b>把夹子当作 0 品</b>，谱上写 0 就直接拨，写 1 就按琴颈实际第 {originalCapo + 1} 品。
-            </p>
-          ) : (
-            <p>
-              取下变调夹，从琴头数品。<b>谱上写 1 就按第 1 品</b>，试听和跟练音高会比原谱低 {originalCapo}{' '}
-              个半音。
-            </p>
-          )}
+          <details>
+            <summary>变调夹怎么用</summary>
+            {usesCapo ? (
+              <p>
+                先取下夹子做标准调弦。从琴头数第 {originalCapo}{' '}
+                格，在格内靠近琴身一侧的金属品丝旁，压住六根弦。
+                <b>把夹子当作 0 品</b>，谱上写 0 就直接拨，写 1 就按琴颈实际第 {originalCapo + 1} 品。
+              </p>
+            ) : (
+              <p>
+                取下变调夹，从琴头数品。<b>谱上写 1 就按第 1 品</b>，试听和跟练音高会比原谱低 {originalCapo}{' '}
+                个半音。
+              </p>
+            )}
+          </details>
         </section>
       )}
-      <Board
-        mode={mode}
-        setMode={setMode}
-        notes={player.preview ? [player.preview.pos] : peek ? [peek] : step && !step.rest ? step.notes : []}
-        marks={shape ? shapes[shape].filter((p) => p.fret) : pageMarks}
-        chord={shape}
-        startNote={step?.startNote}
-        onPluck={hand}
-        resetPeek={peek ? () => seek(cursor, false) : undefined}
-        hold={!player.preview && !peek && step?.hold}
-        kept={peek || step?.rest ? undefined : step?.kept}
-        maxFret={maxFret}
-        capo={practiceLesson.capo}
-        showFrets={usesWrittenScore}
-      />
       <Score
-        transportAbove={!!song && barCount > 2}
+        firstBar={startBar}
+        board={
+          <Board
+            collapsible
+            mode={mode}
+            setMode={setMode}
+            notes={
+              player.preview ? [player.preview.pos] : peek ? [peek] : step && !step.rest ? step.notes : []
+            }
+            marks={shape ? shapes[shape].filter((p) => p.fret) : pageMarks}
+            chord={shape}
+            startNote={step?.startNote}
+            onPluck={hand}
+            resetPeek={peek ? () => seek(cursor, false) : undefined}
+            hold={!player.preview && !peek && step?.hold}
+            kept={peek || step?.rest ? undefined : step?.kept}
+            maxFret={maxFret}
+            capo={practiceLesson.capo}
+            showFrets={usesWrittenScore}
+          />
+        }
         extra={
           song && (
             <div className="phrase-controls">
@@ -572,15 +673,12 @@ export function Deck(
         player={{ ...player, cursor: scoreCursor, seek: move }}
         tempo={tempo}
         setTempo={(n) => props.saveTempo(speedKey, n)}
-        prefs={options}
-        setPrefs={(next) => {
-          if (isolated && !next.loop) focus(false)
-          // 单句循环临时打开循环，切谱或调音量时不要把它写成全局偏好。
-          setPrefs(isolated && next.loop ? { ...next, loop: prefs.loop } : next)
-        }}
+        prefs={prefs}
+        setPrefs={setPrefs}
         help={help}
       />
-      {(!isChord || study.chordMode === '分解和弦') && <WaitBar lesson={actual} player={player} />}
+
+      {isChord && study.chordMode === '分解和弦' && <WaitBar lesson={practiceLesson} player={player} />}
       <div className="study-note">
         {song ? song.source + '　·　' + (song.subtitle ?? 'C 大调入门改编') : lesson.target}　
         {song || isChord
@@ -596,24 +694,40 @@ export function Deck(
 
 export function Fundamentals(props: StudyProps) {
   const { study, change } = props
-  const lesson = drills[study.drill]
+  const lesson = drills[study.drill] ?? drills[0]
+  const groups = [
+    ['左手', [0, 1]],
+    ['右手', [2, 3]],
+    ['节奏', [4]],
+    ['双手协调', [5, 6, 7]],
+  ] as const
   return (
     <div className="workshop training">
-      <div className="page-intro">
-        <Target />
-        <div>
-          <h1>基本功练习</h1>
-          <p>今天只挑一个小动作，慢慢弹顺。</p>
+      <details className="drill-picker">
+        <summary>
+          基本功练习　/　{groups.find(([, ids]) => ids.some((i) => i === study.drill))?.[0]}　·　切换练习
+        </summary>
+        <div className="drill-groups">
+          {groups.map(([label, ids]) => (
+            <div key={label}>
+              <strong>{label}</strong>
+              {ids.map((n) => (
+                <button
+                  key={n}
+                  aria-pressed={n === study.drill}
+                  onClick={(e) => {
+                    e.currentTarget.closest('details')!.open = false
+                    change({ drill: n })
+                  }}
+                >
+                  {drills[n].title}
+                  {study.done.includes(drills[n].id) && <Check />}
+                </button>
+              ))}
+            </div>
+          ))}
         </div>
-      </div>
-      <div className="drill-list">
-        {drills.map((d, n) => (
-          <button key={d.id} aria-pressed={study.drill === n} onClick={() => change({ drill: n })}>
-            <b>{study.done.includes(d.id) ? <Check /> : '0' + (n + 1)}</b>
-            {d.title}
-          </button>
-        ))}
-      </div>
+      </details>
       <Deck {...props} lesson={lesson} key={lesson.id} />
     </div>
   )
