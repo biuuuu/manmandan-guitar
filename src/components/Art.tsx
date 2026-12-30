@@ -2,16 +2,44 @@ import { memo } from 'react'
 
 export function Brand() {
   return (
-    <svg viewBox="0 0 46 48" width="38" height="40" aria-hidden="true">
-      <path d="M21 2C28 1 42 3 44 12c2 11-11 32-21 34S1 27 1 15C1 7 10 3 21 2Z" fill="#186851" />
-      <g transform="rotate(31 23 24)">
-        <path d="M21 3h4v16h-4zM19.7 4h6.5V.5h-6.5z" fill="#fffaf1" />
-        <path
-          d="M23 13c-5 0-7.5 3.5-7.5 7.5 0 3-5.1 4-4 10C13 42 33 42 34.3 30c1-5-4-7-4-10.2 0-3.5-2.8-6.8-7.3-6.8Z"
-          fill="#fffaf1"
+    <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+      <defs>
+        <linearGradient id="mmd-brand-pick" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#7a3b28" />
+          <stop offset="100%" stopColor="#4d2216" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M32 5C47.5 5 57.5 11.5 57.5 23.2C57.5 36.4 43.2 51.6 34.8 58.3Q32 60.5 29.2 58.3C20.8 51.6 6.5 36.4 6.5 23.2C6.5 11.5 16.5 5 32 5Z"
+        fill="url(#mmd-brand-pick)"
+      />
+      <g transform="translate(32 30.2) rotate(-32)">
+        <path d="M-9.8-2.8A9.8 9.8 0 0 1 9.8-2.8Z" fill="#efa85c" />
+        <line
+          x1="-13.6"
+          y1="1.4"
+          x2="13.6"
+          y2="1.4"
+          stroke="#fff9f0"
+          strokeWidth="3.1"
+          strokeLinecap="round"
         />
-        <circle cx="23" cy="23" r="4.2" fill="#186851" />
-        <rect x="18.4" y="31" width="9.2" height="2" rx="1" fill="#186851" />
+        <path
+          d="M-11.4 7.3Q0 5.7 11.4 7.3"
+          fill="none"
+          stroke="#fff9f0"
+          strokeWidth="3.1"
+          strokeLinecap="round"
+        />
+        <line
+          x1="-8.2"
+          y1="13.2"
+          x2="8.2"
+          y2="13.2"
+          stroke="#fff9f0"
+          strokeWidth="3.1"
+          strokeLinecap="round"
+        />
       </g>
     </svg>
   )

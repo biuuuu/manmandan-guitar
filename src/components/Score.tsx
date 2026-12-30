@@ -99,7 +99,10 @@ export function Score({
   const cardRef = useRef<HTMLElement>(null)
   useEffect(() => {
     const close = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setPopup(null)
+      const target = e.target as Element | null
+      if (ref.current?.contains(target) || target?.closest('[data-slot="select-popover"], [role="listbox"]'))
+        return
+      setPopup(null)
     }
     const esc = (e: KeyboardEvent) => {
       if (expanded && e.key === 'Tab' && !document.querySelector('[role="dialog"]')) {

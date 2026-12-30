@@ -2,6 +2,7 @@ import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { Dices, Grid2X2, Volume2, Lightbulb, RefreshCw } from 'lucide-react'
 import { Board, Tabs, type Display } from '../../components/Board'
+import { AppSelect } from '../../components/ui/AppSelect'
 import { frets, fretRange, strings, pitch, loc, type Position } from '../../lib/music'
 import type { Player } from '../../hooks/player'
 
@@ -126,22 +127,23 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
           ))}
         </div>
         {scale && (
-          <label>
+          <label className="inline-flex items-center gap-2">
             大调
-            <select
-              aria-label="音阶调性"
-              value={root}
-              onChange={(e) => {
-                setRoot(+e.target.value)
-                setPos(tonic(+e.target.value))
+            <AppSelect
+              compact
+              label="音阶调性"
+              value={String(root)}
+              options={['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'].map((name, i) => ({
+                value: String(i),
+                label: name,
+              }))}
+              triggerClassName="min-w-[66px]"
+              popoverClassName="max-h-[240px] overflow-y-auto"
+              onChange={(v) => {
+                setRoot(Number(v))
+                setPos(tonic(Number(v)))
               }}
-            >
-              {['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'].map((name, i) => (
-                <option value={i} key={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
+            />
           </label>
         )}
       </div>

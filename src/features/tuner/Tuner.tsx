@@ -1,5 +1,5 @@
 import { Button, ToggleButton } from '@heroui/react'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Check, Mic, MicOff, Volume2, CheckCircle2 } from 'lucide-react'
 import { Board, Tabs, type Display } from '../../components/Board'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
@@ -135,16 +135,16 @@ export function Tuner({ sound, touch }: TunerProps) {
   const [heard, setHeard] = useState(0)
   const [matching, setMatching] = useState(0)
   const mic = useInput((r) => {
-    if (!r.hz) return
+    if (!r.hz) {
+      setMatching(0)
+      return
+    }
     touch()
     setHeard(r.hz)
     if (Math.abs(centsBetween(r.hz, (lock ? tuning[6 - lock] : closestString(r.hz)).frequency)) <= 5)
       setMatching((n) => Math.min(4, n + 1))
     else setMatching(0)
   })
-  useEffect(() => {
-    if (!mic.value.hz) setMatching(0)
-  }, [mic.value.hz])
   const hz = mic.value.hz
   const listening = kind === kinds[1]
   const ref = lock ? tuning[6 - lock] : closestString(heard || tuning[0].frequency)

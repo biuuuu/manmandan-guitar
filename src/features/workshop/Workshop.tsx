@@ -1,6 +1,5 @@
-import type { Page } from '../../app/routes'
 import { Button, ToggleButton } from '@heroui/react'
-import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AppSelect } from '../../components/ui/AppSelect'
 import { AppSlider } from '../../components/ui/AppSlider'
 import {
@@ -16,63 +15,19 @@ import {
   RotateCcw,
   CircleCheck,
 } from 'lucide-react'
-import { Board, type Display } from '../../components/Board'
+import { Board } from '../../components/Board'
 import { Score } from '../../components/Score'
 import { BarPicker } from '../../components/BarPicker'
 import { WaitBar } from '../tuner/Tuner'
-import { usePlayer, type Player, type Prefs } from '../../hooks/player'
-import {
-  arrange,
-  drills,
-  chordNames,
-  songs,
-  layers,
-  transitionHint,
-  type Song,
-  type StrumPattern,
-} from '../../lib/repertoire'
+import { usePlayer, type Player } from '../../hooks/player'
+import { arrange, drills, chordNames, songs, layers, transitionHint, type Song } from '../../lib/repertoire'
 import { Diagram } from '../../components/ChordDiagram'
 import { catalog } from '../../lib/chords'
 import { equal, shapes, type Lesson, type ShapeName, type Position } from '../../lib/music'
 import { tabPageSizes, type TabPageSize } from '../../lib/notation'
 import { measureRanges } from '../../lib/tablature'
 import { localSongs } from './localLibrary'
-
-export const chordModes = ['逐弦检查', '分解和弦', '扫弦练习', '和弦转换'] as const
-export const initialStudy = {
-  song: 0,
-  recentSongs: [] as string[],
-  savedSongs: [] as string[],
-  songLayers: {} as Record<string, number>,
-  layer: 0,
-  done: [] as string[],
-  practiceWithoutCapo: [] as string[],
-  drill: 0,
-  favorites: [] as ShapeName[],
-  chord: 'Am' as ShapeName,
-  second: 'C' as ShapeName,
-  beats: 4,
-  strumPattern: '上下交替' as StrumPattern,
-  strumClick: true,
-  chordMode: chordModes[0] as (typeof chordModes)[number],
-}
-type Study = typeof initialStudy
-export type StudyProps = {
-  go: (page: Page) => void
-  study: Study
-  change: (patch: Partial<Study>) => void
-  blocked: boolean
-  prefs: Prefs
-  setPrefs: (p: Prefs) => void
-  mode: Display
-  setMode: (m: Display) => void
-  tempos: Record<string, number>
-  saveTempo: (key: string, n: number) => void
-  help: () => void
-  report: (text: string) => void
-  touch: () => void
-  onActive: (active: boolean) => void
-}
+import { useActivity, type StudyProps } from './workshopModel'
 const tips = [
   '每个数字拨一次，横线让上一音继续响。',
   '每小节第一拍同时拨两根弦，拇指轻一点。',
@@ -83,18 +38,6 @@ const fullTips = [
   '保留主旋律与最低音骨架，适合先抓和声与换把位。',
   '原谱完整指弹：⇪ 为琶音，*↑ 为 AM 技巧/扫弦，sl. 滑音，H 击弦，𝄐 延长音。',
 ]
-export function useActivity(player: Player, props: StudyProps) {
-  const active = player.running || player.mic.status === 'live'
-  const { onActive, blocked } = props
-  const pause = useEffectEvent(player.pause)
-  useEffect(() => {
-    onActive(active)
-    return () => onActive(false)
-  }, [active, onActive])
-  useEffect(() => {
-    if (blocked) pause()
-  }, [blocked])
-}
 export function Stamp({ id, study, change }: Pick<StudyProps, 'study' | 'change'> & { id: string }) {
   const { done } = study
   const marked = done.includes(id)

@@ -1,6 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { AppSelect } from './ui/AppSelect'
 import type { LoopRange } from '../lib/practice'
 import type { Player } from '../hooks/player'
+
+const everyOptions = [1, 2, 3, 4, 5, 8, 10].map((n) => ({ value: String(n), label: String(n) }))
+const incrementOptions = [1, 2, 3, 5, 10].map((n) => ({ value: String(n), label: String(n) }))
 
 export function LoopPanel({
   player,
@@ -22,11 +26,18 @@ export function LoopPanel({
     () => player.loop ?? { first, last, every: 0, increment: 5, ceiling: Math.min(140, tempo + 30) },
   )
   // 选区使用完整曲目的小节编号，即使翻页也不改变起止点。
-  const barOptions = Array.from({ length: total }, (_, i) => (
-    <option key={i} value={i + 1}>
-      {i + 1}
-    </option>
-  ))
+  const barOptions = useMemo(
+    () => Array.from({ length: total }, (_, i) => ({ value: String(i + 1), label: String(i + 1) })),
+    [total],
+  )
+  const ceilingOptions = useMemo(
+    () =>
+      Array.from({ length: 141 - tempo }, (_, i) => ({
+        value: String(i + tempo),
+        label: String(i + tempo),
+      })),
+    [tempo],
+  )
   return (
     <form
       className="bubble loop-panel"
@@ -47,27 +58,31 @@ export function LoopPanel({
       <div className="range-line">
         <label>
           从
-          <select
-            aria-label="起始小节"
-            value={draft.first}
-            onChange={(e) =>
-              set({ ...draft, first: +e.target.value, last: Math.max(+e.target.value, draft.last) })
-            }
-          >
-            {barOptions}
-          </select>
+          <AppSelect
+            compact
+            label="起始小节"
+            value={String(draft.first)}
+            options={barOptions}
+            popoverClassName="max-h-[220px] overflow-y-auto"
+            onChange={(v) => {
+              const n = Number(v)
+              set({ ...draft, first: n, last: Math.max(n, draft.last) })
+            }}
+          />
         </label>
         <label>
           到
-          <select
-            aria-label="结束小节"
-            value={draft.last}
-            onChange={(e) =>
-              set({ ...draft, last: +e.target.value, first: Math.min(+e.target.value, draft.first) })
-            }
-          >
-            {barOptions}
-          </select>
+          <AppSelect
+            compact
+            label="结束小节"
+            value={String(draft.last)}
+            options={barOptions}
+            popoverClassName="max-h-[220px] overflow-y-auto"
+            onChange={(v) => {
+              const n = Number(v)
+              set({ ...draft, last: n, first: Math.min(n, draft.first) })
+            }}
+          />
           小节
         </label>
       </div>
@@ -85,38 +100,35 @@ export function LoopPanel({
         <>
           <label>
             每
-            <select
-              aria-label="提速间隔"
-              value={draft.every}
-              onChange={(e) => set({ ...draft, every: +e.target.value })}
-            >
-              {[1, 2, 3, 4, 5, 8, 10].map((n) => (
-                <option key={n}>{n}</option>
-              ))}
-            </select>
+            <AppSelect
+              compact
+              label="提速间隔"
+              value={String(draft.every)}
+              options={everyOptions}
+              popoverClassName="max-h-[220px] overflow-y-auto"
+              onChange={(v) => set({ ...draft, every: Number(v) })}
+            />
             遍加
-            <select
-              aria-label="提速幅度"
-              value={draft.increment}
-              onChange={(e) => set({ ...draft, increment: +e.target.value })}
-            >
-              {[1, 2, 3, 5, 10].map((n) => (
-                <option key={n}>{n}</option>
-              ))}
-            </select>
+            <AppSelect
+              compact
+              label="提速幅度"
+              value={String(draft.increment)}
+              options={incrementOptions}
+              popoverClassName="max-h-[220px] overflow-y-auto"
+              onChange={(v) => set({ ...draft, increment: Number(v) })}
+            />
             BPM
           </label>
           <label>
             从 {tempo} 提到
-            <select
-              aria-label="提速上限"
-              value={Math.max(tempo, draft.ceiling)}
-              onChange={(e) => set({ ...draft, ceiling: +e.target.value })}
-            >
-              {Array.from({ length: 141 - tempo }, (_, i) => (
-                <option key={i}>{i + tempo}</option>
-              ))}
-            </select>
+            <AppSelect
+              compact
+              label="提速上限"
+              value={String(Math.max(tempo, draft.ceiling))}
+              options={ceilingOptions}
+              popoverClassName="max-h-[220px] overflow-y-auto"
+              onChange={(v) => set({ ...draft, ceiling: Number(v) })}
+            />
             BPM
           </label>
         </>

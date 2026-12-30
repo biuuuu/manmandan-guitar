@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#fbfaf5" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23176b56' d='M2 13C2 0 38 0 38 13Q38 26 20 39Q2 26 2 13Z'/%3E%3Ccircle fill='%23fff' cx='20' cy='18' r='7'/%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237a3b28'/%3E%3Cstop offset='100%25' stop-color='%234d2216'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23p)' d='M32 5C47.5 5 57.5 11.5 57.5 23.2C57.5 36.4 43.2 51.6 34.8 58.3Q32 60.5 29.2 58.3C20.8 51.6 6.5 36.4 6.5 23.2C6.5 11.5 16.5 5 32 5Z'/%3E%3Cg transform='translate(32 30.2) rotate(-32)'%3E%3Cpath fill='%23efa85c' d='M-9.8-2.8A9.8 9.8 0 0 1 9.8-2.8Z'/%3E%3Cline x1='-13.6' y1='1.4' x2='13.6' y2='1.4' stroke='%23fff9f0' stroke-width='3.1' stroke-linecap='round'/%3E%3Cpath fill='none' stroke='%23fff9f0' stroke-width='3.1' stroke-linecap='round' d='M-11.4 7.3Q0 5.7 11.4 7.3'/%3E%3Cline x1='-8.2' y1='13.2' x2='8.2' y2='13.2' stroke='%23fff9f0' stroke-width='3.1' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"
+    />
     <title>慢慢弹 · 民谣吉他练习室</title>
     <style>
       html,
@@ -27,15 +30,15 @@
         text-align: center;
       }
       .app-splash__logo {
-        width: 52px;
-        height: 54px;
-        filter: drop-shadow(0 6px 14px rgba(24, 104, 81, 0.16));
+        width: 56px;
+        height: 56px;
+        filter: drop-shadow(0 6px 16px rgba(77, 34, 22, 0.2));
       }
       .app-splash__title {
         font-size: 20px;
         font-weight: 700;
         letter-spacing: 0.04em;
-        color: #145844;
+        color: #4d2216;
       }
       .app-splash__track {
         width: 148px;
@@ -78,16 +81,22 @@
   <body>
     <div id="root">
       <div class="app-splash" role="status" aria-live="polite" aria-label="正在加载慢慢弹练习室">
-        <svg class="app-splash__logo" viewBox="0 0 46 48" aria-hidden="true">
-          <path d="M21 2C28 1 42 3 44 12c2 11-11 32-21 34S1 27 1 15C1 7 10 3 21 2Z" fill="#186851" />
-          <g transform="rotate(31 23 24)">
-            <path d="M21 3h4v16h-4zM19.7 4h6.5V.5h-6.5z" fill="#fffaf1" />
-            <path
-              d="M23 13c-5 0-7.5 3.5-7.5 7.5 0 3-5.1 4-4 10C13 42 33 42 34.3 30c1-5-4-7-4-10.2 0-3.5-2.8-6.8-7.3-6.8Z"
-              fill="#fffaf1"
-            />
-            <circle cx="23" cy="23" r="4.2" fill="#186851" />
-            <rect x="18.4" y="31" width="9.2" height="2" rx="1" fill="#186851" />
+        <svg class="app-splash__logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="mmd-splash-pick" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7a3b28" />
+              <stop offset="100%" stop-color="#4d2216" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 5C47.5 5 57.5 11.5 57.5 23.2C57.5 36.4 43.2 51.6 34.8 58.3Q32 60.5 29.2 58.3C20.8 51.6 6.5 36.4 6.5 23.2C6.5 11.5 16.5 5 32 5Z"
+            fill="url(#mmd-splash-pick)"
+          />
+          <g transform="translate(32 30.2) rotate(-32)">
+            <path d="M-9.8-2.8A9.8 9.8 0 0 1 9.8-2.8Z" fill="#efa85c" />
+            <line x1="-13.6" y1="1.4" x2="13.6" y2="1.4" stroke="#fff9f0" stroke-width="3.1" stroke-linecap="round" />
+            <path d="M-11.4 7.3Q0 5.7 11.4 7.3" fill="none" stroke="#fff9f0" stroke-width="3.1" stroke-linecap="round" />
+            <line x1="-8.2" y1="13.2" x2="8.2" y2="13.2" stroke="#fff9f0" stroke-width="3.1" stroke-linecap="round" />
           </g>
         </svg>
         <div class="app-splash__title">慢慢弹</div>

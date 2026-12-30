@@ -9,7 +9,7 @@ import { cn } from '../../lib/cn'
 import { type Lesson, type Step } from '../../lib/music'
 import { strumPatterns, type StrumPattern } from '../../lib/repertoire'
 import { usePlayer } from '../../hooks/player'
-import { useActivity, type StudyProps } from '../workshop/Workshop'
+import { useActivity, type StudyProps } from '../workshop/workshopModel'
 
 const patterns = Object.keys(strumPatterns) as StrumPattern[]
 const counts = ['1', '和', '2', '和', '3', '和', '4', '和']

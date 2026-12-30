@@ -5,7 +5,8 @@ import { AppSelect } from '../../components/ui/AppSelect'
 import { Tabs } from '../../components/Board'
 import { Diagram } from '../../components/ChordDiagram'
 import { ChordSounds } from './ChordTools'
-import { chordModes, Deck, Stamp, Transitions, type StudyProps } from '../workshop/Workshop'
+import { Deck, Stamp, Transitions } from '../workshop/Workshop'
+import { chordModes, type StudyProps } from '../workshop/workshopModel'
 import {
   catalog,
   chordNames,

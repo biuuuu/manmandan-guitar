@@ -6,20 +6,9 @@ import { AppSelect } from '../../components/ui/AppSelect'
 import { Modal } from '../guide/Guide'
 import { WaitBar } from '../tuner/Tuner'
 import { Score } from '../../components/Score'
-import { type Lesson, type Position, type Step } from '../../lib/music.ts'
+import { type Lesson, type Position } from '../../lib/music.ts'
 import type { Player, Prefs } from '../../hooks/player'
-
-// 自录片段只存手动输入的弦、品和节拍，不需要录音。播放时沿用课堂的时钟和指板。
-export type Clip = { id: string; title: string; division: 1 | 2; steps: Step[] }
-export const blankClip = (n: number): Clip => ({
-  id: 'clip-' + Date.now(),
-  title: '练习片段 ' + n,
-  division: 2,
-  steps: [],
-})
-export function clipLesson(clip: Clip): Lesson {
-  return { ...clip, intro: '', guide: [], tip: '', target: '', tempo: 48 }
-}
+import { blankClip, type Clip } from './clipModel'
 type Props = {
   browse: () => void
   clips: Clip[]

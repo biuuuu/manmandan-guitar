@@ -1,5 +1,5 @@
 import { Button } from '@heroui/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   ArrowRight,
   CircleCheck,
@@ -166,18 +166,22 @@ function Question({
     setPlaying(false)
     mic.stop()
   }
+  const onStop = useEffectEvent(() => stop())
+  const onStopSound = useEffectEvent(() => stopSound())
   useEffect(() => {
     const hide = () => {
-      if (document.hidden) stop()
+      if (document.hidden) onStop()
     }
     document.addEventListener('visibilitychange', hide)
     return () => {
       document.removeEventListener('visibilitychange', hide)
-      stopSound()
+      onStopSound()
     }
   }, [])
   useEffect(() => {
-    if (blocked) stop()
+    if (!blocked) return
+    const timer = window.setTimeout(onStop, 0)
+    return () => window.clearTimeout(timer)
   }, [blocked])
   useEffect(() => {
     onActive(mic.status === 'live' || playing)

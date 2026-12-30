@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { audio } from '../lib/audio'
 import { detect, type Reading } from '../lib/listening'
 
@@ -8,7 +8,9 @@ export function useInput(onRead?: (r: Reading) => void) {
   const [status, setStatus] = useState<'idle' | 'asking' | 'live'>('idle')
   const [error, setError] = useState('')
   const receive = useRef(onRead)
-  receive.current = onRead
+  useEffect(() => {
+    receive.current = onRead
+  })
   const channel = useRef({
     id: 0,
     timer: 0,
@@ -87,16 +89,18 @@ export function useInput(onRead?: (r: Reading) => void) {
       )
     }
   }
+  const onStop = useEffectEvent(() => stop())
+  const onRelease = useEffectEvent(() => release())
   useEffect(() => {
     const hide = () => {
-      if (document.hidden) stop()
+      if (document.hidden) onStop()
     }
     document.addEventListener('visibilitychange', hide)
-    window.addEventListener('pagehide', stop)
+    window.addEventListener('pagehide', onStop)
     return () => {
-      release()
+      onRelease()
       document.removeEventListener('visibilitychange', hide)
-      window.removeEventListener('pagehide', stop)
+      window.removeEventListener('pagehide', onStop)
     }
   }, [])
   return { status, active: status !== 'idle', error, value, start, stop }

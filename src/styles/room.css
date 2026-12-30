@@ -87,15 +87,15 @@ h2 {
   height: 64px;
 }
 .site-row .wordmark {
-  color: var(--green);
+  color: #4d2216;
   font-weight: 700;
   font-size: 21px;
   letter-spacing: 0.05em;
   gap: 8px;
 }
 .wordmark svg {
-  width: 31px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
 }
 .site-row .sections {
   margin: 0;
@@ -691,15 +691,6 @@ h2 {
   color: var(--green);
   border-radius: 5px;
 }
-.loop-panel select,
-.explore-scope select {
-  border: 1px solid var(--line);
-  background: var(--paper);
-  border-radius: 6px;
-  min-width: 54px;
-  padding: 5px;
-  height: 38px;
-}
 .loop-panel input[type='checkbox'] {
   accent-color: var(--green);
   width: 17px;
@@ -758,8 +749,8 @@ h2 {
     letter-spacing: 0;
   }
   .wordmark svg {
-    width: 24px;
-    height: 26px;
+    width: 25px;
+    height: 25px;
   }
   .site-row .sections {
     gap: 0;

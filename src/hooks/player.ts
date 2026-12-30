@@ -1,6 +1,6 @@
 import { usePracticePoint } from './usePracticePoint'
 import { practiceTempo, type LoopRange } from '../lib/practice'
-import { useLayoutEffect, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { ticksPerBeat } from '../lib/groove'
@@ -53,9 +53,19 @@ export function usePlayer(
   const loop = point.loop && measures[point.loop.last - 1] ? point.loop : null
   const startIndex = loop ? measures[loop.first - 1].start : 0
   const stopIndex = loop ? measures[loop.last - 1].end : lesson.steps.length
-  const [laps, setLaps] = useState(0)
+  const [lapsState, setLapsState] = useState<{ key: string | undefined; value: number }>({
+    key: memoryKey,
+    value: 0,
+  })
   const [count, setCount] = useState(0)
-  const [peek, setPeek] = useState<Position | null>(null)
+  const [peekState, setPeekState] = useState<{ key: string | undefined; pos: Position | null }>({
+    key: memoryKey,
+    pos: null,
+  })
+  const laps = lapsState.key === memoryKey ? lapsState.value : 0
+  const peek = peekState.key === memoryKey ? peekState.pos : null
+  const setLaps = useCallback((value: number) => setLapsState({ key: memoryKey, value }), [memoryKey])
+  const setPeek = useCallback((pos: Position | null) => setPeekState({ key: memoryKey, pos }), [memoryKey])
   const state = useRef({
     index: cursor,
     finished: false,
@@ -71,8 +81,6 @@ export function usePlayer(
     state.current.finished = false
     state.current.round = 0
     state.current.fullLap = false
-    setLaps(0)
-    setPeek(null)
   }, [memoryKey, current])
   const currentPrefs = useEffectEvent(() => prefs)
   // 按整份曲谱索引每一拍。从选段或留存的半拍恢复时也沿用原小节内的位置。
@@ -282,9 +290,12 @@ export function usePlayer(
     let fullLap = clock.fullLap || i === startIndex
     let beats = clock.lead ? 4 : 0
     let next = audio.now + 0.055
-    // 曲谱可能是每拍 1、2、4 或 24 格，取能容纳原谱及打击乐的公共网格。
+    // 曲谱可能是每拍 1、2、4、6、12 或 24 格，取能容纳原谱及打击乐的公共网格。
     const grid = Math.max(division, ticksPerBeat)
     const stride = grid / division
+    if (!Number.isInteger(stride)) {
+      throw new Error(`不支持的每拍分格数 division=${division}（需整除或为 ${ticksPerBeat} 的倍数）`)
+    }
     let part = 0
     let end = false
     let frame = 0
@@ -351,7 +362,7 @@ export function usePlayer(
       cancelAnimationFrame(frame)
       if (!clock.finished) audio.stop()
     }
-  }, [running, steps, bpm, division, beatMap, capo, loop, startIndex, stopIndex])
+  }, [running, steps, bpm, division, beatMap, capo, loop, startIndex, stopIndex, setLaps])
   const pauseWhenHidden = useEffectEvent(pause)
   useEffect(() => {
     const clock = state.current

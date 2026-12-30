@@ -39,7 +39,6 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
   const arm = useRef<SVGGElement>(null)
   const { beats, parts } = meterGrid(options)
   useEffect(() => {
-    setPulse(0)
     if (!running) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pending: { when: number; step: number }[] = []
@@ -107,11 +106,17 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
       window.clearInterval(id)
       cancelAnimationFrame(frame)
       node?.removeAttribute('transform')
+      setPulse(0)
       audio.stopClicks()
       audio.stopDrums()
     }
   }, [running, options.meter, parts, beats])
-  return { pulse: pulse % meterGrid(options).total, arm, plan: barPlan(pulse, options) }
+  const currentPulse = running ? pulse : 0
+  return {
+    pulse: currentPulse % meterGrid(options).total,
+    arm,
+    plan: barPlan(currentPulse, options),
+  }
 }
 
 function TempoInput({ value, change }: { value: number; change: (v: number) => void }) {
@@ -248,10 +253,12 @@ export function Metronome({
       }
     }
     document.addEventListener('visibilitychange', visibility)
+    const serialRef = serial
+    const timeoutRef = tapTimeout
     return () => {
-      serial.current++
+      serialRef.current++
       audio.stopClicks()
-      window.clearTimeout(tapTimeout.current)
+      window.clearTimeout(timeoutRef.current)
       document.removeEventListener('visibilitychange', visibility)
     }
   }, [setRunning])

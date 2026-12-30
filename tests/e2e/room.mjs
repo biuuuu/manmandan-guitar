@@ -24,7 +24,13 @@ const choose = async (n) => {
   assert.ok((await picker.innerText()).includes('第 ' + String(n + 1).padStart(2, '0') + ' 课'))
 }
 const snap = (name) => page.screenshot({ path: screenPath(name) })
-const select = (label, n) => page.getByLabel(label, { exact: true }).selectOption(String(n))
+const select = async (label, n) => {
+  await page.getByRole('button', { name: new RegExp(label) }).click()
+  await page
+    .getByRole('listbox', { name: label })
+    .getByRole('option', { name: String(n), exact: true })
+    .click()
+}
 async function loop(first, last) {
   await click('循环播放')
   await select('起始小节', first)
@@ -214,7 +220,7 @@ try {
   await click('指板探索')
   await click('音阶分布')
   await click('0–20 品')
-  await select('音阶调性', 7)
+  await select('音阶调性', 'G')
   await wait('.explore .position.active')
   await click('工具')
   await click('节拍器')

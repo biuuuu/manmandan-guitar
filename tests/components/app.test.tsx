@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { Router } from 'wouter'
 import { memoryLocation } from 'wouter/memory-location'
 import { App } from '../../src/app/App'
+import { ErrorBoundary } from '../../src/components/ErrorBoundary'
 import { parseSaved } from '../../src/app/storage'
 import { Settings } from '../../src/features/guide/Guide'
 import { defaults } from '../../src/hooks/player'
@@ -77,5 +78,24 @@ describe('组件与路由交互', () => {
     expect(screen.getByPlaceholderText(/搜索和弦/)).not.toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: '全部和弦' }))
     expect(screen.getByPlaceholderText(/搜索和弦/)).toBeVisible()
+  })
+
+  it('ErrorBoundary 捕获渲染异常并展示可恢复提示页', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const Crash = () => {
+      throw new Error('模拟谱面异常')
+    }
+    try {
+      render(
+        <ErrorBoundary>
+          <Crash />
+        </ErrorBoundary>,
+      )
+      expect(screen.getByRole('alert')).toBeVisible()
+      expect(screen.getByText('页面出了点小问题')).toBeVisible()
+      expect(screen.getByText('模拟谱面异常')).toBeInTheDocument()
+    } finally {
+      spy.mockRestore()
+    }
   })
 })
