@@ -24,8 +24,8 @@ test('课程、三层练习曲、基本功、所有和弦与音阶转换后，�
       id,
     )
     let i = 0
-    const perBar = (lesson.beatsPerBar ?? 4) * division
-    for (const bar of bars) {
+    for (const [bi, bar] of bars.entries()) {
+      const perBar = (lesson.barBeats ? lesson.barBeats[bi] : (lesson.beatsPerBar ?? 4)) * division
       const width = Math.min(steps.length - i, perBar)
       assert.equal(
         bar.reduce((a, n) => a + n.duration, 0),

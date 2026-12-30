@@ -14,7 +14,9 @@ import {
 import { barPlan, defaultMetronome } from '../../src/lib/rhythm.ts'
 
 test('三层指弹共用每个旋律落点，双音可实际按出，延音保留原位置', () => {
-  for (const song of songs.filter((s) => !s.fullTab && !s.strumTab && !s.simpleTab)) {
+  for (const song of songs.filter(
+    (s) => !s.fullTab && !s.strumTab && !s.simpleTab && !s.score && !s.scoreLayers,
+  )) {
     const [melody, bass, full] = [0, 1, 2].map((i) => arrange(song, i).steps)
     assert.equal(melody.length, song.bars.length * 8)
     assert.equal(melody.length % 16, 0)

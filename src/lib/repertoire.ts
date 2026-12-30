@@ -1,21 +1,6 @@
 import { catalog } from './chords.ts'
-import {
-  breakupBars,
-  breakupSections,
-  em7AltShape,
-  emOverBShape,
-  extraChordDiagrams,
-  g69Shape,
-  hgsSimpleBars,
-  hgsSimpleLyrics,
-  hgsSimpleSections,
-  huguangshengBars,
-  huguangshengSections,
-  joy,
-  starA,
-  starB,
-} from './repertoireData.ts'
-import { scoreDivision, scoreSteps, type ScoreMeasure } from './tablature.ts'
+import { songs, type Song } from '../data/scores/index.ts'
+import { scoreDivision, scoreSteps } from './tablature.ts'
 import {
   arpeggio,
   fingerOf,
@@ -27,37 +12,48 @@ import {
   type ShapeName,
   type Step,
   type Technique,
-  type VocalLyric,
 } from './music.ts'
 
-// 入门曲库使用早期公版谱主题，移至 C 大调并重新安排低音和填弦；完整指弹谱单独标记调弦、变调夹与来源。
+// 入门曲库数据统一放在 src/data/scores/；此处仅保留排谱解析与和弦/基本功工具。
+export { songs, type Song }
 export const layers = ['单音旋律', '旋律＋低音', '完整指弹'] as const
-export type Song = {
-  id: string
-  name: string
-  detail: string
-  focus: string
-  source: string
-  subtitle?: string
-  bpm: number
-  capo?: number
-  division?: 2 | 4
-  beatsPerBar?: 2 | 4
-  defaultLayer?: 0 | 1 | 2
-  bars: string[]
-  bass: string[]
-  sections?: Record<number, string>
-  fullTab?: boolean
-  strumTab?: boolean
-  simpleTab?: boolean
-  lyrics?: string
-  vocalLyrics?: VocalLyric[]
-  layerLabels?: readonly [string, string, string]
-  layerTips?: readonly [string, string, string]
-  score?: ScoreMeasure[]
-  // 三套谱共用小节和拍点，各层可以独立编写伴奏与时值。
-  scoreLayers?: readonly [ScoreMeasure[], ScoreMeasure[], ScoreMeasure[]]
+
+const g69Shape: Position[] = [
+  { string: 6, fret: 3, finger: 2 },
+  { string: 4, fret: 0, finger: 0 },
+  { string: 3, fret: 0, finger: 0 },
+  { string: 2, fret: 0, finger: 0 },
+]
+
+const extraChordDiagrams: Record<string, { chordShape: string; chordBarre?: Step['chordBarre'] }> = {
+  Em7: { chordShape: '020030' },
+  'Em/B': { chordShape: 'x22000' },
+  G69: { chordShape: '300000' },
+  'Bm7/D': { chordShape: 'xx020x' },
+  D5: { chordShape: 'xx023x' },
+  'D(no5)': { chordShape: 'x54xxx' },
+  'D/F#': { chordShape: '2x023x' },
+  'C/E': { chordShape: '032010' },
+  'G(no5)': { chordShape: 'xxx00x' },
+  F: { chordShape: '133211', chordBarre: { fret: 1, from: 6, to: 1 } },
 }
+
+const em7AltShape: Position[] = [
+  { string: 6, fret: 0, finger: 0 },
+  { string: 5, fret: 2, finger: 2 },
+  { string: 4, fret: 0, finger: 0 },
+  { string: 3, fret: 0, finger: 0 },
+  { string: 2, fret: 3, finger: 4 },
+  { string: 1, fret: 0, finger: 0 },
+]
+
+const emOverBShape: Position[] = [
+  { string: 5, fret: 2, finger: 1 },
+  { string: 4, fret: 2, finger: 2 },
+  { string: 3, fret: 0, finger: 0 },
+  { string: 2, fret: 0, finger: 0 },
+  { string: 1, fret: 0, finger: 0 },
+]
 
 function shapeToString(positions: Position[]): string {
   return [6, 5, 4, 3, 2, 1]
@@ -309,104 +305,6 @@ function parseHgsSimpleBar(spec: string, layer: number, section?: string): Step[
   return steps
 }
 
-export const songs: Song[] = [
-  {
-    id: 'star',
-    name: '小星星',
-    detail: '主题 · 重复音',
-    focus: '先在 2 弦 1 品弹两次 Do，再换到 1 弦 3 品弹两次 Sol。',
-    source: '莫扎特 K.265 · 1878 年版',
-    bpm: 56,
-    bars: [...starA, ...starB, ...starB, ...starA],
-    bass: ['53', '50', '40', '40', '60', '53', '60', '53', '53', '50', '40', '40'],
-    lyrics: '一闪一闪亮晶晶满天都是小星星挂在天上放光明好像许多小眼睛一闪一闪亮晶晶满天都是小星星',
-  },
-  {
-    id: 'joy',
-    name: '欢乐颂',
-    detail: '主题前半 · 附点节奏',
-    focus: '每句收尾留心长短。数到「2 和」里的「和」才拨下一个短音。',
-    source: '贝多芬第九交响曲 · 1864 年版',
-    bpm: 54,
-    bars: [...joy, '3--22---', ...joy, '2--11---'],
-    bass: ['53', '60', '50', '60', '53', '60', '50', '40'],
-  },
-  {
-    id: 'brother',
-    name: '两只老虎',
-    detail: '法国轮唱曲 · 跨弦',
-    focus: '第三句的前四个音连着弹，每拍两个。最后一句会用到较低的 3 弦空弦。',
-    source: 'Frère Jacques · 1811 年印本',
-    bpm: 48,
-    bars: ['1-2-3-1-', '1-2-3-1-', '3-4-5---', '3-4-5---', '56543-1-', '56543-1-', '1-g-1---', '1-g-1---'],
-    bass: ['53', '50', '53', '60', '60', '53', '50', '53'],
-    lyrics: '两只老虎两只老虎跑得快跑得快一只没有眼睛一只没有尾巴真奇怪真奇怪',
-  },
-  {
-    id: 'huguangsheng',
-    name: '胡广生',
-    detail: '指弹独奏 · Capo 2',
-    focus: '副歌 *↑ 可直接扫弦或用 AM 技巧；第 33–36 小节移至高把位；尾声留意延长音 𝄐。',
-    source: '任素汐《胡广生》 · 编配：李想（理想音乐工作室）',
-    subtitle: '标准调弦 · Capo 2（原曲调）· 72 小节',
-    bpm: 80,
-    capo: 2,
-    division: 4,
-    defaultLayer: 2,
-    fullTab: true,
-    bars: huguangshengBars,
-    bass: [],
-    vocalLyrics: hgsSimpleLyrics.map((v) => ({ ...v, at: v.at * 2 })),
-    sections: huguangshengSections,
-  },
-  {
-    id: 'breakup',
-    name: '不分手的恋爱',
-    detail: '弹唱伴奏 · 2/4 · Capo 2',
-    focus: '原调 D / 选调 C（男生 Capo 2，女生 Capo 5）。先练顺 Am-Em-Fmaj7-C-G-E-F 转换，再跟上十六分扫弦。',
-    source: '汪苏泷《不分手的恋爱》 · 高音教 C 调入门版（不含歌词）',
-    subtitle: '2/4 拍 · 85 BPM · 男生 Capo 2 / 女生 Capo 5 · 59 小节',
-    bpm: 85,
-    capo: 2,
-    division: 4,
-    beatsPerBar: 2,
-    defaultLayer: 2,
-    strumTab: true,
-    layerLabels: ['正拍换和弦', '简化扫弦', '完整弹唱谱'],
-    layerTips: [
-      '每次换和弦只下扫一下，专心把左手手形按稳。',
-      '去掉十六分切分，先用均匀的四分、八分扫弦稳住 2/4 律动。',
-      '忠实原谱：↑ 为下扫（粗→细），↓ 为上扫（细→粗），⇪ 为琶音扫弦；G69 按法为 300000。',
-    ],
-    bars: breakupBars,
-    bass: [],
-    sections: breakupSections,
-  },
-  {
-    id: 'huguangsheng-simple',
-    name: '胡广生（弹唱版）',
-    detail: '弹唱伴奏 · 简单版',
-    focus: '全部在 0–3 品开放把位、零横按；原调 D / 选调 C（Capo 2 为原调，谱面推荐男 5–7 / 女 0–2 品）。',
-    source: '任素汐《胡广生》 · 酷音小伟编配 / 小虎哥制谱【简单版】（含逐拍歌词）',
-    subtitle: '4/4 拍 · 85 BPM · 0–3 品开放把位 · 72 小节',
-    bpm: 85,
-    capo: 2,
-    division: 2,
-    beatsPerBar: 4,
-    defaultLayer: 2,
-    simpleTab: true,
-    layerLabels: ['正拍换和弦', '根音＋分解', '完整弹唱谱'],
-    layerTips: [
-      '每次换和弦只下扫一下，先把 Am / Em / Fmaj7 / G / C / Asus2 转换练顺。',
-      '保留低音根音与中间音，先抓稳 4/4 的两拍一换和声律动。',
-      '忠实简单版分解伴奏；Em7 采用 020030 指法，Em/B 为 x22000，休止符处不拨弦。',
-    ],
-    bars: hgsSimpleBars,
-    bass: [],
-    vocalLyrics: hgsSimpleLyrics,
-    sections: hgsSimpleSections,
-  },
-]
 // 每格占半拍，横线占时间但不重复触发琴声。三层共用格数，切换时能留在原小节。
 const fingering: Record<string, string> = {
   g: '30',

@@ -26,7 +26,6 @@ import { catalog } from '../../lib/chords'
 import { equal, shapes, type Lesson, type ShapeName, type Position } from '../../lib/music'
 import { tabPageSizes, type TabPageSize } from '../../lib/notation'
 import { measureRanges } from '../../lib/tablature'
-import { localSongs } from './localLibrary'
 import { useActivity, type StudyProps } from './workshopModel'
 const tips = [
   '每个数字拨一次，横线让上一音继续响。',
@@ -129,7 +128,7 @@ function Cover({ id }: { id: string }) {
     </svg>
   )
 }
-const librarySongs = [...songs, ...localSongs]
+const librarySongs = songs
 
 function hasLayers(song: Song): boolean {
   return !song.score || !!song.scoreLayers
