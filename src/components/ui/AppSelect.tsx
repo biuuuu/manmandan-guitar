@@ -19,6 +19,7 @@ type Props = {
   compact?: boolean
   className?: string
   triggerClassName?: string
+  popoverClassName?: string
 }
 
 // 统一封装 HeroUI v3 Select，替代原生 <select>，并兼容空字符串选项值。
@@ -30,6 +31,7 @@ export function AppSelect({
   compact = false,
   className,
   triggerClassName,
+  popoverClassName,
 }: Props) {
   return (
     <Select
@@ -52,8 +54,8 @@ export function AppSelect({
         <Select.Value className="truncate whitespace-nowrap" />
         <Select.Indicator className="text-muted shrink-0" />
       </Select.Trigger>
-      <Select.Popover className="min-w-[var(--trigger-width)] rounded-xl shadow-lg">
-        <ListBox>
+      <Select.Popover className={cn('min-w-[var(--trigger-width)] rounded-xl shadow-lg', popoverClassName)}>
+        <ListBox className={cn(popoverClassName && 'max-h-[220px] overflow-y-auto')}>
           {options.map((opt) => (
             <ListBox.Item
               key={encode(opt.value)}

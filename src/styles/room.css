@@ -12,8 +12,8 @@
   --line: #dbdcd2;
   --gray: #616b63;
   --radius: 9px;
-  --body-width: min(1120px, 90vw);
-  --room-width: min(1060px, 88vw);
+  --body-width: min(1200px, 90vw);
+  --room-width: min(1200px, 90vw);
   --headline: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
   --dock: clamp(72px, 9.5dvh, 86px);
   --safe: env(safe-area-inset-bottom, 0px);
@@ -579,7 +579,7 @@ h2 {
   min-height: calc(var(--dock) + var(--safe));
   margin: 0;
   border: 0;
-  padding: 0 max(calc((100vw - 1060px) / 2), 6vw) var(--safe);
+  padding: 0 max(calc((100vw - 1200px) / 2), 5vw) var(--safe);
   background: var(--player);
   color: var(--paper);
   display: grid;

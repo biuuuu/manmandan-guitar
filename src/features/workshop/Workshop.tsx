@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { Board, type Display } from '../../components/Board'
 import { Score } from '../../components/Score'
+import { BarPicker } from '../../components/BarPicker'
 import { WaitBar } from '../tuner/Tuner'
 import { usePlayer, type Player, type Prefs } from '../../hooks/player'
 import {
@@ -387,18 +388,38 @@ export function Deck(
   const player = usePlayer(practiceLesson, tempo, prefs, report, (song ? 'song:' : 'study:') + speedKey)
   useActivity(player, props)
   const { cursor, peek, seek, pause, jump, measures, loop } = player
+  const [customRange, setCustomRange] = useState<{ first: number; last: number } | null>(null)
   const currentBar = Math.max(
     0,
     measures.findIndex((m) => cursor < m.end),
   )
+  const activeRange =
+    customRange &&
+    customRange.last <= measures.length &&
+    currentBar >= customRange.first - 1 &&
+    currentBar < customRange.last
+      ? customRange
+      : null
   const phrase = Math.floor(currentBar / pageBars)
-  const total = Math.ceil(measures.length / pageBars)
-  const firstBar = phrase * pageBars
+  const firstBar = activeRange ? activeRange.first - 1 : phrase * pageBars
   const startBar = firstBar + 1
-  const endBar = Math.min(firstBar + pageBars, measures.length)
+  const endBar = activeRange ? activeRange.last : Math.min(firstBar + pageBars, measures.length)
   const barCount = endBar - firstBar
   const offset = measures[firstBar]?.start ?? 0
   const isolated = loop?.first === startBar && loop.last === endBar
+  const sections = useMemo(() => {
+    const list: { label: string; bar: number }[] = []
+    measures.forEach((m, i) => {
+      for (let k = m.start; k < m.end; k++) {
+        const sec = practiceLesson.steps[k]?.section
+        if (sec && list[list.length - 1]?.label !== sec) {
+          list.push({ label: sec, bar: i + 1 })
+          break
+        }
+      }
+    })
+    return list
+  }, [measures, practiceLesson.steps])
   // 只切分显示内容。音频时钟、循环起止和持久化始终使用整曲坐标。
   const visible = useMemo(
     () => sliceLesson(practiceLesson, measures, firstBar, endBar),
@@ -442,13 +463,45 @@ export function Deck(
     )
   }
   function resizePage(tabPageSize: TabPageSize) {
+    setCustomRange(null)
     setPrefs({ ...prefs, tabPageSize })
   }
   function go(n: number) {
-    const target = n * pageBars
+    setCustomRange(null)
+    const target = Math.max(0, Math.min(n * pageBars, measures.length - 1))
+    const last = Math.min(target + pageBars, measures.length)
     if (loop && isolated) {
-      player.chooseLoop({ ...loop, first: target + 1, last: Math.min(target + pageBars, measures.length) })
+      player.chooseLoop({ ...loop, first: target + 1, last })
     } else seek(measures[target].start, false)
+  }
+  function stepPage(delta: number) {
+    if (!activeRange) {
+      go(phrase + delta)
+      return
+    }
+    setCustomRange(null)
+    const target = delta < 0 ? Math.max(0, firstBar - pageBars) : Math.min(measures.length - 1, endBar)
+    const last = Math.min(target + pageBars, measures.length)
+    if (loop && isolated) {
+      player.chooseLoop({ ...loop, first: target + 1, last })
+    } else seek(measures[target].start, false)
+  }
+  function selectRange(first: number, last: number, loopRange = false) {
+    const a = Math.max(1, Math.min(first, last))
+    const b = Math.min(measures.length, Math.max(first, last))
+    setCustomRange({ first: a, last: b })
+    if (loopRange) {
+      player.chooseLoop({
+        first: a,
+        last: b,
+        every: loop?.every ?? 0,
+        increment: loop?.increment ?? 5,
+        ceiling: loop?.ceiling ?? Math.min(140, tempo + 30),
+      })
+    } else {
+      if (loop && isolated) player.chooseLoop(null)
+      seek(measures[a - 1].start, false)
+    }
   }
   function selectLayer(n: number) {
     if (n === study.layer) return
@@ -498,7 +551,7 @@ export function Deck(
     function key(e: KeyboardEvent) {
       if (
         props.blocked ||
-        document.querySelector('.section-list,.loop-panel,[role="dialog"]') ||
+        document.querySelector('.section-list,.loop-panel,.bar-picker-panel,[role="dialog"]') ||
         e.altKey ||
         e.ctrlKey ||
         e.metaKey ||
@@ -623,8 +676,8 @@ export function Deck(
                       key={size}
                       size="sm"
                       variant="ghost"
-                      isSelected={size === prefs.tabPageSize}
-                      aria-pressed={size === prefs.tabPageSize}
+                      isSelected={!activeRange && size === prefs.tabPageSize}
+                      aria-pressed={!activeRange && size === prefs.tabPageSize}
                       onChange={() => resizePage(size)}
                     >
                       {size} 小节
@@ -636,20 +689,27 @@ export function Deck(
                 <button
                   className="tool"
                   aria-label="上一句"
-                  disabled={phrase === 0}
-                  onClick={() => go(phrase - 1)}
+                  disabled={firstBar === 0}
+                  onClick={() => stepPage(-1)}
                 >
                   <ChevronLeft />
                 </button>
-                <b>
-                  第 {startBar === endBar ? startBar : startBar + '–' + endBar} 小节{' '}
-                  <small>/ {measures.length}</small>
-                </b>
+                <BarPicker
+                  startBar={startBar}
+                  endBar={endBar}
+                  totalBars={measures.length}
+                  pageBars={pageBars}
+                  currentPage={phrase}
+                  customActive={!!activeRange}
+                  sections={sections}
+                  onSelectPage={go}
+                  onSelectRange={selectRange}
+                />
                 <button
                   className="tool"
                   aria-label="下一句"
-                  disabled={phrase === total - 1}
-                  onClick={() => go(phrase + 1)}
+                  disabled={endBar >= measures.length}
+                  onClick={() => stepPage(1)}
                 >
                   <ChevronRight />
                 </button>

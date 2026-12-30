@@ -322,6 +322,209 @@
   padding: 7px 12px;
   font-size: 13px;
 }
+.phrase-controls .phrase-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 8px 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--ink);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.phrase-controls .phrase-trigger:hover,
+.phrase-controls .phrase-trigger[data-hovered='true'],
+.phrase-controls .phrase-trigger[aria-expanded='true'] {
+  background: var(--mint);
+  color: var(--green);
+}
+.phrase-controls .phrase-trigger b {
+  margin: 0;
+  white-space: nowrap;
+}
+.phrase-controls .phrase-trigger svg {
+  width: 14px;
+  height: 14px;
+  color: var(--soft-ink);
+  flex-shrink: 0;
+}
+.bar-picker-popover {
+  z-index: 50;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 14px 36px #12291f24;
+  padding: 0;
+}
+.bar-picker-panel {
+  width: min(480px, calc(100vw - 24px));
+  max-height: min(500px, calc(100dvh - var(--dock, 78px) - 8px));
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  outline: none;
+  color: var(--ink);
+}
+.bar-picker-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.bar-picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.bar-picker-head strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+.bar-picker-head span {
+  font-size: 12px;
+  color: var(--soft-ink);
+}
+.bar-picker-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.bar-picker-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--soft-ink);
+}
+.bar-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bar-picker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.bar-picker-chip small {
+  color: var(--soft-ink);
+  font-variant-numeric: tabular-nums;
+}
+.bar-picker-chip:hover {
+  border-color: #9ec0ae;
+  background: var(--mint);
+}
+.bar-picker-chip.active {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+.bar-picker-chip.active small {
+  color: #d7e9df;
+}
+.bar-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 440px) {
+  .bar-picker-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+}
+.bar-picker-page {
+  position: relative;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--light);
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.bar-picker-page:hover {
+  background: var(--mint);
+  color: var(--green);
+}
+.bar-picker-page.active {
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+.bar-picker-page i {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c46a34;
+}
+.bar-picker-page.active i {
+  background: #ffd3b0;
+}
+.bar-picker-range {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+.bar-picker-selects {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+}
+.bar-picker-selects label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--soft-ink);
+}
+.bar-picker-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.bar-picker-show,
+.bar-picker-loop {
+  height: 34px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.bar-picker-show {
+  background: var(--mint);
+  color: var(--green);
+}
+.bar-picker-show:hover {
+  background: #d5e4d9;
+}
+.bar-picker-loop {
+  background: var(--green);
+  color: #fff;
+}
+.bar-picker-loop:hover {
+  background: var(--dark);
+}
+.bar-picker-loop svg {
+  width: 14px;
+  height: 14px;
+}
 .score-card .phrase-controls {
   margin: 0;
   gap: 14px;

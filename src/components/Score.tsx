@@ -124,9 +124,6 @@ export function Score({
     }
   }, [popup, expanded])
   useEffect(() => {
-    if (!expanded) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     const el = cardRef.current
     const update = () => {
       if (el) {
@@ -137,8 +134,13 @@ export function Score({
     update()
     const observer = new ResizeObserver(update)
     if (el) observer.observe(el)
+    return () => observer.disconnect()
+  }, [expanded])
+  useEffect(() => {
+    if (!expanded) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     return () => {
-      observer.disconnect()
       document.body.style.overflow = prev
     }
   }, [expanded])
@@ -160,7 +162,7 @@ export function Score({
     if (rect.bottom > window.innerHeight - 105 || rect.top < 65)
       bar.scrollIntoView({ block: 'center', inline: 'nearest' })
   }, [cursor, running, player.mic.active, firstBar])
-  const wideExpanded = expanded && cardWidth > 0 && cardWidth / zoom >= 1020
+  const wideExpanded = cardWidth > 0 && (expanded ? cardWidth / zoom : cardWidth) >= 1020
   const speed = (n: number) => setTempo(clampBpm(n))
   const style = tabStyleFor(lesson, prefs.tabStyle)
   // 短课的循环范围放在谱面工具行，避免开启循环后把最下方琴弦挤到底栏后面。
