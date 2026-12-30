@@ -157,7 +157,7 @@ export function Explore({ player, touch }: { player: Player; touch: () => void }
         maxFret={maxFret}
         showFrets={maxFret > 5}
       />
-      <div className="card explorer-info mx-auto my-[18px] flex flex-wrap items-center justify-between gap-3.5 px-[var(--pad)] py-[22px] text-[15px] leading-[1.75] text-[#53635b] max-[675px]:mt-[13px] max-[675px]:p-3.5 max-[675px]:text-[14px]">
+      <div className="card explorer-info mx-auto my-[18px] flex flex-wrap items-center justify-between gap-3.5 px-[var(--pad)] py-[22px] text-[15px] leading-[1.75] text-gray max-[675px]:mt-[13px] max-[675px]:p-3.5 max-[675px]:text-[14px]">
         {inQuiz ? (
           <>
             <div role="status">

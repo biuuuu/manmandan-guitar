@@ -51,8 +51,8 @@ export const CourseArt = memo(function CourseArt() {
     <svg className="course-art" viewBox="0 0 300 142" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="mist" x1="0" x2="1" y1="0" y2=".6">
-          <stop stopColor="#e9f3e9" />
-          <stop offset="1" stopColor="#d9ecdf" />
+          <stop stopColor="#f8efe1" />
+          <stop offset="1" stopColor="#e9e2dc" />
         </linearGradient>
         <linearGradient id="cedar" x2=".85" y2=".45">
           <stop stopColor="#ffcf76" />
@@ -61,13 +61,13 @@ export const CourseArt = memo(function CourseArt() {
       </defs>
       <path fill="url(#mist)" d="M0 0h300v142H0z" />
       <circle cx="238" cy="66" r="42" fill="#fff5cf" />
-      <path d="M99 118Q160 91 189 89T245 72T306 60V150H0Z" fill="#c4e0ce" />
-      <path d="M0 136Q60 132 121 107Q149 95 195 106Q247 109 312 73V150H0Z" fill="#a5d3b8" />
-      <path d="M90 147Q180 133 234 111T306 94V150Z" fill="#69ad92" />
-      <path d="M152 101q-4-8-9-14q7 13 10 28m0-14q5-19 7-21" stroke="#538c72" fill="none" strokeWidth="1.5" />
+      <path d="M99 118Q160 91 189 89T245 72T306 60V150H0Z" fill="#dfd0bf" />
+      <path d="M0 136Q60 132 121 107Q149 95 195 106Q247 109 312 73V150H0Z" fill="#c9b59e" />
+      <path d="M90 147Q180 133 234 111T306 94V150Z" fill="#9e9288" />
+      <path d="M152 101q-4-8-9-14q7 13 10 28m0-14q5-19 7-21" stroke="#76695e" fill="none" strokeWidth="1.5" />
       <path
         d="M154 106Q135 90 135 79Q150 80 154 106M154 103Q151 78 164 73Q167 84 154 103M152 114Q133 112 127 101Q141 98 152 114"
-        fill="#82ba99"
+        fill="#b19b86"
       />
       <g transform="translate(212 78) rotate(27)">
         <path d="M-4 -65h9v39h-9z" fill="#70452d" />
@@ -106,20 +106,20 @@ export const CourseArt = memo(function CourseArt() {
       </g>
       <path
         d="M235 144Q250 90 274 84Q275 111 235 144M247 136Q277 104 298 111Q289 132 247 136"
-        fill="#36836a"
+        fill="#766964"
       />
-      <path d="M246 141Q273 110 312 128V148H153Q183 120 246 141" fill="#28765d" />
+      <path d="M246 141Q273 110 312 128V148H153Q183 120 246 141" fill="#50555c" />
       <path
         d="M212 146Q178 122 140 139M155 146Q179 122 191 128"
-        stroke="#559c76"
+        stroke="#877367"
         strokeWidth="9"
         fill="none"
       />
-      <g fill="#397b64" transform="translate(176 37) rotate(-16)">
+      <g fill="#69534a" transform="translate(176 37) rotate(-16)">
         <ellipse rx="4.5" ry="3.2" transform="rotate(-14)" />
         <path d="M3 0v-16q8 3 7 8l-5-3V0Z" />
       </g>
-      <g transform="translate(274 55) rotate(22) scale(.76)" fill="#478970">
+      <g transform="translate(274 55) rotate(22) scale(.76)" fill="#946549">
         <ellipse rx="4.4" ry="3" />
         <ellipse cx="14" cy="-5" rx="4.4" ry="3" />
         <path d="M3 0v-16l15-5v16h-2v-12L5-13V0Z" />

@@ -16,15 +16,15 @@ function Palm({ side, active, held = [] }: { side: 'left' | 'right'; active: str
       <g transform={isLeft ? '' : 'translate(142 0) scale(-1 1)'}>
         <path
           d="M29 158L28 147Q10 133 9 110L4 53C3 39 22 38 23 52L28 88 28 28C28 13 48 13 49 27L51 80 54 16C55 1 76 1 76 16L76 79 81 31C82 16 102 17 102 33L98 100Q99 106 104 101L118 85C129 72 145 86 135 99L107 137Q99 147 88 150L86 158"
-          fill="#f1f6ee"
-          stroke="#83a894"
+          fill="var(--panel)"
+          stroke="#a88e79"
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M25 95Q41 90 68 96M88 101Q66 103 65 137M17 72l6-1m10-14h10m17-10h10m17 11 9 1m17 48 8 7"
-          stroke="#b6cfc2"
+          stroke="#d5c4b6"
           fill="none"
           strokeWidth="2.5"
           strokeLinecap="round"
@@ -44,8 +44,8 @@ function Palm({ side, active, held = [] }: { side: 'left' | 'right'; active: str
           >
             <circle
               r={on ? 13 : 11}
-              fill={on ? '#df642e' : keep ? '#196a54' : 'white'}
-              stroke={on ? '#fdd3af' : keep ? '#c1e6d4' : '#b2cbbc'}
+              fill={on ? '#b95129' : keep ? 'var(--positive)' : 'white'}
+              stroke={on ? '#fdd3af' : keep ? '#c1e6d4' : 'var(--line-strong)'}
               strokeWidth={on ? 3 : 1.5}
             />
             <text
@@ -53,7 +53,7 @@ function Palm({ side, active, held = [] }: { side: 'left' | 'right'; active: str
               fontSize="16"
               fontWeight="700"
               textAnchor="middle"
-              fill={on || keep ? 'white' : '#35604d'}
+              fill={on || keep ? 'white' : 'var(--action)'}
             >
               {code}
             </text>

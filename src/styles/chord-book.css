@@ -43,13 +43,13 @@
 }
 .book-top h1 svg {
   width: 22px;
-  color: var(--green);
+  color: var(--action);
 }
 .book-top h1 small {
   font-size: 13px;
-  background: #e2ebe3;
+  background: var(--line);
   padding: 3px 9px;
-  color: #406b58;
+  color: var(--copper);
   border-radius: 7px;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
@@ -63,7 +63,7 @@
   padding: 0 12px;
 }
 .book-practice-head .tabs {
-  background: #e9eee8;
+  background: var(--light);
 }
 .book-practice-head .tabs button {
   font-size: 14px;
@@ -85,7 +85,7 @@
 }
 .book-search {
   background: white;
-  border: 1px solid #dbe3dc;
+  border: 1px solid var(--line);
   border-radius: 12px;
   height: 42px;
   padding: 0 12px;
@@ -93,8 +93,8 @@
   color: var(--gray);
 }
 .book-search:focus-within {
-  box-shadow: 0 0 0 3px #cbe7d8;
-  border-color: #76ab92;
+  box-shadow: 0 0 0 3px var(--tint);
+  border-color: var(--copper-line);
 }
 .book-search input {
   font-size: 14px;
@@ -104,10 +104,10 @@
   border: 0;
   padding: 0;
   background: none;
-  color: #203c31;
+  color: var(--ink);
 }
 .book-search input::placeholder {
-  color: #839088;
+  color: var(--gray);
 }
 .book-search button {
   width: 26px;
@@ -127,8 +127,8 @@
 .quick-choice {
   background: white;
   border-radius: 9px;
-  border: 1px solid #e1e7de;
-  color: #495e52;
+  border: 1px solid var(--line);
+  color: var(--soft-ink);
   font-family: inherit;
   font-weight: 550;
   font-size: 13px;
@@ -145,12 +145,12 @@
 .book-tabs button[aria-pressed='true'],
 .quick-choice[aria-pressed='true'] {
   color: white;
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--action);
+  border-color: var(--action);
 }
 .book-tabs button:not([aria-pressed='true']):hover,
 .book-filters select:hover {
-  border-color: #99c1ad;
+  border-color: var(--copper-rim);
 }
 .book-filters select {
   min-width: 0;
@@ -163,7 +163,7 @@
   gap: 9px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #cbd9cf transparent;
+  scrollbar-color: var(--line) transparent;
   align-content: start;
   padding: 1px 3px 4px 1px;
 }
@@ -187,7 +187,7 @@
 .book-pick strong {
   font-size: 17px;
   line-height: 1.2;
-  color: #203c31;
+  color: var(--ink);
   text-align: left;
   margin-left: 5px;
 }
@@ -199,7 +199,7 @@
 }
 .book-pick span {
   font-size: 11px;
-  color: #64736c;
+  color: var(--gray);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -210,7 +210,7 @@
   min-height: 17px;
 }
 .book-pick span svg {
-  color: var(--green);
+  color: var(--action);
   width: 13px;
   height: 13px;
 }
@@ -222,16 +222,16 @@
   border-radius: 4px;
 }
 .book-tile:hover {
-  border-color: #9fc5af;
+  border-color: var(--copper-rim);
 }
 .book-tile.chosen {
-  border-color: #318560;
-  box-shadow: inset 0 0 0 0.6px #318560;
-  background: #e9f5ee;
+  border-color: var(--copper-line);
+  box-shadow: inset 0 0 0 0.6px var(--copper-line);
+  background: var(--tint);
 }
 .book-tile.chosen strong,
 .book-tile.chosen span {
-  color: var(--green);
+  color: var(--action);
 }
 .book-star {
   position: absolute;
@@ -240,7 +240,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  color: #a0ada5;
+  color: var(--staff);
 }
 .book-star:hover {
   color: #b77b18;
@@ -262,7 +262,7 @@
   padding: 32px 10px;
 }
 .book-empty p {
-  color: #66756d;
+  color: var(--gray);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -272,7 +272,7 @@
   align-items: center;
   padding: 16px var(--pad);
   gap: var(--pad);
-  background: linear-gradient(105deg, #f0f8f1, white 49%);
+  background: linear-gradient(105deg, var(--panel), white 49%);
 }
 .book-panel h2 {
   gap: 11px;
@@ -281,7 +281,7 @@
 .book-panel h2 strong {
   font-size: 27px;
   line-height: 1.15;
-  color: var(--dark);
+  color: var(--ink);
 }
 .book-shape {
   container-type: inline-size;
@@ -291,9 +291,9 @@
   font-weight: 550;
 }
 .book-panel h2 small {
-  color: #386750;
+  color: var(--copper);
   font-size: 14px;
-  border-left: 1px solid #cad9cf;
+  border-left: 1px solid var(--line);
   padding-left: 11px;
   font-weight: 550;
 }
@@ -305,8 +305,8 @@
 }
 .book-panel h2 em {
   border-radius: 6px;
-  background: #e3f2e7;
-  color: #376950;
+  background: var(--tint);
+  color: var(--copper);
   padding: 4px 7px;
   font-size: 12px;
   font-style: normal;
@@ -323,7 +323,7 @@
   }
 }
 .book-alias {
-  color: #657069;
+  color: var(--gray);
   margin-top: 4px;
   line-height: 1.5;
   font-size: 12px;
@@ -348,8 +348,8 @@
   line-height: 1.35;
 }
 .book-fingers b {
-  color: var(--green);
-  background: #e1efe6;
+  color: var(--action);
+  background: var(--tint);
   border-radius: 50%;
   width: 21px;
   height: 21px;
@@ -363,7 +363,7 @@
   min-width: 3em;
 }
 .book-fingers span {
-  color: #54685b;
+  color: var(--soft-ink);
 }
 .book-fingers .playing b {
   color: white;
@@ -379,7 +379,7 @@
   gap: 2px clamp(5px, 0.75vw, 11px);
   font-size: 12px;
   line-height: 1.5;
-  color: #637669;
+  color: var(--gray);
 }
 .book-panel .chord-sounds {
   border-left: 1px solid var(--line);
@@ -408,16 +408,16 @@
   flex-direction: column;
   gap: 3px;
   border-radius: 10px;
-  background: #f3f6f2;
-  color: #234235;
+  background: var(--panel);
+  color: var(--ink);
   min-height: 57px;
   border: 1px solid transparent;
   position: relative;
 }
 .book-strings button:disabled {
-  background: #f4f5f3;
+  background: var(--light);
   opacity: 0.65;
-  color: #79897d;
+  color: var(--gray);
 }
 .book-strings button small {
   color: inherit;
@@ -429,7 +429,7 @@
   font-size: 17px;
 }
 .book-strings button:not(:disabled):hover {
-  border-color: #94baa4;
+  border-color: var(--copper-rim);
 }
 .book-strings button[aria-pressed='true'] {
   background: #fff1e5;
@@ -437,8 +437,8 @@
   border-color: #eb9f6e;
 }
 .book-strings .verified {
-  background: #e4f4e9;
-  color: var(--green);
+  background: var(--tint);
+  color: var(--action);
 }
 .book-strings .verified svg {
   position: absolute;
@@ -451,7 +451,7 @@
 .book-instruction {
   font-size: 13px;
   line-height: 1.65;
-  color: #5c7164;
+  color: var(--gray);
   min-height: 21px;
   margin: 9px 0 12px;
   text-align: center;
@@ -468,7 +468,7 @@
   min-width: 0;
 }
 .book-actions .mark[aria-pressed='true'] {
-  background: var(--green);
+  background: var(--action);
   color: white;
 }
 .book-actions .mark svg {
@@ -750,7 +750,7 @@
 @media (max-width: 675px) {
   .book-panel {
     display: block;
-    background: linear-gradient(#f0f8f1, #fff 160px);
+    background: linear-gradient(var(--panel), #fff 160px);
     padding: 14px;
   }
   .book-panel .chord-sounds {
@@ -1119,7 +1119,7 @@
   margin: 0 0 9px;
   gap: 5px;
   font-size: 13px;
-  color: #506458;
+  color: var(--soft-ink);
   line-height: 1.5;
 }
 .root-row .text-action {
@@ -1176,7 +1176,7 @@
   border-color: #eb9f6e;
 }
 .book-strings .verified[data-root] svg {
-  color: var(--green);
+  color: var(--action);
 }
 .book-panel .book-instruction {
   margin: 7px 0 9px;

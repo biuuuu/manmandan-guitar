@@ -21,7 +21,7 @@
   color: var(--gray);
 }
 .star-song[aria-pressed='true'] svg {
-  color: var(--green);
+  color: var(--action);
   fill: currentColor;
 }
 .song-desk .deck-title,
@@ -66,7 +66,7 @@
 }
 .capo-guide summary,
 .drill-picker summary {
-  color: var(--green);
+  color: var(--action);
   font-size: 14px;
   font-weight: 550;
   line-height: 2.2;
@@ -105,7 +105,7 @@
   font-size: 15px;
 }
 .drill-groups button[aria-pressed='true'] {
-  color: var(--green);
+  color: var(--action);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -227,7 +227,7 @@ body:has(.book-page.browsing) .play-dock {
 }
 /* 调音弹窗根据实际内容宽度在单列和双列之间切换。 */
 .tuner .dial {
-  background: #efefe6;
+  background: var(--light);
   border: 0;
   min-height: 420px;
 }
@@ -247,7 +247,7 @@ body:has(.book-page.browsing) .play-dock {
   letter-spacing: -0.055em;
 }
 .tuner .dial.centered {
-  background: #e2eee0;
+  background: var(--tint);
 }
 .tuner .scale-dial b {
   background: var(--orange);
@@ -295,7 +295,7 @@ body:has(.book-page.browsing) .play-dock {
   border-radius: 0;
 }
 .metronome .metro-main {
-  background: #efefe6;
+  background: linear-gradient(150deg, #f3f0e9, #ede9e1);
   border-radius: 8px;
 }
 .metronome .metro-face {
@@ -306,7 +306,7 @@ body:has(.book-page.browsing) .play-dock {
 }
 .metronome .metro-number input {
   font-size: 70px;
-  color: var(--green);
+  color: var(--action);
   font-weight: 550;
   letter-spacing: -0.045em;
 }
@@ -330,7 +330,7 @@ body:has(.book-page.browsing) .play-dock {
 }
 .advanced-tempo summary:after {
   content: '＋';
-  color: var(--green);
+  color: var(--action);
 }
 .advanced-tempo[open] summary:after {
   content: '−';
@@ -406,7 +406,7 @@ body:has(.book-page.browsing) .play-dock {
   flex-wrap: wrap;
 }
 .clip-edit > strong {
-  color: var(--green);
+  color: var(--action);
   font-weight: 650;
 }
 .clip-cells {

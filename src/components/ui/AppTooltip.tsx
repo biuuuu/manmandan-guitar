@@ -60,16 +60,16 @@ export function AppTooltip({ target, onDismiss }: { target: TooltipTarget | null
       role="tooltip"
       className={cn(
         base,
-        'pointer-events-none fixed z-[60] max-w-[260px] rounded-[10px] border border-[#2d4a3d]/15 bg-[#1f352c] px-2.5 py-1.5 text-[12px] leading-[1.45] text-[#f5f8f5] shadow-[0_8px_22px_#0c21182e]',
+        'pointer-events-none fixed z-[60] max-w-[260px] rounded-[10px] border border-ink/15 bg-ink px-2.5 py-1.5 text-[12px] leading-[1.45] text-paper shadow-[0_8px_22px_#221f1c2e]',
       )}
       style={pos ? { left: pos.left, top: pos.top, opacity: 1 } : { left: -9999, top: -9999, opacity: 0 }}
     >
       <div className="font-semibold tracking-[0.01em]">{target.title}</div>
-      {target.meta && <div className="text-[11px] text-[#c7d9cf]">{target.meta}</div>}
+      {target.meta && <div className="text-[11px] text-line">{target.meta}</div>}
       {pos && (
         <span
           aria-hidden
-          className="absolute h-2 w-2 rotate-45 bg-[#1f352c]"
+          className="absolute h-2 w-2 rotate-45 bg-ink"
           style={{
             left: pos.arrowX - 4,
             ...(pos.below ? { top: -4 } : { bottom: -4 }),

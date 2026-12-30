@@ -13,38 +13,59 @@
 @import './library.css' layer(components);
 @import './accompaniment.css' layer(components);
 
-/* HeroUI v3 语义主题色映射到「慢慢弹」的森林绿与米白纸感配色。 */
+/* 纸张、文字、操作和实时演奏分开用色。组件库、谱面与工具栏共用这些变量。 */
 @layer theme {
   :root,
   .light,
   [data-theme='light'] {
-    --background: #fbfaf5;
-    --foreground: #212923;
-    --surface: #ffffff;
-    --surface-foreground: #212923;
-    --surface-secondary: #f4f6f3;
-    --surface-secondary-foreground: #212923;
-    --surface-tertiary: #e6ede5;
-    --surface-tertiary-foreground: #133e30;
-    --overlay: #ffffff;
-    --overlay-foreground: #212923;
-    --accent: #175640;
-    --accent-hover: #133e30;
-    --accent-foreground: #ffffff;
-    --accent-soft: #e6ede5;
-    --accent-soft-foreground: #133e30;
-    --default: #eef2ed;
-    --default-foreground: #212923;
-    --segment: #ffffff;
-    --segment-foreground: #133e30;
-    --border: #dbdcd2;
-    --separator: #dbdcd2;
-    --muted: #61726a;
-    --warning: #b24225;
-    --warning-foreground: #ffffff;
-    --success: #175640;
-    --success-foreground: #ffffff;
-    --focus: #eb9e58;
+    --paper: #faf9f6;
+    --ink: #262629;
+    --soft-ink: #595856;
+    --gray: #686561;
+    --line: #dedbd5;
+    --line-strong: #c9c3ba;
+    --staff: #908d87;
+    --light: #f0eee9;
+    --panel: #f5f3ef;
+    --action: #33353a;
+    --action-hover: #1f2024;
+    --player: #222328;
+    --copper: #874b2c;
+    --copper-line: #af6940;
+    --copper-rim: #cfac90;
+    --tint: #f3e9dd;
+    --brass: #f1c692;
+    --orange: #b24225;
+    --positive: #216751;
+    --positive-soft: #e3f1ea;
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --surface: #fff;
+    --surface-foreground: var(--ink);
+    --surface-secondary: var(--panel);
+    --surface-secondary-foreground: var(--ink);
+    --surface-tertiary: var(--tint);
+    --surface-tertiary-foreground: var(--copper);
+    --overlay: #fff;
+    --overlay-foreground: var(--ink);
+    --accent: var(--action);
+    --accent-hover: var(--action-hover);
+    --accent-foreground: #fff;
+    --accent-soft: var(--tint);
+    --accent-soft-foreground: var(--copper);
+    --default: var(--light);
+    --default-foreground: var(--ink);
+    --segment: #fff;
+    --segment-foreground: var(--action);
+    --border: var(--line);
+    --separator: var(--line);
+    --muted: var(--gray);
+    --warning: var(--orange);
+    --warning-foreground: #fff;
+    --success: var(--positive);
+    --success-foreground: #fff;
+    --focus: var(--copper-line);
     --radius: 0.75rem;
     --field-radius: 0.75rem;
   }
@@ -52,16 +73,21 @@
 
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --color-green: #175640;
-  --color-green-dark: #133e30;
-  --color-mint: #e6ede5;
-  --color-line: #dbdcd2;
-  --color-light: #f4f6f3;
-  --color-gray: #616b63;
-  --color-orange: #b24225;
-  --color-ink: #212923;
-  --color-paper: #fbfaf5;
+  --color-action: var(--action);
+  --color-copper: var(--copper);
+  --color-copper-rim: var(--copper-rim);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-light: var(--light);
+  --color-panel: var(--panel);
+  --color-gray: var(--gray);
+  --color-orange: var(--orange);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
   --color-root: #295fa6;
   --color-root-pale: #eaf3ff;
+  /* 扫弦练习和谱面用同一组方向色，橙色留给正在弹的那一拍。 */
+  --color-strum-down: var(--copper);
+  --color-strum-up: #415976;
   --radius-card: 9px;
 }

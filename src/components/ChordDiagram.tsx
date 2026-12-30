@@ -33,13 +33,13 @@ export function Diagram({
     >
       {!!active && <rect x={x(active) - 8} y="1" height={22 + 21 * count} width="16" rx="8" fill="#ffeddb" />}
       {Array.from({ length: count + 1 }, (_, n) => (
-        <path key={n} d={'M14 ' + (21 + 21 * n) + 'h102'} stroke="#9aaca0" strokeWidth={n ? 1.1 : 3.5} />
+        <path key={n} d={'M14 ' + (21 + 21 * n) + 'h102'} stroke="var(--staff)" strokeWidth={n ? 1.1 : 3.5} />
       ))}
       {strings.map((s) => (
         <path
           key={s}
           d={'M' + x(s) + ' 21v' + 21 * count}
-          stroke={s === active ? '#e37235' : s === start ? '#bc831e' : '#72887c'}
+          stroke={s === active ? '#e37235' : s === start ? '#bc831e' : 'var(--gray)'}
           strokeWidth={s === active || s === start ? 2.4 : 0.7 + s * 0.15}
         />
       ))}
@@ -53,7 +53,7 @@ export function Diagram({
             key={f.finger}
             className="barre-line"
             d={'M' + x(f.start) + ' ' + y(f.fret) + 'H' + x(f.end)}
-            stroke="#1a7157"
+            stroke="var(--action)"
             strokeWidth="14"
             strokeLinecap="round"
           />
@@ -82,7 +82,7 @@ export function Diagram({
             textAnchor="middle"
             fontSize="14"
             fontWeight="550"
-            fill={s === active ? '#cd561b' : '#527261'}
+            fill={s === active ? '#cd561b' : 'var(--soft-ink)'}
           >
             {p ? '○' : '×'}
           </text>
@@ -91,7 +91,7 @@ export function Diagram({
             {root && <circle r="9.3" fill="white" stroke="var(--root-tone)" strokeWidth="1.6" />}
             <circle
               r={root ? 7.5 : 9.1}
-              fill={s === active ? '#e37235' : root ? 'var(--root-tone)' : '#1a7157'}
+              fill={s === active ? '#e37235' : root ? 'var(--root-tone)' : 'var(--action)'}
             />
             <text textAnchor="middle" fill="white" y="4.4" fontSize="13" fontWeight="600">
               {p.finger}

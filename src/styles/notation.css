@@ -13,7 +13,7 @@
   gap: 2px;
   padding: 2px;
   border-radius: 9px;
-  background: #e9efe9;
+  background: var(--light);
 }
 .score-zoom button {
   height: 26px;
@@ -21,18 +21,18 @@
   border-radius: 7px;
   font-size: 12px;
   font-weight: 600;
-  color: #465a50;
+  color: var(--soft-ink);
   font-variant-numeric: tabular-nums;
 }
 .score-zoom button[aria-pressed='true'] {
-  background: var(--green);
+  background: var(--action);
   color: #fff;
 }
 .score-backdrop {
   position: fixed;
   inset: 0;
   z-index: 39;
-  background: #10201866;
+  background: #201e2266;
   backdrop-filter: blur(3px);
 }
 .score-card.expanded {
@@ -41,7 +41,7 @@
   z-index: 40;
   margin: 0;
   overflow-y: auto;
-  box-shadow: 0 24px 64px #0b241938;
+  box-shadow: 0 24px 64px #201e2238;
 }
 .score-card.expanded > .score-grid {
   zoom: var(--score-zoom, 1.2);
@@ -59,7 +59,7 @@
   display: none;
 }
 .study-layout .score-card.wide-expanded .score-grid.dense .bar:nth-child(odd):not(:last-child) .staff {
-  border-right: 1px solid #88958c;
+  border-right: 1px solid var(--staff);
 }
 .study-layout .score-card.wide-expanded .score-grid.dense .bar:nth-child(even) .staff {
   border-right: 0;
@@ -98,12 +98,12 @@
   padding: 0 10px;
 }
 .score-modes .tabs button[aria-pressed='true'] {
-  background: var(--green);
+  background: var(--action);
   color: white;
   box-shadow: none;
 }
 .score-modes .tabs button[aria-pressed='false']:hover {
-  background: #e1ede6;
+  background: var(--tint);
 }
 .score-card .phrase-controls {
   gap: 8px;
@@ -152,10 +152,10 @@
     display: flex;
   }
   .study-layout .score-grid:has(> .bar:nth-child(3)) .bar:nth-child(even):not(:last-child) .staff {
-    border-right: 1px solid #88958c;
+    border-right: 1px solid var(--staff);
   }
   .study-layout .score-grid.dense .bar:not(:last-child) .staff {
-    border-right: 1px solid #88958c;
+    border-right: 1px solid var(--staff);
   }
 }
 .score-grid.dense {
@@ -192,8 +192,8 @@
   opacity: 0.55;
 }
 .capo-pill {
-  background: #e9f3ed;
-  color: var(--green);
+  background: var(--tint);
+  color: var(--action);
 }
 .tab-section {
   position: absolute;
@@ -202,8 +202,8 @@
   font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--green);
-  background: #ebf5ee;
+  color: var(--action);
+  background: var(--tint);
   border-radius: 5px;
   padding: 2px 6px;
   white-space: nowrap;
@@ -255,7 +255,7 @@
   top: calc((100% - 1px) * (var(--stem-string, 1) - 1) / 5 - 3px);
   height: calc(max(24px, (100% - 1px) * (var(--max-string, 6) - var(--stem-string, 1)) / 5 + 10px));
   width: 12px;
-  color: #1b7355;
+  color: var(--color-strum-down);
   pointer-events: none;
 }
 .tab-arp svg {
@@ -289,7 +289,7 @@
   border-bottom: 8px solid currentColor;
 }
 .tab-strum.up {
-  color: #c4511a;
+  color: var(--color-strum-up);
 }
 .tab-strum.up::before {
   top: 0;
@@ -302,11 +302,11 @@
   border-top: 8px solid currentColor;
 }
 .tab-tech.strum-dir {
-  color: #1b7355;
+  color: var(--color-strum-down);
   left: calc(var(--center) - 14px);
 }
 .tab-tech.strum-dir.up {
-  color: #c4511a;
+  color: var(--color-strum-up);
 }
 .tab-strum-span {
   position: absolute;
@@ -339,7 +339,7 @@
   translate: -50% -50%;
   font-size: 16px;
   font-weight: 700;
-  color: var(--ink, #233b32);
+  color: var(--ink);
   pointer-events: none;
 }
 .beat.selected .tab-stroke-cell {
@@ -352,13 +352,13 @@
   translate: -50% -50%;
   display: grid;
   place-items: center;
-  color: #465a50;
+  color: var(--soft-ink);
   pointer-events: none;
 }
 .tab-rest.text {
   font-size: 13px;
   font-weight: 600;
-  color: #829189;
+  color: var(--gray);
   background: white;
   padding: 0 3px;
 }
@@ -402,7 +402,7 @@
   top: calc(100% + 44px);
   font-size: 13px;
   font-weight: 500;
-  color: #364d42;
+  color: var(--ink);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -565,7 +565,6 @@
 
 .rhythmic,
 .key-symbol {
-  --ink: #233b32;
   --depth: 23px;
   --stem-width: 1.5px;
   --center: 50%;
@@ -610,10 +609,10 @@
   padding: 0 9px 0 2px;
 }
 .rhythmic .lines i {
-  background: #85988c;
+  background: var(--staff);
 }
 .rhythmic .bar .staff {
-  border-color: #5e7168;
+  border-color: var(--soft-ink);
   min-width: 0;
 }
 .rhythmic .beat {
@@ -745,7 +744,7 @@
 }
 .score-card .score-grid.rhythmic .beat-label {
   top: calc(100% + var(--depth) + 10px);
-  color: #68786f;
+  color: var(--gray);
   font-variant-numeric: tabular-nums;
 }
 .score-card .score-grid.rhythmic .beat-label.counting {
@@ -757,24 +756,24 @@
   align-items: center;
   flex-wrap: wrap;
   font-size: 13px;
-  color: #596c61;
+  color: var(--gray);
   line-height: 1.5;
   margin-bottom: 11px;
   min-height: 26px;
 }
 .rhythm-readout b {
-  color: var(--dark);
+  color: var(--ink);
   font-weight: 600;
 }
 .rhythm-readout button {
   margin-left: auto;
-  color: var(--green);
+  color: var(--action);
   background: var(--light);
   border-radius: 7px;
   padding: 5px 9px;
 }
 .rhythm-readout button[aria-pressed='true'] {
-  background: var(--mint);
+  background: var(--tint);
 }
 .score-card .rhythm-readout + .transport {
   margin-top: 0;
@@ -843,7 +842,7 @@
 }
 .rhythm-guide p {
   margin: 0;
-  color: #42554c;
+  color: var(--soft-ink);
 }
 .rhythm-key {
   display: grid;
@@ -865,7 +864,7 @@
   display: block;
   font-size: 12px;
   font-weight: 500;
-  color: var(--green);
+  color: var(--action);
 }
 .key-symbol {
   display: block;
@@ -877,7 +876,7 @@
   width: 18px;
   flex-shrink: 0;
   text-align: center;
-  background: #abb7af;
+  background: var(--line-strong);
   height: 1px;
 }
 .key-symbol:has(.key-second) {
@@ -996,7 +995,7 @@
     min-width: 0;
   }
   .original-row.two-per-row > .bar:first-child:not(:last-child) .staff {
-    border-right: 1px solid #5e7168;
+    border-right: 1px solid var(--soft-ink);
   }
   .original-row.two-per-row > .bar:nth-child(2):has(.tab-meter) {
     margin-left: 34px;
@@ -1033,8 +1032,8 @@
 .has-diagrams .tab-chord:hover,
 .original-tab .tab-chord.active,
 .has-diagrams .tab-chord.active {
-  background: #e9f5ed;
-  color: var(--green);
+  background: var(--tint);
+  color: var(--action);
 }
 .chord-preview-card {
   position: fixed;
@@ -1042,10 +1041,10 @@
   width: 214px;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid #cfe0d5;
+  border: 1px solid var(--line);
   background: #ffffff;
-  box-shadow: 0 14px 36px #0f2b1f29;
-  color: var(--ink, #233b32);
+  box-shadow: 0 14px 36px #241e1929;
+  color: var(--ink);
   pointer-events: none;
   text-align: center;
 }
@@ -1061,21 +1060,21 @@
 .chord-preview-head b {
   font-size: 18px;
   font-weight: 700;
-  color: var(--green);
+  color: var(--action);
 }
 .chord-preview-head span {
   font-size: 11px;
-  color: #6b7f74;
+  color: var(--gray);
 }
 .chord-preview-head button {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  color: #556b60;
+  color: var(--soft-ink);
 }
 .chord-preview-head button:hover {
-  background: #eef5f0;
-  color: var(--dark);
+  background: var(--panel);
+  color: var(--ink);
 }
 .chord-preview-diagram {
   display: grid;
@@ -1088,7 +1087,7 @@
 }
 .chord-preview-diagram svg path,
 .chord-preview-diagram svg circle {
-  stroke: var(--ink, #233b32);
+  stroke: var(--ink);
   stroke-width: 0.7px;
 }
 .chord-preview-diagram svg path {
@@ -1098,21 +1097,21 @@
   stroke-width: 2px;
 }
 .chord-preview-diagram svg path.barre {
-  stroke: var(--green);
+  stroke: var(--action);
   stroke-width: 4.8px;
   stroke-linecap: round;
 }
 .chord-preview-diagram svg circle.finger-dot {
-  fill: var(--green);
-  stroke: var(--green);
+  fill: var(--action);
+  stroke: var(--action);
 }
 .chord-preview-diagram svg text {
-  fill: var(--ink, #233b32);
+  fill: var(--ink);
   font-size: 6px;
   font-weight: 600;
 }
 .chord-preview-diagram svg text.string-num {
-  fill: #6c7f75;
+  fill: var(--gray);
   font-size: 4.8px;
   font-weight: 500;
 }
@@ -1123,12 +1122,12 @@
   gap: 2px;
   font-size: 12px;
   line-height: 1.45;
-  color: #4f6459;
+  color: var(--soft-ink);
 }
 .chord-fingering-barre {
   white-space: nowrap;
   font-weight: 500;
-  color: var(--ink, #233b32);
+  color: var(--ink);
 }
 .chord-fingering-notes {
   display: flex;
@@ -1142,7 +1141,7 @@
 .chord-fingering-item + .chord-fingering-item::before {
   content: '·';
   margin: 0 5px;
-  color: #93a79c;
+  color: var(--gray);
 }
 .has-diagrams .tab-chord {
   bottom: calc(100% + 20px);

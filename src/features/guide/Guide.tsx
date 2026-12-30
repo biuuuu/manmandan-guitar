@@ -42,7 +42,7 @@ export function Modal({
         >
           <HeroModal.CloseTrigger aria-label="关闭" />
           <HeroModal.Header className="mb-3 pr-8">
-            <HeroModal.Heading className="text-[21px] font-semibold text-[#1a4235] max-[675px]:text-[18px]">
+            <HeroModal.Heading className="text-[21px] font-semibold text-ink max-[675px]:text-[18px]">
               {title}
             </HeroModal.Heading>
           </HeroModal.Header>

@@ -6,12 +6,13 @@
 }
 .play-dock .backing-trigger[data-active='true'] {
   background: #ffffff20;
-  box-shadow: inset 0 -2px #edbb8c;
+  color: var(--brass);
+  box-shadow: inset 0 -2px var(--brass);
 }
 .play-dock .bubble.mix-popover {
   width: 370px;
   padding: 14px 18px;
-  box-shadow: 0 6px 30px #18382d26;
+  box-shadow: 0 6px 30px #241e1926;
   overscroll-behavior: contain;
 }
 .mix-title,
@@ -23,7 +24,7 @@
   gap: 8px;
 }
 .mix-title {
-  color: var(--green);
+  color: var(--action);
   min-height: 36px;
 }
 .mix-title h3 {
@@ -39,8 +40,8 @@
   color: var(--soft-ink);
 }
 .mix-close:hover {
-  color: var(--green);
-  background: var(--mint);
+  color: var(--action);
+  background: var(--tint);
   border-radius: 6px;
 }
 .mix-switch,
@@ -53,7 +54,7 @@
   width: 33px;
   border-radius: 12px;
   padding: 3px;
-  background: #929b95;
+  background: var(--gray);
 }
 .mix-switch i::after {
   display: block;
@@ -64,7 +65,7 @@
   background: white;
 }
 .mix-switch[aria-checked='true'] i {
-  background: var(--green);
+  background: var(--action);
 }
 .mix-switch[aria-checked='true'] i::after {
   margin-left: auto;
@@ -84,11 +85,11 @@
   font-weight: 500;
 }
 .groove-grid button:hover {
-  background: var(--mint);
+  background: var(--tint);
 }
 .groove-grid button[aria-pressed='true'] {
   color: white;
-  background: var(--green);
+  background: var(--action);
 }
 .groove-hint {
   margin: 10px 0 2px;
@@ -108,12 +109,9 @@
 }
 .mix-level > span:last-child {
   font-variant-numeric: tabular-nums;
-  color: var(--green);
+  color: var(--action);
   width: 44px;
   text-align: right;
-}
-.mix-level [data-slot='track'] {
-  background: #d5dbd3;
 }
 .mixer .mix-level:last-of-type {
   border-top: 1px solid var(--line);

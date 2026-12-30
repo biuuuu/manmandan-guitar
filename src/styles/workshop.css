@@ -4,10 +4,10 @@
   font: inherit;
   font-size: 14px;
   font-weight: 550;
-  border: 1px solid #dce4dd;
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 8px 13px;
-  color: #43574e;
+  color: var(--soft-ink);
   background: #fff;
   cursor: pointer;
 }
@@ -18,9 +18,9 @@
 .pill:hover,
 .pill[aria-pressed='true'],
 .hand-switch[aria-expanded='true'] {
-  background: var(--mint);
-  border-color: #a3cdbc;
-  color: var(--green);
+  background: var(--tint);
+  border-color: var(--copper-rim);
+  color: var(--action);
 }
 .pill.wrong[aria-pressed='true'] {
   background: #fff1dd;
@@ -39,7 +39,7 @@
   padding: 12px var(--pad);
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f3f8f2;
+  background: var(--panel);
 }
 .capo-heading,
 .capo-options {
@@ -53,17 +53,17 @@
 }
 .capo-heading h2 {
   margin: 0;
-  color: var(--green);
+  color: var(--action);
   font-size: 15px;
 }
 .capo-guide p {
   margin: 7px 0 0;
-  color: #43574e;
+  color: var(--soft-ink);
   font-size: 13px;
   line-height: 1.65;
 }
 .fret-numbers .capo-zero {
-  color: var(--green);
+  color: var(--action);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -74,7 +74,7 @@
   margin-left: auto;
 }
 .hand-switch {
-  background: #f0f6f0;
+  background: var(--panel);
   padding: 6px 10px;
   border-radius: 9px;
   font-size: 13px;
@@ -101,7 +101,7 @@
   height: auto;
 }
 .hands b {
-  color: var(--green);
+  color: var(--action);
   font-size: 15px;
 }
 .hands span {
@@ -124,19 +124,19 @@
   margin-top: 17px;
 }
 .wait-bar.live {
-  background: #f0faf3;
-  border-color: #b9dfc8;
+  background: var(--panel);
+  border-color: var(--copper-rim);
 }
 .wait-bar strong {
   font-size: 15px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--dark);
+  color: var(--ink);
 }
 .wait-bar span {
   font-size: 13px;
-  color: #586d62;
+  color: var(--soft-ink);
   margin-left: 16px;
   line-height: 1.6;
 }
@@ -148,13 +148,13 @@
   color: #a95825;
 }
 .drill-list button:hover {
-  background: #f5f7f2;
+  background: var(--panel);
 }
 .study-note,
 .change-box > small,
 .trainer-options small {
   display: block;
-  color: #6b7d73;
+  color: var(--gray);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -191,7 +191,7 @@
 .tuner p,
 .change-hint,
 .trainer-options .trainer-line {
-  color: #5d7065;
+  color: var(--gray);
   font-size: 14px;
   line-height: 1.65;
   margin-top: 5px;
@@ -205,7 +205,7 @@
   gap: 8px;
 }
 .layer-strip > div {
-  background: #e7ebe4;
+  background: var(--line);
   padding: 4px;
   border-radius: 11px;
 }
@@ -215,7 +215,7 @@
   padding: 0 13px;
   font-size: 14px;
   font-weight: 550;
-  color: #54665c;
+  color: var(--soft-ink);
   border-radius: 8px;
 }
 .layer-strip button b,
@@ -224,7 +224,7 @@
   place-items: center;
   font-size: 12px;
   background: #fff;
-  color: var(--green);
+  color: var(--action);
   width: 20px;
   height: 20px;
   border-radius: 100%;
@@ -232,8 +232,8 @@
 .layer-strip button[aria-pressed='true'],
 .drill-list button[aria-pressed='true'] {
   color: #fff;
-  background: var(--green);
-  box-shadow: 0 2px 3px #0f372712;
+  background: var(--action);
+  box-shadow: 0 2px 3px #241e1912;
 }
 .layer-strip button b svg,
 .drill-list b svg {
@@ -278,8 +278,8 @@
 .phrase-controls .phrase-trigger:hover,
 .phrase-controls .phrase-trigger[data-hovered='true'],
 .phrase-controls .phrase-trigger[aria-expanded='true'] {
-  background: var(--mint);
-  color: var(--green);
+  background: var(--tint);
+  color: var(--action);
 }
 .phrase-controls .phrase-trigger b {
   margin: 0;
@@ -296,7 +296,7 @@
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--paper);
-  box-shadow: 0 14px 36px #12291f24;
+  box-shadow: 0 14px 36px #241e1924;
   padding: 0;
 }
 .bar-picker-panel {
@@ -363,16 +363,16 @@
   font-variant-numeric: tabular-nums;
 }
 .bar-picker-chip:hover {
-  border-color: #9ec0ae;
-  background: var(--mint);
+  border-color: var(--copper-rim);
+  background: var(--tint);
 }
 .bar-picker-chip.active {
-  border-color: var(--green);
-  background: var(--green);
+  border-color: var(--action);
+  background: var(--action);
   color: #fff;
 }
 .bar-picker-chip.active small {
-  color: #d7e9df;
+  color: var(--tint);
 }
 .bar-picker-grid {
   display: grid;
@@ -395,11 +395,11 @@
   font-variant-numeric: tabular-nums;
 }
 .bar-picker-page:hover {
-  background: var(--mint);
-  color: var(--green);
+  background: var(--tint);
+  color: var(--action);
 }
 .bar-picker-page.active {
-  background: var(--green);
+  background: var(--action);
   color: #fff;
   font-weight: 600;
 }
@@ -449,18 +449,18 @@
   gap: 5px;
 }
 .bar-picker-show {
-  background: var(--mint);
-  color: var(--green);
+  background: var(--tint);
+  color: var(--action);
 }
 .bar-picker-show:hover {
-  background: #d5e4d9;
+  background: var(--line);
 }
 .bar-picker-loop {
-  background: var(--green);
+  background: var(--action);
   color: #fff;
 }
 .bar-picker-loop:hover {
-  background: var(--dark);
+  background: var(--ink);
 }
 .bar-picker-loop svg {
   width: 14px;
@@ -516,7 +516,7 @@
   gap: 12px;
 }
 .drill-list b {
-  background: #eef5ef;
+  background: var(--panel);
   width: 24px;
   height: 24px;
 }
@@ -537,9 +537,9 @@
 .choose-pair select,
 .trainer-options select {
   padding: 6px 8px;
-  color: var(--dark);
+  color: var(--ink);
   font-weight: 600;
-  background: #f6f9f4;
+  background: var(--panel);
   margin: 0 3px;
 }
 .choose-pair label,
@@ -557,12 +557,12 @@
   min-height: 154px;
   border-radius: 15px;
   border: 1px solid var(--line);
-  background: #fafbf8;
+  background: var(--panel);
 }
 .change-pair > button.current {
-  border: 1px solid #84b296;
-  background: linear-gradient(125deg, #e1f3e9, #f0f8ef);
-  color: var(--green);
+  border: 1px solid var(--copper-rim);
+  background: linear-gradient(125deg, var(--tint), var(--tint));
+  color: var(--action);
 }
 .change-pair button b,
 .change-pair button small {
@@ -573,13 +573,13 @@
   line-height: 1.5;
 }
 .change-pair button small {
-  color: #5d7269;
+  color: var(--gray);
 }
 .change-pair > svg {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--green);
+  color: var(--action);
 }
 .change-pair > svg.backwards {
   transform: translateX(-50%) rotate(180deg);
@@ -590,7 +590,7 @@
   display: grid;
   place-items: center;
   background: var(--light);
-  color: #718078;
+  color: var(--gray);
   font-size: 15px;
   border-radius: 100%;
 }
@@ -603,7 +603,7 @@
   margin: 12px 0 16px;
 }
 .change-hint b {
-  color: var(--dark);
+  color: var(--ink);
   margin-right: 12px;
 }
 .change-tools label {
@@ -639,11 +639,11 @@
   justify-content: center;
   min-height: 460px;
   text-align: center;
-  background: linear-gradient(180deg, #eff7ee, #fff 60%);
+  background: linear-gradient(180deg, var(--panel), #fff 60%);
 }
 .tune-caption {
   font-size: 15px;
-  color: var(--green);
+  color: var(--action);
   font-weight: 550;
 }
 .note-name {
@@ -655,11 +655,11 @@
 }
 .centered .note-name,
 .centered h2 {
-  color: var(--green);
+  color: var(--positive);
 }
 .dial small,
 .tune-row small {
-  color: #677b70;
+  color: var(--gray);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -674,21 +674,27 @@
   justify-content: space-between;
   align-items: center;
   height: 48px;
-  background: linear-gradient(90deg, transparent 45%, #d9f1e1 45%, #d9f1e1 55%, transparent 55%);
+  background: linear-gradient(
+    90deg,
+    transparent 45%,
+    var(--positive-soft) 45%,
+    var(--positive-soft) 55%,
+    transparent 55%
+  );
 }
 .scale-dial i {
   width: 1px;
   height: 13px;
-  background: #a8bbb0;
+  background: var(--line-strong);
 }
 .scale-dial .tick {
   height: 26px;
-  background: #839e8f;
+  background: var(--staff);
 }
 .scale-dial .zero {
   height: 40px;
   width: 2px;
-  background: var(--green);
+  background: var(--positive);
 }
 .scale-dial b {
   position: absolute;
@@ -711,11 +717,11 @@
   background: inherit;
 }
 .centered .scale-dial b {
-  background: var(--green);
+  background: var(--positive);
 }
 .dial-labels {
   font-size: 12px;
-  color: #6c8075;
+  color: var(--gray);
   margin-bottom: 20px;
 }
 .dial h2 {
@@ -735,10 +741,10 @@
   height: 20px;
   width: 4px;
   border-radius: 2px;
-  background: #d8e9dc;
+  background: var(--light);
 }
 .signal i.lit {
-  background: var(--green);
+  background: var(--positive);
 }
 .dial p[role='alert'] {
   color: #a44e21;
@@ -751,16 +757,16 @@
 .tune-row {
   width: 100%;
   gap: 8px;
-  color: #475f54;
-  border: 1px solid #e9eee8;
+  color: var(--soft-ink);
+  border: 1px solid var(--light);
   border-radius: 12px;
   padding: 4px 8px 4px 12px;
   margin: 8px 0;
 }
 .tune-row.chosen {
-  background: #e7f5ea;
-  border-color: #a7c9ac;
-  color: #12533f;
+  background: var(--tint);
+  border-color: var(--copper-rim);
+  color: var(--action-hover);
 }
 .tune-row button:first-child {
   flex: 1;
@@ -770,11 +776,11 @@
 .tune-row i {
   flex: 1;
   min-width: 14px;
-  background: #becfc2;
+  background: var(--line-strong);
   border-radius: 6px;
 }
 .tune-row.chosen i {
-  background: #6ca181;
+  background: var(--copper-line);
 }
 .tune-row b {
   min-width: 34px;
@@ -785,7 +791,7 @@
   text-align: right;
 }
 .tune-row .tool {
-  color: var(--green);
+  color: var(--action);
 }
 .possible {
   display: flex;
@@ -802,7 +808,7 @@
 }
 /* 乐理互动和节拍器专项。 */
 .theory-quiz {
-  background: #f6f8f4;
+  background: var(--panel);
   border-radius: 13px;
   padding: 16px 19px;
   margin: 17px 0;
@@ -824,12 +830,12 @@
 }
 .theory-quiz h3 span {
   font-size: 13px;
-  color: var(--green);
+  color: var(--action);
   margin-right: 13px;
 }
 .feedback {
   margin-top: 13px;
-  color: var(--dark);
+  color: var(--ink);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -851,7 +857,7 @@
   text-align: center;
   line-height: 1.6;
   font-weight: 550;
-  color: var(--green);
+  color: var(--action);
   font-size: 14px;
 }
 .live-tempo.quiet {

@@ -42,8 +42,8 @@
   background: #fffefa;
 }
 .catalogue-search:focus-within {
-  border-color: var(--green);
-  box-shadow: 0 0 0 2px var(--mint);
+  border-color: var(--copper-line);
+  box-shadow: 0 0 0 2px var(--tint);
 }
 .catalogue-search input {
   width: 100%;
@@ -54,7 +54,7 @@
   background: none;
 }
 .catalogue-search input::placeholder {
-  color: #70786e;
+  color: var(--gray);
 }
 .catalogue-head .text-action {
   min-height: 42px;
@@ -62,7 +62,7 @@
 .song-resume {
   gap: 20px;
   min-height: 98px;
-  background: #edf2e9;
+  background: linear-gradient(105deg, #eae6dc, #f4efe8 60%, #efe9df);
   border-radius: 9px;
   overflow: hidden;
   padding-right: 24px;
@@ -91,7 +91,7 @@
 .song-resume p {
   margin-top: 5px;
   line-height: 1.6;
-  color: #516359;
+  color: var(--soft-ink);
   font-size: 14px;
 }
 .song-resume .primary {
@@ -127,7 +127,7 @@
 .library-filters input {
   width: 15px;
   height: 15px;
-  accent-color: var(--green);
+  accent-color: var(--action);
 }
 .library-filters .song-select {
   position: relative;
@@ -152,7 +152,7 @@
 }
 .library-filters label:has(input:checked),
 .song-select select:hover {
-  color: var(--green);
+  color: var(--copper);
 }
 .filter-toggle,
 .filter-reset span,
@@ -160,7 +160,7 @@
   display: none;
 }
 .filter-reset {
-  color: var(--green);
+  color: var(--copper);
   min-height: 40px;
 }
 .filter-reset svg {
@@ -190,7 +190,7 @@
 .song-columns {
   grid-template-columns: var(--song-title) 1fr var(--song-actions);
   height: 38px;
-  border-bottom: 1px solid #e7e8df;
+  border-bottom: 1px solid var(--line);
   color: var(--gray);
   font-size: 13px;
   text-align: center;
@@ -253,12 +253,12 @@
   align-items: flex-start;
 }
 .song-kind b {
-  color: var(--green);
+  color: var(--copper);
   font-size: 15px;
   font-weight: 550;
 }
 .song-kind small {
-  color: var(--green);
+  color: var(--positive);
   font-size: 12px;
 }
 .song-option .lucide {
@@ -277,20 +277,20 @@
   height: 18px;
 }
 .catalogue .star-song[aria-pressed='true'] svg {
-  color: #aa622e;
+  color: var(--copper);
 }
 .song-preview[aria-pressed='true'],
 .song-preview:hover,
 .catalogue .star-song:hover {
-  background: var(--mint);
-  color: var(--green);
+  background: var(--tint);
+  color: var(--copper);
 }
 .song-version[data-audition='true'] .song-option,
 .song-option:hover,
 .song-row:has(.song-version:only-child .song-option:hover) .song-title,
 .song-row:has(button.song-title:hover) .song-option,
 button.song-title:hover {
-  background: #eef2e9;
+  background: #f2eee7;
 }
 .song-pages {
   gap: 20px;
@@ -300,7 +300,7 @@ button.song-title:hover {
 }
 .song-pages button {
   min-height: 44px;
-  color: var(--green);
+  color: var(--action);
 }
 @media (max-width: 900px) {
   .catalogue {
@@ -335,7 +335,7 @@ button.song-title:hover {
   .filter-toggle {
     display: inline-flex;
     min-height: 44px;
-    color: var(--green);
+    color: var(--action);
     font-weight: 550;
   }
   .filter-toggle[aria-expanded='true'] {
