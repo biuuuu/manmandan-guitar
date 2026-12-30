@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Accordion, Button, Chip, Kbd, Modal as HeroModal, Switch as HeroSwitch } from '@heroui/react'
 import { Check, Lightbulb, BookOpen, Target, ChevronRight } from 'lucide-react'
-import { AppSlider } from '../../components/ui/AppSlider'
 import { audio, type TimbreStatus } from '../../lib/audio'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
 import { type Prefs } from '../../hooks/player'
@@ -120,7 +119,15 @@ const timbreHints: Record<TimbreStatus, string> = {
   ready: '钢弦木吉他采样已就绪（已本地缓存）。',
   error: '采样加载失败或当前离线，已自动回退为内置音色。',
 }
-export function Settings({ prefs, setPrefs }: { prefs: Prefs; setPrefs: (v: Prefs) => void }) {
+export function Settings({
+  prefs,
+  setPrefs,
+  children,
+}: {
+  prefs: Prefs
+  setPrefs: (v: Prefs) => void
+  children?: ReactNode
+}) {
   const [timbreStatus, setTimbreStatus] = useState<TimbreStatus>(() => audio.getTimbreStatus())
   useEffect(() => audio.subscribeTimbre(setTimbreStatus), [])
   return (
@@ -151,17 +158,7 @@ export function Settings({ prefs, setPrefs }: { prefs: Prefs; setPrefs: (v: Pref
         value={prefs.realGuitar}
         update={(realGuitar) => setPrefs({ ...prefs, realGuitar })}
       />
-      <div className="volume-setting flex items-center gap-4 py-5 text-[15px] font-[550]">
-        <span className="shrink-0">练习音量</span>
-        <AppSlider
-          label="练习音量"
-          min={0}
-          max={100}
-          value={prefs.volume}
-          onChange={(volume) => setPrefs({ ...prefs, volume })}
-        />
-        <span className="text-green min-w-[42px] text-right tabular-nums">{prefs.volume}%</span>
-      </div>
+      {children}
       <p className="settings-note">
         学习记录保存在当前浏览器。今日练习时长统计播放和手动练习的活跃时间。只有主动开启调音或真琴跟练才会申请麦克风，声音仅在本机分析。
       </p>

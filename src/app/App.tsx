@@ -1,3 +1,5 @@
+import { MixContext } from '../components/MixContext'
+import { Mixer, Accompaniment } from '../components/Accompaniment'
 import { Navigation } from './Navigation'
 import { pathByPage, pageFromLocation, type Page } from './routes'
 import { Alert, Button, Kbd, ProgressBar, Toast, toast } from '@heroui/react'
@@ -74,6 +76,8 @@ export function App() {
   const clipIndex = usePracticeStore((s) => s.saved.clipIndex)
   const study = usePracticeStore((s) => s.saved.study)
   const singing = usePracticeStore((s) => s.saved.singing)
+  const mix = usePracticeStore((s) => s.saved.mix)
+  useEffect(() => audio.setMix(mix), [mix])
   const metronome = usePracticeStore((s) => s.saved.metronome)
   // 在应用层同步，直接进入任一练习页也能沿用上次选择的节拍音色。
   useEffect(() => {
@@ -261,7 +265,13 @@ export function App() {
 
   const dialogs: Record<NonNullable<Dialog>, [string, ReactNode]> = {
     tune: ['快速调音', <Tuner sound={player.sound} touch={touch} />],
-    settings: ['练习设置', <Settings prefs={prefs} setPrefs={changePrefs} />],
+    settings: [
+      '练习设置',
+      <Settings prefs={prefs} setPrefs={changePrefs}>
+        <Accompaniment />
+        <Mixer />
+      </Settings>,
+    ],
     lesson: [lesson.title, <Guide lesson={lesson} close={() => show(null)} />],
     help: [
       '怎么看六线谱？',
@@ -349,7 +359,16 @@ export function App() {
     go: goPage,
   }
   return (
-    <>
+    <MixContext.Provider
+      value={{
+        prefs,
+        setPrefs: changePrefs,
+        mix,
+        metro: metronome,
+        setMix: (patch) => updateSaved((s) => ({ ...s, mix: { ...s.mix, ...patch } })),
+        setMetro: (patch) => updateSaved((s) => ({ ...s, metronome: { ...s.metronome, ...patch } })),
+      }}
+    >
       <Navigation
         page={page}
         go={goPage}
@@ -511,6 +530,6 @@ export function App() {
         </Modal>
       )}
       <Toast.Provider placement="bottom" />
-    </>
+    </MixContext.Provider>
   )
 }

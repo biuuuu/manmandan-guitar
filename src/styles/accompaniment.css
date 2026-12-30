@@ -1,0 +1,189 @@
+/* 两个面板都紧贴底栏，窄屏用视口宽度限制，不覆盖暂停键。 */
+.play-dock .sound-controls .tool.backing-trigger {
+  width: auto;
+  padding-inline: 10px;
+  font-size: 14px;
+}
+.play-dock .backing-trigger[data-active='true'] {
+  background: #ffffff20;
+  box-shadow: inset 0 -2px #edbb8c;
+}
+.play-dock .bubble.mix-popover {
+  width: 370px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 30px #18382d26;
+  overscroll-behavior: contain;
+}
+.mix-title,
+.mix-level,
+.mix-switch,
+.mute-master {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mix-title {
+  color: var(--green);
+  min-height: 36px;
+}
+.mix-title h3 {
+  margin: 0 auto 0 0;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.mix-close {
+  margin-right: -6px;
+  width: 34px;
+  height: 34px;
+  color: var(--soft-ink);
+}
+.mix-close:hover {
+  color: var(--green);
+  background: var(--mint);
+  border-radius: 6px;
+}
+.mix-switch,
+.mute-master {
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.mix-switch i {
+  width: 33px;
+  border-radius: 12px;
+  padding: 3px;
+  background: #929b95;
+}
+.mix-switch i::after {
+  display: block;
+  content: '';
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+}
+.mix-switch[aria-checked='true'] i {
+  background: var(--green);
+}
+.mix-switch[aria-checked='true'] i::after {
+  margin-left: auto;
+}
+.groove-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 9px;
+  gap: 6px;
+}
+.groove-grid button {
+  min-height: 40px;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--light);
+  font-size: 14px;
+  font-weight: 500;
+}
+.groove-grid button:hover {
+  background: var(--mint);
+}
+.groove-grid button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+.groove-hint {
+  margin: 10px 0 2px;
+  line-height: 1.55;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--soft-ink);
+}
+.mix-level {
+  min-height: 44px;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.mix-level > span:first-child {
+  width: 4em;
+}
+.mix-level > span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+  width: 44px;
+  text-align: right;
+}
+.mix-level [data-slot='track'] {
+  background: #d5dbd3;
+}
+.mixer .mix-level:last-of-type {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-top: 6px;
+  font-weight: 650;
+}
+.mixer .groove-hint {
+  margin-top: 4px;
+}
+.metro-settings .backing,
+.modal__body .backing,
+.modal__body .mixer {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 900px) {
+  .play-dock .backing-trigger span {
+    display: none;
+  }
+  .play-dock .sound-controls .tool.backing-trigger {
+    width: 44px;
+    padding: 0;
+  }
+}
+@media (max-width: 675px) {
+  .play-dock .sound-controls .tool.backing-trigger {
+    width: 36px;
+  }
+  .play-dock .sound-controls {
+    gap: 0;
+  }
+}
+@media (max-width: 400px) {
+  .transport.play-dock {
+    padding-inline: 6px;
+  }
+  .play-dock .sound-controls > .tool,
+  .play-dock .sound-controls > .tool:first-child,
+  .play-dock .sound-controls .tool.backing-trigger,
+  .play-dock .skip {
+    width: 34px;
+    min-width: 0;
+  }
+}
+@media (max-width: 374px) {
+  .transport.play-dock {
+    padding-inline: 4px;
+  }
+  .play-dock .sound-controls > .tool,
+  .play-dock .sound-controls > .tool:first-child,
+  .play-dock .sound-controls .tool.backing-trigger,
+  .play-dock .skip {
+    width: 30px;
+  }
+  .play-dock .stepper button:not(.bpm) {
+    min-width: 0;
+    width: 26px;
+  }
+  .play-dock .bubble.mix-popover {
+    padding-inline: 12px;
+    right: 8px;
+  }
+  .groove-grid {
+    gap: 4px;
+  }
+  .groove-grid button {
+    font-size: 12px;
+  }
+  .mix-level {
+    gap: 6px;
+  }
+}

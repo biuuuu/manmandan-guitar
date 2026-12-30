@@ -1,8 +1,11 @@
 import { createPortal } from 'react-dom'
+import { Accompaniment, Mixer } from './Accompaniment'
+import { useMix } from './MixContext'
 import { LoopPanel } from './LoopPanel'
 import { useCallback, useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
 import {
   CircleHelp,
+  Drum,
   Maximize2,
   Minimize2,
   Minus,
@@ -52,7 +55,8 @@ export function Score({
   firstBar = 1,
 }: ScoreProps) {
   const { running, cursor, count, seek, toggle, peek } = player
-  const [popup, setPopup] = useState<'bpm' | 'volume' | 'loop' | null>(null)
+  const { mix } = useMix()
+  const [popup, setPopup] = useState<'bpm' | 'volume' | 'loop' | 'backing' | null>(null)
   const [expanded, setExpanded] = useState(false)
   const [zoom, setZoom] = useState<1 | 1.2 | 1.4>(1.2)
   const [cardWidth, setCardWidth] = useState(0)
@@ -366,6 +370,22 @@ export function Score({
                 <MetronomeIcon />
               </button>
               <button
+                className="tool backing-trigger"
+                aria-label="节奏伴奏"
+                title={mix.enabled ? '伴奏 · ' + mix.style : '节奏伴奏已关闭'}
+                aria-expanded={popup === 'backing'}
+                data-active={mix.enabled && mix.backingVolume > 0}
+                onClick={() => setPopup(popup === 'backing' ? null : 'backing')}
+              >
+                <Drum />
+                <span>伴奏</span>
+              </button>
+              {popup === 'backing' && (
+                <div className="bubble mix-popover">
+                  <Accompaniment close={() => setPopup(null)} />
+                </div>
+              )}
+              <button
                 className="tool"
                 title="音量"
                 aria-label="音量"
@@ -375,23 +395,8 @@ export function Score({
                 {prefs.volume ? <Volume2 /> : <VolumeX />}
               </button>
               {popup === 'volume' && (
-                <div className="bubble">
-                  <div className="flex flex-col gap-2.5 text-[14px] font-medium">
-                    <span>音量 {prefs.volume}%</span>
-                    <AppSlider
-                      label="练习音量"
-                      min={0}
-                      max={100}
-                      value={prefs.volume}
-                      onChange={(volume) => setPrefs({ ...prefs, volume })}
-                    />
-                  </div>
-                  <button
-                    className="text-action"
-                    onClick={() => setPrefs({ ...prefs, volume: prefs.volume ? 0 : 78 })}
-                  >
-                    {prefs.volume ? '静音' : '恢复声音'}
-                  </button>
+                <div className="bubble mix-popover">
+                  <Mixer close={() => setPopup(null)} />
                 </div>
               )}
             </div>

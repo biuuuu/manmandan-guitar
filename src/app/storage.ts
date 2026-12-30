@@ -6,6 +6,7 @@ import { defaults, type Prefs } from '../hooks/player'
 import { lessons, shapes, type ShapeName } from '../lib/music'
 import { tabPageSizes, type TabStyle } from '../lib/notation'
 import { strumPatterns, type StrumPattern } from '../lib/repertoire'
+import { grooves, defaultMix, type Mix } from '../lib/groove'
 import { clickSounds } from '../lib/click'
 import { defaultMetronome, signatures, type MetronomeSettings } from '../lib/rhythm'
 import { directions, initialSinging, modes, prompts, ranges } from '../lib/solfege'
@@ -21,6 +22,7 @@ export type Saved = {
   mode: Display
   times: Record<string, number>
   prefs: Prefs
+  mix: Mix
   metronome: MetronomeSettings
   tempos: Record<string, number>
   clips: Clip[]
@@ -37,6 +39,7 @@ export const initial: Saved = {
   mode: '指法',
   times: {},
   prefs: defaults,
+  mix: defaultMix,
   metronome: defaultMetronome,
   tempos: {},
   clips: [blankClip(1)],
@@ -84,6 +87,13 @@ const prefsSchema = z.object({
   muteNotes: z.boolean().catch(defaults.muteNotes),
   realGuitar: z.boolean().catch(defaults.realGuitar),
   volume: z.number().finite().min(0).max(100).catch(defaults.volume),
+})
+
+const mixSchema = z.object({
+  enabled: z.boolean().catch(defaultMix.enabled),
+  style: z.enum(grooves).catch(defaultMix.style),
+  backingVolume: z.number().finite().min(0).max(100).catch(defaultMix.backingVolume),
+  guitarVolume: z.number().finite().min(0).max(100).catch(defaultMix.guitarVolume),
 })
 
 const metronomeSchema = z.object({
@@ -151,6 +161,7 @@ const savedEnvelopeSchema = z.object({
   mode: displaySchema.catch(initial.mode),
   times: z.record(z.string(), z.number().finite().min(0)).catch(initial.times),
   prefs: prefsSchema.catch(defaults),
+  mix: mixSchema.catch(defaultMix),
   metronome: metronomeSchema.catch(defaultMetronome),
   tempos: z.record(z.string(), z.number().finite().min(30).max(240)).catch(initial.tempos),
   clips: z.array(clipSchema).min(1).catch(initial.clips),
@@ -201,6 +212,7 @@ export function parseSaved(raw: unknown): Saved {
     mode: data.mode,
     times: data.times,
     prefs: data.prefs,
+    mix: data.mix,
     metronome: data.metronome,
     tempos: data.tempos,
     clips: data.clips,

@@ -1,12 +1,14 @@
 import { Button, Input, ToggleButton } from '@heroui/react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Hand, Minus, Plus, Play, Square, Volume2, VolumeX, SlidersHorizontal, Guitar } from 'lucide-react'
+import { Accompaniment } from '../../components/Accompaniment'
 import { AppSelect } from '../../components/ui/AppSelect'
 import { AppSlider } from '../../components/ui/AppSlider'
 import { cn } from '../../lib/cn'
 import { MetronomeIcon } from '../../components/Art'
 import { Switch } from '../guide/Guide'
 import { audio } from '../../lib/audio'
+import { ticksPerBeat } from '../../lib/groove'
 import { clickSounds, type ClickSound } from '../../lib/click'
 import {
   barPlan,
@@ -35,38 +37,51 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
   const getSettings = useEffectEvent(() => options)
   const [pulse, setPulse] = useState(0)
   const arm = useRef<SVGGElement>(null)
-  const { parts } = meterGrid(options)
+  const { beats, parts } = meterGrid(options)
   useEffect(() => {
     setPulse(0)
     if (!running) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pending: { when: number; step: number }[] = []
     let frame = 0
-    let step = 0
+    // 摆锤与点击声按用户选择的细分走。伴奏共享同一时钟，独立读取每拍 12 格。
+    const stride = ticksPerBeat / parts
+    let tick = 0
     let next = audio.now + 0.06
     let previous = -1
-    let period = 60 / getSettings().bpm / parts
+    let period = 60 / getSettings().bpm / ticksPerBeat
     let last = { when: next, step: 0 }
     // 音频提前排队，画面按同一个 AudioContext 时钟追踪。速度调整不重置小节。
     function schedule() {
       const latest = getSettings()
       const now = audio.now
       // 跨小节的最后一段间隔仍采用上一小节速度，新速度从下一小节第一拍起生效。
-      const desired = 60 / barPlan(Math.max(0, step - 1), latest).bpm / parts
+      const desired = 60 / barPlan(Math.max(0, Math.floor((tick - 1) / stride)), latest).bpm / ticksPerBeat
       if (desired !== period) {
         if (previous >= 0) next = Math.max(now + 0.012, previous + desired)
         period = desired
       }
       if (next < now - 0.05) next = now + 0.018
       while (next <= now + 0.09) {
-        const type = pulseType(step, latest)
+        const step = Math.floor(tick / stride)
         const plan = barPlan(step, latest)
-        period = 60 / plan.bpm / parts
-        if (!plan.quiet) audio.click(type === 'accent', next, type === 'sub', latest.sound)
-        pending.push({ when: next, step })
+        period = 60 / plan.bpm / ticksPerBeat
+        if (tick % stride === 0) {
+          const type = pulseType(step, latest)
+          if (!plan.quiet) audio.click(type === 'accent', next, type === 'sub', latest.sound)
+          pending.push({ when: next, step })
+        }
+        if (!plan.quiet)
+          audio.drumTick(
+            Math.floor(tick / ticksPerBeat) % beats,
+            tick % ticksPerBeat,
+            beats,
+            latest.meter === '6/8',
+            next,
+          )
         previous = next
         next += period
-        step++
+        tick++
       }
     }
     function draw() {
@@ -77,7 +92,7 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
       }
       // 摆锤在每个正拍到达左右端点，细分音只更新小圆点。
       if (arm.current) {
-        const end = pending[0]?.when ?? next
+        const end = pending[0]?.when ?? next + ((stride - (tick % stride)) % stride) * period
         const ratio = Math.max(0, Math.min(1, (now - last.when) / (end - last.when)))
         const angle = reduced.matches ? 0 : -33 * Math.cos((Math.PI * (last.step + ratio)) / parts)
         arm.current.setAttribute('transform', 'rotate(' + angle + ' 180 124)')
@@ -93,8 +108,9 @@ function useBeatClock(options: MetronomeSettings, running: boolean) {
       cancelAnimationFrame(frame)
       node?.removeAttribute('transform')
       audio.stopClicks()
+      audio.stopDrums()
     }
-  }, [running, options.meter, parts])
+  }, [running, options.meter, parts, beats])
   return { pulse: pulse % meterGrid(options).total, arm, plan: barPlan(pulse, options) }
 }
 
@@ -210,7 +226,8 @@ export function Metronome({
     }
     try {
       audio.stopClicks()
-      await audio.enable({ guitar: false })
+      audio.stopDrums()
+      await audio.enable({ guitar: false, backing: true })
       if (id === serial.current && !document.hidden) setRunning(true)
     } catch {
       report('无法开启声音，请检查浏览器的声音权限。')
@@ -533,6 +550,7 @@ export function Metronome({
             value={accent}
             update={(v) => change({ accent: v })}
           />
+          <Accompaniment standalone />
           <div className="volume-setting">
             <button
               className="tool"
@@ -546,7 +564,7 @@ export function Metronome({
             <span>{volume}%</span>
           </div>
           <p className="text-gray mt-1 text-[13px] leading-[1.6]">
-            总音量控制吉他和节拍。随谱打拍沿用这里的音色和节拍音量。
+            总音量控制吉他、节拍和伴奏。静音节拍后可只听伴奏。
           </p>
         </section>
       </div>

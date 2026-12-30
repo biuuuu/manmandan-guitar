@@ -89,7 +89,10 @@ try {
   await page.reload()
   await click('节拍器')
   assert.equal(await bpm.inputValue(), '180')
-  assert.equal(await page.getByRole('button', { name: '6/8' }).getAttribute('aria-pressed'), 'true')
+  assert.equal(
+    await page.getByRole('button', { name: '6/8', exact: true }).getAttribute('aria-pressed'),
+    'true',
+  )
   await click('点按测速')
   await page.waitForTimeout(500)
   await click('点按测速')
@@ -148,7 +151,7 @@ try {
   assert.equal(live[3].signature, normal[1])
   assert.equal(live[4].signature, accents[1])
   for (let n = 1; n < live.length; n++) assert.ok(Math.abs(live[n].when - live[n - 1].when - 1 / 3) < 0.002)
-  // 换到课谱，确认节拍的音色和增益沿用，吉他仍然直达总音量。
+  // 换到课谱，确认节拍的音色和增益沿用，吉他和节拍分别经过自己的增益，再进入同一个总音量。
   await slider.press('ArrowLeft')
   assert.equal(await slider.inputValue(), '99')
   await click('练习室')
@@ -164,8 +167,9 @@ try {
   const guitar = events.find((e) => e.duration > 1)
   assert.equal(tick.signature, accents[1])
   assert.ok(Math.abs(tick.gains[1] - 0.99) < 0.001, JSON.stringify(tick))
-  assert.equal(tick.gains[2], guitar.gains[1])
-  assert.ok(Math.abs(guitar.gains[1] - 0.78) < 0.001)
+  assert.equal(tick.gains[2], guitar.gains[2])
+  assert.equal(guitar.gains[1], 1)
+  assert.ok(Math.abs(guitar.gains[2] - 0.78) < 0.001)
   console.log('五种音色、静音恢复、记忆音量、切换不重置节奏和随谱增益通过')
   assert.deepEqual(errors, [])
   console.log('设置保存、点按测速、12 种窗口宽度、弹层停止通过')

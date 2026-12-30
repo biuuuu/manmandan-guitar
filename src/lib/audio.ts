@@ -1,5 +1,7 @@
 import { CacheStorage, Soundfont, type NoteHandle } from 'smplr'
 import { createClick, type ClickSound } from './click.ts'
+import { loadDrums } from './drums.ts'
+import { defaultMix, makeGroove, ticksPerBeat, type Mix, type Drum } from './groove.ts'
 import { defaultMetronome } from './rhythm.ts'
 import { pitch, type Position, type Step } from './music.ts'
 
@@ -16,6 +18,12 @@ class GuitarAudio {
   ctx?: AudioContext
   output?: GainNode
   private clickOutput?: GainNode
+  private guitarOutput?: GainNode
+  private backingOutput?: GainNode
+  private mix = defaultMix
+  private kit?: Map<Drum, AudioBuffer>
+  private loadingDrums?: Promise<void>
+  private patterns = new Map<string, ReturnType<typeof makeGroove>>()
   private clickVolume = defaultMetronome.clickVolume / 100
   private clickSound: ClickSound = defaultMetronome.sound
   private clicks = new Map<string, AudioBuffer>()
@@ -61,7 +69,7 @@ class GuitarAudio {
     const inst = Soundfont(this.ctx, {
       instrument: 'acoustic_guitar_steel',
       kit: 'MusyngKite',
-      destination: this.output,
+      destination: this.guitarOutput!,
       ...(storage ? { storage } : {}),
       notesToLoad: {
         notes: GUITAR_MIDI_RANGE,
@@ -81,13 +89,19 @@ class GuitarAudio {
     return this.loadPromise
   }
 
-  enable({ guitar = true } = {}) {
+  enable({ guitar = true, backing = false } = {}) {
     if (!this.ctx) {
       this.ctx = new AudioContext()
       this.output = this.ctx.createGain()
       this.output.gain.value = this.volume
       this.output.connect(this.ctx.destination)
-      // 节拍单独调节后再经过总音量。吉他不经过这个节点，原来的总静音仍然有效。
+      // 吉他、节拍、伴奏三路并联，再接总音量。切换真琴采样后仍然走同一个吉他通道。
+      this.guitarOutput = this.ctx.createGain()
+      this.guitarOutput.gain.value = this.mix.guitarVolume / 100
+      this.guitarOutput.connect(this.output)
+      this.backingOutput = this.ctx.createGain()
+      this.backingOutput.gain.value = this.mix.enabled ? this.mix.backingVolume / 100 : 0
+      this.backingOutput.connect(this.output)
       this.clickOutput = this.ctx.createGain()
       this.clickOutput.gain.value = this.clickVolume
       this.clickOutput.connect(this.output)
@@ -96,7 +110,40 @@ class GuitarAudio {
     if (guitar && this.realGuitar && this.timbreStatus === 'idle') {
       void this.ensureSampler()
     }
+    // 第一次打拍或播放前完成解码，预备拍和第一拍都不受加载耗时影响。
+    if (backing && !this.kit) {
+      this.loadingDrums ??= loadDrums(this.ctx)
+        .then((kit) => {
+          this.kit = kit
+        })
+        .finally(() => {
+          this.loadingDrums = undefined
+        })
+      return Promise.all([resumed, this.loadingDrums]).then(() => undefined)
+    }
     return resumed
+  }
+  setMix(mix: Mix) {
+    this.mix = mix
+    this.guitarOutput?.gain.setTargetAtTime(mix.guitarVolume / 100, this.now, 0.008)
+    this.backingOutput?.gain.setTargetAtTime(mix.enabled ? mix.backingVolume / 100 : 0, this.now, 0.008)
+  }
+  // 每次只排当前细分格的敲击，切换风格不重启时钟，也不会把上一小节提前排完。
+  drumTick(beat: number, slot: number, beats: number, compound: boolean, time: number) {
+    if (!this.kit || !this.mix.enabled || !this.mix.backingVolume) return
+    const key = this.mix.style + ':' + beats + ':' + compound
+    let pattern = this.patterns.get(key)
+    if (!pattern) {
+      pattern = makeGroove(this.mix.style, beats, compound)
+      this.patterns.set(key, pattern)
+    }
+    for (const hit of pattern[beat * ticksPerBeat + slot]) {
+      const sample = this.kit.get(hit.drum)
+      if (sample) this.sound(-1, sample, time, hit.level)
+    }
+  }
+  stopDrums() {
+    this.damp(-1, this.now)
   }
   setClick(sound: ClickSound, volume: number) {
     this.clickSound = sound
@@ -166,7 +213,9 @@ class GuitarAudio {
     node.buffer = buffer
     const gain = ctx.createGain()
     gain.gain.value = level
-    node.connect(gain).connect(key === 0 ? this.clickOutput! : this.output!)
+    // 正数是弦号，0 是节拍，-1 是伴奏。各组可以分别停止或清除预排音。
+    const bus = key === 0 ? this.clickOutput : key === -1 ? this.backingOutput : this.guitarOutput
+    node.connect(gain).connect(bus!)
     const list = this.voices.get(key) ?? []
     const voice = { node, gain, start: time }
     list.push(voice)

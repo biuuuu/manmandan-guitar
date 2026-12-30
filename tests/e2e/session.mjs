@@ -5,14 +5,15 @@ export const target = process.env.PRACTICE_URL ?? pathToFileURL('慢慢弹.html'
 export const unexpectedRequest = (url) =>
   url.startsWith('http') && new URL(url).origin !== new URL(target).origin
 export async function startPage(page) {
-  if (target.startsWith('http')) {
-    // 本地测试只使用 Web Audio 合成音，以便准确比较波形和每次排音时间。
-    await page.addInitScript(() => {
-      const key = 'manmandan:practice:v1'
-      if (!localStorage.getItem(key))
-        localStorage.setItem(key, JSON.stringify({ index: 0, done: [], prefs: { realGuitar: false } }))
-    })
-  }
+  // 旧用例逐个比较吉他和节拍的原始波形，关闭鼓轨，三路合奏由独立用例验证。
+  await page.addInitScript(() => {
+    const key = 'manmandan:practice:v1'
+    if (!localStorage.getItem(key))
+      localStorage.setItem(
+        key,
+        JSON.stringify({ index: 0, done: [], prefs: { realGuitar: false }, mix: { enabled: false } }),
+      )
+  })
   await page.goto(target, { timeout: 20000 })
   await page.locator('nav').waitFor()
 }

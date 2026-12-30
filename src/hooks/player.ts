@@ -3,6 +3,7 @@ import { practiceTempo, type LoopRange } from '../lib/practice'
 import { useLayoutEffect, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
+import { ticksPerBeat } from '../lib/groove'
 import { noteGate } from '../lib/listening'
 import { measureRanges } from '../lib/tablature'
 import { useInput } from './useInput'
@@ -74,8 +75,11 @@ export function usePlayer(
     setPeek(null)
   }, [memoryKey, current])
   const currentPrefs = useEffectEvent(() => prefs)
-  const beatsPerBar = lesson.beatsPerBar ?? 4
-  const perBar = beatsPerBar * division
+  // 按整份曲谱索引每一拍。从选段或留存的半拍恢复时也沿用原小节内的位置。
+  const beatMap = useMemo(
+    () => measures.flatMap(({ beats }) => Array.from({ length: beats }, (_, beat) => ({ beat, beats }))),
+    [measures],
+  )
   // 变拍谱用真实小节边界标记重音，固定拍号课程继续沿用等长小节。
   const barStarts = useMemo(
     () => (barBeats ? new Set(measures.map(({ start }) => start)) : undefined),
@@ -257,7 +261,7 @@ export function usePlayer(
     if (state.current.finished) jump(startIndex)
     setPeek(null)
     audio
-      .enable()
+      .enable({ backing: true })
       .then(() => {
         if (state.current.seq !== seq) return
         state.current.lead = prefs.lead
@@ -278,6 +282,10 @@ export function usePlayer(
     let fullLap = clock.fullLap || i === startIndex
     let beats = clock.lead ? 4 : 0
     let next = audio.now + 0.055
+    // 曲谱可能是每拍 1、2、4 或 24 格，取能容纳原谱及打击乐的公共网格。
+    const grid = Math.max(division, ticksPerBeat)
+    const stride = grid / division
+    let part = 0
     let end = false
     let frame = 0
     const queue: { at: number; index: number; count: number; round: number; fullLap: boolean }[] = []
@@ -302,11 +310,22 @@ export function usePlayer(
             } else end = true
           }
           if (!end) {
-            if (options.click && i % division === 0) audio.click(barStarts?.has(i) ?? i % perBar === 0, next)
-            if ((clock.demo || !options.muteNotes) && !steps[i].hold && !steps[i].rest)
-              scheduleStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
-            queue.push({ at: next, index: i++, count: 0, round, fullLap })
-            next += duration(practiceTempo(bpm, round, loop), division)
+            const { beat, beats: barLength } = beatMap[Math.floor(i / division)]
+            const withinBeat = (i % division) * stride + part
+            if (part === 0) {
+              if (options.click && withinBeat === 0) audio.click(beat === 0, next)
+              if ((clock.demo || !options.muteNotes) && !steps[i].hold && !steps[i].rest)
+                scheduleStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
+              queue.push({ at: next, index: i, count: 0, round, fullLap })
+            }
+            // 休止、延音也照常走鼓点。原谱每拍 24 格时仅在偶数格排鼓。
+            const slot = (withinBeat * ticksPerBeat) / grid
+            if (Number.isInteger(slot)) audio.drumTick(beat, slot, barLength, false, next)
+            next += duration(practiceTempo(bpm, round, loop), grid)
+            if (++part === stride) {
+              part = 0
+              i++
+            }
           }
         }
       }
@@ -332,7 +351,7 @@ export function usePlayer(
       cancelAnimationFrame(frame)
       if (!clock.finished) audio.stop()
     }
-  }, [running, steps, bpm, division, perBar, barStarts, capo, loop, startIndex, stopIndex])
+  }, [running, steps, bpm, division, beatMap, capo, loop, startIndex, stopIndex])
   const pauseWhenHidden = useEffectEvent(pause)
   useEffect(() => {
     const clock = state.current
