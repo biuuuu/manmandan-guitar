@@ -3,7 +3,6 @@
   --radius: 9px;
   --body-width: min(1200px, 90vw);
   --room-width: min(1200px, 90vw);
-  --headline: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
   --dock: clamp(72px, 9.5dvh, 86px);
   --safe: env(safe-area-inset-bottom, 0px);
   --board-h: clamp(154px, 20dvh, 195px);
@@ -16,15 +15,6 @@ body {
 }
 body:has(.play-dock) #root {
   padding-bottom: calc(var(--dock) + var(--safe) + 16px);
-}
-h1,
-.page-intro h1,
-.deck-title h1,
-.book-top h1,
-.sol-title h1 {
-  font: 700 clamp(26px, 2.55vw, 36px)/1.35 var(--headline);
-  color: var(--ink);
-  letter-spacing: 0.035em;
 }
 h2 {
   color: var(--ink);
@@ -77,9 +67,9 @@ h2 {
 }
 .site-row .wordmark {
   color: #4d2216;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 21px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.015em;
   gap: 8px;
 }
 .wordmark svg {
@@ -105,7 +95,7 @@ h2 {
   align-items: center;
   color: var(--soft-ink);
   height: 100%;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   padding: 0 2px;
   gap: 4px;
@@ -114,7 +104,7 @@ h2 {
 .site-row .sections button:is(:hover, [aria-current], [aria-expanded='true']) {
   background: none;
   color: var(--copper);
-  font-weight: 650;
+  font-weight: 600;
 }
 .site-row .sections button[aria-current]::after {
   content: '';
@@ -172,9 +162,7 @@ h2 {
   font-size: 13px;
 }
 .head-actions .time b {
-  font:
-    500 14px/1.2 -apple-system,
-    sans-serif;
+  font: 500 14px/1.2 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .lesson-room,
@@ -298,7 +286,7 @@ h2 {
   gap: 12px;
 }
 .score-workspace .score-title h2 {
-  font-size: 14px;
+  font-size: 15px;
   gap: 7px;
   font-weight: 550;
   color: var(--soft-ink);
@@ -322,7 +310,7 @@ h2 {
   min-width: 36px;
   height: 40px;
   gap: 5px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--soft-ink);
 }
 .score-workspace .score-actions .help:hover {
@@ -344,7 +332,7 @@ h2 {
   border-radius: 5px;
   min-width: 44px;
   height: 30px;
-  font-size: 13px;
+  font-size: 14px;
   padding: 0 10px;
 }
 .tabs button[aria-pressed='true'],
@@ -440,21 +428,20 @@ h2 {
 .finger-position {
   gap: 12px;
   flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
 }
 .finger-position strong {
-  font-weight: 650;
+  font-weight: 600;
   font-size: 21px;
   line-height: 1.35;
 }
 .finger-position em {
-  font:
-    italic 19px Georgia,
-    serif;
+  font: 600 18px/1 var(--font-sans);
   color: var(--soft-ink);
 }
 .finger-readout button {
   margin-left: auto;
-  font-size: 13px;
+  font-size: 14px;
   min-height: 38px;
 }
 .playing-board .card-heading {
@@ -466,7 +453,7 @@ h2 {
   margin: 0;
   background: none;
   padding: 0;
-  font-size: 13px;
+  font-size: 14px;
   height: 34px;
   position: static;
   gap: 5px;
@@ -547,7 +534,7 @@ h2 {
   padding-bottom: 12px;
 }
 .focus-title {
-  font: 700 20px var(--headline);
+  font: 600 20px/1.35 var(--font-sans);
 }
 .score-workspace.expanded .score-grid:not(.long) .staff {
   height: clamp(116px, 19vh, 205px);
@@ -599,12 +586,13 @@ h2 {
   font-size: 22px;
   width: auto;
   gap: 5px;
-  font-weight: 550;
+  font-weight: 600;
 }
 .play-dock .stepper .bpm span {
   color: #d4ccc3;
   font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.05em;
 }
 .play-dock .stepper svg,
 .play-dock .skip svg,

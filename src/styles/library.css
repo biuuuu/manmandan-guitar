@@ -22,12 +22,9 @@
   gap: 18px;
   margin-bottom: 18px;
 }
-.catalogue-head h1 {
-  font-size: clamp(26px, 2.35vw, 30px);
-}
 .catalogue-head > span {
   color: var(--gray);
-  font-size: 13px;
+  font-size: 14px;
   margin-right: auto;
   white-space: nowrap;
 }
@@ -231,16 +228,18 @@
 .song-title b {
   font-size: 17px;
   font-weight: 600;
+  letter-spacing: 0.015em;
 }
 .song-title small {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--gray);
 }
 .song-option {
   width: 100%;
   min-height: 49px;
   font-size: 14px;
-  color: var(--gray);
+  font-weight: 500;
+  color: var(--soft-ink);
   line-height: 1.45;
 }
 .song-version:only-child .song-option {
@@ -255,7 +254,7 @@
 .song-kind b {
   color: var(--copper);
   font-size: 15px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .song-kind small {
   color: var(--positive);
@@ -321,6 +320,7 @@ button.song-title:hover {
     gap: 12px;
     font-size: 13px;
   }
+  .song-title small,
   .song-option {
     font-size: 13px;
   }
@@ -375,9 +375,6 @@ button.song-title:hover {
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 12px;
-  }
-  .catalogue-head h1 {
-    font-size: 24px;
   }
   .catalogue-head > span {
     font-size: 12px;
@@ -448,9 +445,6 @@ button.song-title:hover {
     padding-left: 0;
     gap: 3px;
   }
-  .song-title small {
-    font-size: 12px;
-  }
   .song-title b {
     font-size: 15px;
   }
@@ -462,7 +456,7 @@ button.song-title:hover {
     gap: 3px 4px;
     min-height: 60px;
     padding: 7px 0 7px 4px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .song-version:only-child .song-option {
     min-height: 66px;
@@ -510,7 +504,7 @@ button.song-title:hover {
     gap: 11px;
   }
   .song-option {
-    font-size: 11px;
+    font-size: 12px;
     column-gap: 3px;
     padding-left: 2px;
   }

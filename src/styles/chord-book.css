@@ -34,22 +34,22 @@
   gap: 14px;
   margin-bottom: 14px;
 }
-.book-top h1,
+.book-top h1 {
+  gap: 9px;
+}
 .book-practice-head > h2 {
-  font-size: 22px;
   line-height: 1.4;
   gap: 9px;
-  font-weight: 700;
 }
 .book-top h1 svg {
   width: 22px;
   color: var(--action);
 }
 .book-top h1 small {
-  font-size: 13px;
-  background: var(--line);
-  padding: 3px 9px;
-  color: var(--copper);
+  font-size: 14px;
+  background: var(--light);
+  padding: 2px 8px;
+  color: var(--soft-ink);
   border-radius: 7px;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
@@ -186,6 +186,7 @@
 }
 .book-pick strong {
   font-size: 17px;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--ink);
   text-align: left;
@@ -279,7 +280,9 @@
   flex-wrap: wrap;
 }
 .book-panel h2 strong {
-  font-size: 27px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.15;
   color: var(--ink);
 }
@@ -288,14 +291,14 @@
 }
 .book-panel h2 > span {
   font-size: 15px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .book-panel h2 small {
   color: var(--copper);
-  font-size: 14px;
+  font-size: 15px;
   border-left: 1px solid var(--line);
   padding-left: 11px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .book-panel h2 small span {
   font-size: 12px;
@@ -343,11 +346,13 @@
   flex: 1;
 }
 .book-fingers > div {
-  gap: 7px;
-  font-size: 13px;
+  gap: 9px;
+  font-size: 14px;
   line-height: 1.35;
+  font-variant-numeric: tabular-nums;
 }
 .book-fingers b {
+  font-weight: 600;
   color: var(--action);
   background: var(--tint);
   border-radius: 50%;
@@ -359,7 +364,7 @@
   font-size: 12px;
 }
 .book-fingers strong {
-  font-weight: 600;
+  font-weight: 500;
   min-width: 3em;
 }
 .book-fingers span {
@@ -377,9 +382,27 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 2px clamp(5px, 0.75vw, 11px);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--gray);
+}
+/* 和弦图可能独占一行，也可能只占半屏，按图旁的可用空间调整指法字号。 */
+@container (max-width: 375px) {
+  .book-fingers > div {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .book-legend {
+    font-size: 12px;
+  }
+}
+@container (max-width: 315px) {
+  .book-fingers > div {
+    font-size: 12px;
+  }
+  .book-legend {
+    font-size: 11px;
+  }
 }
 .book-panel .chord-sounds {
   border-left: 1px solid var(--line);
@@ -421,12 +444,13 @@
 }
 .book-strings button small {
   color: inherit;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   font-weight: 450;
 }
 .book-strings button b {
   font-size: 17px;
+  font-weight: 600;
 }
 .book-strings button:not(:disabled):hover {
   border-color: var(--copper-rim);
@@ -449,7 +473,7 @@
   stroke-width: 3;
 }
 .book-instruction {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
   color: var(--gray);
   min-height: 21px;
@@ -551,18 +575,11 @@
   .book-panel .chord-sounds {
     padding-left: 12px;
   }
-  .book-fingers > div {
-    font-size: 12px;
-    gap: 5px;
-  }
   .book-diagram {
     gap: 8px;
   }
   .book-diagram .chord-diagram {
     height: 96px;
-  }
-  .book-legend {
-    font-size: 11px;
   }
   .book-practice-head .tabs button {
     font-size: 13px;
@@ -589,10 +606,6 @@
   }
   .book-practice-head {
     gap: 8px;
-  }
-  .book-practice-head > h2,
-  .book-top h1 {
-    font-size: 19px;
   }
   .book-panel h2 {
     gap: 7px;
@@ -679,10 +692,6 @@
   .book-practice-head {
     min-height: 35px;
     margin-bottom: 10px;
-  }
-  .book-top h1,
-  .book-practice-head > h2 {
-    font-size: 19px;
   }
   .book-top .text-action {
     margin-left: 0;
@@ -1118,12 +1127,12 @@
   justify-content: space-between;
   margin: 0 0 9px;
   gap: 5px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--soft-ink);
   line-height: 1.5;
 }
 .root-row .text-action {
-  font-size: 13px;
+  font-size: 14px;
   gap: 3px;
 }
 .root-row .root-listen {
@@ -1217,11 +1226,6 @@
     font-size: 11px;
   }
   .root-row > span {
-    font-size: 11px;
-  }
-}
-@media (max-width: 1190px) {
-  .book-legend {
     font-size: 11px;
   }
 }

@@ -223,6 +223,7 @@
   display: grid;
   place-items: center;
   font-size: 12px;
+  font-weight: 600;
   background: #fff;
   color: var(--action);
   width: 20px;
@@ -252,6 +253,8 @@
 }
 .phrase-controls b {
   font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   margin: 0 6px;
 }
 .phrase-controls small {
@@ -784,9 +787,11 @@
 }
 .tune-row b {
   min-width: 34px;
+  font-weight: 600;
 }
 .tune-row small {
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
   width: 70px;
   text-align: right;
 }
@@ -960,9 +965,6 @@
     align-items: flex-start;
     gap: 7px;
     margin-bottom: 10px;
-  }
-  .deck-title h1 {
-    font-size: 21px;
   }
   .deck-title p,
   .change-hint {

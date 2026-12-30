@@ -91,7 +91,7 @@ export function Strumming(props: StudyProps & { lesson: Lesson }) {
     <div className="strumming @container">
       <section className="card p-[clamp(12px,2.8cqw,23px)]" aria-label="上下扫弦对比">
         <h2 className="gap-3.5 text-[15px] font-medium @max-[545px]:text-[13px]">
-          <strong className="text-ink text-[28px] font-[760] @max-[420px]:text-[23px]">
+          <strong className="text-ink text-[28px] font-semibold tracking-[-0.025em] @max-[420px]:text-[23px]">
             {nameStyle(chord)}
           </strong>{' '}
           左手按住和弦，右手可以分开拨、一起拨，也可以扫弦。

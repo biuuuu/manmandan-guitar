@@ -141,8 +141,12 @@
   border-bottom: 1px solid var(--line);
 }
 .book-page .book-quick button {
+  /* 长和弦名按文字宽度占位，空间不足时沿用整行横向滚动，保留两侧留白。 */
+  flex: none;
   min-width: 54px;
   height: 39px;
+  font-size: 16px;
+  font-weight: 600;
   border: 0;
   border-radius: 4px;
   padding: 0 10px;
@@ -180,7 +184,7 @@ body:has(.book-page.browsing) .play-dock {
   background: var(--light);
 }
 .book-page .book-practice-head h2 {
-  font-size: 17px;
+  font-size: 18px;
 }
 .book-page .book-practice-head {
   gap: 12px;
@@ -209,6 +213,36 @@ body:has(.book-page.browsing) .play-dock {
 }
 .book-page .score-workspace .score-grid .beat-label {
   display: block;
+}
+/* 矮屏给谱下拍数和固定播放器留出间隙，专注模式仍用完整的谱面高度。 */
+@media (min-width: 676px) and (max-height: 795px) {
+  .book-page .book-panel {
+    padding-block: 10px;
+  }
+  .book-page .score-workspace:not(.expanded) > .score-grid {
+    margin-top: 40px;
+  }
+  .book-page .score-workspace:not(.expanded) .score-grid .staff {
+    height: clamp(80px, 11.5dvh, 92px);
+  }
+}
+@media (min-width: 676px) and (max-height: 752px) {
+  .book-page {
+    margin-top: 10px;
+  }
+  .book-page .book-library {
+    margin-bottom: 8px;
+  }
+  .book-page .book-top,
+  .book-page .book-practice-head {
+    margin-bottom: 5px;
+  }
+  .book-page .book-quick {
+    padding-bottom: 6px;
+  }
+  .book-page .score-workspace:not(.expanded) {
+    margin-top: 2px;
+  }
 }
 /* 按课程组分栏，弹窗窄时仍按原来的顺序纵向阅读。 */
 .route {
@@ -241,10 +275,9 @@ body:has(.book-page.browsing) .play-dock {
   border-inline: none;
 }
 .tuner .note-name {
-  font:
-    550 clamp(76px, 8vw, 104px)/1.1 'Helvetica Neue',
-    sans-serif;
-  letter-spacing: -0.055em;
+  font: 600 clamp(76px, 8vw, 104px)/1.1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
 }
 .tuner .dial.centered {
   background: var(--tint);
@@ -303,12 +336,6 @@ body:has(.book-page.browsing) .play-dock {
 }
 .metronome .pendulum {
   height: 94px;
-}
-.metronome .metro-number input {
-  font-size: 70px;
-  color: var(--action);
-  font-weight: 550;
-  letter-spacing: -0.045em;
 }
 .metronome .beat-indicators > div {
   border-radius: 4px;
@@ -467,6 +494,7 @@ body:has(.book-page.browsing) .play-dock {
   .book-page .book-quick button {
     min-width: 46px;
     height: 40px;
+    font-size: 15px;
   }
   .book-page.browsing .book-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -486,9 +514,6 @@ body:has(.book-page.browsing) .play-dock {
   }
   .metronome .metro-settings {
     padding-inline: 0;
-  }
-  .metronome .metro-number input {
-    font-size: 56px;
   }
   .advanced-tempo summary {
     font-size: 14px;

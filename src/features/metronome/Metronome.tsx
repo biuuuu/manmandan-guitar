@@ -133,7 +133,7 @@ function TempoInput({ value, change }: { value: number; change: (v: number) => v
       </button>
       <div className="grid justify-items-center gap-0.5">
         <Input
-          className="w-[142px] cursor-text border-0 bg-transparent p-0 text-center text-[64px] leading-[1.06] font-[650] tracking-[-0.035em] text-ink shadow-none outline-offset-0 max-[780px]:w-[116px] max-[780px]:text-[52px]"
+          className="w-[142px] cursor-text border-0 bg-transparent p-0 text-center text-[64px] leading-[1.06] font-semibold tracking-[-0.025em] tabular-nums text-ink shadow-none outline-offset-0 max-[780px]:w-[116px] max-[780px]:text-[52px]"
           aria-label="每分钟拍数"
           inputMode="numeric"
           maxLength={3}
@@ -411,7 +411,7 @@ export function Metronome({
               <div className="metro-number flex items-center justify-center gap-[18px]">
                 <div className="grid justify-items-center gap-0.5">
                   <output
-                    className="w-[142px] bg-none p-0 text-center text-[64px] leading-[1.06] font-[650] tracking-[-0.035em] text-ink max-[780px]:w-[116px] max-[780px]:text-[52px]"
+                    className="w-[142px] bg-none p-0 text-center text-[64px] leading-[1.06] font-semibold tracking-[-0.025em] tabular-nums text-ink max-[780px]:w-[116px] max-[780px]:text-[52px]"
                     aria-label="当前速度"
                   >
                     {plan.bpm}

@@ -72,7 +72,10 @@
 }
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  /* 西文和数字优先使用 Avenir Next，中文按平台回退。只使用本机字体，离线打开也能直接读谱。 */
+  --font-sans:
+    'Avenir Next', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    system-ui, sans-serif;
   --color-action: var(--action);
   --color-copper: var(--copper);
   --color-copper-rim: var(--copper-rim);
