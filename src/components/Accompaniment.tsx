@@ -71,12 +71,15 @@ export function Accompaniment({ close, standalone = false }: { close?: () => voi
               ? '伴奏音量为零，向右拖动滑杆即可听到。'
               : grooveHints[mix.style]}
       </p>
-      <Level
-        name="伴奏音量"
-        label="伴奏音量"
-        value={mix.backingVolume}
-        change={(backingVolume) => setMix({ backingVolume, enabled: true })}
-      />
+      {/* 练习设置下方已有完整混音区，同一弹窗只保留一条伴奏滑杆。 */}
+      {(standalone || close) && (
+        <Level
+          name="伴奏音量"
+          label="伴奏音量"
+          value={mix.backingVolume}
+          change={(backingVolume) => setMix({ backingVolume, enabled: true })}
+        />
+      )}
     </section>
   )
 }

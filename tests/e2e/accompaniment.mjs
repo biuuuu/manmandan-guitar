@@ -5,6 +5,12 @@ import assert from 'node:assert/strict'
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
 const errors = []
+const click = (name) => page.getByRole('button', { name, exact: true }).click()
+const slider = (name) => page.getByRole('slider', { name, exact: true })
+const select = async (label, option) => {
+  await page.getByRole('button', { name: new RegExp(label) }).click()
+  await page.getByRole('listbox', { name: label }).getByRole('option', { name: option, exact: true }).click()
+}
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message))
 page.on('console', (m) => {
   if (m.type() === 'error') errors.push('console.error: ' + m.text())
@@ -72,6 +78,9 @@ try {
   await page.getByRole('button', { name: '节奏伴奏' }).click()
   const backingSwitch = page.getByRole('switch', { name: '开启节奏伴奏' })
   assert.equal(await backingSwitch.getAttribute('aria-checked'), 'true')
+  assert.equal(await page.locator('.groove-grid button').count(), 9)
+  assert.equal(await page.locator('.groove-grid [aria-pressed=true]').innerText(), '民谣木箱鼓')
+  assert.equal(await slider('伴奏音量').inputValue(), '65')
   await page.getByRole('button', { name: '流行鼓组' }).click()
   assert.equal(await page.getByRole('button', { name: '流行鼓组' }).getAttribute('aria-pressed'), 'true')
   await backingSwitch.click()
@@ -108,6 +117,68 @@ try {
   assert.ok(gainValues.has(0.8), '缺少节拍通道 (0.80)')
   assert.ok(gainValues.has(0.65), '缺少伴奏鼓组通道 (0.65)')
 
+  // 将三个声部依次静音，在真实增益节点上确认另外两路和总音量没有跟着变化。
+  await page.evaluate(() => {
+    window.channels = [1, 0.8, 0.65].map(
+      (value) => window.events.find((e) => Math.abs(e.busNode.gain.value - value) < 0.001).busNode,
+    )
+    // 暂停后没有输入的声部会停止计算增益，接入静默源让浏览器继续处理音量渐变。
+    const ctx = window.channels[0].context
+    window.probe = ctx.createConstantSource()
+    window.probe.offset.value = 0
+    for (const node of window.channels) window.probe.connect(node)
+    window.probe.start()
+  })
+  await click('音量')
+  for (const [index, name] of ['吉他示范音量', '节拍音量', '伴奏音量'].entries()) {
+    const control = slider(name)
+    const before = await control.inputValue()
+    await control.fill('0')
+    await page.waitForFunction((i) => window.channels[i].gain.value < 0.001, index)
+    assert.deepEqual(
+      await page.evaluate(() => window.channels.map((node) => Math.round(node.gain.value * 100))),
+      [100, 80, 65].map((n, i) => (i === index ? 0 : n)),
+    )
+    await control.fill(before)
+    await page.waitForFunction(
+      ([i, level]) => Math.abs(window.channels[i].gain.value - level / 100) < 0.001,
+      [index, Number(before)],
+    )
+  }
+  await page.evaluate(() => window.probe.stop())
+  await click('关闭音量面板')
+  await click('练习设置')
+  assert.equal(await page.getByRole('dialog').getByRole('slider', { name: '伴奏音量' }).count(), 1)
+  await click('关闭')
+  await page.getByRole('dialog').waitFor({ state: 'hidden' })
+
+  // 从第一小节起点循环一小节，每遍加 5 BPM。对照三路实际起音时间，避免鼓声在提速时漂移。
+  await page.locator('.beat[data-beat="1"]').first().click()
+  await click('调节速度')
+  await slider('速度').fill('120')
+  await page.keyboard.press('Escape')
+  await click('循环播放')
+  await select('结束小节', '1')
+  await page.getByText('自动提速', { exact: true }).click()
+  await select('提速间隔', '1')
+  await select('提速幅度', '5')
+  await click('应用循环')
+  await page.evaluate(() => (window.events = []))
+  await click('播放')
+  await page.waitForFunction(() => window.events.filter((e) => e.duration > 1).length >= 6)
+  await click('暂停')
+  const times = await page.evaluate(() =>
+    window.channels.map((node) => window.events.filter((e) => e.busNode === node).map((e) => e.when)),
+  )
+  const [guitar, clicks, drums] = times
+  for (let i = 0; i < 6; i++) {
+    assert.equal(clicks[i], guitar[i])
+    assert.ok(drums.includes(guitar[i]))
+  }
+  assert.ok(Math.abs(guitar[4] - guitar[0] - 2) < 0.004)
+  assert.ok(Math.abs(guitar[5] - guitar[4] - 60 / 125) < 0.004)
+  console.log('三路单独静音、循环和自动提速时的同步通过')
+
   // 4. 独立节拍器：选华尔兹自动切 3/4，选 6/8 抒情自动切 6/8。
   await page.getByRole('button', { name: /工具/ }).click()
   await page.getByRole('button', { name: '节拍器' }).click()
@@ -121,6 +192,24 @@ try {
     await page.getByRole('button', { name: '6/8', exact: true }).getAttribute('aria-pressed'),
     'true',
   )
+
+  // 6/8 的六个分拍都有鼓声。中间一整小节默数，恢复时两路应同时回来。
+  await page.evaluate(() => {
+    const key = 'manmandan:practice:v1'
+    const saved = JSON.parse(localStorage.getItem(key))
+    Object.assign(saved.metronome, { bpm: 180, gaps: true, audible: 1, silent: 1 })
+    localStorage.setItem(key, JSON.stringify(saved))
+  })
+  await page.reload()
+  await click('开始打拍')
+  await page.waitForFunction(() => window.events.filter((e) => e.duration < 0.1).length >= 7)
+  await click('停止打拍')
+  const pulses = await page.evaluate(() => window.events.filter((e) => e.duration < 0.1).map((e) => e.when))
+  const hits = await page.evaluate(() => window.events.filter((e) => e.duration > 0.1).map((e) => e.when))
+  assert.ok(pulses.every((t) => hits.includes(t)))
+  assert.ok(hits.every((t) => pulses.includes(t)))
+  assert.ok(Math.abs(pulses[6] - pulses[0] - 240 / 180) < 0.004)
+  console.log('6/8 伴奏、节拍同起同停，默数一小节后同步恢复')
 
   // 5. 窄屏 320px / 390px 底栏与伴奏弹窗无溢出。
   await page.getByRole('button', { name: /练习/ }).first().click()
