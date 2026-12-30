@@ -138,6 +138,8 @@ try {
       await at('.sol-tab .beat').nth(idx).click()
       assert.equal(await at('.sol-tab .beat.selected').getAttribute('data-beat'), String(idx + 1))
       assert.equal(await at('.position.active').innerText(), pitch(positions[idx]).syllable)
+      assert.equal(await at('.sol-current .sol-pitch').innerText(), pitch(positions[idx]).full)
+      assert.equal(await at('.sol-current small').innerText(), `${idx + 1} / ${positions.length}`)
     }
   }
   await click('往返')
@@ -298,12 +300,19 @@ try {
   await click('音阶跟练')
   await page.getByRole('slider', { name: '音阶速度' }).press('Home')
   await page.getByRole('slider', { name: '音阶速度' }).press('PageUp')
-  for (const w of [
-    320, 360, 375, 390, 430, 515, 600, 675, 676, 736, 768, 801, 871, 900, 930, 960, 961, 991, 1024, 1121,
-    1280, 1316, 1366, 1451, 1540,
-  ]) {
+  const widths = [
+    320, 360, 375, 390, 430, 515, 600, 640, 641, 675, 676, 736, 768, 801, 871, 900, 930, 960, 961, 991, 1024,
+    1121, 1280, 1316, 1366, 1451, 1540,
+  ]
+  for (const w of widths) {
     await page.setViewportSize({ width: w, height: 844 })
     await fits('音阶')
+    // 除了检查整页宽度，还要保证六个模式都可见，切换时不会挤成第三行。
+    const rows = await at('.sol-menu button').evaluateAll((buttons) =>
+      buttons.filter((button) => button.offsetHeight >= 44).map((button) => button.offsetTop),
+    )
+    assert.equal(rows.length, 6)
+    assert.equal(new Set(rows).size, w <= 640 ? 2 : 1)
     if (w === 390) {
       await snap('solfege-phone')
       await click('看六线谱')
@@ -314,11 +323,12 @@ try {
     await fits('往返谱')
     await click('上行')
     await click('听音记忆')
+    assert.equal(await at('.sol-menu [aria-pressed=true]').innerText(), '听音记忆')
     await fits('记忆')
     await click('音阶跟练')
   }
   assert.deepEqual(errors, [])
-  console.log('唱名练习 25 种屏幕宽度与外部请求检查通过')
+  console.log(`唱名练习 ${widths.length} 种屏幕宽度与外部请求检查通过`)
 } finally {
   await browser.close()
 }

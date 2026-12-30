@@ -50,9 +50,9 @@ export function SingingQuiz(props: SingingProps) {
     <section className="sol-quiz card">
       <div className="sol-row">
         <h2>
-          {mode}
+          {review ? '错题重练' : '本轮练习'}
           <small>
-            {review ? '错题重练' : '本轮'} · {Math.min(index + 1, round.length)} / {round.length}
+            {Math.min(index + 1, round.length)} / {round.length}
           </small>
         </h2>
         {mode === '看音认唱名' ? (

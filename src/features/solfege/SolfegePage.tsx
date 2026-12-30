@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowDown,
   BookOpen,
-  ChevronRight,
   CircleHelp,
   Music4,
   SkipBack,
@@ -19,7 +18,6 @@ import {
   Play,
   Repeat,
   RotateCcw,
-  Trophy,
 } from 'lucide-react'
 import { Board, Tabs, NumberNote, type Display } from '../../components/Board'
 import { Tablature } from '../../components/Score'
@@ -34,14 +32,15 @@ import { directions, modes, ranges, notesInRange, scaleLesson, type Singing } fr
 import { SingingQuiz } from './SingingQuiz'
 
 export type SingingProps = StudyProps & { singing: Singing; update: (patch: Partial<Singing>) => void }
-const menu = [
-  { icon: AudioLines, text: '听一遍，跟着弹和唱' },
-  { icon: BookOpen, text: '认音名、简谱和品位' },
-  { icon: Guitar, text: '看唱名，在琴弦上找' },
-  { icon: Ear, text: '听一个音，选出唱名' },
-  { icon: Headphones, text: '听完一组音，再点出来' },
-  { icon: Mic, text: '听示范，自己唱一遍' },
-]
+// 按模式名关联图标和提示，调整显示顺序时也不会配错。
+const menu = {
+  音阶跟练: { icon: AudioLines, text: 'C 唱 Do，简谱记作 1。先听，再跟唱。' },
+  看音认唱名: { icon: BookOpen, text: '看音名、简谱或指板，选出对应的唱名。' },
+  指板找音: { icon: Guitar, text: '看唱名，在琴弦上找到对应的音。' },
+  听音辨唱名: { icon: Ear, text: '听一个音，选出它的唱名。' },
+  听音记忆: { icon: Headphones, text: '听完一组音，按顺序点出唱名。' },
+  跟唱校音: { icon: Mic, text: '先听示范，再跟着唱，看看音准。' },
+}
 
 export function Solfege(props: SingingProps) {
   const { singing, update } = props
@@ -49,41 +48,28 @@ export function Solfege(props: SingingProps) {
   return (
     <div className="sol-page">
       <div className="sol-title">
-        <div>
-          <h1>唱名练习</h1>
-          <p>
-            {mode === '音阶跟练'
-              ? 'C 大调 · C 唱 Do，简谱记作 1。先听，再唱，最后在琴弦上找。'
-              : 'C 大调 · 每轮 8 题。先从三个音开始，练完可以重做错题。'}
-          </p>
-        </div>
+        <h1>唱名练习</h1>
+        <p>C 大调 · {menu[mode].text}</p>
         <Tabs label="练习音域" items={ranges} value={range} set={(v) => update({ range: v })} />
       </div>
-      <div className="sol-layout">
-        <div className="sol-side card">
-          <div className="sol-menu" role="group" aria-label="唱名练习模式">
-            {modes.map((name, i) => {
-              const { icon: Icon, text } = menu[i]
-              return (
-                <button
-                  key={name}
-                  aria-label={name}
-                  aria-pressed={name === mode}
-                  onClick={() => update({ mode: name })}
-                >
-                  <Icon />
-                  <span>
-                    <b>{name}</b>
-                    <small>{text}</small>
-                  </span>
-                  <ChevronRight />
-                </button>
-              )
-            })}
-          </div>
-          {mode !== '音阶跟练' && (
+      <div className="sol-menu" role="group" aria-label="唱名练习模式">
+        {modes.map((name) => {
+          const Icon = menu[name].icon
+          return (
+            <button key={name} aria-pressed={name === mode} onClick={() => update({ mode: name })}>
+              <Icon aria-hidden="true" />
+              {name}
+            </button>
+          )
+        })}
+      </div>
+      <div className="sol-stage">
+        {/* 切换练习时丢弃原来的题目与音频排程，计时器和麦克风由对应组件回收。 */}
+        {mode === '音阶跟练' ? (
+          <Scale key={range + direction} {...props} />
+        ) : (
+          <>
             <div className="sol-record" title="首次答对的题数及历史最高连对数。使用提示或重试后不计入首答。">
-              <Trophy />
               <span>
                 首答正确{' '}
                 <b>
@@ -94,17 +80,9 @@ export function Solfege(props: SingingProps) {
                 最高连对 <b>{best}</b>
               </span>
             </div>
-          )}
-        </div>
-        <div className="sol-stage">
-          {mode !== '音阶跟练' && <div className="task-reminder">{menu[modes.indexOf(mode)].text}</div>}
-          {/* 切换练习时丢弃原来的题目与音频排程，计时器和麦克风由对应组件回收。 */}
-          {mode === '音阶跟练' ? (
-            <Scale key={range + direction} {...props} />
-          ) : (
             <SingingQuiz key={mode + range + prompt + length} {...props} />
-          )}
-        </div>
+          </>
+        )}
       </div>
     </div>
   )
@@ -126,6 +104,7 @@ function Scale(props: SingingProps) {
   useActivity(player, props)
   const { cursor, running, count, peek, completed, mic } = player
   const current = peek ?? lesson.steps[cursor].notes[0]
+  const note = pitch(current)
   const order = lesson.steps.map((s) => s.notes[0])
   // 往返中一个唱名会出现两次。点谱时直接用时间顺序的下标，避免跳回上行的同一音。
   function seekNote(i: number) {
@@ -161,11 +140,11 @@ function Scale(props: SingingProps) {
     <>
       <section className="card sol-scale">
         <div className="sol-row">
-          <h2>
-            音阶跟练{' '}
-            <small>
-              {cursor + 1} / {order.length}
-            </small>
+          <h2 className="sol-current">
+            <span className="sr-only">{peek ? '试听' : '当前音'}</span>
+            {note.syllable}
+            <span className="sol-pitch">{note.full}</span>
+            <small>{peek ? '试听' : `${cursor + 1} / ${order.length}`}</small>
           </h2>
           <button
             className="text-action sol-jump"
@@ -237,12 +216,7 @@ function Scale(props: SingingProps) {
                 : mic.active || completed
                   ? '每次只弹一个音，弹准了再看下一个。'
                   : peek
-                    ? loc(peek) +
-                      ' 是 ' +
-                      pitch(peek).full +
-                      '，唱作 ' +
-                      pitch(peek).syllable +
-                      '。点击上方唱名回到音阶。'
+                    ? loc(peek) + ' 是 ' + note.full + '，唱作 ' + note.syllable + '。点击上方唱名回到音阶。'
                     : direction === '跳进'
                       ? '先从 Do 跳到 Mi，再从下一个音开始跳。看橙色圆点，试着提前唱出来。'
                       : range === '完整音阶'

@@ -2,7 +2,6 @@
 .catalogue,
 .guidebook,
 .studio,
-.sol-page,
 .book-page {
   width: var(--room-width);
   margin: clamp(18px, 3.5vh, 40px) auto 46px;
@@ -419,57 +418,6 @@ body:has(.book-page.browsing) .play-dock {
   padding: 5px 0 22px;
   border: none;
 }
-.sol-layout {
-  display: block;
-}
-.sol-layout .sol-side {
-  padding: 0;
-  background: none;
-  border: 0;
-  margin-bottom: 16px;
-}
-.sol-side .sol-menu {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0;
-  border-bottom: 1px solid var(--line);
-}
-.sol-side .sol-menu button {
-  padding: 10px 4px;
-  border-radius: 0;
-  justify-content: center;
-  min-height: 44px;
-}
-.sol-side .sol-menu button b {
-  font-size: 15px;
-  font-weight: 500;
-}
-.sol-side .sol-menu button svg,
-.sol-side .sol-menu button small,
-.sol-side .sol-record svg {
-  display: none;
-}
-.sol-side .sol-menu button[aria-pressed='true'] {
-  color: var(--green);
-  background: transparent;
-  box-shadow: inset 0 -2px var(--green);
-}
-.sol-side .sol-menu button[aria-pressed='true'] b {
-  font-weight: 650;
-}
-.sol-side .sol-record {
-  border: 0;
-  padding: 0;
-  justify-content: flex-end;
-  margin: 9px 0;
-  font-size: 13px;
-  gap: 14px;
-}
-.sol-stage .task-reminder {
-  font-size: 14px;
-  margin-bottom: 8px;
-  color: var(--soft-ink);
-}
 .sol-stage .sol-scale,
 .sol-stage .board-card,
 .sol-stage .sol-tab {
@@ -561,15 +509,6 @@ body:has(.book-page.browsing) .play-dock {
   }
 }
 @media (max-width: 800px) {
-  .sol-side .sol-menu {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .sol-side .sol-menu button b {
-    font-size: 14px;
-  }
-  .sol-side .sol-menu button[aria-pressed='true'] {
-    background: var(--mint);
-  }
   .song-desk .score-workspace .phrase-controls {
     order: 3;
     width: 100%;
@@ -674,16 +613,8 @@ body:has(.book-page.browsing) .play-dock {
   }
 }
 
-/* 音阶跟练不显示答题统计，让谱面、指板和音阶都能留在桌面首屏。 */
-.sol-side .sol-record b {
-  display: inline;
-  margin-left: 4px;
-  font-size: 14px;
-}
+/* 短屏优先给谱面和指板留空间。 */
 @media (min-width: 961px) and (max-height: 920px) {
-  .sol-page:has(.sol-scale) .sol-side {
-    margin-bottom: 8px;
-  }
   .sol-stage .sol-scale,
   .sol-stage:has(.sol-scale) .board-card,
   .sol-stage .sol-tab {
