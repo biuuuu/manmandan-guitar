@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "template-example",
+  "meta": {
+    "title": "示例曲名（模板，勿直接入库）",
+    "artist": "示例演唱 / 编配",
+    "source": "来源说明（如专辑 / 扒谱作者 / 版本）",
+    "summary": "示例风格 · Capo 2",
+    "description": "一句话说明本谱练习重点，例如和弦转换、扫弦节奏、高把位或延长音提示。",
+    "subtitle": "标准调弦 · Capo 2 · 4/4 拍 · 2 小节",
+    "tags": ["指弹", "示例", "4/4"],
+    "difficulty": 1
+  },
+  "playback": {
+    "bpm": 72,
+    "capo": 2,
+    "capoNote": "推荐男 5–7 品 / 女 0–2 品（无变调夹可省略 capo 与此字段）",
+    "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"],
+    "defaultLayer": 0
+  },
+  "layers": [
+    {
+      "label": "完整示范",
+      "tip": "本层展示所有常用记法：和弦图、击弦、延音、休止、附点、扫弦、横按与歌词。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "前奏",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                { "string": 1, "fret": 0 },
+                { "string": 5, "fret": 3, "finger": 3 }
+              ],
+              "chord": { "name": "C", "shape": "x32010" },
+              "lyric": "示"
+            },
+            {
+              "length": "16",
+              "notes": [{ "string": 2, "fret": 1, "finger": 1 }],
+              "technique": "hammer",
+              "lyric": "例"
+            },
+            {
+              "length": "16",
+              "notes": [{ "string": 2, "fret": 3, "finger": 3 }]
+            },
+            {
+              "length": "d8",
+              "notes": [{ "string": 3, "fret": 0 }]
+            },
+            {
+              "length": "16",
+              "notes": [{ "string": 2, "fret": 1 }]
+            },
+            {
+              "length": "4",
+              "notes": [{ "string": 1, "fret": 0 }],
+              "hold": false,
+              "lyric": "歌"
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "主歌",
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                { "string": 1, "fret": 3 },
+                { "string": 2, "fret": 5 },
+                { "string": 3, "fret": 5 },
+                { "string": 4, "fret": 5 },
+                { "string": 5, "fret": 3 }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x35553",
+                "barre": { "fret": 3, "from": 5, "to": 1 }
+              },
+              "stroke": "down",
+              "lyric": "词"
+            },
+            {
+              "length": "4",
+              "notes": [
+                { "string": 1, "fret": 3 },
+                { "string": 2, "fret": 5 },
+                { "string": 3, "fret": 5 },
+                { "string": 4, "fret": 5 },
+                { "string": 5, "fret": 3 }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [{ "string": 2, "fret": 1 }],
+              "stroke": "up",
+              "lyric": "对"
+            },
+            {
+              "length": "8",
+              "notes": [{ "string": 3, "fret": 2 }],
+              "lyric": "齐"
+            },
+            {
+              "length": "4",
+              "notes": [{ "string": 4, "fret": 2 }],
+              "fermata": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocalLyrics": [
+    { "bar": 0, "at": 0, "text": "示" },
+    { "bar": 0, "at": 1, "text": "例" }
+  ],
+  "twoBarsPerRow": true
+}
