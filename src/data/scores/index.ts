@@ -10,6 +10,9 @@ import beautifulMythBeginner from './beautiful-myth-beginner.json' with { type: 
 import yiciJiuhao from './yici-jiuhao.json' with { type: 'json' }
 import yiciJiuhaoStrum from './yici-jiuhao-strum.json' with { type: 'json' }
 import dayu from './dayu.json' with { type: 'json' }
+import laonanhai from './laonanhai.json' with { type: 'json' }
+import zhiduanqingchang from './zhiduanqingchang.json' with { type: 'json' }
+import congcongnanian from './congcongnanian.json' with { type: 'json' }
 
 // 统一曲库入口（ScoreDoc v1）：新增曲谱只需放入符合 docs/score-format.md 的 JSON 并在下方导入追加。
 export const songs: ScoreDoc[] = [
@@ -24,6 +27,9 @@ export const songs: ScoreDoc[] = [
   yiciJiuhao,
   yiciJiuhaoStrum,
   dayu,
+  laonanhai,
+  zhiduanqingchang,
+  congcongnanian,
 ] as unknown as ScoreDoc[]
 
 export type { ScoreDoc } from './schema.ts'

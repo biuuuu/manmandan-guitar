@@ -98,7 +98,11 @@ export function RhythmicTab({
           <span>B</span>
         </div>
         {complete && (b === 0 || (original && beats !== ranges[b - 1].beats)) && (
-          <div className="tab-meter" role="img" aria-label={beats === 2 ? '二四拍' : '四四拍'}>
+          <div
+            className="tab-meter"
+            role="img"
+            aria-label={beats === 2 ? '二四拍' : beats === 3 ? '三四拍' : '四四拍'}
+          >
             <span>{beats}</span>
             <span>4</span>
           </div>

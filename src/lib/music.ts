@@ -28,8 +28,8 @@ export type Lesson = {
   target: string
   steps: Step[]
   division: 1 | 2 | 4 | 24
-  beatsPerBar?: 2 | 4
-  barBeats?: (2 | 4)[]
+  beatsPerBar?: 2 | 3 | 4
+  barBeats?: (2 | 3 | 4)[]
   tempo: number
   tip: string
   capo?: number

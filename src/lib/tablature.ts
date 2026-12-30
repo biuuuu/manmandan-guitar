@@ -1,7 +1,7 @@
 import type { Lesson, Step, WrittenLength } from './music.ts'
 
 export type ScoreMeasure = {
-  beats: 2 | 4
+  beats: 2 | 3 | 4
   events: (Omit<Step, 'writtenLength'> & { length: WrittenLength })[]
 }
 
