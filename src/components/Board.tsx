@@ -1,17 +1,17 @@
 import { ToggleButton } from '@heroui/react'
-import { catalog, stringName } from '../lib/chords'
+import { catalog, nameStyle, stringName } from '../lib/chords'
+import type { ChordGrip } from '../lib/fretting'
 import { Hands } from './Hands'
 import { useState, useEffect, useRef, memo, type CSSProperties } from 'react'
 import { Guitar, Hand, Music2, AudioLines, CornerUpLeft } from 'lucide-react'
 import {
   fretRange,
   strings,
-  right,
+  pluckingFingers,
   left,
   pitch,
   sungName,
   equal,
-  rightCode,
   loc,
   fingerOf,
   shapes,
@@ -113,6 +113,7 @@ type Props = {
   setMode: (v: Display) => void
   onPluck: (p: Position) => void
   chord?: ShapeName
+  grip?: ChordGrip
   startNote?: Position
   resetPeek?: () => void
   all?: boolean
@@ -130,6 +131,7 @@ export function Board({
   setMode,
   onPluck,
   chord,
+  grip,
   startNote,
   resetPeek,
   all,
@@ -163,6 +165,16 @@ export function Board({
   const chordTones = chord && shapes[chord]
   const rootNotes = chord ? catalog[chord].rootNotes : []
   const inShape = high && chordTones?.some((p) => equal(p, high))
+  const chordName = grip?.name ?? chord
+  const guide = collapsible && !resetPeek && chordName
+  const plucks = pluckingFingers(notes)
+  const staying = chordTones ? chordTones.filter((p) => p.fret) : kept
+  const heldNames = showFrets
+    ? ''
+    : [...new Set(staying.map(fingerOf))]
+        .sort()
+        .map((finger) => left[finger])
+        .join('、')
   const info =
     !tone || showFrets
       ? [
@@ -214,8 +226,8 @@ export function Board({
             },
             {
               label: '右手',
-              value: hold ? '延音' : right[high.string] + (low ? '＋拇指' : ''),
-              suffix: hold ? '' : '(' + rightCode[high.string] + (low ? '+p' : '') + ')',
+              value: hold ? '延音' : plucks.map((p) => p.name).join('＋'),
+              suffix: hold ? '' : '(' + plucks.map((p) => p.code).join('+') + ')',
               icon: <Hand className="mirror" />,
             },
             {
@@ -247,7 +259,7 @@ export function Board({
               {info[0].suffix}
             </strong>
             {tone && notes.length === 1 && <em>{tone.full}</em>}
-            {chord && <strong>{chord}</strong>}
+            {chordName && <strong className="grip-name">{nameStyle(chordName)}</strong>}
           </div>
           {!showFrets && info.length > 2 && (
             <span>
@@ -292,6 +304,16 @@ export function Board({
                 回到曲谱
               </button>
             )}
+            {guide && (
+              <div className="grip-key">
+                <span className="grip-current">当前音</span>
+                {staying.length > 0 && (
+                  <span className="grip-stay">可留指{heldNames && ' · ' + heldNames}</span>
+                )}
+                {grip?.byFret && !staying.length && <span className="grip-reference">手形参考</span>}
+                {mode === '指法' && <span>{showFrets ? '数字为品位' : '数字为指号'}</span>}
+              </div>
+            )}
             <Tabs label="指板标注" items={displayModes} value={mode} set={setMode} />
           </div>
           <Fretboard
@@ -299,6 +321,7 @@ export function Board({
             notes={notes}
             marks={marks}
             chord={chord}
+            grip={grip}
             kept={kept}
             all={all}
             startNote={startNote}
@@ -329,7 +352,7 @@ export function Board({
 // 练习页和所有课程共用同一块指板。盲练时同时隐藏圆点、悬停提示和无障碍名称里的答案。
 type FretboardProps = Pick<
   Props,
-  'notes' | 'marks' | 'chord' | 'kept' | 'all' | 'startNote' | 'onPluck' | 'maxFret' | 'showFrets'
+  'notes' | 'marks' | 'chord' | 'grip' | 'kept' | 'all' | 'startNote' | 'onPluck' | 'maxFret' | 'showFrets'
 > & {
   mode: Display | '隐藏'
   pitchOffset?: number
@@ -338,6 +361,7 @@ export function Fretboard({
   notes,
   marks,
   chord,
+  grip,
   kept = [],
   all,
   startNote,
@@ -355,11 +379,11 @@ export function Fretboard({
         minWidth: `${46 + maxFret * 40 + 25}px`,
       } as CSSProperties)
     : undefined
-  const chordTones = chord && shapes[chord]
+  const chordTones = grip?.positions ?? (chord && shapes[chord])
   const rootNotes = chord ? catalog[chord].rootNotes : []
   const inlays = [3, 5, 7, 9, 12, 15, 17, 19, 21]
   return (
-    <div className={'instrument' + (extended ? ' extended' : '')} data-mode={mode}>
+    <div className={'instrument' + (extended ? ' extended' : '')} data-mode={mode} data-grip={grip?.name}>
       <div className="instrument-inner" style={boardStyle}>
         <div className="fret-numbers" aria-hidden="true">
           {frets.map((f) => (
@@ -419,6 +443,7 @@ export function Fretboard({
                   const keep = kept.find((v) => equal(v, p))
                   const mark =
                     keep ?? root ?? (start ? startNote : undefined) ?? marks.find((v) => equal(v, p))
+                  const held = f > 0 && (!!keep || !!(chord && mark))
                   const pos = active ?? mark ?? p
                   const tone = pitch(p, pitchOffset)
                   const noteName =
@@ -427,30 +452,33 @@ export function Fretboard({
                       : tone.name
                   const syllable = sungName(noteName)
                   const open = f === 0
+                  // 已确定的手形只留当前可按的位置，空弦用空心圈表示，不算留指。
                   const shown =
-                    active || mark || all || (mode === '唱名' && chordTones?.some((n) => equal(n, p)))
-                  const muted = !active && open && !!chordTones && !chordTones.some((n) => n.string === s)
+                    grip && !grip.byFret
+                      ? held || (open && mark && !notes.some((n) => n.string === s))
+                      : mark || all || (mode === '唱名' && chordTones?.some((n) => equal(n, p)))
+                  const muted =
+                    !active &&
+                    open &&
+                    !!chordTones &&
+                    !chordTones.some((n) => n.string === s) &&
+                    !(grip && notes.some((n) => n.string === s))
+                  const status = active ? (held ? '当前音，可留指' : '当前音') : held ? '可留指' : ''
                   return (
                     <button
                       key={f}
                       className={
                         'position' +
-                        (active
-                          ? ' active'
-                          : muted
-                            ? ' muted'
-                            : keep || (mark && chord)
-                              ? ' held'
-                              : shown
-                                ? ' ghost'
-                                : '') +
+                        (active ? ' active' : muted ? ' muted' : held ? ' held' : shown ? ' ghost' : '') +
                         (open ? ' open' : '')
                       }
                       disabled={muted}
+                      data-retain={held || undefined}
                       data-root={root?.string}
                       data-start={start ? s : undefined}
                       aria-description={
-                        start ? (root ? '起拨根音' : '起拨音') : root ? '和弦根音' : undefined
+                        [status, root && '和弦根音', start && '起拨音'].filter(Boolean).join('，') ||
+                        undefined
                       }
                       onClick={() => onPluck(pos)}
                       aria-label={
@@ -478,6 +506,7 @@ export function Fretboard({
                               syllable +
                               (pitchOffset ? ' · 琴颈第 ' + (f + pitchOffset) + ' 品' : '') +
                               (root ? ' · 根音' : '') +
+                              (status ? ' · ' + status : '') +
                               (start ? ' · 起拨' : '')
                       }
                     >

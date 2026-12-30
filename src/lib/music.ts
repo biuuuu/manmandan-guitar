@@ -41,6 +41,15 @@ export const frets = [0, 1, 2, 3, 4, 5]
 export const fretRange = (maxFret = 5) => Array.from({ length: maxFret + 1 }, (_, i) => i)
 export const right = ['', '无名指', '中指', '食指', '拇指', '拇指', '拇指']
 export const rightCode = ['', 'a', 'm', 'i', 'p', 'p', 'p']
+export function pluckingFingers(notes: Position[]) {
+  // 两根低音弦同时响时，让食指接管较细的一根。按弦号判断，不依赖谱里两个音的排列顺序。
+  const bassPair = notes.length === 2 && notes.every((p) => p.string >= 4)
+  return notes.map(({ string }) =>
+    bassPair && string === Math.min(notes[0].string, notes[1].string)
+      ? { string, name: '食指', code: 'i' }
+      : { string, name: right[string], code: rightCode[string] },
+  )
+}
 export const left = ['放松', '食指', '中指', '无名指', '小指']
 export const fingerOf = ({ fret, finger }: Position) => finger ?? Math.min(fret, 4)
 export const equal = (a: Position, b: Position) => a.string === b.string && a.fret === b.fret

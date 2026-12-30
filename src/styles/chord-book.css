@@ -911,7 +911,7 @@
     align-items: center;
     column-gap: 18px;
   }
-  .book-page .score-card .card-heading {
+  .book-page .score-card > .card-heading {
     display: contents;
   }
   .book-page .score-card h2 {

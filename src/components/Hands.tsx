@@ -1,5 +1,5 @@
 import { fingerGroups } from '../lib/chords'
-import { equal, fingerOf, left, rightCode, shapes, type Position, type ShapeName } from '../lib/music'
+import { equal, fingerOf, left, pluckingFingers, shapes, type Position, type ShapeName } from '../lib/music'
 // 以手心朝向自己的视角绘制。镜像轮廓时单独计算指号横坐标，避免文字也被翻转。
 const tips = [
   [125, 91],
@@ -80,16 +80,19 @@ export function Hands({
       ? shapes[chord].filter((p) => p.fret)
       : kept
   const pressed = notes.filter((p) => p.fret)
-  // 同一根食指的横按只显示一行。探索额外品位时优先显示本次实际点击的位置。
-  const show = fingerGroups([...held.filter((p) => !pressed.some((n) => n.string === p.string)), ...pressed])
-  const plucks = [...new Set(notes.map((p) => rightCode[p.string]))]
+  // 同弦加按更高品时，低品上的另一根手指仍可以保留。
+  const show = fingerGroups([
+    ...held.filter((p) => !pressed.some((n) => n.string === p.string && n.fret <= p.fret)),
+    ...pressed,
+  ])
+  const plucks = pluckingFingers(notes)
   return (
     <div className="hands">
       <div>
         <Palm
           side="left"
           active={hold ? [] : pressed.map((p) => String(fingerOf(p)))}
-          held={held.map((p) => String(fingerOf(p)))}
+          held={(hold ? [...held, ...pressed] : held).map((p) => String(fingerOf(p)))}
         />
         <div>
           <b>左手 · 按弦</b>
@@ -105,7 +108,7 @@ export function Hands({
         </div>
       </div>
       <div>
-        <Palm side="right" active={hold ? [] : plucks} />
+        <Palm side="right" active={hold ? [] : plucks.map((p) => p.code)} />
         <div>
           <b>右手 · {hold ? '延音' : notes.length === 2 ? '同时拨' : notes.length > 2 ? '轻扫弦' : '拨弦'}</b>
           {hold ? (
@@ -113,9 +116,9 @@ export function Hands({
           ) : notes.length > 2 ? (
             <span>从 {notes[0].string} 弦扫到 1 弦</span>
           ) : (
-            notes.map((p) => (
+            plucks.map((p) => (
               <span key={p.string}>
-                {rightCode[p.string]}　拨 {p.string} 弦
+                {p.code}　拨 {p.string} 弦
               </span>
             ))
           )}

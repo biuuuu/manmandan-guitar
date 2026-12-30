@@ -439,6 +439,71 @@ h2 {
   font: 600 18px/1 var(--font-sans);
   color: var(--soft-ink);
 }
+.finger-position .grip-name {
+  color: var(--copper);
+  font-size: 18px;
+  white-space: nowrap;
+}
+.grip-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--gray);
+  font-size: 13px;
+}
+.grip-current,
+.grip-stay,
+.grip-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.grip-current {
+  color: var(--orange);
+}
+.grip-stay {
+  color: var(--positive);
+}
+.grip-current::before,
+.grip-stay::before,
+.grip-reference::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+.grip-current::before,
+.grip-stay::before {
+  background: currentColor;
+}
+/* 实心橙点提示本拍，绿色外沿表示拨完后手指可以留在原位。和弦库原有的蓝色根音圈保留。 */
+.playing-board .position.active[data-retain]:not([data-root]) .dot {
+  box-shadow: 0 0 0 2px var(--positive);
+}
+.playing-board .position.held[data-root] .dot {
+  background: var(--positive);
+}
+@media (max-width: 740px) {
+  .playing-board .grip-key {
+    order: 3;
+    width: 100%;
+    font-size: 12px;
+    gap: 3px 12px;
+  }
+}
+@media (max-width: 360px) {
+  .playing-board .grip-key {
+    column-gap: 8px;
+  }
+  .grip-current,
+  .grip-stay,
+  .grip-reference {
+    gap: 3px;
+  }
+}
 .finger-readout button {
   margin-left: auto;
   font-size: 14px;

@@ -21,6 +21,7 @@ import { usePlayer, type Player } from '../../hooks/player'
 import { drills, chordNames, transitionHint, type ScoreDoc } from '../../lib/repertoire'
 import { Diagram } from '../../components/ChordDiagram'
 import { catalog } from '../../lib/chords'
+import { songGrips } from '../../lib/fretting'
 import { equal, shapes, type Lesson, type ShapeName, type Position } from '../../lib/music'
 import { tabPageSizes, type TabPageSize } from '../../lib/notation'
 import { measureRanges } from '../../lib/tablature'
@@ -129,12 +130,18 @@ export function Deck(
     () => sliceLesson(practiceLesson, measures, firstBar, endBar),
     [practiceLesson, measures, firstBar, endBar],
   )
+  const grips = useMemo(() => (song ? songGrips(practiceLesson.steps) : []), [song, practiceLesson.steps])
   const { pageMarks, maxFret } = useMemo(() => {
     // 原谱会将长音拆成多个播放格。每个弦位只标一次，并忽略休止格。
     const positions = new Map<string, Position>()
     let maxFret = 5
-    for (const step of visible.steps) {
+    for (const [i, step] of visible.steps.entries()) {
       if (step.rest) continue
+      // 伴奏手形有时比本页旋律更高，换拍时也保持同样的指板宽度。
+      const grip = grips[offset + i]
+      if (grip && (i === 0 || grip !== grips[offset + i - 1])) {
+        for (const p of grip.positions) maxFret = Math.max(maxFret, p.fret)
+      }
       for (const pos of step.notes) {
         const key = pos.string + ':' + pos.fret
         if (!positions.has(key)) positions.set(key, pos)
@@ -142,9 +149,10 @@ export function Deck(
       }
     }
     return { pageMarks: [...positions.values()], maxFret }
-  }, [visible])
+  }, [visible, grips, offset])
   const step = practiceLesson.steps[cursor]
-  const shape = step?.rest ? undefined : step?.chord
+  const grip = peek || player.preview ? undefined : grips[cursor]
+  const shape = song || step?.rest ? undefined : step?.chord
   // 试听只借用逐弦谱的高亮，不移动跟练进度。分解和弦的顺序不同，试听时暂时取消选中。
   const preview = player.preview
   const scoreCursor =
@@ -356,18 +364,25 @@ export function Deck(
             mode={mode}
             setMode={setMode}
             notes={
-              player.preview ? [player.preview.pos] : peek ? [peek] : step && !step.rest ? step.notes : []
+              player.preview
+                ? [player.preview.pos]
+                : peek
+                  ? [peek]
+                  : step && !step.rest
+                    ? (grip?.notes ?? step.notes)
+                    : []
             }
-            marks={shape ? shapes[shape].filter((p) => p.fret) : pageMarks}
+            marks={grip?.positions ?? (shape ? shapes[shape].filter((p) => p.fret) : pageMarks)}
+            grip={grip}
             chord={shape}
             startNote={step?.startNote}
             onPluck={hand}
             resetPeek={peek ? () => seek(cursor, false) : undefined}
-            hold={!player.preview && !peek && step?.hold}
-            kept={peek || step?.rest ? undefined : step?.kept}
+            hold={!player.preview && !peek && (grip?.hold ?? step?.hold)}
+            kept={peek || step?.rest ? undefined : (grip?.kept ?? step?.kept)}
             maxFret={maxFret}
             capo={practiceLesson.capo}
-            showFrets={maxFret > 5}
+            showFrets={grip?.byFret ?? maxFret > 5}
           />
         }
         extra={
