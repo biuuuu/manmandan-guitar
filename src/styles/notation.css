@@ -1014,7 +1014,128 @@
   font-size: 11px;
   line-height: 1.05;
   white-space: nowrap;
+  pointer-events: auto;
+  cursor: zoom-in;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.original-tab .tab-chord:hover,
+.has-diagrams .tab-chord:hover,
+.original-tab .tab-chord.active,
+.has-diagrams .tab-chord.active {
+  background: #e9f5ed;
+  color: var(--green);
+}
+.chord-preview-card {
+  position: fixed;
+  z-index: 61;
+  width: 214px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #cfe0d5;
+  background: #ffffff;
+  box-shadow: 0 14px 36px #0f2b1f29;
+  color: var(--ink, #233b32);
   pointer-events: none;
+  text-align: center;
+}
+.chord-preview-card.pinned {
+  pointer-events: auto;
+}
+.chord-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.chord-preview-head b {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+.chord-preview-head span {
+  font-size: 11px;
+  color: #6b7f74;
+}
+.chord-preview-head button {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: #556b60;
+}
+.chord-preview-head button:hover {
+  background: #eef5f0;
+  color: var(--dark);
+}
+.chord-preview-diagram {
+  display: grid;
+  place-items: center;
+  margin: 4px 0 8px;
+}
+.chord-preview-diagram svg {
+  width: 136px;
+  height: 162px;
+}
+.chord-preview-diagram svg path,
+.chord-preview-diagram svg circle {
+  stroke: var(--ink, #233b32);
+  stroke-width: 0.7px;
+}
+.chord-preview-diagram svg path {
+  fill: none;
+}
+.chord-preview-diagram svg path.nut {
+  stroke-width: 2px;
+}
+.chord-preview-diagram svg path.barre {
+  stroke: var(--green);
+  stroke-width: 4.8px;
+  stroke-linecap: round;
+}
+.chord-preview-diagram svg circle.finger-dot {
+  fill: var(--green);
+  stroke: var(--green);
+}
+.chord-preview-diagram svg text {
+  fill: var(--ink, #233b32);
+  font-size: 6px;
+  font-weight: 600;
+}
+.chord-preview-diagram svg text.string-num {
+  fill: #6c7f75;
+  font-size: 4.8px;
+  font-weight: 500;
+}
+.chord-preview-card small {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #4f6459;
+}
+.chord-fingering-barre {
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--ink, #233b32);
+}
+.chord-fingering-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 0;
+}
+.chord-fingering-item {
+  white-space: nowrap;
+}
+.chord-fingering-item + .chord-fingering-item::before {
+  content: '·';
+  margin: 0 5px;
+  color: #93a79c;
 }
 .has-diagrams .tab-chord {
   bottom: calc(100% + 20px);

@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
+import { useCallback, useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
 import {
   CircleHelp,
   Maximize2,
@@ -19,6 +19,7 @@ import { type Player, type Prefs } from '../hooks/player'
 import { MetronomeIcon } from './Art'
 import { RhythmicTab, ScoreModes } from './RhythmicTab'
 import { AppSlider } from './ui/AppSlider'
+import { AppTooltip, type TooltipTarget } from './ui/AppTooltip'
 import { tabStyleFor } from '../lib/notation'
 
 type ScoreProps = {
@@ -60,7 +61,7 @@ export function Score({
       if (!ref.current?.contains(e.target as Node)) setPopup(null)
     }
     const esc = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || document.querySelector('[role="dialog"]')) return
+      if (e.key !== 'Escape' || document.querySelector('[role="dialog"], [data-chord-preview]')) return
       if (popup) setPopup(null)
       else setExpanded(false)
     }
@@ -288,152 +289,173 @@ export function Tablature({
     len = division * beatsPerBar
   const bars = Math.ceil(lesson.steps.length / len)
   const hasLyrics = lesson.steps.some((s) => !!s.lyric) || !!lesson.vocalLyrics?.length
+  const [tip, setTip] = useState<TooltipTarget | null>(null)
+  const dismissTip = useCallback(() => setTip(null), [])
   return (
-    <div
-      className={
-        'score-grid' +
-        (lesson.steps.length > 8 ? ' long' : '') +
-        (len >= 16 ? ' dense' : '') +
-        (hasLyrics ? ' with-lyrics' : '') +
-        (lesson.steps[0].chord ? ' with-chord' : '')
-      }
-    >
-      {Array.from({ length: bars }, (_, bar) => (
-        <div className="bar" key={bar} style={{ flex: Math.min(len, lesson.steps.length - bar * len) }}>
-          <div className="tab-label" aria-hidden="true">
-            <span>T</span>
-            <span>A</span>
-            <span>B</span>
-          </div>
-          <div className="staff">
-            <div className="lines">
-              {strings.map((s) => (
-                <i key={s} />
-              ))}
+    <>
+      <div
+        className={
+          'score-grid' +
+          (lesson.steps.length > 8 ? ' long' : '') +
+          (len >= 16 ? ' dense' : '') +
+          (hasLyrics ? ' with-lyrics' : '') +
+          (lesson.steps[0].chord ? ' with-chord' : '')
+        }
+      >
+        {Array.from({ length: bars }, (_, bar) => (
+          <div className="bar" key={bar} style={{ flex: Math.min(len, lesson.steps.length - bar * len) }}>
+            <div className="tab-label" aria-hidden="true">
+              <span>T</span>
+              <span>A</span>
+              <span>B</span>
             </div>
-            {lesson.steps.slice(bar * len, (bar + 1) * len).map((step, j) => {
-              const i = bar * len + j
-              const playing = cursor === i && !peek
-              return (
-                <button
-                  key={i}
-                  data-beat={i + 1}
-                  className={'beat' + (playing ? ' selected' : '')}
-                  aria-pressed={playing}
-                  aria-label={
-                    step.rest
-                      ? '休止'
-                      : step.hold
-                        ? '延音，不再拨弦'
-                        : '第 ' +
-                          (i + 1) +
-                          ' 个音，' +
-                          step.notes.map(loc).join(' 同时拨 ') +
-                          (step.lyric ? '，歌词：' + step.lyric : '') +
-                          (syllables ? '，' + pitch(step.notes[0]).syllable : '')
-                  }
-                  onClick={() => seek(i)}
-                >
-                  {(step.chordLabel ?? step.chord) && j === 0 && (
-                    <b className="chord-name">{step.chordLabel ?? step.chord}</b>
-                  )}
-                  {step.section && <b className="tab-section">{step.section}</b>}
-                  {step.fermata && (
-                    <span className="tab-fermata" title="延长音">
-                      𝄐
-                    </span>
-                  )}
-                  {step.technique === 'slide' && (
-                    <span className="tab-tech slide" title="滑音">
-                      sl.
-                    </span>
-                  )}
-                  {step.technique === 'hammer' && (
-                    <span className="tab-tech hammer" title="击弦">
-                      H
-                    </span>
-                  )}
-                  {step.technique === 'arp' && (
-                    <span className="tab-tech arp" title="琶音（自低向高）">
-                      ⇪
-                    </span>
-                  )}
-                  {step.technique === 'strum' && (
-                    <span className="tab-tech strum" title="AM 技巧 / 扫弦">
-                      *↑
-                    </span>
-                  )}
-                  <span className="beat-band" />
-                  {step.rest ? (
-                    <span className="tab-rest" aria-hidden>
-                      <svg className="tab-rest-svg" viewBox="0 0 14 28">
-                        <path
-                          d="M5 3 L10 9 L5 14 L10 20 C8 19 6 19 5 21 C4 23 6 25 8 26"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.1"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  ) : step.stroke && step.technique !== 'strum' ? (
-                    <span className={'tab-stroke-cell' + (step.stroke === 'up' ? ' up' : '')} aria-hidden>
-                      {step.hold ? '–' : step.technique === 'arp' ? '⇪' : step.stroke === 'up' ? '↓' : '↑'}
-                    </span>
-                  ) : (
-                    (step.hold ? step.notes.slice(0, 1) : step.notes).map((p) => (
-                      <span
-                        key={p.string}
-                        className="tab-number"
-                        style={{ '--string': p.string } as CSSProperties}
-                      >
-                        {step.hold ? '–' : p.fret}
-                      </span>
-                    ))
-                  )}
-                  <span className={'beat-label' + (division === 4 && j % 2 ? ' sub' : '')}>
-                    {syllables
-                      ? pitch(step.notes[0]).syllable
-                      : division === 4
-                        ? ['' + (Math.floor(j / 4) + 1), 'e', '&', 'a'][j % 4]
-                        : j % division
-                          ? '&'
-                          : j / division + 1}
-                  </span>
-                  {step.lyric && (
-                    <span className="tab-lyric" aria-hidden>
-                      {step.lyric}
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-            {lesson.vocalLyrics &&
-              (() => {
-                const barItems = lesson.vocalLyrics.filter((v) => v.bar === bar)
-                if (!barItems.length) return null
+            <div className="staff">
+              <div className="lines">
+                {strings.map((s) => (
+                  <i key={s} />
+                ))}
+              </div>
+              {lesson.steps.slice(bar * len, (bar + 1) * len).map((step, j) => {
+                const i = bar * len + j
+                const playing = cursor === i && !peek
+                const tipTitle = step.rest
+                  ? '休止'
+                  : step.hold
+                    ? '延音 · 不再拨弦'
+                    : ((step.chordLabel ?? step.chord) ? (step.chordLabel ?? step.chord) + ' · ' : '') +
+                      step.notes.map(loc).join(' + ')
+                const tipMeta =
+                  (step.lyric ? '「' + step.lyric + '」' : '') +
+                    (syllables ? (step.lyric ? ' · ' : '') + pitch(step.notes[0]).syllable : '') || undefined
                 return (
-                  <div className="vocal-row" aria-hidden>
-                    {barItems.map((item, k) => {
-                      const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : len
-                      const active = !peek && cursor >= bar * len + item.at && cursor < bar * len + nextAt
-                      return (
+                  <button
+                    key={i}
+                    data-beat={i + 1}
+                    className={'beat' + (playing ? ' selected' : '')}
+                    aria-pressed={playing}
+                    aria-label={
+                      step.rest
+                        ? '休止'
+                        : step.hold
+                          ? '延音，不再拨弦'
+                          : '第 ' +
+                            (i + 1) +
+                            ' 个音，' +
+                            step.notes.map(loc).join(' 同时拨 ') +
+                            (step.lyric ? '，歌词：' + step.lyric : '') +
+                            (syllables ? '，' + pitch(step.notes[0]).syllable : '')
+                    }
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== 'touch')
+                        setTip({ el: e.currentTarget, title: tipTitle, meta: tipMeta })
+                    }}
+                    onPointerLeave={dismissTip}
+                    onFocus={(e) => setTip({ el: e.currentTarget, title: tipTitle, meta: tipMeta })}
+                    onBlur={dismissTip}
+                    onClick={() => seek(i)}
+                  >
+                    {(step.chordLabel ?? step.chord) && j === 0 && (
+                      <b className="chord-name">{step.chordLabel ?? step.chord}</b>
+                    )}
+                    {step.section && <b className="tab-section">{step.section}</b>}
+                    {step.fermata && (
+                      <span className="tab-fermata" title="延长音">
+                        𝄐
+                      </span>
+                    )}
+                    {step.technique === 'slide' && (
+                      <span className="tab-tech slide" title="滑音">
+                        sl.
+                      </span>
+                    )}
+                    {step.technique === 'hammer' && (
+                      <span className="tab-tech hammer" title="击弦">
+                        H
+                      </span>
+                    )}
+                    {step.technique === 'arp' && (
+                      <span className="tab-tech arp" title="琶音（自低向高）">
+                        ⇪
+                      </span>
+                    )}
+                    {step.technique === 'strum' && (
+                      <span className="tab-tech strum" title="AM 技巧 / 扫弦">
+                        *↑
+                      </span>
+                    )}
+                    <span className="beat-band" />
+                    {step.rest ? (
+                      <span className="tab-rest" aria-hidden>
+                        <svg className="tab-rest-svg" viewBox="0 0 14 28">
+                          <path
+                            d="M5 3 L10 9 L5 14 L10 20 C8 19 6 19 5 21 C4 23 6 25 8 26"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    ) : step.stroke && step.technique !== 'strum' ? (
+                      <span className={'tab-stroke-cell' + (step.stroke === 'up' ? ' up' : '')} aria-hidden>
+                        {step.hold ? '–' : step.technique === 'arp' ? '⇪' : step.stroke === 'up' ? '↓' : '↑'}
+                      </span>
+                    ) : (
+                      (step.hold ? step.notes.slice(0, 1) : step.notes).map((p) => (
                         <span
-                          key={`${item.at}-${k}`}
-                          className={'tab-lyric vocal-lyric' + (active ? ' counting' : '')}
-                          style={{ left: ((item.at + 0.5) * 100) / len + '%' }}
+                          key={p.string}
+                          className="tab-number"
+                          style={{ '--string': p.string } as CSSProperties}
                         >
-                          {item.text}
+                          {step.hold ? '–' : p.fret}
                         </span>
-                      )
-                    })}
-                  </div>
+                      ))
+                    )}
+                    <span className={'beat-label' + (division === 4 && j % 2 ? ' sub' : '')}>
+                      {syllables
+                        ? pitch(step.notes[0]).syllable
+                        : division === 4
+                          ? ['' + (Math.floor(j / 4) + 1), 'e', '&', 'a'][j % 4]
+                          : j % division
+                            ? '&'
+                            : j / division + 1}
+                    </span>
+                    {step.lyric && (
+                      <span className="tab-lyric" aria-hidden>
+                        {step.lyric}
+                      </span>
+                    )}
+                  </button>
                 )
-              })()}
+              })}
+              {lesson.vocalLyrics &&
+                (() => {
+                  const barItems = lesson.vocalLyrics.filter((v) => v.bar === bar)
+                  if (!barItems.length) return null
+                  return (
+                    <div className="vocal-row" aria-hidden>
+                      {barItems.map((item, k) => {
+                        const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : len
+                        const active = !peek && cursor >= bar * len + item.at && cursor < bar * len + nextAt
+                        return (
+                          <span
+                            key={`${item.at}-${k}`}
+                            className={'tab-lyric vocal-lyric' + (active ? ' counting' : '')}
+                            style={{ left: ((item.at + 0.5) * 100) / len + '%' }}
+                          >
+                            {item.text}
+                          </span>
+                        )
+                      })}
+                    </div>
+                  )
+                })()}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+      <AppTooltip target={tip} onDismiss={dismissTip} />
+    </>
   )
 }
