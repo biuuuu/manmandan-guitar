@@ -3,6 +3,9 @@
   "id": "star",
   "meta": {
     "title": "小星星",
+    "artist": "莫扎特",
+    "tags": ["指弹", "入门", "分层"],
+    "difficulty": 1,
     "source": "莫扎特 K.265 · 1878 年版",
     "summary": "主题 · 重复音",
     "description": "先在 2 弦 1 品弹两次 Do，再换到 1 弦 3 品弹两次 Sol。"

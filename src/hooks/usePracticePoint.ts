@@ -4,7 +4,7 @@ import type { measureRanges } from '../lib/tablature'
 
 type Measures = ReturnType<typeof measureRanges>
 const prefix = 'manmandan:position:v1:'
-function read(key: string | undefined, measures: Measures) {
+export function readPracticePoint(key: string | undefined, measures: Measures) {
   if (!key) return emptyPoint
   try {
     return restorePoint(JSON.parse(localStorage.getItem(prefix + key) ?? 'null'), measures)
@@ -15,7 +15,7 @@ function read(key: string | undefined, measures: Measures) {
 
 // 独立存储小节范围与时间轴位置，避免原谱每秒几十次重写整个曲库和练习记录。
 export function usePracticePoint(key: string | undefined, measures: Measures, running: boolean) {
-  const [point, setPoint] = useState(() => read(key, measures))
+  const [point, setPoint] = useState(() => readPracticePoint(key, measures))
   const current = useRef(point)
   const previous = useRef(key)
   const dirty = useRef(false)
@@ -38,7 +38,7 @@ export function usePracticePoint(key: string | undefined, measures: Measures, ru
       flush()
       previous.current = key
       dirty.current = false
-      current.current = read(key, measures)
+      current.current = readPracticePoint(key, measures)
       setPoint(current.current)
     }
   }, [key, measures])

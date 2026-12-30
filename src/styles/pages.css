@@ -6,13 +6,6 @@
   width: var(--room-width);
   margin: clamp(18px, 3.5vh, 40px) auto 46px;
 }
-.catalogue {
-  max-width: 940px;
-}
-.catalogue-head,
-.catalogue-tools,
-.song-row,
-.catalogue-tools label,
 .drill-groups,
 .explore-scope,
 .advanced-tempo summary,
@@ -21,77 +14,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-}
-.catalogue-tools {
-  margin: 24px 0 4px;
-  flex-wrap: wrap;
-}
-.catalogue-tools label {
-  border-bottom: 1px solid var(--line);
-  height: 42px;
-  color: var(--gray);
-  gap: 8px;
-}
-.catalogue-tools input {
-  background: transparent;
-  width: 184px;
-  min-width: 0;
-}
-.song-table {
-  border-top: 1px solid var(--line);
-}
-.song-table > p {
-  color: var(--gray);
-  padding: 36px 0;
-}
-.song-table .text-action {
-  margin-left: 12px;
-}
-.song-row {
-  border-bottom: 1px solid var(--line);
-}
-.song-row .song-option {
-  flex: 1;
-  min-width: 0;
-  width: auto;
-  padding: 14px 0;
-  display: flex;
-  align-items: center;
-  gap: 19px;
-  margin: 0;
-  border: 0;
-  text-align: left;
-  background: none;
-}
-.song-row .song-option:hover {
-  background: var(--light);
-}
-.song-row .cover {
-  width: 55px;
-  height: 55px;
-  border-radius: 5px;
-  flex: none;
-}
-.song-row .song-option b {
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--ink);
-  font-weight: 600;
-}
-.song-row .song-option small {
-  display: block;
-  color: var(--gray);
-  line-height: 1.6;
-  font-size: 13px;
-  margin: 3px 0 0;
-}
-.song-row .song-option > span {
-  min-width: 0;
-  flex: 1;
-  white-space: normal;
-}
-.song-row .song-option > small {
-  color: var(--green);
 }
 .star-song {
   width: 44px;
@@ -574,34 +496,6 @@ body:has(.book-page.browsing) .play-dock {
   }
   .advanced-tempo summary span {
     font-size: 11px;
-  }
-  .catalogue-tools {
-    margin: 12px 0;
-    gap: 5px;
-  }
-  .catalogue-tools label,
-  .catalogue-tools input {
-    width: 100%;
-  }
-  .catalogue-tools input {
-    font-size: 16px;
-  }
-  .song-row .song-option,
-  .song-row {
-    gap: 10px;
-  }
-  .song-row .cover {
-    height: 42px;
-    width: 42px;
-  }
-  .song-row .song-option b {
-    font-size: 16px;
-  }
-  .song-row .song-option small {
-    font-size: 12px;
-  }
-  .song-row .song-option > svg {
-    display: none;
   }
   .explore-scope,
   .clip-tools {

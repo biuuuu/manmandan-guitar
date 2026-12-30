@@ -10,6 +10,7 @@
 @import './notation.css' layer(components);
 @import './room.css' layer(components);
 @import './pages.css' layer(components);
+@import './library.css' layer(components);
 @import './accompaniment.css' layer(components);
 
 /* HeroUI v3 语义主题色映射到「慢慢弹」的森林绿与米白纸感配色。 */

@@ -4,7 +4,7 @@ import { songs } from '../../src/data/scores/index.ts'
 import { validateScoreDoc } from '../../src/data/scores/schema.ts'
 import { arrange } from '../../src/lib/repertoire.ts'
 
-test('统一曲库全部 8 首曲谱严格符合 ScoreDoc v1 Schema，ID 唯一且可正常排谱', () => {
+test('曲库中的所有曲谱符合 ScoreDoc v1 Schema，ID 唯一且可正常排谱', () => {
   const ids = new Set()
   assert.ok(songs.length >= 8, `曲库数量异常: ${songs.length}`)
   for (const song of songs) {
