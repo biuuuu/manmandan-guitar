@@ -1,489 +1,97 @@
 import { catalog } from './chords.ts'
-import { songs, type Song } from '../data/scores/index.ts'
-import { scoreDivision, scoreSteps } from './tablature.ts'
-import {
-  arpeggio,
-  fingerOf,
-  left,
-  shapes,
-  tab,
-  type Lesson,
-  type Position,
-  type ShapeName,
-  type Step,
-  type Technique,
-} from './music.ts'
+import { songs, type ScoreDoc } from '../data/scores/index.ts'
+import { scoreDivision, scoreLengths } from './tablature.ts'
+import { arpeggio, left, shapes, tab, type Lesson, type ShapeName, type Step } from './music.ts'
 
-// 入门曲库数据统一放在 src/data/scores/；此处仅保留排谱解析与和弦/基本功工具。
-export { songs, type Song }
-export const layers = ['单音旋律', '旋律＋低音', '完整指弹'] as const
+// 入门曲库全部统一为 ScoreDoc v1 JSON（src/data/scores/）；此处仅负责统一排谱、基本功与和弦练习生成。
+export { songs, type ScoreDoc }
 
-const g69Shape: Position[] = [
-  { string: 6, fret: 3, finger: 2 },
-  { string: 4, fret: 0, finger: 0 },
-  { string: 3, fret: 0, finger: 0 },
-  { string: 2, fret: 0, finger: 0 },
-]
-
-const extraChordDiagrams: Record<string, { chordShape: string; chordBarre?: Step['chordBarre'] }> = {
-  Em7: { chordShape: '020030' },
-  'Em/B': { chordShape: 'x22000' },
-  G69: { chordShape: '300000' },
-  'Bm7/D': { chordShape: 'xx020x' },
-  D5: { chordShape: 'xx023x' },
-  'D(no5)': { chordShape: 'x54xxx' },
-  'D/F#': { chordShape: '2x023x' },
-  'C/E': { chordShape: '032010' },
-  'G(no5)': { chordShape: 'xxx00x' },
-  F: { chordShape: '133211', chordBarre: { fret: 1, from: 6, to: 1 } },
-}
-
-const em7AltShape: Position[] = [
-  { string: 6, fret: 0, finger: 0 },
-  { string: 5, fret: 2, finger: 2 },
-  { string: 4, fret: 0, finger: 0 },
-  { string: 3, fret: 0, finger: 0 },
-  { string: 2, fret: 3, finger: 4 },
-  { string: 1, fret: 0, finger: 0 },
-]
-
-const emOverBShape: Position[] = [
-  { string: 5, fret: 2, finger: 1 },
-  { string: 4, fret: 2, finger: 2 },
-  { string: 3, fret: 0, finger: 0 },
-  { string: 2, fret: 0, finger: 0 },
-  { string: 1, fret: 0, finger: 0 },
-]
-
-function shapeToString(positions: Position[]): string {
-  return [6, 5, 4, 3, 2, 1]
+// 若新增 JSON 省略了 chord.shape，则自动从内置和弦库补全迷你指法图与横按。
+function chordDiagram(name: string): Pick<Step, 'chordShape' | 'chordBarre'> {
+  if (!(name in shapes)) return {}
+  const entry = catalog[name as ShapeName]
+  const shape = [6, 5, 4, 3, 2, 1]
     .map((s) => {
-      const p = positions.find((n) => n.string === s)
+      const p = entry.notes.find((n) => n.string === s)
       return p ? String(p.fret) : 'x'
     })
     .join('')
-}
-
-function chordDiagram(
-  name: string,
-  preferExtra = false,
-): { chordShape?: string; chordBarre?: Step['chordBarre'] } {
-  if (preferExtra && extraChordDiagrams[name]) return extraChordDiagrams[name]
-  if (extraChordDiagrams[name]?.chordBarre) return extraChordDiagrams[name]
-  if (name in shapes) return { chordShape: shapeToString(shapes[name as ShapeName]) }
-  return extraChordDiagrams[name] ?? {}
-}
-
-function parseBreakupBar(spec: string, layer: number, section?: string): Step[] {
-  const steps: Step[] = []
-  const push = (
-    notes: Position[],
-    len: number,
-    extra: Partial<Omit<Step, 'notes' | 'hold'>> = {},
-    holdAll = false,
-  ) => {
-    for (let k = 0; k < len; k++) {
-      steps.push({
-        notes,
-        hold: holdAll || k > 0,
-        ...(k === 0 && !holdAll ? extra : {}),
-        ...(steps.length === 0 && k === 0 && section ? { section } : {}),
-      })
-    }
+  const barre = entry.fingers.find((f) => f.barre)
+  return {
+    chordShape: shape,
+    ...(barre ? { chordBarre: { fret: barre.fret, from: barre.start, to: barre.end } } : {}),
   }
-  const strum = (chord: ShapeName, stroke: 'down' | 'up', len: number, technique?: Technique) =>
-    push(shapes[chord], len, { chord, ...chordDiagram(chord), stroke, ...(technique ? { technique } : {}) })
-  const pickChord = (name: string, order: string, lastLen = 4) => {
-    const src = name === 'G69' ? g69Shape : shapes[name as ShapeName]
-    const chord = name === 'G69' ? undefined : (name as ShapeName)
-    const labelProp = name === 'G69' ? { chordLabel: 'G69' } : {}
-    const diagram = chordDiagram(name)
-    if (layer === 0) {
-      const total = order.length - 1 + lastLen
-      push(src, total, { ...(chord ? { chord } : {}), ...labelProp, ...diagram, stroke: 'down' })
-      return
-    }
-    const seq = [...order].map((s) => src.find((p) => p.string === Number(s))!)
-    seq.forEach((p, idx) =>
-      push([p], idx === seq.length - 1 ? lastLen : 1, {
-        ...(chord ? { chord } : {}),
-        ...labelProp,
-        ...diagram,
-      }),
-    )
-  }
-
-  if (spec === 'pick:Am') pickChord('Am', '54321')
-  else if (spec === 'pick:Em') pickChord('Em', '64321')
-  else if (spec === 'pick:C') pickChord('C', '54321')
-  else if (spec === 'pick:Fmaj7+G69') {
-    pickChord('Fmaj7', '4321', 1)
-    pickChord('G69', '6432', 1)
-  } else if (spec === 'pickC') {
-    if (layer === 0) push(shapes.C, 8, { chord: 'C', ...chordDiagram('C'), stroke: 'down' })
-    else {
-      for (const s of [5, 4, 3, 2])
-        push([shapes.C.find((p) => p.string === s)!], 1, { chord: 'C', ...chordDiagram('C') })
-      push([shapes.C.find((p) => p.string === 1)!], 2, { chord: 'C', ...chordDiagram('C') })
-      push([{ string: 2, fret: 3, finger: 4 }], 2, { chord: 'C', ...chordDiagram('C') })
-    }
-  } else if (spec.startsWith('S:')) {
-    const c = spec.slice(2) as ShapeName
-    if (layer === 0) strum(c, 'down', 8)
-    else if (layer === 1) {
-      strum(c, 'down', 4)
-      strum(c, 'down', 2)
-      strum(c, 'down', 2)
-    } else {
-      strum(c, 'down', 4)
-      strum(c, 'down', 2)
-      strum(c, 'down', 1)
-      strum(c, 'up', 1)
-    }
-  } else if (spec.startsWith('H:')) {
-    const [a, b] = spec.slice(2).split('+') as [ShapeName, ShapeName]
-    for (const c of [a, b]) {
-      if (layer === 0) strum(c, 'down', 4)
-      else if (layer === 1) {
-        strum(c, 'down', 2)
-        strum(c, 'down', 2)
-      } else {
-        strum(c, 'down', 2)
-        strum(c, 'down', 1)
-        strum(c, 'up', 1)
-      }
-    }
-  } else if (spec.startsWith('R:')) {
-    const c = spec.slice(2) as ShapeName
-    strum(c, 'down', 8, 'arp')
-  } else if (spec === 'B:E') {
-    if (layer === 0) strum('E', 'down', 8)
-    else if (layer === 1) {
-      strum('E', 'down', 4)
-      strum('E', 'down', 2)
-      strum('E', 'up', 2)
-    } else {
-      strum('E', 'down', 1)
-      strum('E', 'up', 1)
-      strum('E', 'down', 2)
-      strum('E', 'down', 2)
-      strum('E', 'down', 1)
-      strum('E', 'up', 1)
-    }
-  } else if (spec === 'hold:Am') strum('Am', 'down', 8)
-  else if (spec === 'tie:Am') push(shapes.Am, 8, { chord: 'Am', stroke: 'down' }, true)
-  else throw new Error('Invalid breakup bar: ' + spec)
-  return steps
 }
 
-// 胡广生弹唱简单版（酷音小伟编配 / 小虎哥制谱，72 小节，4/4 拍，85 BPM，不含歌词）。
-// 每小节 8 个八分音符格（division = 2）。
-function simpleShapeOf(name: string): { notes: Position[]; meta: Partial<Step> } {
-  if (name === 'Em7') return { notes: em7AltShape, meta: { chordLabel: 'Em7', ...chordDiagram('Em7', true) } }
-  if (name === 'Em/B')
-    return { notes: emOverBShape, meta: { chordLabel: 'Em/B', ...chordDiagram('Em/B', true) } }
-  const chord = name as ShapeName
-  return { notes: shapes[chord], meta: { chord, ...chordDiagram(chord) } }
-}
+export function arrange(song: ScoreDoc, layerIndex: number): Lesson {
+  const layer = song.layers[layerIndex] ?? song.layers[0]
 
-function parseHgsSimpleBar(spec: string, layer: number, section?: string): Step[] {
-  const steps: Step[] = []
-  const push = (
-    notes: Position[],
-    len: number,
-    extra: Partial<Omit<Step, 'notes' | 'hold'>> = {},
-    holdAll = false,
-  ) => {
-    for (let k = 0; k < len; k++) {
-      steps.push({
-        notes,
-        hold: holdAll || k > 0,
-        ...(k === 0 && !holdAll ? extra : {}),
-        ...(steps.length === 0 && k === 0 && section ? { section } : {}),
-      })
-    }
-  }
-  const rest = (len: number) => push([{ string: 3, fret: 0 }], len, { rest: true })
-  const pickSeq = (name: string, order: string, lastLen = 1) => {
-    const { notes: src, meta } = simpleShapeOf(name)
-    if (layer === 0) {
-      push(src, order.length - 1 + lastLen, { ...meta, stroke: 'down' })
-      return
-    }
-    const seq = [...order].map((s) => src.find((p) => p.string === Number(s))!)
-    if (layer === 1) {
-      // 保留根音与高音，简化为两拍一组的稀疏骨架。
-      push([seq[0]], Math.min(2, order.length - 1 + lastLen), meta)
-      const rem = order.length - 1 + lastLen - 2
-      if (rem > 0) push([seq[2] ?? seq[1] ?? seq[0]], rem, meta)
-      return
-    }
-    seq.forEach((p, idx) => push([p], idx === seq.length - 1 ? lastLen : 1, meta))
-  }
-  const halfPattern = (name: string) => {
-    const root = name === 'Em' || name === 'G' ? '6' : name === 'Fmaj7' ? '4' : '5'
-    pickSeq(name, root + '323')
-  }
-
-  if (spec === 'I1') {
-    if (layer === 0) {
-      const { notes, meta } = simpleShapeOf('Am7')
-      push(notes, 6, { ...meta, stroke: 'down' })
-      rest(2)
-    } else {
-      const { meta } = simpleShapeOf('Am7')
-      pickSeq('Am7', '54', 1)
-      push([{ string: 2, fret: 0 }], 1, meta)
-      push([{ string: 2, fret: 1 }], 3, meta)
-      rest(2)
-    }
-  } else if (spec === 'I2') {
-    if (layer === 0) {
-      const { notes, meta } = simpleShapeOf('Em7')
-      push(notes, 6, { ...meta, stroke: 'down' })
-      rest(2)
-    } else {
-      pickSeq('Em7', '6234', 3)
-      rest(2)
-    }
-  } else if (spec.startsWith('P:')) {
-    const [a, b] = spec.slice(2).split('+')
-    halfPattern(a)
-    halfPattern(b)
-  } else if (spec === 'EAm') {
-    const { meta } = simpleShapeOf('Am')
-    halfPattern('Em')
-    push([shapes.Am[0], shapes.Am[1], shapes.Am[2], shapes.Am[3]].filter(Boolean), 2, {
-      ...meta,
-      ...(layer === 0 ? { stroke: 'down' as const } : {}),
-    })
-    rest(2)
-  } else if (spec === 'Asus2R') {
-    pickSeq('Asus2', '5423')
-    push(shapes.Am, 2, { ...simpleShapeOf('Am').meta, technique: 'arp' })
-    rest(2)
-  } else if (spec === 'A1') {
-    const { meta } = simpleShapeOf('Asus2')
-    if (layer === 0) {
-      push(shapes.Asus2, 6, { ...meta, stroke: 'down' })
-      rest(2)
-    } else {
-      pickSeq('Asus2', '5423')
-      push([{ string: 2, fret: 1 }], 2, meta)
-      rest(2)
-    }
-  } else if (spec === 'C1') {
-    const { meta } = simpleShapeOf('C')
-    if (layer === 0) {
-      push(shapes.C, 6, { ...meta, stroke: 'down' })
-      rest(2)
-    } else {
-      pickSeq('C', '5423')
-      push([{ string: 1, fret: 0 }], 2, meta)
-      rest(2)
-    }
-  } else if (spec === 'Am1') {
-    const { meta } = simpleShapeOf('Am')
-    if (layer === 0) {
-      push(shapes.Am, 6, { ...meta, stroke: 'down' })
-      rest(2)
-    } else {
-      pickSeq('Am', '5423')
-      push([{ string: 1, fret: 0 }], 2, meta)
-      rest(2)
-    }
-  } else if (spec === 'EndF') {
-    pickSeq('Fmaj7', '4321', 3)
-    rest(2)
-  } else if (spec === 'EndG') {
-    pickSeq('G', '6421', 3)
-    rest(2)
-  } else if (spec === 'EndC') {
-    pickSeq('C', '54321', 2)
-    rest(2)
-  } else throw new Error('Invalid hgs simple bar: ' + spec)
-  return steps
-}
-
-// 每格占半拍，横线占时间但不重复触发琴声。三层共用格数，切换时能留在原小节。
-const fingering: Record<string, string> = {
-  g: '30',
-  '1': '21',
-  '2': '23',
-  '3': '10',
-  '4': '11',
-  '5': '13',
-  '6': '15',
-}
-
-const techMap: Record<string, Technique> = {
-  a: 'arp',
-  s: 'strum',
-  '/': 'slide',
-  h: 'hammer',
-}
-
-function parseFullBar(barText: string, layer: number, section?: string): Step[] {
-  const steps: Step[] = []
-  let first = true
-  for (const raw of barText.trim().split(/\s+/)) {
-    let token = raw
-    const hold = token.startsWith('~')
-    if (hold) token = token.slice(1)
-    const fermata = token.endsWith('!')
-    if (fermata) token = token.slice(0, -1)
-    let technique: Technique | undefined
-    if (token[0] in techMap) {
-      technique = techMap[token[0]]
-      token = token.slice(1)
-    }
-    const match = token.match(/^((?:\d+:\d+\+)*\d+:\d+)(?::(\d+))?$/)
-    if (!match) throw new Error('Invalid tab token: ' + raw)
-    const [, notesPart, lenPart] = match
-    const len = lenPart ? Number(lenPart) : 2
-    const allNotes = notesPart.split('+').map((pair) => {
-      const [s, f] = pair.split(':').map(Number)
-      return { string: s, fret: f }
-    })
-    // 高音（弦号最小）作为主旋律，低音（弦号最大）作为根音/低音骨架。
-    const ordered = [...allNotes].sort((a, b) => a.string - b.string)
-    const notes =
-      layer === 0 ? [ordered[0]] : layer === 1 && ordered.length > 2 ? [ordered[0], ordered.at(-1)!] : ordered
-    for (let k = 0; k < len; k++) {
-      steps.push({
-        notes,
-        hold: hold || k > 0,
-        ...(k === 0 && !hold && technique && (layer === 2 || technique === 'slide' || technique === 'hammer')
-          ? { technique }
+  const steps: Step[] = layer.measures.flatMap((measure) => {
+    const measureSteps: Step[] = []
+    measure.events.forEach((ev, idx) => {
+      const span = scoreLengths[ev.length]
+      const chordName = ev.chord?.name
+      const inCatalog = !!chordName && chordName in shapes
+      const baseStep: Step = {
+        notes: ev.notes.map((p) => ({ ...p })),
+        ...(ev.rest ? { rest: true } : {}),
+        ...(ev.hold ? { hold: true } : {}),
+        ...(ev.kept?.length ? { kept: ev.kept.map((p) => ({ ...p })) } : {}),
+        ...(ev.technique ? { technique: ev.technique } : {}),
+        ...(ev.stroke ? { stroke: ev.stroke } : {}),
+        ...(ev.lyric ? { lyric: ev.lyric } : {}),
+        ...(ev.fermata ? { fermata: true } : {}),
+        ...(idx === 0 && measure.section ? { section: measure.section } : {}),
+        writtenLength: ev.length,
+        ...(chordName
+          ? {
+              ...(inCatalog ? { chord: chordName as ShapeName } : { chordLabel: chordName }),
+              ...(ev.chord?.shape ? { chordShape: ev.chord.shape } : chordDiagram(chordName)),
+              ...(ev.chord?.barre ? { chordBarre: { ...ev.chord.barre } } : {}),
+            }
           : {}),
-        ...(k === 0 && !hold && layer === 2 && technique === 'strum' ? { stroke: 'up' as const } : {}),
-        ...(first && k === 0 && section ? { section } : {}),
-        ...(k === 0 && fermata ? { fermata: true } : {}),
-      })
-    }
-    first = false
-  }
-  return steps
-}
+      }
+      measureSteps.push(baseStep)
+      for (let k = 1; k < span; k++) {
+        measureSteps.push({
+          notes: ev.notes.map((p) => ({ ...p })),
+          hold: true,
+          ...(ev.rest ? { rest: true } : {}),
+        })
+      }
+    })
+    return measureSteps
+  })
 
-export function arrange(song: Song, layer: number): Lesson {
-  const scoreLayer = song.scoreLayers?.[layer]
-  const score = scoreLayer ?? song.scoreLayers?.[0] ?? song.score
-  if (score) {
-    // 整首按最密的一对小节统一决定一行 1 小节或 2 小节，避免翻页/切层后忽宽忽窄。
-    const allScores = song.scoreLayers ?? [score]
-    const twoBarsPerRow = allScores.every((measures) => {
-      for (let i = 0; i < measures.length; i += 2) {
-        const pair = (measures[i]?.events.length ?? 0) + (measures[i + 1]?.events.length ?? 0)
+  // 整首按最密的一对小节统一决定默认一行 1 小节或 2 小节，避免翻页/切层后忽宽忽窄。
+  const twoBarsPerRow =
+    song.twoBarsPerRow ??
+    song.layers.every((l) => {
+      for (let i = 0; i < l.measures.length; i += 2) {
+        const pair = (l.measures[i]?.events.length ?? 0) + (l.measures[i + 1]?.events.length ?? 0)
         if (pair > 18) return false
       }
       return true
     })
-    return {
-      id: song.id + '-' + (scoreLayer ? layer : 0),
-      title: song.name,
-      intro: song.focus,
-      guide: [],
-      tip: song.source,
-      target: '熟悉每句的旋律和换把，再连接相邻小节。',
-      tempo: song.bpm,
-      capo: song.capo,
-      division: scoreDivision,
-      beatsPerBar: score[0]?.beats,
-      barBeats: score.map((measure) => measure.beats),
-      steps: scoreSteps(score).map((step) => {
-        const name = step.chordLabel ?? step.chord
-        return name && !step.chordShape ? { ...step, ...chordDiagram(name) } : step
-      }),
-      vocalLyrics: song.vocalLyrics,
-      twoBarsPerRow,
-    }
-  }
-  if (song.simpleTab) {
-    const steps = song.bars.flatMap((bar, b) => parseHgsSimpleBar(bar, layer, song.sections?.[b]))
-    return {
-      id: song.id + '-' + layer,
-      title: song.name,
-      tempo: song.bpm,
-      division: song.division ?? 2,
-      beatsPerBar: song.beatsPerBar ?? 4,
-      capo: song.capo,
-      steps,
-      guide: [],
-      intro: song.focus,
-      tip: song.source,
-      target: '跟着分解和弦把 72 小节稳定弹完。',
-      vocalLyrics: song.vocalLyrics,
-    }
-  }
-  if (song.strumTab) {
-    const steps = song.bars.flatMap((bar, b) => parseBreakupBar(bar, layer, song.sections?.[b]))
-    return {
-      id: song.id + '-' + layer,
-      title: song.name,
-      tempo: song.bpm,
-      division: song.division ?? 4,
-      beatsPerBar: song.beatsPerBar ?? 2,
-      capo: song.capo,
-      steps,
-      guide: [],
-      intro: song.focus,
-      tip: song.source,
-      target: '跟着谱子把 59 小节和弦与节奏走顺。',
-    }
-  }
-  if (song.fullTab) {
-    const steps = song.bars.flatMap((bar, b) => parseFullBar(bar, layer, song.sections?.[b]))
-    return {
-      id: song.id + '-' + layer,
-      title: song.name,
-      tempo: song.bpm,
-      division: song.division ?? 4,
-      capo: song.capo,
-      steps,
-      guide: [],
-      intro: song.focus,
-      tip: song.source,
-      target: '跟着谱子从头到尾弹一遍。',
-      vocalLyrics: song.vocalLyrics,
-    }
-  }
-  const steps: Step[] = []
-  let lyricIndex = 0
-  song.bars.forEach((bar, b) => {
-    let melody: Position
-    let kept: Position[] = []
-    for (const [i, symbol] of [...bar].entries()) {
-      if (symbol !== '-') {
-        melody = tab(fingering[symbol])[0].notes[0]
-        const notes = [melody]
-        if (i === 0 && layer > 0) {
-          const bass = tab(song.bass[b])[0].notes[0]
-          // 无名指已按住低音 3 品时，用小指按同品的旋律，避免要求一根手指按两根不相邻的弦。
-          if (bass.fret && fingerOf(bass) === fingerOf(melody)) melody.finger = 4
-          notes.push(bass)
-        }
-        // 填入伴奏时仍让上一组音振动，指板需要保留它们的左手按法。
-        kept = notes.filter((p) => p.fret)
-        const lyric = song.lyrics?.[lyricIndex++]
-        steps.push({ notes, ...(lyric ? { lyric } : {}) })
-      } else if (layer === 2 && i % 2 && melody!.string !== 3 && !(b === song.bars.length - 1 && i > 4)) {
-        steps.push({ notes: [{ string: 3, fret: 0 }], kept })
-      } else steps.push({ notes: [melody!], hold: true, kept })
-    }
-  })
+
   return {
-    id: song.id + '-' + layer,
-    title: song.name,
-    tempo: song.bpm,
-    division: 2,
-    steps,
+    id: song.id + '-' + (song.layers[layerIndex] ? layerIndex : 0),
+    title: song.meta.title,
+    intro: song.meta.description,
     guide: [],
-    intro: song.focus,
-    tip: song.source,
-    target: '跟着谱子从头到尾弹一遍。',
+    tip: song.meta.source,
+    target: '熟悉每句的旋律和换把，再连接相邻小节。',
+    tempo: song.playback.bpm,
+    capo: song.playback.capo,
+    division: scoreDivision,
+    beatsPerBar: (layer.measures[0]?.beats === 2 ? 2 : 4) as 2 | 4,
+    barBeats: layer.measures.map((m) => (m.beats === 2 ? 2 : 4) as 2 | 4),
+    steps,
+    vocalLyrics: song.vocalLyrics,
+    twoBarsPerRow,
   }
 }
+
 function drill(
   id: string,
   title: string,
@@ -620,6 +228,7 @@ export function strumLesson(name: ShapeName, pattern: StrumPattern): Lesson {
     target: '手腕放松，保持均匀的上下摆动。',
   }
 }
+
 export function transitionHint(a: ShapeName, b: ShapeName) {
   const held: string[] = [],
     moves: string[] = []

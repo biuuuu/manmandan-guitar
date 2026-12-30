@@ -1,0 +1,2547 @@
+{
+  "schemaVersion": 1,
+  "id": "star",
+  "meta": {
+    "title": "小星星",
+    "source": "莫扎特 K.265 · 1878 年版",
+    "summary": "主题 · 重复音",
+    "description": "先在 2 弦 1 品弹两次 Do，再换到 1 弦 3 品弹两次 Sol。"
+  },
+  "playback": {
+    "bpm": 56
+  },
+  "layers": [
+    {
+      "label": "单音旋律",
+      "tip": "每个数字拨一次，横线让上一音继续响。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闪"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "亮"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "晶"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "满"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "都"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "是"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "星"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "星"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "挂"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "上"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "放"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "光"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "明"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "好"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "像"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "许"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "多"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "眼"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "睛"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闪"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "亮"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "晶"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "满"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "都"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "是"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "星"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "星"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "旋律＋低音",
+      "tip": "每小节第一拍同时拨两根弦，拇指轻一点。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闪"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "亮"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "晶"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "满"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "都"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "是"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "星"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "星"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "挂"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "上"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "放"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "光"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "明"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "像"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "许"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "多"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "眼"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "睛"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闪"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "亮"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "晶"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "满"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "都"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "是"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "星"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "星"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "完整指弹",
+      "tip": "在有空隙的后半拍轻拨 3 弦，突出主旋律。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "亮"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "满"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "都"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "是"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "星"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "星"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "挂"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "上"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "放"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "光"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "明"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "像"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "许"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "多"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "眼"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "睛"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闪"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "亮"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "晶"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "满"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "天"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "都"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "是"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "星"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "星"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

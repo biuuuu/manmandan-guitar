@@ -1,0 +1,1687 @@
+{
+  "schemaVersion": 1,
+  "id": "brother",
+  "meta": {
+    "title": "两只老虎",
+    "source": "Frère Jacques · 1811 年印本",
+    "summary": "法国轮唱曲 · 跨弦",
+    "description": "第三句的前四个音连着弹，每拍两个。最后一句会用到较低的 3 弦空弦。"
+  },
+  "playback": {
+    "bpm": 48
+  },
+  "layers": [
+    {
+      "label": "单音旋律",
+      "tip": "每个数字拨一次，横线让上一音继续响。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "两"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "虎"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "两"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "虎"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "跑"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "得"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "快"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "跑"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "得"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "快"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "眼"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "睛"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "尾"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "巴"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "真"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "奇"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "怪"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "真"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "奇"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "怪"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "旋律＋低音",
+      "tip": "每小节第一拍同时拨两根弦，拇指轻一点。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "两"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "虎"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "两"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "虎"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "跑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "得"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "快"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "跑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "得"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "快"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "眼"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "睛"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3,
+                  "finger": 4
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "尾"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "巴"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "真"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "奇"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "怪"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "真"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "奇"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "怪"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "完整指弹",
+      "tip": "在有空隙的后半拍轻拨 3 弦，突出主旋律。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "两"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "虎"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "两"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "虎"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "跑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "得"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "快"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "跑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "得"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "快"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "眼"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "睛"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3,
+                  "finger": 4
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "只"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "尾"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "巴"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "lyric": "真"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "奇"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "怪"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true,
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "lyric": "真"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "kept": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "奇"
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "怪"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

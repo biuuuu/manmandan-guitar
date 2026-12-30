@@ -1,0 +1,7923 @@
+{
+  "schemaVersion": 1,
+  "id": "yici-jiuhao",
+  "meta": {
+    "title": "一次就好",
+    "source": "杨宗纬《一次就好》 · 小磊老师改编制谱（已按反复记号线性展开，84 小节）",
+    "summary": "指弹独奏 · 90 BPM · 含歌词",
+    "description": "标准调弦、无变调夹、90 BPM。高把位 Fmaj7 / Am 横按与尾声渐慢已完整收录，反复段已线性展开。",
+    "subtitle": "标准调弦 · 4/4 拍 · 90 BPM · 84 小节（原谱 50 小节展开）",
+    "artist": "杨宗纬",
+    "tags": ["指弹", "流行", "杨宗纬", "4/4", "含歌词"],
+    "difficulty": 3
+  },
+  "playback": {
+    "bpm": 90,
+    "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"],
+    "defaultLayer": 0
+  },
+  "layers": [
+    {
+      "label": "完整指弹",
+      "tip": "注意滑音（sl.）、击弦（H）、勾弦（P）与琶音箭头；第 29/37 小节移至 5–8 品高把位，尾声可渐慢。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "前奏",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "technique": "arp"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G/B",
+                "shape": "x2003x"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 1
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Gm/Bb",
+                "shape": "x1003x"
+              },
+              "technique": "arp"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              },
+              "technique": "arp"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Am/G",
+                "shape": "302210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 1
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "103210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "D/F#",
+                "shape": "2x020x"
+              }
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "103210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "1",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "technique": "arp"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "主歌一",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "想"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "看"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "笑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G/B",
+                "shape": "x2003x"
+              },
+              "lyric": "想"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "和"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闹"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "想"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "拥"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "入"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怀"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "抱"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "上"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 1
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "103210"
+              },
+              "lyric": "秒"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "红"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "着"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "脸"
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "争"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              },
+              "lyric": "吵"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "下"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "秒"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "转"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "身"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "就"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "能"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "和"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "主歌二",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "不"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怕"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "哭"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G/B",
+                "shape": "x2003x"
+              },
+              "lyric": "不"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怕"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "叫"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "因"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "为"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "是"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "骄"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "傲"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "双"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 1
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "103210"
+              },
+              "lyric": "眼"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "睛"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "追"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "着"
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "乱"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              },
+              "lyric": "跑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "颗"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "心"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "早"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "已"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "经"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "过渡",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "准"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "备"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "次"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "就"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "带"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "去"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "看"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "副歌一",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "天"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "荒"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "地"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x0x555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "阳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "光"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "灿"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "烂"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "日"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "子"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "开"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怀"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "大"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "笑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "自"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ],
+              "lyric": "由"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 2,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "technique": "arp",
+              "lyric": "自"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "空"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "气"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "吵"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "吵"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闹"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "闹"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "可"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "知"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "道"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "technique": "pull",
+              "lyric": "唯"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "想"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "要"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "世"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "界"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "technique": "hammer",
+              "lyric": "还"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "陪"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "去"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "到"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "副歌二",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "天"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "涯"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "海"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "角"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x0x555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "烦"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "恼"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "角"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "落"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "停"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "止"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "寻"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "找"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "无"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ],
+              "lyric": "忧"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 2,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "technique": "arp",
+              "lyric": "无"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "虑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "时"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "光"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "慢"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "慢"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "变"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "可"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "知"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "道"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "全"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "部"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "心"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "跳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "随"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "你"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "跳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "1",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "technique": "arp"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "主歌一（重复）",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "想"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "看"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "笑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G/B",
+                "shape": "x2003x"
+              },
+              "lyric": "想"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "和"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闹"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "想"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "拥"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "入"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怀"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "抱"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "上"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 1
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "103210"
+              },
+              "lyric": "秒"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "红"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "着"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "脸"
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "争"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              },
+              "lyric": "吵"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "下"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "秒"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "转"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "身"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "就"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "lyric": "能"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "和"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "2",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "主歌二（重复）",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "不"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怕"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "哭"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G/B",
+                "shape": "x2003x"
+              },
+              "lyric": "不"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怕"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "叫"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "因"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "为"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "是"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "骄"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "傲"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "双"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 1
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "103210"
+              },
+              "lyric": "眼"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "睛"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "追"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "着"
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "乱"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              },
+              "lyric": "跑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "颗"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "心"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "早"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "已"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "经"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "过渡（重复）",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "准"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "备"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "次"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "就"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "好"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "带"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "去"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "看"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "副歌一（重复）",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "天"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "荒"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "地"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x0x555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "阳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "光"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "灿"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "烂"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "日"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "子"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "开"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "怀"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "大"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "笑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "自"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ],
+              "lyric": "由"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 2,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "technique": "arp",
+              "lyric": "自"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "空"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "气"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "吵"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "吵"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "闹"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "闹"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "可"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "知"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "道"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "technique": "pull",
+              "lyric": "唯"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "一"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "想"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "要"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "世"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "界"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "technique": "hammer",
+              "lyric": "还"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "小"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "陪"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "去"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "到"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "副歌二（重复）",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "天"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "涯"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "海"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "角"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x0x555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "没"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "有"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ],
+              "lyric": "烦"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "恼"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "角"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "lyric": "落"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "technique": "arp",
+              "lyric": "停"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "止"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide",
+              "lyric": "寻"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "找"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ],
+              "lyric": "在"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "chord": {
+                "name": "Fmaj7",
+                "shape": "xx3555",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              },
+              "lyric": "无"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ],
+              "lyric": "忧"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                },
+                {
+                  "string": 2,
+                  "fret": 5
+                },
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "technique": "arp",
+              "lyric": "无"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "虑"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "时"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "光"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "lyric": "里"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              },
+              "lyric": "慢"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "lyric": "慢"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "变"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "老"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "lyric": "你"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "可"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "知"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "道"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "全"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "部"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "lyric": "心"
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "跳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "随"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "你"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "section": "尾声",
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "跳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "d2",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "technique": "arp"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Dm7",
+                "shape": "xx0211",
+                "barre": {
+                  "fret": 1,
+                  "from": 2,
+                  "to": 1
+                }
+              },
+              "technique": "arp",
+              "lyric": "我"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "全"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "lyric": "部"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "的"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "lyric": "心"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              },
+              "lyric": "跳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "lyric": "随"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer",
+              "lyric": "你"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              },
+              "lyric": "跳"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "1",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "technique": "arp",
+              "fermata": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

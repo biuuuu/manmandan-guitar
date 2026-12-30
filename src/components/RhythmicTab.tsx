@@ -380,13 +380,13 @@ export function RhythmicTab({
               return (
                 <div className="vocal-row" aria-hidden>
                   {barItems.map((item, k) => {
-                    const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : perBar
+                    const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : totalSpan
                     const playing = !peek && cursor >= start + item.at && cursor < start + nextAt
                     return (
                       <span
                         key={`${item.at}-${k}`}
                         className={'tab-lyric vocal-lyric' + (playing ? ' counting' : '')}
-                        style={{ left: ((item.at + 0.5) * 100) / perBar + '%' }}
+                        style={{ left: `calc(var(--anchor, 14px) + ${(item.at * 100) / totalSpan}%)` }}
                       >
                         {item.text}
                       </span>

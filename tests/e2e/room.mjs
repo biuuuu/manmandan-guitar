@@ -178,9 +178,9 @@ try {
     .getByText(/第 5–8 小节/)
     .first()
     .waitFor()
-  await page.locator('[data-beat="5"]').click()
+  await page.locator('[data-beat="49"]').click()
   await page.reload()
-  await beat(5)
+  await beat(49)
   await page
     .getByText(/第 5–8 小节/)
     .first()

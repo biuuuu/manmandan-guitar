@@ -7,7 +7,7 @@ import { canUseCrosses, notate, tabStyleFor, values } from '../../src/lib/notati
 
 const chords = Object.keys(shapes).flatMap((name) => [chordLesson(name, false), chordLesson(name, true)])
 const scales = ranges.flatMap((range) => directions.map((dir) => scaleLesson(range, dir)))
-const tunes = songs.flatMap((song) => [0, 1, 2].map((layer) => arrange(song, layer)))
+const tunes = songs.flatMap((song) => song.layers.map((_, layer) => arrange(song, layer)))
 const exercise = (rhythm) => ({
   division: 2,
   steps: [...rhythm].map((c) => ({ hold: c === '-', notes: [{ string: 1, fret: 0 }] })),

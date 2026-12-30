@@ -9,7 +9,7 @@ test('ScoreDoc v1 模板通过完整 Schema 与时值校验', () => {
   assert.equal(doc.layers[0].measures.length, 2)
 })
 
-test('ScoreDoc v1 能拒绝错误时值总和、非法休止音与倒置横按', () => {
+test('ScoreDoc v1 能拒绝错误时值总和、非法休止音、倒置横按与越界歌词', () => {
   const badDuration = structuredClone(template)
   badDuration.layers[0].measures[0].events[0].length = '4'
   assert.throws(() => validateScoreDoc(badDuration), /应为 96 格/)
@@ -21,4 +21,8 @@ test('ScoreDoc v1 能拒绝错误时值总和、非法休止音与倒置横按',
   const badBarre = structuredClone(template)
   badBarre.layers[0].measures[1].events[0].chord.barre = { fret: 3, from: 1, to: 5 }
   assert.throws(() => validateScoreDoc(badBarre), /横按/)
+
+  const badLyric = structuredClone(template)
+  badLyric.vocalLyrics[0].at = 96
+  assert.throws(() => validateScoreDoc(badLyric), /超出第 1 小节长度/)
 })

@@ -426,7 +426,7 @@ export function Tablature({
     beatsPerBar = lesson.beatsPerBar ?? 4,
     len = division * beatsPerBar
   const bars = Math.ceil(lesson.steps.length / len)
-  const hasLyrics = lesson.steps.some((s) => !!s.lyric) || !!lesson.vocalLyrics?.length
+  const hasLyrics = lesson.steps.some((s) => !!s.lyric)
   const [tip, setTip] = useState<TooltipTarget | null>(null)
   const dismissTip = useCallback(() => setTip(null), [])
   return (
@@ -567,28 +567,6 @@ export function Tablature({
                   </button>
                 )
               })}
-              {lesson.vocalLyrics &&
-                (() => {
-                  const barItems = lesson.vocalLyrics.filter((v) => v.bar === bar)
-                  if (!barItems.length) return null
-                  return (
-                    <div className="vocal-row" aria-hidden>
-                      {barItems.map((item, k) => {
-                        const nextAt = k + 1 < barItems.length ? barItems[k + 1].at : len
-                        const active = !peek && cursor >= bar * len + item.at && cursor < bar * len + nextAt
-                        return (
-                          <span
-                            key={`${item.at}-${k}`}
-                            className={'tab-lyric vocal-lyric' + (active ? ' counting' : '')}
-                            style={{ left: ((item.at + 0.5) * 100) / len + '%' }}
-                          >
-                            {item.text}
-                          </span>
-                        )
-                      })}
-                    </div>
-                  )
-                })()}
             </div>
           </div>
         ))}

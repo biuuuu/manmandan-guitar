@@ -14,13 +14,12 @@ import {
 import { barPlan, defaultMetronome } from '../../src/lib/rhythm.ts'
 
 test('三层指弹共用每个旋律落点，双音可实际按出，延音保留原位置', () => {
-  for (const song of songs.filter(
-    (s) => !s.fullTab && !s.strumTab && !s.simpleTab && !s.score && !s.scoreLayers,
-  )) {
+  for (const song of songs.filter((s) => ['star', 'joy', 'brother'].includes(s.id))) {
+    const barCount = song.layers[0].measures.length
     const [melody, bass, full] = [0, 1, 2].map((i) => arrange(song, i).steps)
-    assert.equal(melody.length, song.bars.length * 8)
-    assert.equal(melody.length % 16, 0)
-    assert.equal(bass.filter((s) => s.notes.length === 2).length, song.bars.length)
+    assert.equal(melody.length, barCount * 96)
+    assert.equal(melody.length % 192, 0)
+    assert.equal(bass.filter((s) => s.writtenLength && s.notes.length === 2).length, barCount)
     assert.ok(full.filter((s) => !s.hold).length > melody.filter((s) => !s.hold).length)
     for (const [i, s] of melody.entries()) {
       if (!s.hold) {
@@ -40,13 +39,13 @@ test('三层指弹共用每个旋律落点，双音可实际按出，延音保�
 test('完整指弹曲《胡广生》72 小节均严格为 4/4，三层时间线对齐且弦品合法', () => {
   const song = songs.find((s) => s.id === 'huguangsheng')
   assert.ok(song)
-  assert.equal(song.bars.length, 72)
-  assert.equal(song.capo, 2)
-  assert.equal(song.bpm, 80)
+  assert.equal(song.layers[0].measures.length, 72)
+  assert.equal(song.playback.capo, 2)
+  assert.equal(song.playback.bpm, 80)
   const [melody, bass, full] = [0, 1, 2].map((i) => arrange(song, i))
   for (const layer of [melody, bass, full]) {
-    assert.equal(layer.division, 4)
-    assert.equal(layer.steps.length, 72 * 16)
+    assert.equal(layer.division, 24)
+    assert.equal(layer.steps.length, 72 * 96)
     assert.equal(layer.capo, 2)
   }
   for (const [i, s] of full.steps.entries()) {
@@ -63,7 +62,7 @@ test('完整指弹曲《胡广生》72 小节均严格为 4/4，三层时间线�
       }
     }
   }
-  const sections = full.steps.flatMap((s, i) => (s.section ? [[Math.floor(i / 16) + 1, s.section]] : []))
+  const sections = full.steps.flatMap((s, i) => (s.section ? [[Math.floor(i / 96) + 1, s.section]] : []))
   assert.deepEqual(sections, [
     [1, '前奏'],
     [7, '主歌'],
@@ -77,7 +76,7 @@ test('完整指弹曲《胡广生》72 小节均严格为 4/4，三层时间线�
   assert.ok(full.vocalLyrics && full.vocalLyrics.length > 180)
   for (const v of full.vocalLyrics) {
     assert.ok(v.bar >= 0 && v.bar < 72, `bar out of range: ${v.bar}`)
-    assert.ok(v.at >= 0 && v.at < 16, `at out of range: ${v.at}`)
+    assert.ok(v.at >= 0 && v.at < 96, `at out of range: ${v.at}`)
   }
   assert.equal(
     full.vocalLyrics
@@ -97,20 +96,20 @@ test('完整指弹曲《胡广生》72 小节均严格为 4/4，三层时间线�
 test('弹唱曲《不分手的恋爱》59 小节均为 2/4，三层时长对齐且不含空小节', () => {
   const song = songs.find((s) => s.id === 'breakup')
   assert.ok(song)
-  assert.equal(song.bars.length, 59)
-  assert.equal(song.beatsPerBar, 2)
-  assert.equal(song.capo, 2)
-  assert.equal(song.bpm, 85)
+  assert.equal(song.layers[0].measures.length, 59)
+  assert.equal(song.layers[0].measures[0].beats, 2)
+  assert.equal(song.playback.capo, 2)
+  assert.equal(song.playback.bpm, 85)
   for (const layerIdx of [0, 1, 2]) {
     const lesson = arrange(song, layerIdx)
-    assert.equal(lesson.division, 4)
+    assert.equal(lesson.division, 24)
     assert.equal(lesson.beatsPerBar, 2)
-    assert.equal(lesson.steps.length, 59 * 8)
+    assert.equal(lesson.steps.length, 59 * 48)
     assert.ok(lesson.steps.every((s) => s.notes.length > 0))
     assert.ok(lesson.steps.every((s) => s.notes.every((p) => p.string >= 1 && p.string <= 6 && p.fret <= 5)))
   }
   const full = arrange(song, 2)
-  const sections = full.steps.flatMap((s, i) => (s.section ? [[Math.floor(i / 8) + 1, s.section]] : []))
+  const sections = full.steps.flatMap((s, i) => (s.section ? [[Math.floor(i / 48) + 1, s.section]] : []))
   assert.deepEqual(sections, [
     [1, '前奏'],
     [9, '扫弦起'],
@@ -123,21 +122,21 @@ test('弹唱曲《不分手的恋爱》59 小节均为 2/4，三层时长对齐�
 test('《胡广生（弹唱版）》72 小节均为 4/4、0–3 品开放把位且三层对齐；公版曲与弹唱版歌词对齐', () => {
   const simple = songs.find((s) => s.id === 'huguangsheng-simple')
   assert.ok(simple)
-  assert.equal(simple.bars.length, 72)
-  assert.equal(simple.bpm, 85)
-  assert.equal(simple.capo, 2)
+  assert.equal(simple.layers[0].measures.length, 72)
+  assert.equal(simple.playback.bpm, 85)
+  assert.equal(simple.playback.capo, 2)
   for (const layerIdx of [0, 1, 2]) {
     const lesson = arrange(simple, layerIdx)
-    assert.equal(lesson.division, 2)
+    assert.equal(lesson.division, 24)
     assert.equal(lesson.beatsPerBar, 4)
-    assert.equal(lesson.steps.length, 72 * 8)
+    assert.equal(lesson.steps.length, 72 * 96)
     assert.ok(lesson.steps.every((s) => s.notes.every((p) => p.string >= 1 && p.string <= 6 && p.fret <= 3)))
     assert.ok(lesson.vocalLyrics && lesson.vocalLyrics.length > 180)
   }
   const full = arrange(simple, 2)
   for (const v of full.vocalLyrics) {
     assert.ok(v.bar >= 0 && v.bar < 72, `bar out of range: ${v.bar}`)
-    assert.ok(v.at >= 0 && v.at < 8, `at out of range: ${v.at}`)
+    assert.ok(v.at >= 0 && v.at < 96, `at out of range: ${v.at}`)
     assert.ok(v.text.length > 0)
   }
   assert.equal(

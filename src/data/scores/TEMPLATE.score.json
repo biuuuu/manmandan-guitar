@@ -124,7 +124,7 @@
   ],
   "vocalLyrics": [
     { "bar": 0, "at": 0, "text": "示" },
-    { "bar": 0, "at": 1, "text": "例" }
+    { "bar": 0, "at": 12, "text": "例" }
   ],
   "twoBarsPerRow": true
 }

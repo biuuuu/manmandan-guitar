@@ -20,23 +20,16 @@ import { Score } from '../../components/Score'
 import { BarPicker } from '../../components/BarPicker'
 import { WaitBar } from '../tuner/Tuner'
 import { usePlayer, type Player } from '../../hooks/player'
-import { arrange, drills, chordNames, songs, layers, transitionHint, type Song } from '../../lib/repertoire'
+import { arrange, drills, chordNames, songs, transitionHint, type ScoreDoc } from '../../lib/repertoire'
 import { Diagram } from '../../components/ChordDiagram'
 import { catalog } from '../../lib/chords'
 import { equal, shapes, type Lesson, type ShapeName, type Position } from '../../lib/music'
 import { tabPageSizes, type TabPageSize } from '../../lib/notation'
 import { measureRanges } from '../../lib/tablature'
 import { useActivity, type StudyProps } from './workshopModel'
-const tips = [
-  '每个数字拨一次，横线让上一音继续响。',
-  '每小节第一拍同时拨两根弦，拇指轻一点。',
-  '在有空隙的后半拍轻拨 3 弦，突出主旋律。',
-]
-const fullTips = [
-  '从原谱提取最高音主旋律，节奏与完整版一致。',
-  '保留主旋律与最低音骨架，适合先抓和声与换把位。',
-  '原谱完整指弹：⇪ 为琶音，*↑ 为 AM 技巧/扫弦，sl. 滑音，H 击弦，𝄐 延长音。',
-]
+function hasLayers(song: ScoreDoc): boolean {
+  return song.layers.length > 1
+}
 export function Stamp({ id, study, change }: Pick<StudyProps, 'study' | 'change'> & { id: string }) {
   const { done } = study
   const marked = done.includes(id)
@@ -130,10 +123,6 @@ function Cover({ id }: { id: string }) {
 }
 const librarySongs = songs
 
-function hasLayers(song: Song): boolean {
-  return !song.score || !!song.scoreLayers
-}
-
 export function Library(props: StudyProps & { playing: boolean }) {
   const { study, change, go, playing } = props
   const [search, setSearch] = useState('')
@@ -142,22 +131,22 @@ export function Library(props: StudyProps & { playing: boolean }) {
   const song = librarySongs[selected]
   const layer = hasLayers(song) ? study.layer : 0
   const lesson = useMemo(() => arrange(song, layer), [song, layer])
-  function start(s: Song) {
+  function start(s: ScoreDoc) {
     const id = s.id
     // 曲目最近记录按稳定 ID 去重，保留每首歌各自的练习层级。
     change({
       song: librarySongs.indexOf(s),
-      layer: hasLayers(s) ? (s === song ? layer : (study.songLayers[id] ?? s.defaultLayer ?? 0)) : 0,
+      layer: hasLayers(s) ? (s === song ? layer : (study.songLayers[id] ?? s.playback.defaultLayer ?? 0)) : 0,
       recentSongs: [id, ...study.recentSongs.filter((k) => k !== id)].slice(0, 32),
     })
     go('song')
   }
-  function favorite(s: Song) {
+  function favorite(s: ScoreDoc) {
     const active = study.savedSongs.includes(s.id)
     return (
       <button
         className="star-song"
-        aria-label={(active ? '取消收藏 ' : '收藏 ') + s.name}
+        aria-label={(active ? '取消收藏 ' : '收藏 ') + s.meta.title}
         aria-pressed={active}
         onClick={() =>
           change({
@@ -183,7 +172,7 @@ export function Library(props: StudyProps & { playing: boolean }) {
       </main>
     )
   const list = librarySongs.filter((s) =>
-    (s.name + ' ' + s.detail).toLowerCase().includes(search.trim().toLowerCase()),
+    (s.meta.title + ' ' + s.meta.summary).toLowerCase().includes(search.trim().toLowerCase()),
   )
   const results =
     filter === '最近练习'
@@ -194,7 +183,7 @@ export function Library(props: StudyProps & { playing: boolean }) {
         ? list.filter((s) => study.savedSongs.includes(s.id))
         : list
   // 同曲的不同版本排在一起，最近练习则严格保持用户打开的先后顺序。
-  const title = (s: Song) => s.name.split('（')[0]
+  const title = (s: ScoreDoc) => s.meta.title.split('（')[0]
   const rows =
     filter === '最近练习'
       ? results
@@ -233,14 +222,14 @@ export function Library(props: StudyProps & { playing: boolean }) {
       </div>
       <div className="song-table">
         {rows.map((s) => {
-          const count = (s.layerLabels ?? layers).filter((_, n) => study.done.includes(s.id + '-' + n)).length
+          const count = s.layers.filter((_, n) => study.done.includes(s.id + '-' + n)).length
           return (
             <div className="song-row" key={s.id}>
               <button className="song-option" onClick={() => start(s)}>
                 <Cover id={s.id} />
                 <span>
-                  <b>{s.name}</b>
-                  <small>{s.detail}</small>
+                  <b>{s.meta.title}</b>
+                  <small>{s.meta.summary}</small>
                 </span>
                 <small>
                   {count
@@ -311,12 +300,11 @@ function sliceLesson(
 
 // 曲库、基本功和和弦共用一个跟练组件。和弦详情使用这里的播放器，试听和跟谱可互相停止。
 export function Deck(
-  props: StudyProps & { lesson: Lesson; song?: Song; chordHeader?: (player: Player) => ReactNode },
+  props: StudyProps & { lesson: Lesson; song?: ScoreDoc; chordHeader?: (player: Player) => ReactNode },
 ) {
   const { lesson, song, chordHeader, study, change, mode, setMode, prefs, setPrefs, touch, report, help } =
     props
   const isChord = !!chordHeader
-  const usesWrittenScore = !!(song?.score || song?.scoreLayers)
   const originalCapo = lesson.capo ?? 0
   const usesCapo = originalCapo > 0 && !study.practiceWithoutCapo.includes(song?.id ?? '')
   // 原谱的品号始终以琴枕或变调夹为起点。练习设置只改变发声与识别的音高。
@@ -476,7 +464,7 @@ export function Deck(
     move(i - offset)
   }
   function hand(pos: Position) {
-    if (usesWrittenScore) {
+    if (song) {
       // 同一弦位可能出现多次，从当前谱面位置向后寻找，再回到本页开头。
       const matches = (step: Lesson['steps'][number]) => !step.hold && step.notes.some((p) => equal(p, pos))
       const next = visible.steps.findIndex((step, i) => i >= scoreCursor && matches(step))
@@ -523,7 +511,7 @@ export function Deck(
         <div className="deck-title">
           <div>
             <h1>{lesson.title}</h1>
-            <p>{song?.focus ?? lesson.intro}</p>
+            <p>{song?.meta.description ?? lesson.intro}</p>
           </div>
           <WaitBar compact lesson={practiceLesson} player={player} />
           <Stamp {...props} id={lesson.id} />
@@ -532,14 +520,14 @@ export function Deck(
       {song && hasLayers(song) && (
         <div className="layer-strip">
           <div role="group" aria-label="指弹分层">
-            {(song.layerLabels ?? layers).map((label, n) => (
-              <button key={label} aria-pressed={study.layer === n} onClick={() => selectLayer(n)}>
+            {song.layers.map((layerItem, n) => (
+              <button key={layerItem.label} aria-pressed={study.layer === n} onClick={() => selectLayer(n)}>
                 <b>{study.done.includes(song.id + '-' + n) ? <Check /> : n + 1}</b>
-                {label}
+                {layerItem.label}
               </button>
             ))}
           </div>
-          <span>{(song.layerTips ?? (song.fullTab ? fullTips : tips))[study.layer]}</span>
+          <span>{song.layers[study.layer]?.tip}</span>
         </div>
       )}
       {song && originalCapo > 0 && (
@@ -605,7 +593,7 @@ export function Deck(
             kept={peek || step?.rest ? undefined : step?.kept}
             maxFret={maxFret}
             capo={practiceLesson.capo}
-            showFrets={usesWrittenScore}
+            showFrets={maxFret > 5}
           />
         }
         extra={
@@ -682,7 +670,7 @@ export function Deck(
 
       {isChord && study.chordMode === '分解和弦' && <WaitBar lesson={practiceLesson} player={player} />}
       <div className="study-note">
-        {song ? song.source + '　·　' + (song.subtitle ?? 'C 大调入门改编') : lesson.target}　
+        {song ? song.meta.source + '　·　' + (song.meta.subtitle ?? 'C 大调入门改编') : lesson.target}　
         {song || isChord
           ? prefs.tabStyle === '入门'
             ? '「–」延音，不用再拨。'

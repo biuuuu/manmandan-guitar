@@ -34,11 +34,11 @@ const scoreEventSchema = z
     rest: z.boolean().optional(),
     hold: z.boolean().optional(),
     chord: chordMarkSchema.optional(),
+    kept: z.array(positionSchema).optional(),
     technique: z.enum(techniqueValues).optional(),
     stroke: z.enum(['down', 'up']).optional(),
     lyric: z.string().optional(),
     fermata: z.boolean().optional(),
-    section: z.string().optional(),
   })
   .superRefine((ev, ctx) => {
     if (ev.rest && ev.notes.length > 0) {
@@ -141,6 +141,16 @@ export const scoreDocSchema = z
           code: 'custom',
           path: ['vocalLyrics', vi, 'bar'],
           message: `vocalLyrics 第 ${vi + 1} 条 bar (${v.bar}) 越界（共 ${base.length} 小节）`,
+        })
+        return
+      }
+      const m = base[v.bar]
+      const maxTicks = m.unit === 8 ? m.beats * 12 : m.beats * 24
+      if (v.at >= maxTicks) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['vocalLyrics', vi, 'at'],
+          message: `vocalLyrics 第 ${vi + 1} 条 at (${v.at}) 超出第 ${v.bar + 1} 小节长度 (${maxTicks} 格)`,
         })
       }
     })
