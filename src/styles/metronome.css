@@ -18,7 +18,7 @@
   color: var(--soft-ink);
   font-size: 12px;
 }
-.metro-sound .sound-choices {
+.sound-choices {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 5px;
@@ -29,7 +29,7 @@
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--sound-choice-bg, var(--paper));
 }
 .sound-choices button:hover {
   background: var(--tint);
@@ -59,7 +59,7 @@
   --slider-rail: var(--line-strong);
 }
 @media (max-width: 380px) {
-  .metro-sound .sound-choices {
+  .sound-choices {
     gap: 4px;
   }
   .metro-sound .volume-setting {

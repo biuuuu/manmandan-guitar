@@ -1,7 +1,7 @@
 import { Button, Input, ToggleButton } from '@heroui/react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Hand, Minus, Plus, Play, Square, Volume2, VolumeX, SlidersHorizontal, Guitar } from 'lucide-react'
-import { Accompaniment } from '../../components/Accompaniment'
+import { Accompaniment, ClickChoices } from '../../components/Accompaniment'
 import { AppSelect } from '../../components/ui/AppSelect'
 import { AppSlider } from '../../components/ui/AppSlider'
 import { cn } from '../../lib/cn'
@@ -9,7 +9,7 @@ import { MetronomeIcon } from '../../components/Art'
 import { Switch } from '../guide/Guide'
 import { audio } from '../../lib/audio'
 import { ticksPerBeat } from '../../lib/groove'
-import { clickSounds, type ClickSound } from '../../lib/click'
+import type { ClickSound } from '../../lib/click'
 import {
   barPlan,
   defaultMetronome,
@@ -207,18 +207,14 @@ export function Metronome({
     change({ sound })
     // 打拍过程中沿用原时钟，新的音色从下一次排音生效，不额外插入试听拍。
     if (running) return
-    const id = ++serial.current
-    audio.stopClicks()
+    serial.current++
     if (!volume || !clickLevel) {
+      audio.stopClicks()
       report(!volume ? '总音量已静音，请先恢复总音量。' : '节拍已静音，请先调高节拍音量。')
       return
     }
     try {
-      await audio.enable({ guitar: false })
-      if (id !== serial.current || document.hidden) return
-      const start = audio.now + 0.02
-      audio.click(accent, start, false, sound)
-      audio.click(false, start + 0.31, false, sound)
+      await audio.previewClicks(sound, accent)
     } catch {
       report('无法试听，请检查浏览器的声音权限。')
     }
@@ -468,18 +464,7 @@ export function Metronome({
                         : '点选试听重拍和正拍'}
                 </small>
               </div>
-              <div className="sound-choices" role="group" aria-label="节拍音色">
-                {clickSounds.map((sound) => (
-                  <button
-                    key={sound}
-                    type="button"
-                    aria-pressed={options.sound === sound}
-                    onClick={() => void selectSound(sound)}
-                  >
-                    {sound}
-                  </button>
-                ))}
-              </div>
+              <ClickChoices sound={options.sound} select={selectSound} />
               <div className="volume-setting">
                 <button
                   className="tool"

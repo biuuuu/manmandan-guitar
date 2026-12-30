@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
-import { Accompaniment, Mixer } from './Accompaniment'
-import { useMix } from './MixContext'
+import { Accompaniment, BeatPanel, Mixer } from './Accompaniment'
+import { useMix, useScoreClick } from './MixContext'
 import { LoopPanel } from './LoopPanel'
 import { useCallback, useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
 import {
@@ -55,8 +55,9 @@ export function Score({
   firstBar = 1,
 }: ScoreProps) {
   const { running, cursor, count, seek, toggle, peek } = player
-  const { mix } = useMix()
-  const [popup, setPopup] = useState<'bpm' | 'volume' | 'loop' | 'backing' | null>(null)
+  const { mix, metro } = useMix()
+  const click = useScoreClick()
+  const [popup, setPopup] = useState<'bpm' | 'volume' | 'loop' | 'click' | 'backing' | null>(null)
   const [expanded, setExpanded] = useState(false)
   const [zoom, setZoom] = useState<1 | 1.2 | 1.4>(1.2)
   const [cardWidth, setCardWidth] = useState(0)
@@ -364,16 +365,25 @@ export function Score({
                 />
               )}
               <button
-                className="tool"
-                title="随谱打拍"
+                className="tool mix-trigger"
+                title={
+                  click.enabled ? '随谱打拍 · ' + metro.sound + ' · ' + click.level + '%' : '随谱打拍已关闭'
+                }
                 aria-label="随谱打拍"
-                aria-pressed={prefs.click}
-                onClick={() => setPrefs({ ...prefs, click: !prefs.click })}
+                aria-pressed={click.enabled}
+                aria-expanded={popup === 'click'}
+                onClick={() => setPopup(popup === 'click' ? null : 'click')}
               >
                 <MetronomeIcon />
+                <span>打拍</span>
               </button>
+              {popup === 'click' && (
+                <div className="bubble mix-popover">
+                  <BeatPanel close={() => setPopup(null)} running={running} listening={player.mic.active} />
+                </div>
+              )}
               <button
-                className="tool backing-trigger"
+                className="tool mix-trigger"
                 aria-label="节奏伴奏"
                 title={mix.enabled ? '伴奏 · ' + mix.style : '节奏伴奏已关闭'}
                 aria-expanded={popup === 'backing'}

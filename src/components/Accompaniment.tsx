@@ -1,7 +1,46 @@
+import { toast } from '@heroui/react'
 import { Drum, Volume2, VolumeX, X } from 'lucide-react'
+import { MetronomeIcon } from './Art'
 import { AppSlider } from './ui/AppSlider'
+import { audio } from '../lib/audio'
+import { clickSounds, type ClickSound } from '../lib/click'
 import { defaultMix, grooveHints, grooves, type Groove } from '../lib/groove'
-import { useMix } from './MixContext'
+import { useMix, useScoreClick } from './MixContext'
+
+function MixTitle({
+  name,
+  enabled,
+  toggle,
+  close,
+}: {
+  name: '打拍' | '伴奏'
+  enabled: boolean
+  toggle: () => void
+  close?: () => void
+}) {
+  const title = name === '打拍' ? '随谱打拍' : '节奏伴奏'
+  return (
+    <div className="mix-title">
+      {name === '打拍' ? <MetronomeIcon /> : <Drum />}
+      <h3>{title}</h3>
+      <button
+        className="mix-switch"
+        role="switch"
+        aria-label={'开启' + title}
+        aria-checked={enabled}
+        onClick={toggle}
+      >
+        {enabled ? '已开启' : '已关闭'}
+        <i />
+      </button>
+      {close && (
+        <button className="mix-close" aria-label={'关闭' + name + '面板'} onClick={close}>
+          <X />
+        </button>
+      )}
+    </div>
+  )
+}
 
 function Level({
   label,
@@ -23,6 +62,60 @@ function Level({
   )
 }
 
+export function ClickChoices({ sound, select }: { sound: ClickSound; select: (sound: ClickSound) => void }) {
+  return (
+    <div className="sound-choices" role="group" aria-label="节拍音色">
+      {clickSounds.map((name) => (
+        <button key={name} type="button" aria-pressed={sound === name} onClick={() => select(name)}>
+          {name}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function BeatPanel({
+  close,
+  running,
+  listening,
+}: {
+  close: () => void
+  running: boolean
+  listening: boolean
+}) {
+  const { prefs, setPrefs, metro } = useMix()
+  const { enabled, level, enable, setLevel } = useScoreClick()
+  function toggle() {
+    if (!enabled) return enable()
+    setPrefs({ ...prefs, click: false })
+    if (!running) audio.stopClicks()
+  }
+  function choose(sound: ClickSound) {
+    enable(sound)
+    // 跟练时只更新下一拍的音色，避免额外的试听拍打乱节奏或被麦克风误判。
+    if (running || listening || !prefs.volume) return
+    void audio.previewClicks(sound).catch(() => toast('无法试听，请检查浏览器的声音权限。'))
+  }
+  return (
+    <section className="score-click" aria-label="打拍设置">
+      <MixTitle name="打拍" enabled={enabled} toggle={toggle} close={close} />
+      <ClickChoices sound={metro.sound} select={choose} />
+      <p className="groove-hint">
+        {!prefs.volume
+          ? '总音量已静音。'
+          : listening
+            ? '收音时暂停试听，播放示范时生效。'
+            : !enabled
+              ? '选择音色或调节音量即可开启打拍。'
+              : running
+                ? '切换音色或调整音量，节奏保持不变。'
+                : '点选音色，试听重拍和正拍。'}
+      </p>
+      <Level name="节拍音量" label="节拍音量" value={level} change={setLevel} />
+    </section>
+  )
+}
+
 export function Accompaniment({ close, standalone = false }: { close?: () => void; standalone?: boolean }) {
   const { mix, setMix, setMetro, prefs } = useMix()
   function choose(style: Groove) {
@@ -34,27 +127,14 @@ export function Accompaniment({ close, standalone = false }: { close?: () => voi
   }
   return (
     <section className="backing" aria-label="节奏伴奏">
-      <div className="mix-title">
-        <Drum />
-        <h3>节奏伴奏</h3>
-        <button
-          className="mix-switch"
-          role="switch"
-          aria-label="开启节奏伴奏"
-          aria-checked={mix.enabled}
-          onClick={() =>
-            setMix({ enabled: !mix.enabled, backingVolume: mix.backingVolume || defaultMix.backingVolume })
-          }
-        >
-          {mix.enabled ? '已开启' : '已关闭'}
-          <i />
-        </button>
-        {close && (
-          <button className="mix-close" aria-label="关闭伴奏面板" onClick={close}>
-            <X />
-          </button>
-        )}
-      </div>
+      <MixTitle
+        name="伴奏"
+        enabled={mix.enabled}
+        toggle={() =>
+          setMix({ enabled: !mix.enabled, backingVolume: mix.backingVolume || defaultMix.backingVolume })
+        }
+        close={close}
+      />
       <div className="groove-grid" role="group" aria-label="伴奏风格">
         {grooves.map((style) => (
           <button key={style} aria-pressed={style === mix.style} onClick={() => choose(style)}>
@@ -85,7 +165,8 @@ export function Accompaniment({ close, standalone = false }: { close?: () => voi
 }
 
 export function Mixer({ close }: { close?: () => void }) {
-  const { mix, setMix, prefs, setPrefs, metro, setMetro } = useMix()
+  const { mix, setMix, prefs, setPrefs } = useMix()
+  const click = useScoreClick()
   return (
     <section className="mixer" aria-label="混音">
       <div className="mix-title">
@@ -106,15 +187,7 @@ export function Mixer({ close }: { close?: () => void }) {
         value={mix.guitarVolume}
         change={(guitarVolume) => setMix({ guitarVolume })}
       />
-      <Level
-        name="节拍器"
-        label="节拍音量"
-        value={metro.clickMuted || !prefs.click ? 0 : metro.clickVolume}
-        change={(clickVolume) => {
-          setMetro({ clickVolume, clickMuted: false })
-          if (clickVolume && !prefs.click) setPrefs({ ...prefs, click: true })
-        }}
-      />
+      <Level name="节拍器" label="节拍音量" value={click.enabled ? click.level : 0} change={click.setLevel} />
       <Level
         name="节奏伴奏"
         label="伴奏音量"
@@ -132,7 +205,7 @@ export function Mixer({ close }: { close?: () => void }) {
           ? '总音量已静音。'
           : !prefs.click
             ? '随谱打拍已关闭，调节节拍音量即可开启。'
-            : metro.clickMuted || !metro.clickVolume
+            : !click.level
               ? '节拍已静音，调高节拍音量即可恢复。'
               : !mix.enabled
                 ? '伴奏已关闭，调高伴奏音量即可开启。'

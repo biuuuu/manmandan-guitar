@@ -13,6 +13,11 @@ page.on('request', (req) => {
 })
 page.setDefaultTimeout(5000)
 const click = actions(page)
+async function toggleClick() {
+  await click('随谱打拍')
+  await page.getByRole('switch', { name: '开启随谱打拍' }).click()
+  await click('关闭打拍面板')
+}
 const screenshot = async (name) => {
   await page.waitForTimeout(195)
   await page.screenshot({ path: screenPath(name) })
@@ -72,7 +77,7 @@ try {
   assert.ok(Math.abs(samples.at(-1).when - samples.at(-2).when - 1) < 0.001)
   console.log('播放、暂停及音频波形通过', samples.at(-1))
   await click('加快 5 BPM')
-  await click('随谱打拍')
+  await toggleClick()
   await click('标记学会')
   await page.reload()
   assert.equal(await page.locator('.bpm').textContent(), '65 BPM')
@@ -80,7 +85,7 @@ try {
   assert.equal(await page.getByRole('button', { name: '随谱打拍' }).getAttribute('aria-pressed'), 'true')
   await click('已学会')
   await click('减慢 5 BPM')
-  await click('随谱打拍')
+  await toggleClick()
   for (const [i, unit] of lessons.entries()) {
     await lesson(i)
     if (i === 4 || i === 6) await screenshot('lesson' + (i + 1))
@@ -118,7 +123,7 @@ try {
   await page.keyboard.press('Escape')
   await click('循环播放')
   await click('应用循环')
-  await click('随谱打拍')
+  await toggleClick()
   await page.evaluate(() => (window.played = []))
   await click('播放')
   await page.waitForSelector('.play strong')

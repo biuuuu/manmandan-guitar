@@ -14,7 +14,7 @@ export function useExamples() {
     stop()
     const id = serial.current
     try {
-      await audio.enable()
+      await audio.enable({ backing: index === 3 })
       if (serial.current !== id) return
       const start = audio.now + 0.035
       if (index === 3) {

@@ -1,5 +1,5 @@
 import { CacheStorage, Soundfont, type NoteHandle } from 'smplr'
-import { createClick, type ClickSound } from './click.ts'
+import { clickDrums, createClick, type ClickSound } from './click.ts'
 import { loadDrums } from './drums.ts'
 import { defaultMix, makeGroove, ticksPerBeat, type Mix, type Drum } from './groove.ts'
 import { defaultMetronome } from './rhythm.ts'
@@ -26,6 +26,7 @@ class GuitarAudio {
   private patterns = new Map<string, ReturnType<typeof makeGroove>>()
   private clickVolume = defaultMetronome.clickVolume / 100
   private clickSound: ClickSound = defaultMetronome.sound
+  private previewId = 0
   private clicks = new Map<string, AudioBuffer>()
   volume = 0.78
   realGuitar = isWebOrigin()
@@ -264,17 +265,32 @@ class GuitarAudio {
     let buffer = this.clicks.get(key)
     if (!buffer) {
       const ctx = this.ctx!
-      const data = createClick(ctx.sampleRate, sound, kind)
+      const drum = clickDrums[sound]
+      const recording = drum && this.kit?.get(drum)?.getChannelData(0)
+      const data = createClick(ctx.sampleRate, sound, kind, recording)
       buffer = ctx.createBuffer(1, data.length, ctx.sampleRate)
       buffer.getChannelData(0).set(data)
-      this.clicks.set(key, buffer)
+      // 单音示例可以先于鼓组解码完成，避免把临时合成音缓存成正式音色。
+      if (!drum || recording) this.clicks.set(key, buffer)
     }
     this.sound(0, buffer, time)
   }
+  async previewClicks(sound: ClickSound, accent = true) {
+    // 打开音频可能需要等待浏览器授权。切换音色、开始跟练或离开页面后，丢弃旧的试听请求。
+    this.stopClicks()
+    const id = this.previewId
+    await this.enable({ guitar: false, backing: !!clickDrums[sound] })
+    if (id !== this.previewId || document.hidden) return
+    const start = this.now + 0.02
+    this.click(accent, start, false, sound)
+    this.click(false, start + 0.31, false, sound)
+  }
   stopClicks() {
+    this.previewId++
     this.damp(0, this.now)
   }
   stop() {
+    this.previewId++
     const keys = new Set([...this.voices.keys(), ...this.sampleVoices.keys()])
     for (const key of keys) this.damp(key, this.now)
   }
