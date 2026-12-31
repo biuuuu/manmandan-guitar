@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => {
             },
             workbox: {
               globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+              // 曲库数据随主程序打包，预留缓存空间，保证新增曲谱后仍能完整离线使用。
+              maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
               runtimeCaching: [
                 {
                   // 缓存 smplr 拉取的钢弦木吉他采样，首次在线播放后可离线使用。
