@@ -327,7 +327,7 @@ export function RhythmicTab({
                       style={{ '--string': p.string } as CSSProperties}
                     >
                       <span className="tab-number" data-fret={p.unknownFret ? undefined : p.fret}>
-                        {crosses || p.unknownFret ? '×' : p.fret}
+                        {p.harmonic ? `<${p.fret}>` : crosses || p.unknownFret ? '×' : p.fret}
                       </span>
                       {(duration === 1.5 || duration === 3 || duration === 6) && (
                         <span aria-hidden className="tab-dot" />

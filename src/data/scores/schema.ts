@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { scoreLengths } from '../../lib/tablature.ts'
 
-const writtenLengthValues = ['1', '2', '4', '8', '16', '32', 'd2', 'd4', 'd8', 't8'] as const
+const writtenLengthValues = ['1', '2', '4', '8', '16', '32', 'd2', 'd4', 'd8', 't8', 't4'] as const
 const techniqueValues = ['arp', 'strum', 'slide', 'hammer', 'pull', 'roll'] as const
 
 const positionSchema = z
@@ -10,9 +10,13 @@ const positionSchema = z
     fret: z.number().int().min(0).max(24),
     finger: z.number().int().min(0).max(4).optional(),
     unknownFret: z.literal(true).optional(),
+    harmonic: z.literal('natural').optional(),
   })
   .refine((p) => !p.unknownFret || (p.fret === 0 && p.finger === undefined), {
     message: '品位未知的拨弦只能用 0 作占位，且不能指定按弦手指',
+  })
+  .refine((p) => !p.harmonic || (p.fret === 12 && !p.unknownFret && p.finger === undefined), {
+    message: '自然泛音目前仅支持轻触变调夹上方第 12 品，不能指定按弦指号',
   })
 
 const chordBarreSchema = z

@@ -1,0 +1,5799 @@
+{
+  "schemaVersion": 1,
+  "id": "hongzhijian-fingerstyle",
+  "meta": {
+    "title": "虹之间（指弹）",
+    "source": "金贵晟词曲 · 钟亚扒谱 · 根据用户提供的图片录入",
+    "artist": "金贵晟",
+    "summary": "指弹独奏 · Capo 3 · 原谱 69 BPM",
+    "description": "根据用户提供的指弹六线谱录入，共 70 小节；标准调弦，变调夹第 3 品。开头 <12> 是自然泛音，轻触品丝后拨弦；试听模拟其音高，音色与实琴泛音不同。包含高把位、滑弦、击弦、勾弦和三连音。",
+    "subtitle": "4/4 拍 · 69 BPM · 70 小节",
+    "tags": ["指弹", "流行", "4/4", "高把位"],
+    "difficulty": 4
+  },
+  "playback": {
+    "bpm": 69,
+    "capo": 3,
+    "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"],
+    "defaultLayer": 0
+  },
+  "layers": [
+    {
+      "label": "指弹原谱",
+      "tip": "变调夹夹第 3 品；先慢练高把位和滑弦，注意第 1 小节的自然泛音。",
+      "measures": [
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 12,
+                  "harmonic": "natural"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 15
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 14
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 12
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 12
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 10
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 12
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 12
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 12
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 12
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 12
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 12
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 12
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 10
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 17
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 15
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 1
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "technique": "pull"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "t4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "t4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "t4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 8
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 7
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "technique": "pull"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ],
+              "technique": "slide"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "t8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "d8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "t4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "t4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "t4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 8
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 7
+                }
+              ],
+              "technique": "hammer"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 8
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 4,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down"
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -18,6 +18,7 @@ export const scoreLengths: Record<WrittenLength, number> = {
   d4: 36,
   d8: 18,
   t8: 8,
+  t4: 16,
 }
 
 export function measureRanges(lesson: Pick<Lesson, 'steps' | 'division' | 'beatsPerBar' | 'barBeats'>) {

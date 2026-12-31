@@ -212,8 +212,9 @@ export function Board({
             { label: '位置', value: loc(high), suffix: low ? '＋' + loc(low) : '', icon: <AudioLines /> },
             {
               label: '左手',
-              value:
-                low?.fret && high.fret
+              value: high.harmonic
+                ? '轻触第 12 品品丝'
+                : low?.fret && high.fret
                   ? left[fingerOf(high)] + '＋' + left[fingerOf(low)]
                   : high.fret
                     ? left[fingerOf(high)]
@@ -222,7 +223,7 @@ export function Board({
                       : inShape || kept.length
                         ? '保持手形'
                         : '不按弦',
-              suffix: high.fret && !low?.fret ? '(' + fingerOf(high) + ')' : '',
+              suffix: !high.harmonic && high.fret && !low?.fret ? '(' + fingerOf(high) + ')' : '',
               icon: <Hand />,
             },
             {
@@ -266,6 +267,8 @@ export function Board({
             <span>
               {hold ? (
                 '延音，保持手形'
+              ) : high?.harmonic ? (
+                '左手轻触第 12 品品丝正上方，不要按下；右手拨弦'
               ) : (
                 <>
                   左手{info[1].value}
@@ -276,6 +279,11 @@ export function Board({
             </span>
           )}
           {hasUnknownFret && <span>原谱只标出拨弦，品位未标；此处试听不发声。</span>}
+          {high?.harmonic && (
+            <span>
+              自然泛音：轻触第 12 品品丝正上方，不要按下，拨弦后松手。试听模拟音高，音色与实琴泛音不同。
+            </span>
+          )}
           <button className="text-action" aria-expanded={!folded} onClick={toggleBoard}>
             {folded ? '展开指板' : '收起指板'}
           </button>
@@ -488,7 +496,7 @@ export function Fretboard({
                           ? loc(p)
                           : muted
                             ? s + ' 弦不拨'
-                            : loc(p) +
+                            : loc(active ?? p) +
                               '，' +
                               noteName +
                               tone.octave +
@@ -500,7 +508,7 @@ export function Fretboard({
                           ? loc(p)
                           : muted
                             ? '这个和弦不拨此弦'
-                            : loc(p) +
+                            : loc(active ?? p) +
                               ' · ' +
                               noteName +
                               tone.octave +
@@ -527,6 +535,8 @@ export function Fretboard({
                           noteName
                         ) : mode === '简谱' ? (
                           <NumberNote note={p} capo={pitchOffset} />
+                        ) : active?.harmonic ? (
+                          '泛'
                         ) : // 原谱只给出品位时，显示品号，避免把高把位误标为小指。
                         showFrets ? (
                           f

@@ -76,3 +76,19 @@ test('八分三连音和三十二分音符共用谱面与播放器的起音位�
     Array(8).fill(undefined),
   )
 })
+
+test('四分三连音在两拍内均匀起音并显示三连音括号', () => {
+  const steps = scoreSteps([
+    { beats: 4, events: [event('t4', 1, 4), event('t4', 1, 5), event('t4', 1, 7), event('2', 1, 8)] },
+  ])
+  const bar = notate({ division: scoreDivision, barBeats: [4], steps })[0]
+  assert.deepEqual(
+    bar.map((note) => note.index),
+    [0, 16, 32, 48],
+  )
+  assert.deepEqual(
+    bar.slice(0, 3).map((note) => note.tuplet),
+    ['start', 'middle', 'end'],
+  )
+  assert.equal(values[bar[0].duration].name, '四分三连音')
+})

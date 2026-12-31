@@ -1,8 +1,14 @@
 // unknownFret 表示原谱只给出拨弦位置；fret 的 0 只是结构占位，绝不是空弦指示。
-export type Position = { string: number; fret: number; finger?: number; unknownFret?: true }
+export type Position = {
+  string: number
+  fret: number
+  finger?: number
+  unknownFret?: true
+  harmonic?: 'natural'
+}
 export type ShapeName = keyof typeof shapes
 export type Technique = 'arp' | 'strum' | 'slide' | 'hammer' | 'pull' | 'roll'
-export type WrittenLength = '1' | '2' | '4' | '8' | '16' | '32' | 'd2' | 'd4' | 'd8' | 't8'
+export type WrittenLength = '1' | '2' | '4' | '8' | '16' | '32' | 'd2' | 'd4' | 'd8' | 't8' | 't4'
 export type Step = {
   notes: Position[]
   chord?: ShapeName
@@ -57,7 +63,9 @@ export const fingerOf = ({ fret, finger }: Position) => finger ?? Math.min(fret,
 export const equal = (a: Position, b: Position) =>
   !a.unknownFret && !b.unknownFret && a.string === b.string && a.fret === b.fret
 export const loc = (p: Position) =>
-  p.string + ' 弦 ' + (p.unknownFret ? '品位未标' : p.fret === 0 ? '空弦' : p.fret + ' 品')
+  p.string +
+  ' 弦 ' +
+  (p.unknownFret ? '品位未标' : p.harmonic ? p.fret + ' 品自然泛音' : p.fret === 0 ? '空弦' : p.fret + ' 品')
 const names = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
 const numbers = ['1', '♯1', '2', '♯2', '3', '4', '♯4', '5', '♯5', '6', '♯6', '7']
 const naturalSyllables = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si']

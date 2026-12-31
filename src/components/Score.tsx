@@ -560,7 +560,7 @@ export function Tablature({
                           className="tab-number"
                           style={{ '--string': p.string } as CSSProperties}
                         >
-                          {step.hold ? '–' : p.unknownFret ? '×' : p.fret}
+                          {step.hold ? '–' : p.harmonic ? `<${p.fret}>` : p.unknownFret ? '×' : p.fret}
                         </span>
                       ))
                     )}

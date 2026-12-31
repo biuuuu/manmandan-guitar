@@ -79,7 +79,8 @@ export function Hands({
     chord && notes.every((n) => shapes[chord].some((p) => equal(n, p)))
       ? shapes[chord].filter((p) => p.fret)
       : kept
-  const pressed = notes.filter((p) => p.fret)
+  // 泛音是在品丝上轻触，不能当成左手按弦指法。
+  const pressed = notes.filter((p) => p.fret && !p.harmonic)
   // 同弦加按更高品时，低品上的另一根手指仍可以保留。
   const show = fingerGroups([
     ...held.filter((p) => !pressed.some((n) => n.string === p.string && n.fret <= p.fret)),
@@ -95,13 +96,15 @@ export function Hands({
           held={(hold ? [...held, ...pressed] : held).map((p) => String(fingerOf(p)))}
         />
         <div>
-          <b>左手 · 按弦</b>
+          <b>左手 · {notes.some((p) => p.harmonic) ? '轻触' : '按弦'}</b>
           {show.length ? (
             show.map((f) => (
               <span key={f.finger}>
                 {left[f.finger]}　{f.where}
               </span>
             ))
+          ) : notes.some((p) => p.harmonic) ? (
+            <span>轻触第 12 品品丝上方，不要按下</span>
           ) : notes.some((p) => p.unknownFret) ? (
             <span>原谱未标品位</span>
           ) : (

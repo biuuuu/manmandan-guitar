@@ -1,0 +1,7625 @@
+{
+  "schemaVersion": 1,
+  "id": "hong-zhijian-accompaniment",
+  "meta": {
+    "title": "虹之间（弹唱）",
+    "source": "金贵晟词曲 · 依据用户提供图片录入",
+    "summary": "弹唱伴奏 · G 指法 · 2/4 拍",
+    "description": "弹唱版为待校对稿，歌词拍位及部分多声部延音仍需对照图片。原图未标反复起点，暂按常见规则从头反复，前奏也会重弹。个别拨弦品位待确认，× 表示该音暂不发声。原图未标速度，70 BPM 为练习建议。",
+    "subtitle": "1=G · 2/4 拍 · 图谱未标速度",
+    "artist": "金贵晟",
+    "tags": ["弹唱", "流行", "2/4", "含歌词"],
+    "difficulty": 3
+  },
+  "playback": {
+    "bpm": 70
+  },
+  "layers": [
+    {
+      "label": "弹唱伴奏",
+      "tip": "包含分解、扫弦及高把位。个别弦品位未确定。",
+      "measures": [
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ],
+          "section": "前奏"
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Asus2",
+                "shape": "x02200"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down",
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 4,
+                  "fret": 0,
+                  "unknownFret": true
+                }
+              ],
+              "chord": {
+                "name": "Am5",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down"
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ],
+          "section": "主歌"
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0,
+                  "unknownFret": true
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0,
+                  "unknownFret": true
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ],
+          "section": "反复（从曲首）"
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ],
+              "hold": true,
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "Asus2",
+                "shape": "x02200"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down",
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 7
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                },
+                {
+                  "string": 4,
+                  "fret": 0,
+                  "unknownFret": true
+                }
+              ],
+              "chord": {
+                "name": "Am5",
+                "barre": {
+                  "fret": 5,
+                  "from": 3,
+                  "to": 1
+                }
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 5
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                },
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "technique": "arp",
+              "stroke": "down"
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ],
+          "section": "主歌"
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Am",
+                "shape": "x02210"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 3
+                }
+              ],
+              "chord": {
+                "name": "C",
+                "shape": "x32010"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 1
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ],
+              "hold": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 4
+                }
+              ]
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ],
+              "hold": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            },
+            {
+              "length": "4",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0,
+                  "unknownFret": true
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 6,
+                  "fret": 3
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 3
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                }
+              ],
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 5,
+                  "fret": 0,
+                  "unknownFret": true
+                }
+              ],
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 1,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            }
+          ],
+          "section": "第二房与尾声"
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "Em",
+                "shape": "022000"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 0
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 2
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 0
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "Bm",
+                "shape": "x24432"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 4
+                },
+                {
+                  "string": 3,
+                  "fret": 4
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "4",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "D",
+                "shape": "xx0232"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "16",
+              "notes": [
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 2
+                },
+                {
+                  "string": 2,
+                  "fret": 3
+                },
+                {
+                  "string": 1,
+                  "fret": 2
+                }
+              ],
+              "stroke": "up"
+            }
+          ]
+        },
+        {
+          "beats": 2,
+          "unit": 4,
+          "events": [
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down",
+              "chord": {
+                "name": "G",
+                "shape": "320003"
+              }
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "8",
+              "notes": [
+                {
+                  "string": 6,
+                  "fret": 3
+                },
+                {
+                  "string": 5,
+                  "fret": 2
+                },
+                {
+                  "string": 4,
+                  "fret": 0
+                },
+                {
+                  "string": 3,
+                  "fret": 0
+                },
+                {
+                  "string": 2,
+                  "fret": 0
+                },
+                {
+                  "string": 1,
+                  "fret": 3
+                }
+              ],
+              "stroke": "down"
+            },
+            {
+              "length": "8",
+              "notes": [],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocalLyrics": [
+    {
+      "bar": 26,
+      "at": 12,
+      "text": "想"
+    },
+    {
+      "bar": 26,
+      "at": 24,
+      "text": "借"
+    },
+    {
+      "bar": 26,
+      "at": 36,
+      "text": "天"
+    },
+    {
+      "bar": 27,
+      "at": 0,
+      "text": "使"
+    },
+    {
+      "bar": 27,
+      "at": 12,
+      "text": "的"
+    },
+    {
+      "bar": 27,
+      "at": 24,
+      "text": "翅"
+    },
+    {
+      "bar": 27,
+      "at": 36,
+      "text": "膀"
+    },
+    {
+      "bar": 28,
+      "at": 12,
+      "text": "抓"
+    },
+    {
+      "bar": 28,
+      "at": 24,
+      "text": "住"
+    },
+    {
+      "bar": 28,
+      "at": 36,
+      "text": "云"
+    },
+    {
+      "bar": 29,
+      "at": 0,
+      "text": "端"
+    },
+    {
+      "bar": 29,
+      "at": 12,
+      "text": "的"
+    },
+    {
+      "bar": 29,
+      "at": 24,
+      "text": "彩"
+    },
+    {
+      "bar": 29,
+      "at": 36,
+      "text": "虹"
+    },
+    {
+      "bar": 31,
+      "at": 36,
+      "text": "总"
+    },
+    {
+      "bar": 31,
+      "at": 42,
+      "text": "在"
+    },
+    {
+      "bar": 32,
+      "at": 0,
+      "text": "将"
+    },
+    {
+      "bar": 32,
+      "at": 12,
+      "text": "要"
+    },
+    {
+      "bar": 32,
+      "at": 24,
+      "text": "触"
+    },
+    {
+      "bar": 32,
+      "at": 36,
+      "text": "碰"
+    },
+    {
+      "bar": 33,
+      "at": 12,
+      "text": "时"
+    },
+    {
+      "bar": 33,
+      "at": 24,
+      "text": "消"
+    },
+    {
+      "bar": 33,
+      "at": 36,
+      "text": "散"
+    },
+    {
+      "bar": 34,
+      "at": 12,
+      "text": "错"
+    },
+    {
+      "bar": 34,
+      "at": 24,
+      "text": "觉"
+    },
+    {
+      "bar": 34,
+      "at": 36,
+      "text": "的"
+    },
+    {
+      "bar": 35,
+      "at": 0,
+      "text": "地"
+    },
+    {
+      "bar": 35,
+      "at": 12,
+      "text": "久"
+    },
+    {
+      "bar": 35,
+      "at": 24,
+      "text": "天"
+    },
+    {
+      "bar": 35,
+      "at": 36,
+      "text": "长"
+    },
+    {
+      "bar": 36,
+      "at": 12,
+      "text": "其"
+    },
+    {
+      "bar": 36,
+      "at": 24,
+      "text": "实"
+    },
+    {
+      "bar": 36,
+      "at": 36,
+      "text": "是"
+    },
+    {
+      "bar": 37,
+      "at": 0,
+      "text": "一"
+    },
+    {
+      "bar": 37,
+      "at": 12,
+      "text": "无"
+    },
+    {
+      "bar": 37,
+      "at": 24,
+      "text": "所"
+    },
+    {
+      "bar": 37,
+      "at": 36,
+      "text": "有"
+    },
+    {
+      "bar": 41,
+      "at": 36,
+      "text": "童"
+    },
+    {
+      "bar": 42,
+      "at": 0,
+      "text": "话"
+    },
+    {
+      "bar": 42,
+      "at": 12,
+      "text": "说"
+    },
+    {
+      "bar": 42,
+      "at": 24,
+      "text": "雨"
+    },
+    {
+      "bar": 42,
+      "at": 36,
+      "text": "后"
+    },
+    {
+      "bar": 43,
+      "at": 0,
+      "text": "会"
+    },
+    {
+      "bar": 43,
+      "at": 24,
+      "text": "有"
+    },
+    {
+      "bar": 44,
+      "at": 0,
+      "text": "一"
+    },
+    {
+      "bar": 44,
+      "at": 12,
+      "text": "道"
+    },
+    {
+      "bar": 44,
+      "at": 24,
+      "text": "彩"
+    },
+    {
+      "bar": 44,
+      "at": 36,
+      "text": "虹"
+    },
+    {
+      "bar": 45,
+      "at": 42,
+      "text": "却"
+    },
+    {
+      "bar": 46,
+      "at": 0,
+      "text": "不"
+    },
+    {
+      "bar": 46,
+      "at": 12,
+      "text": "曾"
+    },
+    {
+      "bar": 46,
+      "at": 24,
+      "text": "说"
+    },
+    {
+      "bar": 46,
+      "at": 36,
+      "text": "过"
+    },
+    {
+      "bar": 47,
+      "at": 0,
+      "text": "它"
+    },
+    {
+      "bar": 47,
+      "at": 24,
+      "text": "也"
+    },
+    {
+      "bar": 47,
+      "at": 36,
+      "text": "会"
+    },
+    {
+      "bar": 48,
+      "at": 0,
+      "text": "转"
+    },
+    {
+      "bar": 48,
+      "at": 12,
+      "text": "瞬"
+    },
+    {
+      "bar": 48,
+      "at": 24,
+      "text": "成"
+    },
+    {
+      "bar": 48,
+      "at": 36,
+      "text": "空"
+    },
+    {
+      "bar": 50,
+      "at": 0,
+      "text": "想"
+    },
+    {
+      "bar": 50,
+      "at": 12,
+      "text": "要"
+    },
+    {
+      "bar": 50,
+      "at": 24,
+      "text": "把"
+    },
+    {
+      "bar": 50,
+      "at": 36,
+      "text": "绚"
+    },
+    {
+      "bar": 51,
+      "at": 0,
+      "text": "烂"
+    },
+    {
+      "bar": 51,
+      "at": 24,
+      "text": "紧"
+    },
+    {
+      "bar": 51,
+      "at": 36,
+      "text": "紧"
+    },
+    {
+      "bar": 52,
+      "at": 0,
+      "text": "握"
+    },
+    {
+      "bar": 52,
+      "at": 12,
+      "text": "在"
+    },
+    {
+      "bar": 52,
+      "at": 24,
+      "text": "手"
+    },
+    {
+      "bar": 52,
+      "at": 36,
+      "text": "中"
+    },
+    {
+      "bar": 54,
+      "at": 0,
+      "text": "忽"
+    },
+    {
+      "bar": 54,
+      "at": 12,
+      "text": "然"
+    },
+    {
+      "bar": 54,
+      "at": 24,
+      "text": "发"
+    },
+    {
+      "bar": 54,
+      "at": 36,
+      "text": "现"
+    },
+    {
+      "bar": 55,
+      "at": 24,
+      "text": "你"
+    },
+    {
+      "bar": 55,
+      "at": 36,
+      "text": "已"
+    },
+    {
+      "bar": 56,
+      "at": 24,
+      "text": "不"
+    },
+    {
+      "bar": 56,
+      "at": 36,
+      "text": "见"
+    },
+    {
+      "bar": 84,
+      "at": 12,
+      "text": "站"
+    },
+    {
+      "bar": 84,
+      "at": 24,
+      "text": "在"
+    },
+    {
+      "bar": 84,
+      "at": 36,
+      "text": "无"
+    },
+    {
+      "bar": 85,
+      "at": 0,
+      "text": "尽"
+    },
+    {
+      "bar": 85,
+      "at": 12,
+      "text": "红"
+    },
+    {
+      "bar": 85,
+      "at": 24,
+      "text": "尘"
+    },
+    {
+      "bar": 85,
+      "at": 36,
+      "text": "中"
+    },
+    {
+      "bar": 86,
+      "at": 12,
+      "text": "仰"
+    },
+    {
+      "bar": 86,
+      "at": 24,
+      "text": "望"
+    },
+    {
+      "bar": 86,
+      "at": 36,
+      "text": "曾"
+    },
+    {
+      "bar": 87,
+      "at": 0,
+      "text": "有"
+    },
+    {
+      "bar": 87,
+      "at": 12,
+      "text": "你"
+    },
+    {
+      "bar": 87,
+      "at": 24,
+      "text": "的"
+    },
+    {
+      "bar": 87,
+      "at": 36,
+      "text": "苍"
+    },
+    {
+      "bar": 88,
+      "at": 12,
+      "text": "穹"
+    },
+    {
+      "bar": 89,
+      "at": 36,
+      "text": "得"
+    },
+    {
+      "bar": 89,
+      "at": 42,
+      "text": "到"
+    },
+    {
+      "bar": 90,
+      "at": 0,
+      "text": "以"
+    },
+    {
+      "bar": 90,
+      "at": 12,
+      "text": "后"
+    },
+    {
+      "bar": 90,
+      "at": 24,
+      "text": "转"
+    },
+    {
+      "bar": 90,
+      "at": 36,
+      "text": "眼"
+    },
+    {
+      "bar": 91,
+      "at": 12,
+      "text": "又"
+    },
+    {
+      "bar": 91,
+      "at": 24,
+      "text": "落"
+    },
+    {
+      "bar": 91,
+      "at": 36,
+      "text": "空"
+    },
+    {
+      "bar": 92,
+      "at": 12,
+      "text": "究"
+    },
+    {
+      "bar": 92,
+      "at": 24,
+      "text": "竟"
+    },
+    {
+      "bar": 92,
+      "at": 36,
+      "text": "什"
+    },
+    {
+      "bar": 93,
+      "at": 0,
+      "text": "么"
+    },
+    {
+      "bar": 93,
+      "at": 12,
+      "text": "是"
+    },
+    {
+      "bar": 93,
+      "at": 24,
+      "text": "永"
+    },
+    {
+      "bar": 93,
+      "at": 36,
+      "text": "恒"
+    },
+    {
+      "bar": 94,
+      "at": 12,
+      "text": "都"
+    },
+    {
+      "bar": 94,
+      "at": 24,
+      "text": "无"
+    },
+    {
+      "bar": 94,
+      "at": 36,
+      "text": "法"
+    },
+    {
+      "bar": 95,
+      "at": 0,
+      "text": "拥"
+    },
+    {
+      "bar": 95,
+      "at": 12,
+      "text": "有"
+    },
+    {
+      "bar": 95,
+      "at": 24,
+      "text": "完"
+    },
+    {
+      "bar": 95,
+      "at": 36,
+      "text": "整"
+    },
+    {
+      "bar": 97,
+      "at": 36,
+      "text": "oh"
+    },
+    {
+      "bar": 98,
+      "at": 0,
+      "text": "my"
+    },
+    {
+      "bar": 98,
+      "at": 12,
+      "text": "love"
+    },
+    {
+      "bar": 99,
+      "at": 36,
+      "text": "我"
+    },
+    {
+      "bar": 100,
+      "at": 0,
+      "text": "看"
+    },
+    {
+      "bar": 100,
+      "at": 12,
+      "text": "见"
+    },
+    {
+      "bar": 100,
+      "at": 24,
+      "text": "希"
+    },
+    {
+      "bar": 100,
+      "at": 36,
+      "text": "望"
+    },
+    {
+      "bar": 101,
+      "at": 0,
+      "text": "闪"
+    },
+    {
+      "bar": 101,
+      "at": 24,
+      "text": "耀"
+    },
+    {
+      "bar": 102,
+      "at": 0,
+      "text": "彩"
+    },
+    {
+      "bar": 102,
+      "at": 12,
+      "text": "虹"
+    },
+    {
+      "bar": 102,
+      "at": 24,
+      "text": "之"
+    },
+    {
+      "bar": 102,
+      "at": 36,
+      "text": "间"
+    },
+    {
+      "bar": 104,
+      "at": 0,
+      "text": "光"
+    },
+    {
+      "bar": 104,
+      "at": 12,
+      "text": "芒"
+    },
+    {
+      "bar": 104,
+      "at": 24,
+      "text": "凝"
+    },
+    {
+      "bar": 104,
+      "at": 36,
+      "text": "结"
+    },
+    {
+      "bar": 105,
+      "at": 0,
+      "text": "与"
+    },
+    {
+      "bar": 105,
+      "at": 24,
+      "text": "你"
+    },
+    {
+      "bar": 105,
+      "at": 36,
+      "text": "我"
+    },
+    {
+      "bar": 106,
+      "at": 0,
+      "text": "的"
+    },
+    {
+      "bar": 106,
+      "at": 12,
+      "text": "那"
+    },
+    {
+      "bar": 106,
+      "at": 24,
+      "text": "片"
+    },
+    {
+      "bar": 106,
+      "at": 36,
+      "text": "天"
+    },
+    {
+      "bar": 108,
+      "at": 0,
+      "text": "不"
+    },
+    {
+      "bar": 108,
+      "at": 12,
+      "text": "再"
+    },
+    {
+      "bar": 108,
+      "at": 24,
+      "text": "追"
+    },
+    {
+      "bar": 108,
+      "at": 36,
+      "text": "问"
+    },
+    {
+      "bar": 109,
+      "at": 0,
+      "text": "你"
+    },
+    {
+      "bar": 109,
+      "at": 24,
+      "text": "为"
+    },
+    {
+      "bar": 109,
+      "at": 36,
+      "text": "何"
+    },
+    {
+      "bar": 110,
+      "at": 0,
+      "text": "不"
+    },
+    {
+      "bar": 110,
+      "at": 12,
+      "text": "能"
+    },
+    {
+      "bar": 110,
+      "at": 24,
+      "text": "停"
+    },
+    {
+      "bar": 110,
+      "at": 36,
+      "text": "留"
+    },
+    {
+      "bar": 112,
+      "at": 0,
+      "text": "微"
+    },
+    {
+      "bar": 112,
+      "at": 12,
+      "text": "笑"
+    },
+    {
+      "bar": 112,
+      "at": 24,
+      "text": "看"
+    },
+    {
+      "bar": 112,
+      "at": 36,
+      "text": "见"
+    },
+    {
+      "bar": 113,
+      "at": 24,
+      "text": "爱"
+    },
+    {
+      "bar": 113,
+      "at": 36,
+      "text": "的"
+    },
+    {
+      "bar": 114,
+      "at": 24,
+      "text": "浮"
+    },
+    {
+      "bar": 114,
+      "at": 36,
+      "text": "现"
+    },
+    {
+      "bar": 115,
+      "at": 36,
+      "text": "雨"
+    },
+    {
+      "bar": 116,
+      "at": 0,
+      "text": "后"
+    },
+    {
+      "bar": 116,
+      "at": 12,
+      "text": "的"
+    },
+    {
+      "bar": 116,
+      "at": 24,
+      "text": "天"
+    },
+    {
+      "bar": 116,
+      "at": 36,
+      "text": "空"
+    },
+    {
+      "bar": 117,
+      "at": 0,
+      "text": "中"
+    },
+    {
+      "bar": 117,
+      "at": 24,
+      "text": "又"
+    },
+    {
+      "bar": 118,
+      "at": 0,
+      "text": "出"
+    },
+    {
+      "bar": 118,
+      "at": 12,
+      "text": "现"
+    },
+    {
+      "bar": 118,
+      "at": 24,
+      "text": "彩"
+    },
+    {
+      "bar": 118,
+      "at": 36,
+      "text": "虹"
+    },
+    {
+      "bar": 120,
+      "at": 0,
+      "text": "天"
+    },
+    {
+      "bar": 120,
+      "at": 12,
+      "text": "使"
+    },
+    {
+      "bar": 120,
+      "at": 24,
+      "text": "的"
+    },
+    {
+      "bar": 120,
+      "at": 36,
+      "text": "恩"
+    },
+    {
+      "bar": 121,
+      "at": 0,
+      "text": "惠"
+    },
+    {
+      "bar": 121,
+      "at": 24,
+      "text": "亲"
+    },
+    {
+      "bar": 121,
+      "at": 36,
+      "text": "吻"
+    },
+    {
+      "bar": 122,
+      "at": 0,
+      "text": "着"
+    },
+    {
+      "bar": 122,
+      "at": 12,
+      "text": "世"
+    },
+    {
+      "bar": 122,
+      "at": 24,
+      "text": "间"
+    },
+    {
+      "bar": 122,
+      "at": 36,
+      "text": "万"
+    },
+    {
+      "bar": 123,
+      "at": 12,
+      "text": "众"
+    },
+    {
+      "bar": 124,
+      "at": 0,
+      "text": "不"
+    },
+    {
+      "bar": 124,
+      "at": 12,
+      "text": "再"
+    },
+    {
+      "bar": 124,
+      "at": 24,
+      "text": "追"
+    },
+    {
+      "bar": 124,
+      "at": 36,
+      "text": "问"
+    },
+    {
+      "bar": 125,
+      "at": 0,
+      "text": "你"
+    },
+    {
+      "bar": 125,
+      "at": 24,
+      "text": "为"
+    },
+    {
+      "bar": 125,
+      "at": 36,
+      "text": "何"
+    },
+    {
+      "bar": 126,
+      "at": 0,
+      "text": "不"
+    },
+    {
+      "bar": 126,
+      "at": 12,
+      "text": "能"
+    },
+    {
+      "bar": 126,
+      "at": 24,
+      "text": "停"
+    },
+    {
+      "bar": 126,
+      "at": 36,
+      "text": "留"
+    },
+    {
+      "bar": 127,
+      "at": 36,
+      "text": "放"
+    },
+    {
+      "bar": 128,
+      "at": 0,
+      "text": "下"
+    },
+    {
+      "bar": 128,
+      "at": 12,
+      "text": "了"
+    },
+    {
+      "bar": 128,
+      "at": 24,
+      "text": "执"
+    },
+    {
+      "bar": 128,
+      "at": 36,
+      "text": "念"
+    },
+    {
+      "bar": 129,
+      "at": 24,
+      "text": "微"
+    },
+    {
+      "bar": 129,
+      "at": 36,
+      "text": "笑"
+    },
+    {
+      "bar": 130,
+      "at": 24,
+      "text": "现"
+    },
+    {
+      "bar": 130,
+      "at": 36,
+      "text": "在"
+    }
+  ]
+}

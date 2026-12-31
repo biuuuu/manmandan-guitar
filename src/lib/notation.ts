@@ -23,10 +23,12 @@ export function tabStyleFor(lesson: Lesson, style: TabStyle): TabStyle {
 
 // 统一用八分音符作时值单位（十六分音符记为 0.5），原始 step 仍按原课的拍或细分格计。
 const tripletDuration = 0.6666666666666666
+const quarterTripletDuration = 1.3333333333333333
 export const values = {
   0.25: { name: '三十二分音符', beats: '八分之一拍' },
   0.5: { name: '十六分音符', beats: '四分之一拍' },
   [tripletDuration]: { name: '八分三连音', beats: '三分之一拍' },
+  [quarterTripletDuration]: { name: '四分三连音', beats: '三分之二拍' },
   1: { name: '八分音符', beats: '半拍' },
   1.5: { name: '附点八分音符', beats: '四分之三拍' },
   2: { name: '四分音符', beats: '1 拍' },
@@ -80,7 +82,12 @@ function notateScore(lesson: Timing) {
         index,
         attack,
         span,
-        duration: length === 't8' ? tripletDuration : ((span / 12) as Duration),
+        duration:
+          length === 't8'
+            ? tripletDuration
+            : length === 't4'
+              ? quarterTripletDuration
+              : ((span / 12) as Duration),
         fromTie: !!step.hold,
         toTie: !!steps[index + span]?.hold && !!steps[index + span]?.writtenLength,
       })
@@ -111,6 +118,15 @@ function notateScore(lesson: Timing) {
         if (right && next.duration <= limit) note[level] = 'start'
         else if (left && prev.duration <= limit) note[level] = 'end'
         else note[level] = !left && !right ? 'flag' : left ? 'left' : 'right'
+      }
+    }
+    // 四分三连音三音跨两拍，不能按单拍内的八分符梁逻辑分组。
+    for (let i = 0; i + 2 < notes.length; i++) {
+      if (notes.slice(i, i + 3).every((note) => steps[note.index].writtenLength === 't4')) {
+        notes[i].tuplet = 'start'
+        notes[i + 1].tuplet = 'middle'
+        notes[i + 2].tuplet = 'end'
+        i += 2
       }
     }
     return notes
