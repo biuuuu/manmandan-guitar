@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { songGrips } from '../../src/lib/fretting.ts'
 import { pluckingFingers } from '../../src/lib/music.ts'
-import { arrange, songs } from '../../src/lib/repertoire.ts'
+import { arrange } from '../../src/lib/repertoire.ts'
+import { songs } from '../../src/data/scores/index.ts'
 
 const pos = (string, fret) => ({ string, fret })
 

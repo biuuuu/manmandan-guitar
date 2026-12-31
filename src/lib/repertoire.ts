@@ -1,10 +1,10 @@
 import { catalog } from './chords.ts'
-import { songs, type ScoreDoc } from '../data/scores/index.ts'
+import type { ScoreDoc } from '../data/scores/schema.ts'
 import { scoreDivision, scoreLengths } from './tablature.ts'
 import { arpeggio, left, shapes, tab, type Lesson, type ShapeName, type Step } from './music.ts'
 
 // 入门曲库全部统一为 ScoreDoc v1 JSON（src/data/scores/）；此处仅负责统一排谱、基本功与和弦练习生成。
-export { songs, type ScoreDoc }
+export type { ScoreDoc }
 
 // 若新增 JSON 省略了 chord.shape，则自动从内置和弦库补全迷你指法图与横按。
 function chordDiagram(name: string): Pick<Step, 'chordShape' | 'chordBarre'> {

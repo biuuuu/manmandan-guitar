@@ -3,7 +3,7 @@ import { Mixer, Accompaniment } from '../components/Accompaniment'
 import { Navigation } from './Navigation'
 import { pathByPage, pageFromLocation, type Page } from './routes'
 import { Alert, Button, Kbd, ProgressBar, Toast, toast } from '@heroui/react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'wouter'
 import {
   ArrowRight,
@@ -30,7 +30,6 @@ import { Guide, Guidebook, Modal, Settings } from '../features/guide/Guide'
 import { Metronome } from '../features/metronome/Metronome'
 import { Solfege } from '../features/solfege/SolfegePage'
 import { Tuner, WaitBar } from '../features/tuner/Tuner'
-import { Library } from '../features/library/Library'
 import { Fundamentals } from '../features/workshop/Workshop'
 import { initialStudy } from '../features/workshop/workshopModel'
 import { usePlayer, type Prefs } from '../hooks/player'
@@ -38,6 +37,11 @@ import { audio } from '../lib/audio'
 import { equal, groups, lessons, shapes, type Position } from '../lib/music'
 import { day, fmt } from './storage'
 import { usePracticeStore } from './store'
+
+// 曲谱体积较大，仅在进入曲库或续练页面时加载；离线单文件构建会自动合并。
+const Library = lazy(() =>
+  import('../features/library/Library').then(({ Library }) => ({ default: Library })),
+)
 
 // 文字说明、带图例的帮助和短提示各用合适的宽度，避免放大所有弹窗。
 const dialogLayout = {
@@ -489,7 +493,9 @@ export function App() {
           </div>
         </main>
       ) : page === 'library' || page === 'song' ? (
-        <Library {...studyProps} playing={page === 'song'} />
+        <Suspense fallback={<main role="status">正在加载曲库…</main>}>
+          <Library {...studyProps} playing={page === 'song'} />
+        </Suspense>
       ) : page === 'training' ? (
         <Fundamentals {...studyProps} />
       ) : page === 'chords' ? (

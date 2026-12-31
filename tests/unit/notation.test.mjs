@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { lessons, shapes } from '../../src/lib/music.ts'
-import { arrange, chordLesson, drills, songs } from '../../src/lib/repertoire.ts'
+import { arrange, chordLesson, drills } from '../../src/lib/repertoire.ts'
+import { songs } from '../../src/data/scores/index.ts'
 import { scaleLesson, ranges, directions } from '../../src/lib/solfege.ts'
 import { canUseCrosses, notate, tabStyleFor, values } from '../../src/lib/notation.ts'
 

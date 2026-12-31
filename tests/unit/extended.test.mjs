@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { pitch, shapes, fingerOf } from '../../src/lib/music.ts'
-import { arrange, drills, chordLesson, chordNames, transitionHint, songs } from '../../src/lib/repertoire.ts'
+import { arrange, drills, chordLesson, chordNames, transitionHint } from '../../src/lib/repertoire.ts'
+import { songs } from '../../src/data/scores/index.ts'
 import {
   detect,
   centsBetween,
