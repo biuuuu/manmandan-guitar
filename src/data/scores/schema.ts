@@ -4,11 +4,16 @@ import { scoreLengths } from '../../lib/tablature.ts'
 const writtenLengthValues = ['1', '2', '4', '8', '16', '32', 'd2', 'd4', 'd8', 't8'] as const
 const techniqueValues = ['arp', 'strum', 'slide', 'hammer', 'pull', 'roll'] as const
 
-const positionSchema = z.object({
-  string: z.number().int().min(1).max(6),
-  fret: z.number().int().min(0).max(24),
-  finger: z.number().int().min(0).max(4).optional(),
-})
+const positionSchema = z
+  .object({
+    string: z.number().int().min(1).max(6),
+    fret: z.number().int().min(0).max(24),
+    finger: z.number().int().min(0).max(4).optional(),
+    unknownFret: z.literal(true).optional(),
+  })
+  .refine((p) => !p.unknownFret || (p.fret === 0 && p.finger === undefined), {
+    message: '品位未知的拨弦只能用 0 作占位，且不能指定按弦手指',
+  })
 
 const chordBarreSchema = z
   .object({
@@ -53,11 +58,20 @@ const scoreMeasureSchema = z
   .object({
     beats: z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(6)]),
     unit: z.union([z.literal(4), z.literal(8)]).default(4),
+    pickupBeats: z.number().int().min(1).max(5).optional(),
     section: z.string().optional(),
     events: z.array(scoreEventSchema).min(1),
   })
   .superRefine((m, ctx) => {
-    const expected = m.unit === 8 ? m.beats * 12 : m.beats * 24
+    if (m.pickupBeats !== undefined && (m.pickupBeats >= m.beats || m.unit !== 4 || m.beats === 6)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['pickupBeats'],
+        message: '弱起拍数须小于拍号，且当前仅支持四分音符拍号',
+      })
+    }
+    const actualBeats = m.pickupBeats ?? m.beats
+    const expected = m.unit === 8 ? actualBeats * 12 : actualBeats * 24
     const actual = m.events.reduce((sum, ev) => sum + scoreLengths[ev.length], 0)
     if (actual !== expected) {
       ctx.addIssue({
@@ -115,6 +129,16 @@ export const scoreDocSchema = z
       })
     }
     const base = doc.layers[0].measures
+    doc.layers.forEach((layer, li) =>
+      layer.measures.forEach((m, mi) => {
+        if (mi !== 0 && m.pickupBeats !== undefined)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['layers', li, 'measures', mi, 'pickupBeats'],
+            message: '弱起只支持第一小节',
+          })
+      }),
+    )
     for (let li = 1; li < doc.layers.length; li++) {
       const target = doc.layers[li].measures
       if (target.length !== base.length) {
@@ -126,7 +150,11 @@ export const scoreDocSchema = z
         continue
       }
       target.forEach((m, mi) => {
-        if (m.beats !== base[mi].beats || m.unit !== base[mi].unit) {
+        if (
+          m.beats !== base[mi].beats ||
+          m.unit !== base[mi].unit ||
+          m.pickupBeats !== base[mi].pickupBeats
+        ) {
           ctx.addIssue({
             code: 'custom',
             path: ['layers', li, 'measures', mi],
@@ -145,7 +173,7 @@ export const scoreDocSchema = z
         return
       }
       const m = base[v.bar]
-      const maxTicks = m.unit === 8 ? m.beats * 12 : m.beats * 24
+      const maxTicks = m.unit === 8 ? (m.pickupBeats ?? m.beats) * 12 : (m.pickupBeats ?? m.beats) * 24
       if (v.at >= maxTicks) {
         ctx.addIssue({
           code: 'custom',

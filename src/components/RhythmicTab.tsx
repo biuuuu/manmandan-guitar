@@ -82,6 +82,8 @@ export function RhythmicTab({
     symbols.filter((n) => n.attack === active.attack).reduce((sum, n) => sum + n.span, 0) / division
   const renderBar = ({ notes: bar, start, end, beats }: (typeof bars)[number], b: number) => {
     const totalSpan = end - start
+    const meter = lesson.barMeters?.[b] ?? beats
+    const previousMeter = lesson.barMeters?.[b - 1] ?? ranges[b - 1]?.beats
     const minSpan = original ? Math.min(...bar.map((n) => n.span)) : 1
     // 保证极短音（三十二分/十六分）至少拥有 22–24px，长音按真实时值自然留白。
     const minStaffW =
@@ -97,13 +99,13 @@ export function RhythmicTab({
           <span>A</span>
           <span>B</span>
         </div>
-        {complete && (b === 0 || (original && beats !== ranges[b - 1].beats)) && (
+        {complete && (b === 0 || (original && meter !== previousMeter)) && (
           <div
             className="tab-meter"
             role="img"
-            aria-label={beats === 2 ? '二四拍' : beats === 3 ? '三四拍' : '四四拍'}
+            aria-label={meter === 2 ? '二四拍' : meter === 3 ? '三四拍' : '四四拍'}
           >
-            <span>{beats}</span>
+            <span>{meter}</span>
             <span>4</span>
           </div>
         )}
@@ -324,8 +326,8 @@ export function RhythmicTab({
                       data-string={p.string}
                       style={{ '--string': p.string } as CSSProperties}
                     >
-                      <span className="tab-number" data-fret={p.fret}>
-                        {crosses ? '×' : p.fret}
+                      <span className="tab-number" data-fret={p.unknownFret ? undefined : p.fret}>
+                        {crosses || p.unknownFret ? '×' : p.fret}
                       </span>
                       {(duration === 1.5 || duration === 3 || duration === 6) && (
                         <span aria-hidden className="tab-dot" />
@@ -334,7 +336,7 @@ export function RhythmicTab({
                     </span>
                   ))
                 )}
-                {syllables && (
+                {syllables && !notes[0]?.unknownFret && (
                   <span className={'beat-label' + (playing ? ' counting' : '')}>
                     {pitch(notes[0]).syllable}
                   </span>
@@ -346,7 +348,7 @@ export function RhythmicTab({
                 )}
                 {counts && original && (index - start) % division === 0 && (
                   <span className={'beat-label' + (playing ? ' counting' : '')}>
-                    {(index - start) / division + 1}
+                    {meter - beats + (index - start) / division + 1}
                   </span>
                 )}
                 {counts &&

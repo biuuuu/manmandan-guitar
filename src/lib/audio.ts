@@ -252,6 +252,8 @@ class GuitarAudio {
     const level = stroke === 'up' ? 0.5 : stroke === 'down' ? 0.8 : 1
     const useSampler = this.realGuitar && this.timbreStatus === 'ready' && !!this.sampler
     notes.forEach((n, i) => {
+      // 原谱没有给出品位时保留节奏，但不能把占位值当成空弦发声。
+      if (n.unknownFret) return
       const at = time + i * gap
       // 一根弦重新拨响时消掉之前的余音，其他弦保留共鸣。
       this.damp(n.string, at)

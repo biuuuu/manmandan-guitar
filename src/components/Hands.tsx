@@ -102,6 +102,8 @@ export function Hands({
                 {left[f.finger]}　{f.where}
               </span>
             ))
+          ) : notes.some((p) => p.unknownFret) ? (
+            <span>原谱未标品位</span>
           ) : (
             <span>空弦，手指放松</span>
           )}

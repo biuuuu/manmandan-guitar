@@ -474,7 +474,9 @@ export function Tablature({
                       step.notes.map(loc).join(' + ')
                 const tipMeta =
                   (step.lyric ? '「' + step.lyric + '」' : '') +
-                    (syllables ? (step.lyric ? ' · ' : '') + pitch(step.notes[0]).syllable : '') || undefined
+                    (syllables && !step.notes[0]?.unknownFret
+                      ? (step.lyric ? ' · ' : '') + pitch(step.notes[0]).syllable
+                      : '') || undefined
                 return (
                   <button
                     key={i}
@@ -491,7 +493,9 @@ export function Tablature({
                             ' 个音，' +
                             step.notes.map(loc).join(' 同时拨 ') +
                             (step.lyric ? '，歌词：' + step.lyric : '') +
-                            (syllables ? '，' + pitch(step.notes[0]).syllable : '')
+                            (syllables && !step.notes[0]?.unknownFret
+                              ? '，' + pitch(step.notes[0]).syllable
+                              : '')
                     }
                     onPointerEnter={(e) => {
                       if (e.pointerType !== 'touch')
@@ -556,18 +560,20 @@ export function Tablature({
                           className="tab-number"
                           style={{ '--string': p.string } as CSSProperties}
                         >
-                          {step.hold ? '–' : p.fret}
+                          {step.hold ? '–' : p.unknownFret ? '×' : p.fret}
                         </span>
                       ))
                     )}
                     <span className={'beat-label' + (division === 4 && j % 2 ? ' sub' : '')}>
-                      {syllables
+                      {syllables && !step.notes[0]?.unknownFret
                         ? pitch(step.notes[0]).syllable
-                        : division === 4
-                          ? ['' + (Math.floor(j / 4) + 1), 'e', '&', 'a'][j % 4]
-                          : j % division
-                            ? '&'
-                            : j / division + 1}
+                        : syllables
+                          ? ''
+                          : division === 4
+                            ? ['' + (Math.floor(j / 4) + 1), 'e', '&', 'a'][j % 4]
+                            : j % division
+                              ? '&'
+                              : j / division + 1}
                     </span>
                     {step.lyric && (
                       <span className="tab-lyric" aria-hidden>

@@ -59,8 +59,9 @@ function sliceLesson(
     ),
     ...(lesson.barBeats
       ? {
-          beatsPerBar: lesson.barBeats[startBar] ?? lesson.beatsPerBar,
+          beatsPerBar: lesson.barMeters?.[startBar] ?? lesson.beatsPerBar,
           barBeats: lesson.barBeats.slice(startBar, endBar),
+          ...(lesson.barMeters ? { barMeters: lesson.barMeters.slice(startBar, endBar) } : {}),
         }
       : {}),
     ...(lesson.vocalLyrics

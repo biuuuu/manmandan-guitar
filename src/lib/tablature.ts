@@ -33,6 +33,16 @@ export function measureRanges(lesson: Pick<Lesson, 'steps' | 'division' | 'beats
   })
 }
 
+export function measureBeatMap(
+  lesson: Pick<Lesson, 'steps' | 'division' | 'beatsPerBar' | 'barBeats' | 'barMeters'>,
+) {
+  return measureRanges(lesson).flatMap(({ beats }, index) => {
+    const meter = lesson.barMeters?.[index] ?? beats
+    // 弱起发生在小节末尾：2/4 的一拍弱起应是第 2 拍，而不是强拍。
+    return Array.from({ length: beats }, (_, beat) => ({ beat: meter - beats + beat, beats: meter }))
+  })
+}
+
 export function scoreSteps(measures: ScoreMeasure[]): Step[] {
   return measures.flatMap(({ events }) =>
     events.flatMap(({ length, ...step }) => [

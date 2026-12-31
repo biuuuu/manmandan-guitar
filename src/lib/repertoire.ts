@@ -85,7 +85,11 @@ export function arrange(song: ScoreDoc, layerIndex: number): Lesson {
     capo: song.playback.capo,
     division: scoreDivision,
     beatsPerBar: (layer.measures[0]?.beats === 2 ? 2 : layer.measures[0]?.beats === 3 ? 3 : 4) as 2 | 3 | 4,
-    barBeats: layer.measures.map((m) => (m.beats === 2 ? 2 : m.beats === 3 ? 3 : 4) as 2 | 3 | 4),
+    // 弱起只缩短首小节的实际时值，拍号仍按原谱保留。
+    barBeats: layer.measures.map(
+      (m) => (m.pickupBeats ?? (m.beats === 2 ? 2 : m.beats === 3 ? 3 : 4)) as 1 | 2 | 3 | 4,
+    ),
+    barMeters: layer.measures.map((m) => (m.beats === 2 ? 2 : m.beats === 3 ? 3 : 4) as 2 | 3 | 4),
     steps,
     vocalLyrics: song.vocalLyrics,
     twoBarsPerRow,

@@ -5,7 +5,7 @@ import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { ticksPerBeat } from '../lib/groove'
 import { noteGate } from '../lib/listening'
-import { measureRanges } from '../lib/tablature'
+import { measureBeatMap, measureRanges } from '../lib/tablature'
 import { useInput } from './useInput'
 import { pitch, duration, type Lesson, type Position, type Step } from '../lib/music.ts'
 
@@ -84,10 +84,7 @@ export function usePlayer(
   }, [memoryKey, current])
   const currentPrefs = useEffectEvent(() => prefs)
   // 按整份曲谱索引每一拍。从选段或留存的半拍恢复时也沿用原小节内的位置。
-  const beatMap = useMemo(
-    () => measures.flatMap(({ beats }) => Array.from({ length: beats }, (_, beat) => ({ beat, beats }))),
-    [measures],
-  )
+  const beatMap = useMemo(() => measureBeatMap(lesson), [lesson])
   // 变拍谱用真实小节边界标记重音，固定拍号课程继续沿用等长小节。
   const barStarts = useMemo(
     () => (barBeats ? new Set(measures.map(({ start }) => start)) : undefined),
@@ -100,7 +97,7 @@ export function usePlayer(
   const mic = useInput((input) => {
     const i = state.current.index
     const target = steps[i]?.notes[0]
-    if (!target || steps[i].rest) return
+    if (!target || target.unknownFret || steps[i].rest) return
     if (!gate.current(input, pitch(target, capo).frequency)) return
     let next = i + 1
     while (steps[next]?.hold) next++
@@ -125,6 +122,10 @@ export function usePlayer(
       return
     }
     if (!steps.length) return
+    if (steps.slice(startIndex, stopIndex).some((step) => step.notes.some((note) => note.unknownFret))) {
+      report('这段谱有未标明品位的拨弦，暂不能使用真琴音高识别。')
+      return
+    }
     pause()
     gate.current = noteGate()
     let i = state.current.finished ? startIndex : state.current.index

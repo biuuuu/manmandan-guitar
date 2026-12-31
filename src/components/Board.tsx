@@ -160,7 +160,8 @@ export function Board({
   const [hands, showHands] = useState(false)
   const high = notes[0]
   const low = notes.length === 2 ? notes[1] : undefined
-  const tone = high && pitch(high, capo)
+  const hasUnknownFret = notes.some((note) => note.unknownFret)
+  const tone = high && !hasUnknownFret ? pitch(high, capo) : undefined
   // 和弦中的空弦只代表这一根不用按，已经摆好的其他手指仍然留在原位。
   const chordTones = chord && shapes[chord]
   const rootNotes = chord ? catalog[chord].rootNotes : []
@@ -274,6 +275,7 @@ export function Board({
               )}
             </span>
           )}
+          {hasUnknownFret && <span>原谱只标出拨弦，品位未标；此处试听不发声。</span>}
           <button className="text-action" aria-expanded={!folded} onClick={toggleBoard}>
             {folded ? '展开指板' : '收起指板'}
           </button>
