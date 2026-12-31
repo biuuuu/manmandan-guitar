@@ -15,6 +15,7 @@ import zhiduanqingchang from './zhiduanqingchang.json' with { type: 'json' }
 import congcongnanian from './congcongnanian.json' with { type: 'json' }
 import youhebuke from './youhebuke.json' with { type: 'json' }
 import xiangwozheyangderen from './xiangwozheyangderen.json' with { type: 'json' }
+import xiaoxingxingWangSulong from './xiaoxingxing-wang-sulong.json' with { type: 'json' }
 import hongzhijianFingerstyle from './hongzhijian-fingerstyle.json' with { type: 'json' }
 import hongzhijianAccompaniment from './hongzhijian-accompaniment.json' with { type: 'json' }
 
@@ -36,6 +37,7 @@ export const songs: ScoreDoc[] = [
   congcongnanian,
   youhebuke,
   xiangwozheyangderen,
+  xiaoxingxingWangSulong,
   hongzhijianFingerstyle,
   hongzhijianAccompaniment,
 ] as unknown as ScoreDoc[]
