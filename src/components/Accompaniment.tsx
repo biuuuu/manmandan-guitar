@@ -79,7 +79,7 @@ export function BeatPanel({
   running,
   listening,
 }: {
-  close: () => void
+  close?: () => void
   running: boolean
   listening: boolean
 }) {

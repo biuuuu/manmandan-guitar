@@ -438,7 +438,7 @@ try {
         await snap('chord-mobile-list')
         await search.fill('F#m7')
         assert.equal(await at('.chord-tag').innerText(), 'Am')
-        await click('收起目录')
+        await click('关闭')
         assert.equal(await at('.chord-tag').innerText(), 'Am')
         await click('全部和弦')
       }

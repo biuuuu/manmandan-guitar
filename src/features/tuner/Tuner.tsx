@@ -56,6 +56,7 @@ export function WaitBar({
   const same = Math.abs(dev) <= 40
   const passed = attacks[cursor] - attacks[player.startIndex]
   const total = attacks[player.stopIndex] - attacks[player.startIndex]
+  const bar = player.measures.findIndex((m) => cursor < m.end) + 1
   if (compact)
     return (
       <div className="listen-mode">
@@ -65,6 +66,14 @@ export function WaitBar({
           </button>
           <MicButton mic={mic} toggle={follow} caption="弹对再走" />
         </div>
+        {mic.active && player.retry && bar > 0 && (
+          <button
+            className="text-action"
+            onClick={() => player.chooseLoop({ first: bar, last: bar, every: 0, increment: 5, ceiling: 140 })}
+          >
+            单练第 {bar} 小节
+          </button>
+        )}
         {(completed || mic.active || mic.error) && (
           <small role="status">
             {mic.error ||
@@ -282,35 +291,37 @@ export function Tuner({ sound, touch }: TunerProps) {
                 </ToggleButton>
               </div>
               <p>标准调弦 · A4 = 440 Hz。点弦号锁定，点喇叭试听。</p>
-              {tuning.map((t) => (
-                <div
-                  key={t.string}
-                  className={'tune-row' + (ref.string === t.string && (lock || heard) ? ' chosen' : '')}
-                >
-                  <button
-                    aria-pressed={t.string === lock}
-                    onClick={() => {
-                      setLock(t.string)
-                      setMatching(0)
-                    }}
+              <div className="tuning-keys">
+                {tuning.map((t) => (
+                  <div
+                    key={t.string}
+                    className={'tune-row' + (ref.string === t.string && (lock || heard) ? ' chosen' : '')}
                   >
-                    <span>{t.string} 弦</span>
-                    <i style={{ height: Math.max(1, t.string * 0.75) }} />
-                    <b>{t.full}</b>
-                    <small>{t.frequency.toFixed(1)} Hz</small>
-                  </button>
-                  <button
-                    className="tool"
-                    aria-label={'试听 ' + t.string + ' 弦'}
-                    onClick={() => {
-                      setLock(t.string)
-                      preview({ string: t.string, fret: 0 })
-                    }}
-                  >
-                    <Volume2 />
-                  </button>
-                </div>
-              ))}
+                    <button
+                      aria-pressed={t.string === lock}
+                      onClick={() => {
+                        setLock(t.string)
+                        setMatching(0)
+                      }}
+                    >
+                      <span>{t.string} 弦</span>
+                      <i style={{ height: Math.max(1, t.string * 0.75) }} />
+                      <b>{t.full}</b>
+                      <small>{t.frequency.toFixed(1)} Hz</small>
+                    </button>
+                    <button
+                      className="tool"
+                      aria-label={'试听 ' + t.string + ' 弦'}
+                      onClick={() => {
+                        setLock(t.string)
+                        preview({ string: t.string, fret: 0 })
+                      }}
+                    >
+                      <Volume2 />
+                    </button>
+                  </div>
+                ))}
+              </div>
             </>
           )}
           <p className="local-note">仅在本机分析声音，不录音、不上传。试听或关闭调音窗口会关闭麦克风。</p>

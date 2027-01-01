@@ -352,7 +352,9 @@ try {
       await click(item)
       if (item === '练习曲库') {
         await at('.song-option').first().click()
+        if (width <= 675) await click('更多练习设置')
         await at('.layer-strip button').last().click()
+        if (width <= 675) await click('关闭')
         await click('双手指法')
         await sizes(item + '双手图')
         await click('双手指法')

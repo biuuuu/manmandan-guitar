@@ -1,3 +1,5 @@
+import { PhoneHome, PhoneNav } from './Phone'
+import { usePhone, useLastRoom } from '../hooks/usePhone'
 import { MixContext } from '../components/MixContext'
 import { Mixer, Accompaniment } from '../components/Accompaniment'
 import { Navigation } from './Navigation'
@@ -74,7 +76,11 @@ const reportToast = (text: string) => {
 
 export function App() {
   const [location, navigate] = useLocation()
-  const page = pageFromLocation(location)
+  const phone = usePhone()
+  const routePage = pageFromLocation(location)
+  // 保留电脑端 / 的课堂入口。手机使用独立课程地址，旋转屏幕时仍留在原来的练习中。
+  const page = !phone && routePage === 'home' ? 'practice' : routePage
+  useLastRoom(page)
   const index = usePracticeStore((s) => s.saved.index)
   const done = usePracticeStore((s) => s.saved.done)
   const prefs = usePracticeStore((s) => s.saved.prefs)
@@ -134,7 +140,7 @@ export function App() {
     setMetroRunning(false)
     pause()
     show(tunerLink ? 'tune' : null)
-    if (tunerLink) navigate(pathByPage.practice, { replace: true })
+    if (tunerLink) navigate(pathByPage.home, { replace: true })
     window.scrollTo(0, 0)
   }, [page, pause, location, navigate])
 
@@ -307,7 +313,10 @@ export function App() {
           )}
         </ol>
         {page !== 'solfege' && (
-          <p className="hint">点底栏的循环图标，选起止小节和提速方式。电脑上也可以用鼠标拖过几个小节选段。</p>
+          <p className="hint">
+            点底栏的循环图标，选起止小节和提速方式。
+            {phone ? '也可以长按起始小节，再点结束小节。' : '电脑上也可以用鼠标拖过几个小节选段。'}
+          </p>
         )}
         <div className="rhythm-guide">
           <h3>进阶谱怎么数拍？</h3>
@@ -320,7 +329,8 @@ export function App() {
         </div>
         <p className="hint">
           <Lightbulb />
-          点谱上的音试听，按左右键逐音练，空格播放或暂停。音阶和自录片段末尾不足四拍时，按实际长度播放。
+          点谱上的音试听。{phone ? '双指缩放，双击谱面空白处切换专注。' : '按左右键逐音练，空格播放或暂停。'}
+          音阶和自录片段末尾不足四拍时，按实际长度播放。
         </p>
         <Button
           variant="primary"
@@ -372,6 +382,7 @@ export function App() {
     onActive: setStudying,
     go: goPage,
   }
+  const phoneProps = { go: goPage, open, page, clock: <PracticeClock /> }
   return (
     <MixContext.Provider
       value={{
@@ -383,13 +394,20 @@ export function App() {
         setMetro: (patch) => updateSaved((s) => ({ ...s, metronome: { ...s.metronome, ...patch } })),
       }}
     >
-      <Navigation
-        page={page}
-        go={goPage}
-        tune={() => open('tune')}
-        settings={() => open('settings')}
-        clock={<PracticeClock />}
-      />
+      {phone ? (
+        <>
+          <span hidden className="phone-mode" data-page={page} />
+          {!['practice', 'song', 'training'].includes(page) && <PhoneNav {...phoneProps} />}
+        </>
+      ) : (
+        <Navigation
+          page={page}
+          go={goPage}
+          tune={() => open('tune')}
+          settings={() => open('settings')}
+          clock={<PracticeClock />}
+        />
+      )}
       {blocked && (
         <Alert status="warning" className="mx-auto mt-3 w-[var(--shell)] rounded-2xl">
           <Alert.Indicator />
@@ -398,26 +416,59 @@ export function App() {
           </Alert.Content>
         </Alert>
       )}
-      {page === 'practice' ? (
+      {page === 'home' || page === 'tools' ? (
+        <PhoneHome {...phoneProps} />
+      ) : page === 'practice' ? (
         <main className="lesson-room">
           <div className="practice">
-            <div className="lesson-line">
-              <button className="choose-course" onClick={() => open('route')} aria-haspopup="dialog">
-                <List />
-                课程目录
-                <span>第 {fmt(index + 1)} 课</span>
-                <ChevronDown />
-              </button>
-              <button onClick={() => open('lesson')}>
-                本课讲解
-                <ChevronRight />
-              </button>
-            </div>
-            <div className="lesson-head">
-              <h1>{lesson.title}</h1>
-              <WaitBar compact lesson={lesson} player={player} />
-            </div>
+            {!phone && (
+              <>
+                <div className="lesson-line">
+                  <button className="choose-course" onClick={() => open('route')} aria-haspopup="dialog">
+                    <List />
+                    课程目录
+                    <span>第 {fmt(index + 1)} 课</span>
+                    <ChevronDown />
+                  </button>
+                  <button onClick={() => open('lesson')}>
+                    本课讲解
+                    <ChevronRight />
+                  </button>
+                </div>
+                <div className="lesson-head">
+                  <h1>{lesson.title}</h1>
+                  <WaitBar compact lesson={lesson} player={player} />
+                </div>
+              </>
+            )}
             <Score
+              room={{
+                back: () => goPage('home'),
+                returnLabel: '练习',
+                shortcut: (
+                  <button aria-label="课程目录" onClick={() => open('route')}>
+                    <List />
+                  </button>
+                ),
+                info: (
+                  <>
+                    <div className="phone-intro">
+                      <strong>
+                        第 {fmt(index + 1)} 课 · {lesson.title}
+                      </strong>
+                      <p>{lesson.target}</p>
+                    </div>
+                    <button className="phone-link" onClick={() => open('lesson')}>
+                      本课讲解
+                      <ChevronRight />
+                    </button>
+                    <WaitBar compact lesson={lesson} player={player} />
+                  </>
+                ),
+                listening: (player.mic.active || player.mic.error || player.completed) && (
+                  <WaitBar compact lesson={lesson} player={player} />
+                ),
+              }}
               board={
                 <Board
                   collapsible
@@ -486,11 +537,13 @@ export function App() {
               </div>
             </div>
 
-            <div className="goal-line">
-              <ListMusic />
-              <strong>本课目标</strong>
-              {lesson.target}
-            </div>
+            {!phone && (
+              <div className="goal-line">
+                <ListMusic />
+                <strong>本课目标</strong>
+                {lesson.target}
+              </div>
+            )}
           </div>
         </main>
       ) : page === 'library' || page === 'song' ? (

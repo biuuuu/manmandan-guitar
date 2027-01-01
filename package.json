@@ -12,7 +12,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/unit/*.test.mjs",
     "test:components": "vitest run",
-    "check:ui": "node tests/e2e/browser.mjs && node tests/e2e/metronome.mjs && node tests/e2e/workshop.mjs && node tests/e2e/library.mjs && node tests/e2e/room.mjs && node tests/e2e/accompaniment.mjs && node --experimental-strip-types tests/e2e/chords.mjs && node --experimental-strip-types tests/e2e/solfege.mjs && node --experimental-strip-types tests/e2e/notation.mjs",
+    "check:ui": "node tests/e2e/browser.mjs && node tests/e2e/metronome.mjs && node tests/e2e/workshop.mjs && node tests/e2e/library.mjs && node tests/e2e/room.mjs && node tests/e2e/mobile.mjs && node tests/e2e/accompaniment.mjs && node --experimental-strip-types tests/e2e/chords.mjs && node --experimental-strip-types tests/e2e/solfege.mjs && node --experimental-strip-types tests/e2e/notation.mjs",
     "postbuild": "node -e \"require('node:fs').copyFileSync('dist/index.html','慢慢弹.html')\"",
     "format": "prettier --write src tests/**/*.mjs tests/components/*.{ts,tsx} vite.config.ts vitest.config.ts",
     "format:check": "prettier --check src tests/**/*.mjs tests/components/*.{ts,tsx} vite.config.ts vitest.config.ts",

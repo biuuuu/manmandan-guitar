@@ -1,3 +1,5 @@
+import { Sheet } from './mobile/Sheet'
+import { usePhone } from '../hooks/usePhone'
 import { useMemo, useRef, useState } from 'react'
 import { Popover } from '@heroui/react'
 import { ChevronDown, Repeat } from 'lucide-react'
@@ -84,6 +86,147 @@ export function BarPicker({
     setOpen(next)
   }
 
+  const phone = usePhone()
+  const content = (
+    <>
+      {' '}
+      <div className="bar-picker-head">
+        <strong>选择小节</strong>
+        <span>共 {totalBars} 小节</span>
+      </div>
+      <div className="bar-picker-scroll">
+        {sections.length > 0 && (
+          <div className="bar-picker-block">
+            <span className="bar-picker-label">段落直达</span>
+            <div className="bar-picker-chips">
+              {sections.map((s) => {
+                const targetPage = Math.floor((s.bar - 1) / pageBars)
+                const active = s.bar >= startBar && s.bar <= endBar
+                return (
+                  <button
+                    key={`${s.label}-${s.bar}`}
+                    type="button"
+                    className={'bar-picker-chip' + (active ? ' active' : '')}
+                    onClick={() => {
+                      if (onJump) onJump(s.bar)
+                      else onSelectPage(targetPage)
+                      setOpen(false)
+                    }}
+                  >
+                    <span>{s.label}</span>
+                    <small>{s.bar}</small>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        <div className="bar-picker-block">
+          <span className="bar-picker-label">按每 {pageBars} 小节跳转</span>
+          <div className="bar-picker-grid">
+            {pages.map((p) => {
+              const active = !customActive && p.index === currentPage
+              return (
+                <button
+                  key={p.index}
+                  type="button"
+                  className={'bar-picker-page' + (active ? ' active' : '')}
+                  title={p.section ? `${p.first}–${p.last} 小节 · ${p.section}` : `${p.first}–${p.last} 小节`}
+                  onClick={() => {
+                    onSelectPage(p.index)
+                    setOpen(false)
+                  }}
+                >
+                  {p.first === p.last ? p.first : `${p.first}–${p.last}`}
+                  {p.section && <i aria-hidden="true" />}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+      <div className="bar-picker-block bar-picker-range">
+        <span className="bar-picker-label">自定义小节区间</span>
+        <div className="bar-picker-selects">
+          <label>
+            <span>从</span>
+            <AppSelect
+              compact
+              label="起始小节"
+              value={String(draftFrom)}
+              options={barOptions}
+              triggerClassName="min-w-[82px]"
+              popoverClassName="max-h-[240px] overflow-y-auto"
+              onChange={(v) => {
+                const n = Number(v)
+                setDraftFrom(n)
+                if (n > draftTo) setDraftTo(n)
+              }}
+            />
+          </label>
+          <label>
+            <span>到</span>
+            <AppSelect
+              compact
+              label="结束小节"
+              value={String(draftTo)}
+              options={barOptions}
+              triggerClassName="min-w-[82px]"
+              popoverClassName="max-h-[240px] overflow-y-auto"
+              onChange={(v) => {
+                const n = Number(v)
+                setDraftTo(n)
+                if (n < draftFrom) setDraftFrom(n)
+              }}
+            />
+          </label>
+        </div>
+        <div className="bar-picker-actions">
+          <button
+            type="button"
+            className="bar-picker-show"
+            onClick={() => {
+              onSelectRange(draftFrom, draftTo, false)
+              setOpen(false)
+            }}
+          >
+            只看这 {draftTo - draftFrom + 1} 节
+          </button>
+          <button
+            type="button"
+            className="bar-picker-loop"
+            onClick={() => {
+              onSelectRange(draftFrom, draftTo, true)
+              setOpen(false)
+            }}
+          >
+            <Repeat aria-hidden="true" />
+            循环这 {draftTo - draftFrom + 1} 节
+          </button>
+        </div>
+      </div>
+    </>
+  )
+  if (phone)
+    return (
+      <>
+        <button
+          className="phone-range"
+          aria-label="选择要显示的小节"
+          aria-haspopup="dialog"
+          onClick={() => handleOpenChange(true)}
+        >
+          {startBar === endBar ? startBar : startBar + '–' + endBar} <small>/ {totalBars}</small>
+          <ChevronDown />
+        </button>
+        {open && (
+          <Sheet title="选择小节" close={() => setOpen(false)}>
+            <div className="bar-picker-panel">{content}</div>
+          </Sheet>
+        )}
+      </>
+    )
   return (
     <span ref={anchorRef} className="inline-flex">
       <Popover isOpen={open} onOpenChange={handleOpenChange}>
@@ -105,126 +248,7 @@ export function BarPicker({
             aria-label="选择小节"
             style={{ maxHeight: layout.maxHeight }}
           >
-            <div className="bar-picker-head">
-              <strong>选择小节</strong>
-              <span>共 {totalBars} 小节</span>
-            </div>
-
-            <div className="bar-picker-scroll">
-              {sections.length > 0 && (
-                <div className="bar-picker-block">
-                  <span className="bar-picker-label">段落直达</span>
-                  <div className="bar-picker-chips">
-                    {sections.map((s) => {
-                      const targetPage = Math.floor((s.bar - 1) / pageBars)
-                      const active = s.bar >= startBar && s.bar <= endBar
-                      return (
-                        <button
-                          key={`${s.label}-${s.bar}`}
-                          type="button"
-                          className={'bar-picker-chip' + (active ? ' active' : '')}
-                          onClick={() => {
-                            if (onJump) onJump(s.bar)
-                            else onSelectPage(targetPage)
-                            setOpen(false)
-                          }}
-                        >
-                          <span>{s.label}</span>
-                          <small>{s.bar}</small>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-
-              <div className="bar-picker-block">
-                <span className="bar-picker-label">按每 {pageBars} 小节跳转</span>
-                <div className="bar-picker-grid">
-                  {pages.map((p) => {
-                    const active = !customActive && p.index === currentPage
-                    return (
-                      <button
-                        key={p.index}
-                        type="button"
-                        className={'bar-picker-page' + (active ? ' active' : '')}
-                        title={
-                          p.section ? `${p.first}–${p.last} 小节 · ${p.section}` : `${p.first}–${p.last} 小节`
-                        }
-                        onClick={() => {
-                          onSelectPage(p.index)
-                          setOpen(false)
-                        }}
-                      >
-                        {p.first === p.last ? p.first : `${p.first}–${p.last}`}
-                        {p.section && <i aria-hidden="true" />}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="bar-picker-block bar-picker-range">
-              <span className="bar-picker-label">自定义小节区间</span>
-              <div className="bar-picker-selects">
-                <label>
-                  <span>从</span>
-                  <AppSelect
-                    compact
-                    label="起始小节"
-                    value={String(draftFrom)}
-                    options={barOptions}
-                    triggerClassName="min-w-[82px]"
-                    popoverClassName="max-h-[240px] overflow-y-auto"
-                    onChange={(v) => {
-                      const n = Number(v)
-                      setDraftFrom(n)
-                      if (n > draftTo) setDraftTo(n)
-                    }}
-                  />
-                </label>
-                <label>
-                  <span>到</span>
-                  <AppSelect
-                    compact
-                    label="结束小节"
-                    value={String(draftTo)}
-                    options={barOptions}
-                    triggerClassName="min-w-[82px]"
-                    popoverClassName="max-h-[240px] overflow-y-auto"
-                    onChange={(v) => {
-                      const n = Number(v)
-                      setDraftTo(n)
-                      if (n < draftFrom) setDraftFrom(n)
-                    }}
-                  />
-                </label>
-              </div>
-              <div className="bar-picker-actions">
-                <button
-                  type="button"
-                  className="bar-picker-show"
-                  onClick={() => {
-                    onSelectRange(draftFrom, draftTo, false)
-                    setOpen(false)
-                  }}
-                >
-                  只看这 {draftTo - draftFrom + 1} 节
-                </button>
-                <button
-                  type="button"
-                  className="bar-picker-loop"
-                  onClick={() => {
-                    onSelectRange(draftFrom, draftTo, true)
-                    setOpen(false)
-                  }}
-                >
-                  <Repeat aria-hidden="true" />
-                  循环这 {draftTo - draftFrom + 1} 节
-                </button>
-              </div>
-            </div>
+            {content}
           </Popover.Dialog>
         </Popover.Content>
       </Popover>

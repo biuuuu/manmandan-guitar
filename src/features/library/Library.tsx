@@ -1,3 +1,5 @@
+import { usePhone } from '../../hooks/usePhone'
+import { Sheet } from '../../components/mobile/Sheet'
 import {
   ChevronDown,
   ChevronLeft,
@@ -55,18 +57,27 @@ function Favorite({ song, study, change }: Pick<StudyProps, 'study' | 'change'> 
 }
 
 function SongDesk({ item, ...props }: StudyProps & { item: Entry }) {
+  const phone = usePhone()
   const layer = layerOf(item, props.study)
   const lesson = useMemo(() => arrange(item.song, layer), [item, layer])
   return (
     <main className="study-layout song-desk">
-      <div className="lesson-line">
-        <button onClick={() => props.go('library')}>
-          <ChevronLeft />
-          返回曲库
-        </button>
-        <Favorite {...props} song={item.song} />
-      </div>
-      <Deck key={item.song.id} {...props} lesson={lesson} song={item.song} />
+      {!phone && (
+        <div className="lesson-line">
+          <button onClick={() => props.go('library')}>
+            <ChevronLeft />
+            返回曲库
+          </button>
+          <Favorite {...props} song={item.song} />
+        </div>
+      )}
+      <Deck
+        shortcut={<Favorite {...props} song={item.song} />}
+        key={item.song.id}
+        {...props}
+        lesson={lesson}
+        song={item.song}
+      />
     </main>
   )
 }
@@ -174,6 +185,7 @@ function FilterSelect({
 
 type UpdateView = (patch: Partial<LibraryView>) => void
 function Filters({ view, update }: { view: LibraryView; update: UpdateView }) {
+  const phone = usePhone()
   const [expanded, setExpanded] = useState(false)
   const active = [
     view.style !== defaultView.style && view.style,
@@ -182,6 +194,34 @@ function Filters({ view, update }: { view: LibraryView; update: UpdateView }) {
     view.newest && view.collection !== '最近练习' && '最近添加',
   ].filter(Boolean)
   const reset = () => update({ ...defaultView, query: view.query, collection: view.collection })
+  const filters = (
+    <div className="library-filters" id="library-filters" data-expanded={expanded}>
+      <FilterSelect
+        label="选择弹法"
+        options={['全部弹法', '指弹', '弹唱', '可练单音']}
+        value={view.style}
+        onChange={(style) => update({ style })}
+      />
+      <FilterSelect
+        label="选择难度"
+        options={['全部难度', '入门', '初级', '中级', '进阶']}
+        value={view.difficulty}
+        onChange={(difficulty) => update({ difficulty })}
+      />
+      <label>
+        <input type="checkbox" checked={view.noCapo} onChange={(e) => update({ noCapo: e.target.checked })} />
+        免变调夹
+      </label>
+      {view.collection !== '最近练习' && (
+        <FilterSelect
+          label="曲目排序"
+          options={['默认顺序', '最近添加']}
+          value={view.newest ? '最近添加' : '默认顺序'}
+          onChange={(sort) => update({ newest: sort === '最近添加' })}
+        />
+      )}
+    </div>
+  )
   return (
     <div className="catalogue-tools">
       <div className="text-tabs">
@@ -200,36 +240,17 @@ function Filters({ view, update }: { view: LibraryView; update: UpdateView }) {
         <SlidersHorizontal />
         筛选{active.length ? ' ' + active.length : ''}
       </button>
-      <div className="library-filters" id="library-filters" data-expanded={expanded}>
-        <FilterSelect
-          label="选择弹法"
-          options={['全部弹法', '指弹', '弹唱', '可练单音']}
-          value={view.style}
-          onChange={(style) => update({ style })}
-        />
-        <FilterSelect
-          label="选择难度"
-          options={['全部难度', '入门', '初级', '中级', '进阶']}
-          value={view.difficulty}
-          onChange={(difficulty) => update({ difficulty })}
-        />
-        <label>
-          <input
-            type="checkbox"
-            checked={view.noCapo}
-            onChange={(e) => update({ noCapo: e.target.checked })}
-          />
-          免变调夹
-        </label>
-        {view.collection !== '最近练习' && (
-          <FilterSelect
-            label="曲目排序"
-            options={['默认顺序', '最近添加']}
-            value={view.newest ? '最近添加' : '默认顺序'}
-            onChange={(sort) => update({ newest: sort === '最近添加' })}
-          />
-        )}
-      </div>
+      {phone
+        ? expanded && (
+            <Sheet title="筛选曲谱" close={() => setExpanded(false)}>
+              {filters}
+              <div className="phone-actions">
+                <button onClick={reset}>重置</button>
+                <button onClick={() => setExpanded(false)}>查看结果</button>
+              </div>
+            </Sheet>
+          )
+        : filters}
       {!!active.length && (
         <button className="filter-reset" onClick={reset} aria-label="清除筛选">
           <span>{active.join(' · ')}</span>
@@ -253,6 +274,7 @@ function SongGroup({
   preview?: Entry
   listen: (e: Entry) => void
 }) {
+  const phone = usePhone()
   const [first] = items
   const single = items.length === 1
   const title = (
@@ -263,7 +285,7 @@ function SongGroup({
   )
   return (
     <div className="song-row" role="group" aria-label={first.name}>
-      {single ? (
+      {phone ? null : single ? (
         <button className="song-title" onClick={() => start(first)} aria-label={'练习 ' + first.name}>
           {title}
         </button>
@@ -297,17 +319,30 @@ function SongGroup({
                 ].join(' ')}
                 onClick={() => start(item)}
               >
-                <span className="song-kind">
-                  <b>{version}</b>
-                  {status && <small>{status}</small>}
-                </span>
-                <span className="song-level">{difficulty}</span>
-                <span className="song-speed">
-                  {bpm} BPM<span className="mobile-capo"> · {capo ? '夹 ' + capo + ' 品' : '不用夹'}</span>
-                </span>
-                <span className="song-capo">{capo ? '第 ' + capo + ' 品' : '不用'}</span>
-                <span className="song-length">{length} 小节</span>
-                <ChevronRight />
+                {phone ? (
+                  <>
+                    <span className="phone-song-name">{title}</span>
+                    <span className="phone-song-meta">
+                      {version} · {difficulty} · {bpm} BPM{capo ? ' · 夹 ' + capo + ' 品' : ''}
+                      {status && ' · ' + status}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="song-kind">
+                      <b>{version}</b>
+                      {status && <small>{status}</small>}
+                    </span>
+                    <span className="song-level">{difficulty}</span>
+                    <span className="song-speed">
+                      {bpm} BPM
+                      <span className="mobile-capo"> · {capo ? '夹 ' + capo + ' 品' : '不用夹'}</span>
+                    </span>
+                    <span className="song-capo">{capo ? '第 ' + capo + ' 品' : '不用'}</span>
+                    <span className="song-length">{length} 小节</span>
+                    <ChevronRight />
+                  </>
+                )}
               </button>
               <button
                 className="song-preview"
@@ -360,7 +395,8 @@ export function Library({ playing, ...props }: StudyProps & { playing: boolean }
         0,
         row && last.y > 0 ? window.scrollY + row.getBoundingClientRect().top - last.top : last.y,
       )
-      row?.focus({ preventScroll: true })
+      // 返回后若已经开始输入搜索，保留用户刚设置的焦点和手机键盘。
+      if (document.activeElement === document.body) row?.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(frame)
   }, [playing])

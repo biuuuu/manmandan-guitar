@@ -1,8 +1,11 @@
+import { usePhone } from '../../hooks/usePhone'
+import { Sheet } from '../../components/mobile/Sheet'
 import { Button, ToggleButton } from '@heroui/react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AppSelect } from '../../components/ui/AppSelect'
 import { AppSlider } from '../../components/ui/AppSlider'
 import {
+  List,
   ArrowRight,
   Check,
   ChevronLeft,
@@ -76,10 +79,16 @@ function sliceLesson(
 
 // 曲库、基本功和和弦共用一个跟练组件。和弦详情使用这里的播放器，试听和跟谱可互相停止。
 export function Deck(
-  props: StudyProps & { lesson: Lesson; song?: ScoreDoc; chordHeader?: (player: Player) => ReactNode },
+  props: StudyProps & {
+    lesson: Lesson
+    shortcut?: ReactNode
+    song?: ScoreDoc
+    chordHeader?: (player: Player) => ReactNode
+  },
 ) {
   const { lesson, song, chordHeader, study, change, mode, setMode, prefs, setPrefs, touch, report, help } =
     props
+  const phone = usePhone()
   const isChord = !!chordHeader
   const originalCapo = lesson.capo ?? 0
   const usesCapo = originalCapo > 0 && !study.practiceWithoutCapo.includes(song?.id ?? '')
@@ -308,8 +317,9 @@ export function Deck(
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   })
-  return (
-    <div className="deck">
+  const heading = (
+    <>
+      {' '}
       {chordHeader ? (
         chordHeader(player)
       ) : (
@@ -379,7 +389,100 @@ export function Deck(
           </details>
         </section>
       )}
+    </>
+  )
+  const navigation = (
+    <div className="phrase-navigation">
+      {!fullScore && (
+        <button className="tool" aria-label="上一句" disabled={firstBar === 0} onClick={() => stepPage(-1)}>
+          <ChevronLeft />
+        </button>
+      )}
+      <BarPicker
+        startBar={fullScore ? currentBar + 1 : startBar}
+        endBar={fullScore ? currentBar + 1 : endBar}
+        totalBars={measures.length}
+        pageBars={pageBars}
+        currentPage={phrase}
+        customActive={!!activeRange}
+        sections={sections}
+        onSelectPage={go}
+        onJump={fullScore ? (bar) => seek(measures[bar - 1].start, false) : undefined}
+        onSelectRange={selectRange}
+      />
+      {!fullScore && (
+        <button
+          className="tool"
+          aria-label="下一句"
+          disabled={endBar >= measures.length}
+          onClick={() => stepPage(1)}
+        >
+          <ChevronRight />
+        </button>
+      )}
+    </div>
+  )
+  const sizes = (
+    <>
+      {' '}
+      {tabPageSizes.map((size) => (
+        <ToggleButton
+          key={size}
+          size="sm"
+          variant="ghost"
+          isSelected={!fullScore && !activeRange && size === prefs.tabPageSize}
+          aria-pressed={!fullScore && !activeRange && size === prefs.tabPageSize}
+          onChange={() => resizePage(size)}
+        >
+          {size} 小节
+        </ToggleButton>
+      ))}
+    </>
+  )
+  function switchScore(full: boolean) {
+    setCustomRange(null)
+    setFullScore(full)
+  }
+  return (
+    <div className="deck">
+      {(!phone || isChord) && heading}
       <Score
+        room={
+          isChord
+            ? undefined
+            : {
+                returnLabel: song ? '曲库' : '练习',
+                back: () => props.go(song ? 'library' : 'home'),
+                info: heading,
+                shortcut: props.shortcut,
+                listening: (player.mic.active || player.mic.error || player.completed) && (
+                  <WaitBar compact lesson={practiceLesson} player={player} />
+                ),
+                showFull: song ? () => switchScore(true) : undefined,
+                segment: song ? () => switchScore(false) : undefined,
+                pageSizes: song && (
+                  <div>
+                    <b>分段长度</b>
+                    <div className="phone-choice" role="group" aria-label="每页显示小节数">
+                      {sizes}
+                    </div>
+                  </div>
+                ),
+                pager: song && (
+                  <div className="phone-pager">
+                    <div>
+                      <button aria-pressed={!fullScore} onClick={() => switchScore(false)}>
+                        分段练
+                      </button>
+                      <button aria-pressed={fullScore} onClick={() => switchScore(true)}>
+                        全谱
+                      </button>
+                    </div>
+                    {navigation}
+                  </div>
+                ),
+              }
+        }
         firstBar={startBar}
         fullScore={fullScore}
         holdPage={holdPage}
@@ -415,18 +518,7 @@ export function Deck(
             <div className="phrase-controls">
               <div className="score-modes">
                 <div className="tabs" role="group" aria-label="每页显示小节数">
-                  {tabPageSizes.map((size) => (
-                    <ToggleButton
-                      key={size}
-                      size="sm"
-                      variant="ghost"
-                      isSelected={!fullScore && !activeRange && size === prefs.tabPageSize}
-                      aria-pressed={!fullScore && !activeRange && size === prefs.tabPageSize}
-                      onChange={() => resizePage(size)}
-                    >
-                      {size} 小节
-                    </ToggleButton>
-                  ))}
+                  {sizes}
                   <button
                     type="button"
                     aria-pressed={fullScore}
@@ -440,40 +532,7 @@ export function Deck(
                   </button>
                 </div>
               </div>
-              <div className="phrase-navigation">
-                {!fullScore && (
-                  <button
-                    className="tool"
-                    aria-label="上一句"
-                    disabled={firstBar === 0}
-                    onClick={() => stepPage(-1)}
-                  >
-                    <ChevronLeft />
-                  </button>
-                )}
-                <BarPicker
-                  startBar={fullScore ? currentBar + 1 : startBar}
-                  endBar={fullScore ? currentBar + 1 : endBar}
-                  totalBars={measures.length}
-                  pageBars={pageBars}
-                  currentPage={phrase}
-                  customActive={!!activeRange}
-                  sections={sections}
-                  onSelectPage={go}
-                  onJump={fullScore ? (bar) => seek(measures[bar - 1].start, false) : undefined}
-                  onSelectRange={selectRange}
-                />
-                {!fullScore && (
-                  <button
-                    className="tool"
-                    aria-label="下一句"
-                    disabled={endBar >= measures.length}
-                    onClick={() => stepPage(1)}
-                  >
-                    <ChevronRight />
-                  </button>
-                )}
-              </div>
+              {navigation}
               {!fullScore && (
                 <ToggleButton
                   size="sm"
@@ -524,34 +583,59 @@ export function Fundamentals(props: StudyProps) {
     ['节奏', [4]],
     ['双手协调', [5, 6, 7]],
   ] as const
-  return (
-    <div className="workshop training">
-      <details className="drill-picker">
-        <summary>
-          基本功练习　/　{groups.find(([, ids]) => ids.some((i) => i === study.drill))?.[0]}　·　切换练习
-        </summary>
-        <div className="drill-groups">
-          {groups.map(([label, ids]) => (
-            <div key={label}>
-              <strong>{label}</strong>
-              {ids.map((n) => (
-                <button
-                  key={n}
-                  aria-pressed={n === study.drill}
-                  onClick={(e) => {
-                    e.currentTarget.closest('details')!.open = false
-                    change({ drill: n })
-                  }}
-                >
-                  {drills[n].title}
-                  {study.done.includes(drills[n].id) && <Check />}
-                </button>
-              ))}
-            </div>
+  const phone = usePhone()
+  const [choosing, show] = useState(false)
+  const choices = (
+    <div className="drill-groups">
+      {groups.map(([label, ids]) => (
+        <div key={label}>
+          <strong>{label}</strong>
+          {ids.map((n) => (
+            <button
+              key={n}
+              aria-pressed={n === study.drill}
+              onClick={(e) => {
+                const details = e.currentTarget.closest('details')
+                if (details) details.open = false
+                show(false)
+                window.scrollTo(0, 0)
+                change({ drill: n })
+              }}
+            >
+              {drills[n].title}
+              {study.done.includes(drills[n].id) && <Check />}
+            </button>
           ))}
         </div>
-      </details>
-      <Deck {...props} lesson={lesson} key={lesson.id} />
+      ))}
+    </div>
+  )
+  return (
+    <div className="workshop training">
+      {phone ? (
+        choosing && (
+          <Sheet title="切换基本功" close={() => show(false)}>
+            {choices}
+          </Sheet>
+        )
+      ) : (
+        <details className="drill-picker">
+          <summary>
+            基本功练习　/　{groups.find(([, ids]) => ids.some((i) => i === study.drill))?.[0]}　·　切换练习
+          </summary>
+          {choices}
+        </details>
+      )}
+      <Deck
+        {...props}
+        shortcut={
+          <button aria-label="切换基本功" onClick={() => show(true)}>
+            <List />
+          </button>
+        }
+        lesson={lesson}
+        key={lesson.id}
+      />
     </div>
   )
 }

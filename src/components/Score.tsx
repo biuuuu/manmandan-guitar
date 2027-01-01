@@ -1,9 +1,22 @@
+import { PhoneHeading, PhonePlayer, type PhoneRoom } from './mobile/PhonePlayer'
+import { usePhone, useLandscape, useKeepAwake } from '../hooks/usePhone'
+import { useScoreGestures } from '../hooks/useScoreGestures'
 import { createPortal } from 'react-dom'
 import { Accompaniment, BeatPanel, Mixer } from './Accompaniment'
 import { useMix, useScoreClick } from './MixContext'
 import { LoopPanel } from './LoopPanel'
-import { useCallback, useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
 import {
+  cloneElement,
+  type ReactElement,
+  useCallback,
+  useRef,
+  useState,
+  useEffect,
+  type ReactNode,
+  type CSSProperties,
+} from 'react'
+import {
+  ChevronUp,
   CircleHelp,
   LocateFixed,
   Drum,
@@ -31,7 +44,8 @@ import { tabStyleFor } from '../lib/notation'
 
 type ScoreProps = {
   extra?: ReactNode
-  board?: ReactNode
+  board?: ReactElement<{ phoneBoard?: boolean }>
+  room?: PhoneRoom
   firstBar?: number
   fullScore?: boolean
   holdPage?: (first: number | null) => void
@@ -56,10 +70,22 @@ export function Score({
   advance,
   extra,
   board,
+  room,
   firstBar = 1,
   fullScore = false,
   holdPage,
 }: ScoreProps) {
+  const phone = usePhone()
+  const landscape = useLandscape()
+  const [fingers, showFingers] = useState(() => {
+    try {
+      const value = localStorage.getItem('manmandan:phone-fingers')
+      return value === null ? !room?.pager || window.innerHeight >= 760 : value === '1'
+    } catch {
+      return true
+    }
+  })
+  const [revealed, reveal] = useState(false)
   const { running, cursor, count, seek, toggle, peek } = player
   const { mix, metro } = useMix()
   const click = useScoreClick()
@@ -87,7 +113,7 @@ export function Score({
     if (!bar || !cardRef.current?.contains(bar)) return null
     return firstBar + [...cardRef.current.querySelectorAll('.score-grid .bar')].indexOf(bar)
   }
-  // 鼠标跨小节拖动时吸附到小节线。手机仍可纵向滚谱，通过循环面板精确选段。
+  // 鼠标拖动与手机长按都使用整曲小节编号，分页后仍指向同一段。
   const selectRange = (first: number, last: number) => {
     chooseLoop({
       first,
@@ -128,7 +154,10 @@ export function Score({
       }
       if (e.key !== 'Escape' || document.querySelector('[role="dialog"], [data-chord-preview]')) return
       if (popup) setPopup(null)
-      else setExpanded(false)
+      else if (expanded) {
+        setExpanded(false)
+        setZoom(1)
+      }
     }
     document.addEventListener('pointerdown', close)
     window.addEventListener('keydown', esc)
@@ -168,6 +197,34 @@ export function Score({
     })
   }, [firstBar, loop, lesson, prefs.tabStyle, expanded, cardWidth, zoom])
   const playing = running || player.mic.active
+  const immersive = phone && (landscape || expanded) && running && !revealed
+  useKeepAwake(phone && (playing || expanded))
+  useEffect(() => {
+    if (!running || !revealed) return
+    const id = window.setTimeout(() => reveal(false), 4200)
+    return () => window.clearTimeout(id)
+  }, [running, revealed])
+  function focusScore(stand = false) {
+    if (stand) room?.showFull?.()
+    setZoom(stand ? 1.4 : 1)
+    setExpanded(!expanded)
+    reveal(false)
+  }
+  const gestures = useScoreGestures({
+    phone,
+    zoom,
+    setZoom,
+    barNumber,
+    selectRange,
+    focus: focusScore,
+    blank: () => reveal(!revealed),
+    pause: player.pause,
+  })
+  useEffect(() => {
+    cardRef.current?.querySelectorAll('.score-grid .bar').forEach((bar, i) => {
+      bar.classList.toggle('loop-anchor', phone && i + firstBar === gestures.anchor)
+    })
+  }, [gestures.anchor, firstBar, lesson, phone, cardWidth, zoom, prefs.tabStyle])
   const { manual, resume } = useManualScroll(playing)
   useEffect(() => {
     // 分页模式下同时锁定正在读的这一页。播放器仍然按整首曲子的坐标前进。
@@ -181,7 +238,7 @@ export function Score({
       // 只沿纵轴跟随，给顶部工具栏、和弦图及底部播放器都留出位置。
       const head = card.querySelector('.card-heading')!
       const nav = expanded ? 0 : (document.querySelector('.site-head')?.getBoundingClientRect().height ?? 0)
-      const top = nav + (fullScore ? head.getBoundingClientRect().height : 0)
+      const top = nav + (phone || fullScore ? head.getBoundingClientRect().height : 0)
       const bottom = ref.current?.getBoundingClientRect().top ?? window.innerHeight
       const rect = bar.getBoundingClientRect()
       const start = bar.querySelector('.tab-chord')?.getBoundingClientRect().top ?? rect.top - 26
@@ -190,7 +247,7 @@ export function Score({
       if (expanded) card.scrollBy({ top: delta })
       else window.scrollBy({ top: delta })
     },
-    [expanded, fullScore],
+    [expanded, fullScore, phone],
   )
   function locate() {
     resume()
@@ -199,6 +256,24 @@ export function Score({
   // 分页时游标相对当前页，播放器的 measures 则从曲首计数。跨小节再定位，避免逐拍抢滚动。
   const songCursor = cursor + (measures[firstBar - 1]?.start ?? 0)
   const measure = measures.findIndex((m) => songCursor < m.end)
+  const showBoard = fingers && !fullScore && !expanded
+  function toggleBoard() {
+    const next = !showBoard
+    if (next) {
+      if (fullScore) room?.segment?.()
+      if (expanded) setZoom(1)
+      setExpanded(false)
+      requestAnimationFrame(() =>
+        cardRef.current?.querySelector('.playing-board')?.scrollIntoView({ block: 'nearest' }),
+      )
+    }
+    showFingers(next)
+    try {
+      localStorage.setItem('manmandan:phone-fingers', next ? '1' : '0')
+    } catch {
+      /* 仅保存本次偏好。 */
+    }
+  }
   const previousView = useRef({ measure, fullScore, expanded, zoom })
   useEffect(() => {
     const prev = previousView.current
@@ -211,12 +286,12 @@ export function Score({
     const frame = requestAnimationFrame(() => followBar())
     return () => cancelAnimationFrame(frame)
   }, [measure, fullScore, expanded, playing, manual, firstBar, followBar, zoom, cardWidth])
-  const scoreWidth = expanded ? cardWidth / zoom : cardWidth
+  const scoreWidth = expanded || phone ? cardWidth / zoom : cardWidth
   const wideExpanded = scoreWidth >= 1020
   const speed = (n: number) => setTempo(clampBpm(n))
   const style = tabStyleFor(lesson, prefs.tabStyle)
   // 短课的循环范围放在谱面工具行，避免开启循环后把最下方琴弦挤到底栏后面。
-  const inlineRange = !extra && !expanded
+  const inlineRange = !phone && !extra && !expanded
   const rangeStatus = loop && (
     <div className="range-status" title={'循环 ' + rangeLabel}>
       <Repeat />
@@ -232,7 +307,7 @@ export function Score({
   )
   const tab =
     style === '入门' && !lesson.barBeats ? (
-      <Tablature lesson={lesson} cursor={cursor} peek={peek} seek={seek} />
+      <Tablature showLyrics={!phone || showLyrics} lesson={lesson} cursor={cursor} peek={peek} seek={seek} />
     ) : (
       <RhythmicTab
         lesson={lesson}
@@ -253,6 +328,10 @@ export function Score({
       {expanded && <div aria-hidden className="score-backdrop" onClick={() => setExpanded(false)} />}
       <section
         ref={cardRef}
+        {...gestures.handlers}
+        onContextMenu={(e) => {
+          if (phone && (e.target as Element).closest('.score-grid')) e.preventDefault()
+        }}
         onPointerDown={(e) => {
           dragEnded.current = false
           drag.current = e.pointerType === 'mouse' && e.button === 0 ? barNumber(e.target) : null
@@ -267,6 +346,7 @@ export function Score({
           }
         }}
         onClickCapture={(e) => {
+          gestures.intercept(e)
           if (dragEnded.current) {
             dragEnded.current = false
             if (e.detail) {
@@ -277,76 +357,112 @@ export function Score({
         }}
         className={
           'card score-card score-workspace' +
+          (phone ? ' phone-score' : '') +
+          (immersive ? ' immersive' : '') +
           (fullScore ? ' full-score' : '') +
           (manual ? ' manual-scroll' : '') +
           (expanded ? ' expanded' : '') +
           (wideExpanded ? ' wide-expanded' : '')
         }
         data-notation={style}
-        style={expanded ? ({ '--score-zoom': zoom } as CSSProperties) : undefined}
+        data-compact={(phone && scoreWidth > 0 && scoreWidth < 265) || undefined}
+        style={expanded || phone ? ({ '--score-zoom': zoom } as CSSProperties) : undefined}
       >
-        <div className="card-heading">
-          {expanded && <strong className="focus-title">{lesson.title}</strong>}
-          <div className="score-title">
-            <h2>
-              <Music4 />
-              六线谱
-              {style === '入门' &&
-                !lesson.barBeats &&
-                lesson.steps.length % ((lesson.beatsPerBar ?? 4) * lesson.division) === 0 && (
-                  <span className="meter">{lesson.beatsPerBar ?? 4}/4</span>
-                )}
-              {!!lesson.capo && <span className="meter capo-pill">夹第 {lesson.capo} 品</span>}
-            </h2>
-            <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
-          </div>
-          {extra}
-          {fullScore &&
-            (manual ? (
-              <span className="locate-bar">自由翻谱</span>
-            ) : (
-              <button className="locate-bar" aria-label="定位当前小节" title="定位当前小节" onClick={locate}>
-                <LocateFixed />
-                <span>定位当前</span>
-              </button>
-            ))}
-          {inlineRange && rangeStatus}
-          <div className="score-actions">
-            {expanded && (
-              <div className="score-zoom" role="group" aria-label="放大倍数">
-                {([1, 1.2, 1.4] as const).map((level) => (
-                  <button key={level} aria-pressed={zoom === level} onClick={() => setZoom(level)}>
-                    {Math.round(level * 100)}%
-                  </button>
-                ))}
+        {phone ? (
+          <div className="card-heading phone-heading">
+            <PhoneHeading
+              room={room}
+              lesson={lesson}
+              expanded={expanded}
+              focus={focusScore}
+              zoom={zoom}
+              setZoom={setZoom}
+              lyrics={showLyrics}
+              toggleLyrics={() => setShowLyrics(!showLyrics)}
+              help={help}
+              stepBy={stepBy}
+            />
+            {room?.listening}
+            {gestures.anchor !== null && (
+              <div className="phone-selecting" role="status">
+                第 {gestures.anchor} 小节起，点选循环终点<button onClick={gestures.clear}>取消</button>
               </div>
             )}
-            <button
-              className="help"
-              aria-label={expanded ? '退出放大' : '放大线谱'}
-              aria-pressed={expanded}
-              title={expanded ? '退出放大（Esc）' : '放大线谱'}
-              onClick={() => {
-                if (!expanded) setZoom(1)
-                setExpanded(!expanded)
-              }}
-            >
-              {expanded ? <Minimize2 /> : <Maximize2 />}
-              <span>{expanded ? '退出专注' : '专注'}</span>
-            </button>
-            <button className="help" aria-label="怎么看谱" onClick={help}>
-              <CircleHelp />
-              <span>怎么看谱</span>
-            </button>
           </div>
-        </div>
-        {!inlineRange && rangeStatus}
+        ) : (
+          <div className="card-heading">
+            {expanded && <strong className="focus-title">{lesson.title}</strong>}
+            <div className="score-title">
+              <h2>
+                <Music4 />
+                六线谱
+                {style === '入门' &&
+                  !lesson.barBeats &&
+                  lesson.steps.length % ((lesson.beatsPerBar ?? 4) * lesson.division) === 0 && (
+                    <span className="meter">{lesson.beatsPerBar ?? 4}/4</span>
+                  )}
+                {!!lesson.capo && <span className="meter capo-pill">夹第 {lesson.capo} 品</span>}
+              </h2>
+              <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
+            </div>
+            {extra}
+            {fullScore &&
+              (manual ? (
+                <span className="locate-bar">自由翻谱</span>
+              ) : (
+                <button
+                  className="locate-bar"
+                  aria-label="定位当前小节"
+                  title="定位当前小节"
+                  onClick={locate}
+                >
+                  <LocateFixed />
+                  <span>定位当前</span>
+                </button>
+              ))}
+            {inlineRange && rangeStatus}
+            <div className="score-actions">
+              {expanded && (
+                <div className="score-zoom" role="group" aria-label="放大倍数">
+                  {([1, 1.2, 1.4] as const).map((level) => (
+                    <button key={level} aria-pressed={zoom === level} onClick={() => setZoom(level)}>
+                      {Math.round(level * 100)}%
+                    </button>
+                  ))}
+                </div>
+              )}
+              <button
+                className="help"
+                aria-label={expanded ? '退出放大' : '放大线谱'}
+                aria-pressed={expanded}
+                title={expanded ? '退出放大（Esc）' : '放大线谱'}
+                onClick={() => {
+                  if (!expanded) setZoom(1)
+                  setExpanded(!expanded)
+                }}
+              >
+                {expanded ? <Minimize2 /> : <Maximize2 />}
+                <span>{expanded ? '退出专注' : '专注'}</span>
+              </button>
+              <button className="help" aria-label="怎么看谱" onClick={help}>
+                <CircleHelp />
+                <span>怎么看谱</span>
+              </button>
+            </div>
+          </div>
+        )}
+        {!phone && !inlineRange && rangeStatus}
         {tab}
-        {board}
+        {phone && board ? cloneElement(board, { phoneBoard: showBoard }) : board}
         {/* 底栏脱离谱面的滚动与缩放容器，翻页或切换指板不会移动播放键。 */}
         {createPortal(
           <div
-            className={'transport play-dock' + (expanded ? ' in-focus' : '')}
+            className={
+              'transport play-dock' +
+              (phone ? ' phone-dock' : '') +
+              (immersive ? ' immersive' : '') +
+              (expanded ? ' in-focus' : '')
+            }
             ref={ref}
             role="group"
             aria-label="跟练控制"
@@ -357,126 +473,167 @@ export function Score({
                 {measure >= 0 && <span>第 {measure + 1} 小节</span>}
               </button>
             )}
-            <div className="speed-block">
-              <div className="stepper">
-                <button aria-label="减慢 5 BPM" onClick={() => speed(tempo - 5)} disabled={tempo <= 30}>
-                  <Minus />
-                </button>
-                <button
-                  className="bpm"
-                  aria-label="调节速度"
-                  title="调节速度"
-                  onClick={() => setPopup(popup === 'bpm' ? null : 'bpm')}
-                >
-                  {player.effectiveTempo} <span>BPM</span>
-                </button>
-                <button aria-label="加快 5 BPM" onClick={() => speed(tempo + 5)} disabled={tempo >= 140}>
-                  <Plus />
-                </button>
-              </div>
-              {popup === 'bpm' && (
-                <div className="bubble">
-                  <div className="flex flex-col gap-2.5 text-[14px] font-medium">
-                    <span>每分钟 {tempo} 拍</span>
-                    <AppSlider label="速度" min={30} max={140} value={tempo} onChange={speed} />
-                  </div>
-                  <button className="text-action" onClick={() => speed(lesson.tempo)}>
-                    恢复本课速度
-                  </button>
-                </div>
-              )}
-            </div>
-            <div className="center-controls">
-              <button className="skip" title="上一个音（←）" aria-label="上一个音" onClick={() => stepBy(-1)}>
-                <SkipBack />
-              </button>
-              <button
-                className="play"
-                title={running ? '暂停（空格）' : '播放（空格）'}
-                aria-label={running ? '暂停' : '播放'}
-                onClick={toggle}
-              >
-                {count ? <strong>{count}</strong> : running ? <Pause /> : <Play />}
-              </button>
-              <button className="skip" title="下一个音（→）" aria-label="下一个音" onClick={() => stepBy(1)}>
-                <SkipForward />
-              </button>
-            </div>
-            <div className="sound-controls">
-              <button
-                className="tool"
-                aria-label="循环播放"
-                title={loop ? '循环 ' + rangeLabel : '循环播放'}
-                aria-pressed={!!loop || prefs.loop}
-                aria-expanded={popup === 'loop'}
-                onClick={() => setPopup(popup === 'loop' ? null : 'loop')}
-              >
-                <Repeat />
-                <span className="loop-label">{rangeLabel || '循环'}</span>
-              </button>
-              {popup === 'loop' && (
-                <LoopPanel
-                  legacy={prefs.loop}
+            {phone ? (
+              <>
+                <PhonePlayer
                   player={player}
+                  speed={speed}
+                  tempo={tempo}
+                  original={lesson.tempo}
                   first={firstBar}
                   last={Math.min(lastBar, measures.length)}
-                  tempo={tempo}
-                  apply={(v) => {
-                    chooseLoop(v)
-                    if (prefs.loop) setPrefs({ ...prefs, loop: false })
-                    setPopup(null)
-                  }}
+                  current={Math.max(1, measure + 1)}
+                  progress={Math.max(0, songCursor + 1) / (measures.at(-1)?.end || 1)}
+                  board={board ? showBoard : undefined}
+                  toggleBoard={toggleBoard}
+                  stepBy={stepBy}
                 />
-              )}
-              <button
-                className="tool mix-trigger"
-                title={
-                  click.enabled ? '随谱打拍 · ' + metro.sound + ' · ' + click.level + '%' : '随谱打拍已关闭'
-                }
-                aria-label="随谱打拍"
-                aria-pressed={click.enabled}
-                aria-expanded={popup === 'click'}
-                onClick={() => setPopup(popup === 'click' ? null : 'click')}
-              >
-                <MetronomeIcon />
-                <span>打拍</span>
-              </button>
-              {popup === 'click' && (
-                <div className="bubble mix-popover">
-                  <BeatPanel close={() => setPopup(null)} running={running} listening={player.mic.active} />
+                {immersive && (
+                  <button className="phone-reveal" aria-label="显示控制栏" onClick={() => reveal(true)}>
+                    <ChevronUp />
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="speed-block">
+                  <div className="stepper">
+                    <button aria-label="减慢 5 BPM" onClick={() => speed(tempo - 5)} disabled={tempo <= 30}>
+                      <Minus />
+                    </button>
+                    <button
+                      className="bpm"
+                      aria-label="调节速度"
+                      title="调节速度"
+                      onClick={() => setPopup(popup === 'bpm' ? null : 'bpm')}
+                    >
+                      {player.effectiveTempo} <span>BPM</span>
+                    </button>
+                    <button aria-label="加快 5 BPM" onClick={() => speed(tempo + 5)} disabled={tempo >= 140}>
+                      <Plus />
+                    </button>
+                  </div>
+                  {popup === 'bpm' && (
+                    <div className="bubble">
+                      <div className="flex flex-col gap-2.5 text-[14px] font-medium">
+                        <span>每分钟 {tempo} 拍</span>
+                        <AppSlider label="速度" min={30} max={140} value={tempo} onChange={speed} />
+                      </div>
+                      <button className="text-action" onClick={() => speed(lesson.tempo)}>
+                        恢复本课速度
+                      </button>
+                    </div>
+                  )}
                 </div>
-              )}
-              <button
-                className="tool mix-trigger"
-                aria-label="节奏伴奏"
-                title={mix.enabled ? '伴奏 · ' + mix.style : '节奏伴奏已关闭'}
-                aria-expanded={popup === 'backing'}
-                data-active={mix.enabled && mix.backingVolume > 0}
-                onClick={() => setPopup(popup === 'backing' ? null : 'backing')}
-              >
-                <Drum />
-                <span>伴奏</span>
-              </button>
-              {popup === 'backing' && (
-                <div className="bubble mix-popover">
-                  <Accompaniment close={() => setPopup(null)} />
+                <div className="center-controls">
+                  <button
+                    className="skip"
+                    title="上一个音（←）"
+                    aria-label="上一个音"
+                    onClick={() => stepBy(-1)}
+                  >
+                    <SkipBack />
+                  </button>
+                  <button
+                    className="play"
+                    title={running ? '暂停（空格）' : '播放（空格）'}
+                    aria-label={running ? '暂停' : '播放'}
+                    onClick={toggle}
+                  >
+                    {count ? <strong>{count}</strong> : running ? <Pause /> : <Play />}
+                  </button>
+                  <button
+                    className="skip"
+                    title="下一个音（→）"
+                    aria-label="下一个音"
+                    onClick={() => stepBy(1)}
+                  >
+                    <SkipForward />
+                  </button>
                 </div>
-              )}
-              <button
-                className="tool"
-                title="音量"
-                aria-label="音量"
-                aria-expanded={popup === 'volume'}
-                onClick={() => setPopup(popup === 'volume' ? null : 'volume')}
-              >
-                {prefs.volume ? <Volume2 /> : <VolumeX />}
-              </button>
-              {popup === 'volume' && (
-                <div className="bubble mix-popover">
-                  <Mixer close={() => setPopup(null)} />
+                <div className="sound-controls">
+                  <button
+                    className="tool"
+                    aria-label="循环播放"
+                    title={loop ? '循环 ' + rangeLabel : '循环播放'}
+                    aria-pressed={!!loop || prefs.loop}
+                    aria-expanded={popup === 'loop'}
+                    onClick={() => setPopup(popup === 'loop' ? null : 'loop')}
+                  >
+                    <Repeat />
+                    <span className="loop-label">{rangeLabel || '循环'}</span>
+                  </button>
+                  {popup === 'loop' && (
+                    <LoopPanel
+                      legacy={prefs.loop}
+                      player={player}
+                      first={firstBar}
+                      last={Math.min(lastBar, measures.length)}
+                      tempo={tempo}
+                      apply={(v) => {
+                        chooseLoop(v)
+                        if (prefs.loop) setPrefs({ ...prefs, loop: false })
+                        setPopup(null)
+                      }}
+                    />
+                  )}
+                  <button
+                    className="tool mix-trigger"
+                    title={
+                      click.enabled
+                        ? '随谱打拍 · ' + metro.sound + ' · ' + click.level + '%'
+                        : '随谱打拍已关闭'
+                    }
+                    aria-label="随谱打拍"
+                    aria-pressed={click.enabled}
+                    aria-expanded={popup === 'click'}
+                    onClick={() => setPopup(popup === 'click' ? null : 'click')}
+                  >
+                    <MetronomeIcon />
+                    <span>打拍</span>
+                  </button>
+                  {popup === 'click' && (
+                    <div className="bubble mix-popover">
+                      <BeatPanel
+                        close={() => setPopup(null)}
+                        running={running}
+                        listening={player.mic.active}
+                      />
+                    </div>
+                  )}
+                  <button
+                    className="tool mix-trigger"
+                    aria-label="节奏伴奏"
+                    title={mix.enabled ? '伴奏 · ' + mix.style : '节奏伴奏已关闭'}
+                    aria-expanded={popup === 'backing'}
+                    data-active={mix.enabled && mix.backingVolume > 0}
+                    onClick={() => setPopup(popup === 'backing' ? null : 'backing')}
+                  >
+                    <Drum />
+                    <span>伴奏</span>
+                  </button>
+                  {popup === 'backing' && (
+                    <div className="bubble mix-popover">
+                      <Accompaniment close={() => setPopup(null)} />
+                    </div>
+                  )}
+                  <button
+                    className="tool"
+                    title="音量"
+                    aria-label="音量"
+                    aria-expanded={popup === 'volume'}
+                    onClick={() => setPopup(popup === 'volume' ? null : 'volume')}
+                  >
+                    {prefs.volume ? <Volume2 /> : <VolumeX />}
+                  </button>
+                  {popup === 'volume' && (
+                    <div className="bubble mix-popover">
+                      <Mixer close={() => setPopup(null)} />
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              </>
+            )}
           </div>,
           document.body,
         )}
@@ -491,16 +648,18 @@ export function Tablature({
   cursor,
   peek,
   seek,
+  showLyrics = true,
   syllables = false,
 }: {
   lesson: Lesson
+  showLyrics?: boolean
   syllables?: boolean
 } & Pick<Player, 'cursor' | 'peek' | 'seek'>) {
   const division = lesson.division,
     beatsPerBar = lesson.beatsPerBar ?? 4,
     len = division * beatsPerBar
   const bars = Math.ceil(lesson.steps.length / len)
-  const hasLyrics = lesson.steps.some((s) => !!s.lyric)
+  const hasLyrics = showLyrics && lesson.steps.some((s) => !!s.lyric)
   const [tip, setTip] = useState<TooltipTarget | null>(null)
   const dismissTip = useCallback(() => setTip(null), [])
   return (
@@ -639,7 +798,7 @@ export function Tablature({
                               ? '&'
                               : j / division + 1}
                     </span>
-                    {step.lyric && (
+                    {showLyrics && step.lyric && (
                       <span className="tab-lyric" aria-hidden>
                         {step.lyric}
                       </span>

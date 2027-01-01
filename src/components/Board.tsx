@@ -123,6 +123,7 @@ type Props = {
   capo?: number
   showFrets?: boolean
   collapsible?: boolean
+  phoneBoard?: boolean
 }
 export function Board({
   notes,
@@ -141,14 +142,16 @@ export function Board({
   capo,
   showFrets,
   collapsible = false,
+  phoneBoard,
 }: Props) {
-  const [folded, fold] = useState(() => {
+  const [localFolded, fold] = useState(() => {
     try {
       return collapsible && localStorage.getItem('manmandan:folded') === '1'
     } catch {
       return false
     }
   })
+  const folded = phoneBoard === undefined ? localFolded : !phoneBoard
   function toggleBoard() {
     fold(!folded)
     try {
@@ -284,9 +287,11 @@ export function Board({
               自然泛音：轻触第 12 品品丝正上方，不要按下，拨弦后松手。试听模拟音高，音色与实琴泛音不同。
             </span>
           )}
-          <button className="text-action" aria-expanded={!folded} onClick={toggleBoard}>
-            {folded ? '展开指板' : '收起指板'}
-          </button>
+          {phoneBoard === undefined && (
+            <button className="text-action" aria-expanded={!folded} onClick={toggleBoard}>
+              {folded ? '展开指板' : '收起指板'}
+            </button>
+          )}
         </div>
       )}
       {!folded && (

@@ -70,3 +70,30 @@ export function noteGate() {
     return true
   }
 }
+
+// 同一目标音连续三次弹偏才建议循环。一次持续发声只算一次，误差短于三帧或余音抖动忽略。
+export function repeatedMiss() {
+  let misses = 0,
+    quiet = 0,
+    frames = 0,
+    armed = true,
+    last = 0
+  return ({ hz }: Reading, target: number) => {
+    if (!hz) {
+      frames = 0
+      if (++quiet >= 2) armed = true
+      return false
+    }
+    quiet = 0
+    if (!armed) return false
+    if (Math.abs(centsBetween(hz, target)) <= 40) {
+      frames = 0
+      return false
+    }
+    if (!last || Math.abs(centsBetween(hz, last)) > 40) frames = 0
+    last = hz
+    if (++frames < 3) return false
+    armed = false
+    return ++misses === 3
+  }
+}

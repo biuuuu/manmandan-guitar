@@ -1,3 +1,6 @@
+import { useMix } from '../../components/MixContext'
+import { usePhone } from '../../hooks/usePhone'
+import { Sheet } from '../../components/mobile/Sheet'
 import { Button, Input, ToggleButton } from '@heroui/react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Hand, Minus, Plus, Play, Square, Volume2, VolumeX, SlidersHorizontal, Guitar } from 'lucide-react'
@@ -181,6 +184,8 @@ export function Metronome({
   report,
   blocked,
 }: Props) {
+  const phone = usePhone()
+  const [section, setSection] = useState<'节拍设置' | '音色与音量' | '节奏伴奏' | '进阶练习' | null>(null)
   const { bpm, meter, accent } = options
   const { beats, parts } = meterGrid(options)
   const { pulse, arm, plan } = useBeatClock(options, running)
@@ -264,7 +269,15 @@ export function Metronome({
       usingTab.current = false
     }
     function key(e: KeyboardEvent) {
-      if (blocked || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLSelectElement) return
+      if (
+        blocked ||
+        document.querySelector('[role="dialog"]') ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        e.target instanceof HTMLSelectElement
+      )
+        return
       if (e.key === 'Tab') usingTab.current = true
       if (e.code === 'Space') {
         if (usingTab.current && e.target instanceof HTMLButtonElement) return
@@ -280,6 +293,220 @@ export function Metronome({
     }
   })
   const currentBeat = Math.floor(pulse / parts)
+  const { mix } = useMix()
+  const soundOptions = (
+    <div className="metro-sound">
+      <div className="sound-heading">
+        <h3>节拍音色</h3>
+        <small>
+          {!volume
+            ? '总音量已静音'
+            : !clickLevel
+              ? '节拍已静音'
+              : running
+                ? '随时切换，节奏不变'
+                : '点选试听重拍和正拍'}
+        </small>
+      </div>
+      <ClickChoices sound={options.sound} select={selectSound} />
+      <div className="volume-setting">
+        <button
+          className="tool"
+          aria-label={clickLevel ? '静音节拍' : '恢复节拍声音'}
+          onClick={() =>
+            change(
+              clickLevel
+                ? { clickMuted: true }
+                : {
+                    clickMuted: false,
+                    clickVolume: options.clickVolume || defaultMetronome.clickVolume,
+                  },
+            )
+          }
+        >
+          {clickLevel ? <Volume2 /> : <VolumeX />}
+        </button>
+        节拍音量
+        <AppSlider
+          label="节拍音量"
+          min={0}
+          max={100}
+          value={clickLevel}
+          onChange={(n) => change({ clickVolume: n, clickMuted: false })}
+        />
+        <span>{clickLevel}%</span>
+      </div>
+    </div>
+  )
+  const trainer = (
+    <section className="card trainer-options">
+      <div>
+        <ToggleButton
+          size="sm"
+          variant="ghost"
+          className="pill"
+          isSelected={options.ramp}
+          aria-pressed={options.ramp}
+          onChange={() => change({ ramp: !options.ramp })}
+        >
+          自动提速　{options.ramp ? '已开' : '关闭'}
+        </ToggleButton>
+        <div className="trainer-line">
+          每{' '}
+          <Choice
+            label="提速间隔"
+            value={options.every}
+            values={[1, 2, 4, 8]}
+            set={(every) => change({ every })}
+          />{' '}
+          小节加{' '}
+          <Choice
+            label="每次增加速度"
+            value={options.increment}
+            values={[1, 2, 3, 5, 10]}
+            set={(increment) => change({ increment })}
+          />{' '}
+          拍/分，最多
+          <Choice
+            label="目标速度"
+            value={options.limit}
+            values={[
+              ...new Set(
+                [bpm, options.limit, 60, 70, 80, 90, 100, 110, 120, 140, 160, 180, 200, 220, 240].filter(
+                  (n) => n >= bpm,
+                ),
+              ),
+            ].sort((a, b) => a - b)}
+            set={(limit) => change({ limit })}
+          />{' '}
+          BPM
+        </div>
+        <small>
+          {options.ramp && bpm === options.limit
+            ? '调高目标速度，或降低起始速度。'
+            : '先弹稳再加速，停止后回到起始速度。'}
+        </small>
+      </div>
+      <div>
+        <ToggleButton
+          size="sm"
+          variant="ghost"
+          className="pill"
+          isSelected={options.gaps}
+          aria-pressed={options.gaps}
+          onChange={() => change({ gaps: !options.gaps })}
+        >
+          静音小节　{options.gaps ? '已开' : '关闭'}
+        </ToggleButton>
+        <div className="trainer-line">
+          响{' '}
+          <Choice
+            label="有声小节"
+            value={options.audible}
+            values={[1, 2, 3, 4, 8]}
+            set={(audible) => change({ audible })}
+          />{' '}
+          小节，默数{' '}
+          <Choice
+            label="静音小节"
+            value={options.silent}
+            values={[1, 2, 3, 4]}
+            set={(silent) => change({ silent })}
+          />{' '}
+          小节
+        </div>
+        <small>静音时拍点照常走。听听声音回来时能否对齐。</small>
+      </div>
+    </section>
+  )
+  const volumeOptions = (
+    <>
+      {' '}
+      <div className="volume-setting">
+        <button
+          className="tool"
+          aria-label={volume ? '静音' : '恢复声音'}
+          onClick={() => setVolume(volume ? 0 : 78)}
+        >
+          {volume ? <Volume2 /> : <VolumeX />}
+        </button>
+        总音量
+        <AppSlider label="总音量" min={0} max={100} value={volume} onChange={setVolume} />
+        <span>{volume}%</span>
+      </div>
+      <p className="text-gray mt-1 text-[13px] leading-[1.6]">
+        总音量控制吉他、节拍和伴奏。静音节拍后可只听伴奏。
+      </p>
+    </>
+  )
+  const settings = (
+    <section className="card metro-settings flex flex-col justify-between px-[clamp(20px,2.5vw,34px)] pt-[25px] pb-3.5 max-[780px]:mt-3.5 max-[780px]:p-[18px]">
+      <h2>
+        <SlidersHorizontal />
+        节拍设置
+      </h2>
+      <div className="metro-choice mt-[18px] max-[780px]:mt-[15px]">
+        <h3 className="mb-2.5 text-[15px] font-[550]">拍号</h3>
+        <div className="flex gap-2" role="group" aria-label="拍号">
+          {signatures.map((m) => (
+            <button
+              className="aria-pressed:text-copper aria-pressed:bg-tint hover:not-disabled:text-copper h-[41px] flex-1 rounded-[9px] border border-transparent bg-panel text-[15px] font-[550] hover:not-disabled:border-copper-rim aria-pressed:border-copper-rim"
+              key={m}
+              aria-pressed={meter === m}
+              onClick={() => change({ meter: m })}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+        <p className="text-gray mt-2 text-[13px] leading-[1.65]">
+          {meter === '6/8'
+            ? '每小节数两大拍，每大拍有三个八分音符。BPM 按大拍算。'
+            : '每小节 ' + beats + ' 拍，四分音符为一拍。'}
+        </p>
+      </div>
+      <div className="metro-choice mt-[18px] max-[780px]:mt-[15px]">
+        <h3 className="mb-2.5 text-[15px] font-[550]">每拍打几下</h3>
+        <div className="flex gap-2" role="group" aria-label="每拍打几下">
+          {[1, 2, 3, 4].map((n) => (
+            <button
+              className="aria-pressed:text-copper aria-pressed:bg-tint hover:not-disabled:text-copper h-[41px] flex-1 rounded-[9px] border border-transparent bg-panel text-[15px] font-[550] hover:not-disabled:border-copper-rim aria-pressed:border-copper-rim"
+              key={n}
+              disabled={meter === '6/8' && n !== 3}
+              aria-pressed={parts === n}
+              onClick={() => change({ division: n })}
+            >
+              {n} 下
+            </button>
+          ))}
+        </div>
+        <p className="text-gray mt-2 text-[13px] leading-[1.65]">
+          {
+            [
+              '',
+              '只听正拍，适合先跟着数拍。',
+              '数「1 和 2 和」，每个「和」轻响一下。',
+              '把一拍均分成三下，第一下跟着正拍。',
+              '把一拍均分成四下，第一下跟着正拍。',
+            ][parts]
+          }
+        </p>
+      </div>
+      <Switch
+        title="第一拍重音"
+        subtitle="用更明亮、更响的一拍提示新小节。"
+        value={accent}
+        update={(v) => change({ accent: v })}
+      />
+      {!phone && (
+        <>
+          <Accompaniment standalone />
+          {volumeOptions}
+        </>
+      )}
+    </section>
+  )
+
   return (
     <div className="metronome mx-auto mt-[clamp(22px,4vh,40px)] mb-11 w-[min(92vw,990px)] tabular-nums max-[780px]:mt-[18px] max-[780px]:flex max-[780px]:w-[var(--shell)] max-[780px]:max-w-[550px] max-[780px]:flex-col">
       <div className="page-intro mb-[22px] max-[780px]:mb-4">
@@ -451,213 +678,60 @@ export function Metronome({
                 {tapping ? '再点一下' : '点按测速'}
               </button>
             </div>
-            <div className="metro-sound">
-              <div className="sound-heading">
-                <h3>节拍音色</h3>
-                <small>
-                  {!volume
-                    ? '总音量已静音'
-                    : !clickLevel
-                      ? '节拍已静音'
-                      : running
-                        ? '随时切换，节奏不变'
-                        : '点选试听重拍和正拍'}
-                </small>
-              </div>
-              <ClickChoices sound={options.sound} select={selectSound} />
-              <div className="volume-setting">
-                <button
-                  className="tool"
-                  aria-label={clickLevel ? '静音节拍' : '恢复节拍声音'}
-                  onClick={() =>
-                    change(
-                      clickLevel
-                        ? { clickMuted: true }
-                        : {
-                            clickMuted: false,
-                            clickVolume: options.clickVolume || defaultMetronome.clickVolume,
-                          },
-                    )
-                  }
-                >
-                  {clickLevel ? <Volume2 /> : <VolumeX />}
-                </button>
-                节拍音量
-                <AppSlider
-                  label="节拍音量"
-                  min={0}
-                  max={100}
-                  value={clickLevel}
-                  onChange={(n) => change({ clickVolume: n, clickMuted: false })}
-                />
-                <span>{clickLevel}%</span>
-              </div>
-            </div>
+            {!phone && soundOptions}
           </div>
         </section>
-        <section className="card metro-settings flex flex-col justify-between px-[clamp(20px,2.5vw,34px)] pt-[25px] pb-3.5 max-[780px]:mt-3.5 max-[780px]:p-[18px]">
-          <h2>
-            <SlidersHorizontal />
-            节拍设置
-          </h2>
-          <div className="metro-choice mt-[18px] max-[780px]:mt-[15px]">
-            <h3 className="mb-2.5 text-[15px] font-[550]">拍号</h3>
-            <div className="flex gap-2" role="group" aria-label="拍号">
-              {signatures.map((m) => (
-                <button
-                  className="aria-pressed:text-copper aria-pressed:bg-tint hover:not-disabled:text-copper h-[41px] flex-1 rounded-[9px] border border-transparent bg-panel text-[15px] font-[550] hover:not-disabled:border-copper-rim aria-pressed:border-copper-rim"
-                  key={m}
-                  aria-pressed={meter === m}
-                  onClick={() => change({ meter: m })}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-            <p className="text-gray mt-2 text-[13px] leading-[1.65]">
-              {meter === '6/8'
-                ? '每小节数两大拍，每大拍有三个八分音符。BPM 按大拍算。'
-                : '每小节 ' + beats + ' 拍，四分音符为一拍。'}
-            </p>
+        {phone ? (
+          <div className="phone-metro">
+            {(
+              [
+                ['节拍设置', meter + ' · 每拍 ' + parts + ' 下'],
+                ['音色与音量', options.sound + ' · ' + clickLevel + '%'],
+                ['节奏伴奏', mix.enabled ? mix.style : '关闭'],
+                ['进阶练习', options.ramp || options.gaps ? '已开启' : '提速 / 静音小节'],
+              ] as const
+            ).map(([label, value]) => (
+              <button key={label} onClick={() => setSection(label)}>
+                {label}
+                <small>{value}</small>
+              </button>
+            ))}
+            {section && (
+              <Sheet title={section} close={() => setSection(null)} className="phone-metro-sheet">
+                {section === '节拍设置' ? (
+                  settings
+                ) : section === '进阶练习' ? (
+                  trainer
+                ) : section === '节奏伴奏' ? (
+                  <Accompaniment standalone />
+                ) : (
+                  <>
+                    {soundOptions}
+                    {volumeOptions}
+                  </>
+                )}
+              </Sheet>
+            )}
           </div>
-          <div className="metro-choice mt-[18px] max-[780px]:mt-[15px]">
-            <h3 className="mb-2.5 text-[15px] font-[550]">每拍打几下</h3>
-            <div className="flex gap-2" role="group" aria-label="每拍打几下">
-              {[1, 2, 3, 4].map((n) => (
-                <button
-                  className="aria-pressed:text-copper aria-pressed:bg-tint hover:not-disabled:text-copper h-[41px] flex-1 rounded-[9px] border border-transparent bg-panel text-[15px] font-[550] hover:not-disabled:border-copper-rim aria-pressed:border-copper-rim"
-                  key={n}
-                  disabled={meter === '6/8' && n !== 3}
-                  aria-pressed={parts === n}
-                  onClick={() => change({ division: n })}
-                >
-                  {n} 下
-                </button>
-              ))}
-            </div>
-            <p className="text-gray mt-2 text-[13px] leading-[1.65]">
-              {
-                [
-                  '',
-                  '只听正拍，适合先跟着数拍。',
-                  '数「1 和 2 和」，每个「和」轻响一下。',
-                  '把一拍均分成三下，第一下跟着正拍。',
-                  '把一拍均分成四下，第一下跟着正拍。',
-                ][parts]
-              }
-            </p>
-          </div>
-          <Switch
-            title="第一拍重音"
-            subtitle="用更明亮、更响的一拍提示新小节。"
-            value={accent}
-            update={(v) => change({ accent: v })}
-          />
-          <Accompaniment standalone />
-          <div className="volume-setting">
-            <button
-              className="tool"
-              aria-label={volume ? '静音' : '恢复声音'}
-              onClick={() => setVolume(volume ? 0 : 78)}
-            >
-              {volume ? <Volume2 /> : <VolumeX />}
-            </button>
-            总音量
-            <AppSlider label="总音量" min={0} max={100} value={volume} onChange={setVolume} />
-            <span>{volume}%</span>
-          </div>
-          <p className="text-gray mt-1 text-[13px] leading-[1.6]">
-            总音量控制吉他、节拍和伴奏。静音节拍后可只听伴奏。
-          </p>
-        </section>
+        ) : (
+          settings
+        )}
       </div>
-      <details className="advanced-tempo" open={advanced} onToggle={(e) => setAdvanced(e.currentTarget.open)}>
-        <summary>
-          进阶练习
-          <span>
-            自动提速　{options.ramp ? '已开' : '关闭'}　　 静音小节　{options.gaps ? '已开' : '关闭'}
-          </span>
-        </summary>
-        <section className="card trainer-options">
-          <div>
-            <ToggleButton
-              size="sm"
-              variant="ghost"
-              className="pill"
-              isSelected={options.ramp}
-              aria-pressed={options.ramp}
-              onChange={() => change({ ramp: !options.ramp })}
-            >
-              自动提速　{options.ramp ? '已开' : '关闭'}
-            </ToggleButton>
-            <div className="trainer-line">
-              每{' '}
-              <Choice
-                label="提速间隔"
-                value={options.every}
-                values={[1, 2, 4, 8]}
-                set={(every) => change({ every })}
-              />{' '}
-              小节加{' '}
-              <Choice
-                label="每次增加速度"
-                value={options.increment}
-                values={[1, 2, 3, 5, 10]}
-                set={(increment) => change({ increment })}
-              />{' '}
-              拍/分，最多
-              <Choice
-                label="目标速度"
-                value={options.limit}
-                values={[
-                  ...new Set(
-                    [bpm, options.limit, 60, 70, 80, 90, 100, 110, 120, 140, 160, 180, 200, 220, 240].filter(
-                      (n) => n >= bpm,
-                    ),
-                  ),
-                ].sort((a, b) => a - b)}
-                set={(limit) => change({ limit })}
-              />{' '}
-              BPM
-            </div>
-            <small>
-              {options.ramp && bpm === options.limit
-                ? '调高目标速度，或降低起始速度。'
-                : '先弹稳再加速，停止后回到起始速度。'}
-            </small>
-          </div>
-          <div>
-            <ToggleButton
-              size="sm"
-              variant="ghost"
-              className="pill"
-              isSelected={options.gaps}
-              aria-pressed={options.gaps}
-              onChange={() => change({ gaps: !options.gaps })}
-            >
-              静音小节　{options.gaps ? '已开' : '关闭'}
-            </ToggleButton>
-            <div className="trainer-line">
-              响{' '}
-              <Choice
-                label="有声小节"
-                value={options.audible}
-                values={[1, 2, 3, 4, 8]}
-                set={(audible) => change({ audible })}
-              />{' '}
-              小节，默数{' '}
-              <Choice
-                label="静音小节"
-                value={options.silent}
-                values={[1, 2, 3, 4]}
-                set={(silent) => change({ silent })}
-              />{' '}
-              小节
-            </div>
-            <small>静音时拍点照常走。听听声音回来时能否对齐。</small>
-          </div>
-        </section>
-      </details>
+      {!phone && (
+        <details
+          className="advanced-tempo"
+          open={advanced}
+          onToggle={(e) => setAdvanced(e.currentTarget.open)}
+        >
+          <summary>
+            进阶练习
+            <span>
+              自动提速　{options.ramp ? '已开' : '关闭'}　　 静音小节　{options.gaps ? '已开' : '关闭'}
+            </span>
+          </summary>
+          {trainer}
+        </details>
+      )}
       <section className="card arp mt-5 px-7 pt-[19px] pb-[22px] max-[780px]:mt-3.5 max-[780px]:p-[15px]">
         <div className="arp-head flex min-h-[34px] items-center justify-between">
           <h2 className="max-[780px]:text-[15px] max-[365px]:[&_svg]:hidden">

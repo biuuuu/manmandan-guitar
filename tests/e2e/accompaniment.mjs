@@ -217,17 +217,25 @@ try {
   for (const w of [390, 320]) {
     await page.setViewportSize({ width: w, height: 740 })
     await page.waitForTimeout(150)
-    await page.getByRole('button', { name: '节奏伴奏' }).click()
+    await click('声音')
+    await click('伴奏')
+    await page.locator('.phone-sheet .groove-grid').waitFor()
     await page.waitForTimeout(150)
     const overflow = await page.evaluate(() => {
       const dock = document.querySelector('.play-dock')
       return {
+        sheet:
+          document.querySelector('.phone-sheet-body').scrollWidth -
+          document.querySelector('.phone-sheet-body').clientWidth,
         page: document.documentElement.scrollWidth - window.innerWidth,
         dock: dock ? dock.scrollWidth - dock.clientWidth : 0,
       }
     })
-    assert.ok(overflow.page <= 1 && overflow.dock <= 1, `overflow at ${w}: ${JSON.stringify(overflow)}`)
-    await page.getByRole('button', { name: '关闭伴奏面板' }).click()
+    assert.ok(
+      overflow.page <= 1 && overflow.dock <= 1 && overflow.sheet <= 1,
+      `overflow at ${w}: ${JSON.stringify(overflow)}`,
+    )
+    await click('关闭')
   }
 
   assert.deepEqual(errors, [])

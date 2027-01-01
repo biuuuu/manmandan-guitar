@@ -1,5 +1,7 @@
 export const pathByPage = {
-  practice: '/',
+  home: '/',
+  practice: '/lesson',
+  tools: '/tools',
   library: '/library',
   song: '/library/play',
   training: '/training',
@@ -12,5 +14,5 @@ export const pathByPage = {
 } as const
 export type Page = keyof typeof pathByPage
 export function pageFromLocation(url: string): Page {
-  return (Object.keys(pathByPage) as Page[]).find((k) => pathByPage[k] === url) ?? 'practice'
+  return (Object.keys(pathByPage) as Page[]).find((k) => pathByPage[k] === url) ?? 'home'
 }

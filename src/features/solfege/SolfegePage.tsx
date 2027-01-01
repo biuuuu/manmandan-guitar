@@ -1,3 +1,5 @@
+import { usePhone } from '../../hooks/usePhone'
+import { Sheet } from '../../components/mobile/Sheet'
 import { Button } from '@heroui/react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AppSlider } from '../../components/ui/AppSlider'
@@ -43,8 +45,32 @@ const menu = {
 }
 
 export function Solfege(props: SingingProps) {
+  const phone = usePhone()
+  const [picking, pick] = useState(false)
   const { singing, update } = props
   const { mode, range, direction, length, prompt, correct, answered, best } = singing
+  const choices = (
+    <div className="sol-menu" role="group" aria-label="唱名练习模式">
+      {modes.map((name) => {
+        const Icon = menu[name].icon
+        return (
+          <button
+            key={name}
+            aria-label={name}
+            aria-pressed={name === mode}
+            onClick={() => {
+              update({ mode: name })
+              pick(false)
+            }}
+          >
+            <Icon aria-hidden="true" />
+            {name}
+            {phone && <small>{menu[name].text}</small>}
+          </button>
+        )
+      })}
+    </div>
+  )
   return (
     <div className="sol-page">
       <div className="sol-title">
@@ -52,17 +78,21 @@ export function Solfege(props: SingingProps) {
         <p>C 大调 · {menu[mode].text}</p>
         <Tabs label="练习音域" items={ranges} value={range} set={(v) => update({ range: v })} />
       </div>
-      <div className="sol-menu" role="group" aria-label="唱名练习模式">
-        {modes.map((name) => {
-          const Icon = menu[name].icon
-          return (
-            <button key={name} aria-pressed={name === mode} onClick={() => update({ mode: name })}>
-              <Icon aria-hidden="true" />
-              {name}
-            </button>
-          )
-        })}
-      </div>
+      {phone ? (
+        <>
+          <button className="phone-link" aria-label="切换唱名练习" onClick={() => pick(true)}>
+            {mode}
+            <span>切换练习 ›</span>
+          </button>
+          {picking && (
+            <Sheet title="选择练习" close={() => pick(false)}>
+              {choices}
+            </Sheet>
+          )}
+        </>
+      ) : (
+        choices
+      )}
       <div className="sol-stage">
         {/* 切换练习时丢弃原来的题目与音频排程，计时器和麦克风由对应组件回收。 */}
         {mode === '音阶跟练' ? (

@@ -12,6 +12,7 @@
 @import './pages.css' layer(components);
 @import './library.css' layer(components);
 @import './accompaniment.css' layer(components);
+@import './mobile.css' layer(components);
 
 /* 纸张、文字、操作和实时演奏分开用色。组件库、谱面与工具栏共用这些变量。 */
 @layer theme {

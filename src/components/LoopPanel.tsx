@@ -9,6 +9,7 @@ const incrementOptions = [1, 2, 3, 5, 10].map((n) => ({ value: String(n), label:
 export function LoopPanel({
   player,
   legacy,
+  current,
   first,
   last,
   tempo,
@@ -16,6 +17,7 @@ export function LoopPanel({
 }: {
   player: Player
   legacy: boolean
+  current?: number
   first: number
   last: number
   tempo: number
@@ -46,10 +48,15 @@ export function LoopPanel({
         apply(draft.every ? { ...draft, ceiling: Math.max(tempo, draft.ceiling) } : draft)
       }}
     >
-      <strong>循环练习</strong>
+      {!current && <strong>循环练习</strong>}
       <div className="loop-quick">
+        {current && (
+          <button type="button" onClick={() => set({ ...draft, first: current, last: current })}>
+            当前小节
+          </button>
+        )}
         <button type="button" onClick={() => set({ ...draft, first, last })}>
-          当前谱页
+          {current ? '当前分段' : '当前谱页'}
         </button>
         <button type="button" onClick={() => set({ ...draft, first: 1, last: total })}>
           全部小节

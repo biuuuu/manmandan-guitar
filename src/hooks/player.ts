@@ -4,7 +4,7 @@ import { useCallback, useLayoutEffect, useEffect, useEffectEvent, useMemo, useRe
 import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { ticksPerBeat } from '../lib/groove'
-import { noteGate } from '../lib/listening'
+import { noteGate, repeatedMiss } from '../lib/listening'
 import { measureBeatMap, measureRanges } from '../lib/tablature'
 import { useInput } from './useInput'
 import { pitch, duration, type Lesson, type Position, type Step } from '../lib/music.ts'
@@ -92,13 +92,17 @@ export function usePlayer(
   )
   const capo = lesson.capo ?? 0
   const gate = useRef(noteGate())
+  const misses = useRef(repeatedMiss())
+  const [retry, setRetry] = useState(false)
   const [completedLesson, setCompletedLesson] = useState<string | null>(null)
   const completed = completedLesson === lesson.id
   const mic = useInput((input) => {
     const i = state.current.index
     const target = steps[i]?.notes[0]
     if (!target || target.unknownFret || steps[i].rest) return
-    if (!gate.current(input, pitch(target, capo).frequency)) return
+    const frequency = pitch(target, capo).frequency
+    if (misses.current(input, frequency)) setRetry(true)
+    if (!gate.current(input, frequency)) return
     let next = i + 1
     while (steps[next]?.hold) next++
     if (next >= stopIndex && loop) {
@@ -156,6 +160,8 @@ export function usePlayer(
     audio.stop()
   }
   function jump(index: number) {
+    misses.current = repeatedMiss()
+    setRetry(false)
     setCompletedLesson(null)
     setLaps(0)
     state.current.round = 0
@@ -391,6 +397,7 @@ export function usePlayer(
     previewChord,
     laps,
     mic,
+    retry,
     follow,
     completed,
     running,

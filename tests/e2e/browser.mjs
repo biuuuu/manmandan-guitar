@@ -30,7 +30,7 @@ const measure = async (label) => {
   assert.ok(result.width <= result.view, label + ' 超出屏幕 ' + JSON.stringify(result))
 }
 const lesson = async (i) => {
-  await page.locator('.choose-course').click()
+  await page.getByRole('button', { name: /课程目录/ }).click()
   await page.locator('.lesson:visible').nth(i).click()
   assert.equal(await page.locator('h1').innerText(), lessons[i].title)
 }

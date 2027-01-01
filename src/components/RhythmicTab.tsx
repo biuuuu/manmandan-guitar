@@ -108,6 +108,35 @@ export function RhythmicTab({
       const meter = lesson.barMeters?.[b] ?? beats
       const previousMeter = lesson.barMeters?.[b - 1] ?? bars[b - 1]?.beats
       const spacing = original ? fitMeasure(bar, staffWidth) : undefined
+      const changes = bar.map(({ attack, fromTie }, i) => {
+        const source = steps[attack]
+        const name = source.chordLabel ?? source.chord
+        const previous = i > 0 ? steps[bar[i - 1].attack] : undefined
+        return (
+          !!name &&
+          !fromTie &&
+          (name !== (previous?.chordLabel ?? previous?.chord) || source.chordShape !== previous?.chordShape)
+        )
+      })
+      // 连续换和弦遇上窄屏大字号时，让相邻手形各退半个间距。只移图，不移动音符和起拍线。
+      const shifts = bar.map(() => 0)
+      if (spacing && staffWidth < 450) {
+        let previous = -1,
+          distance = 0
+        const gap = staffWidth < 223 ? 34 : 46
+        changes.forEach((changed, i) => {
+          if (changed) {
+            if (previous >= 0 && distance < gap) {
+              const shift = (gap - distance) / 2
+              shifts[previous] -= shift
+              shifts[i] += shift
+            }
+            previous = i
+            distance = 0
+          }
+          distance += spacing.widths[i]
+        })
+      }
       return (
         <div className="bar" key={b} data-measure={firstBar + b} style={{ flex: original ? 1 : totalSpan }}>
           {original && (
@@ -154,12 +183,7 @@ export function RhythmicTab({
               const playing = index <= cursor && cursor < index + span
               const value = values[duration]
               const chordName = source.chordLabel ?? chord
-              const previous = j > 0 ? steps[bar[j - 1].attack] : undefined
-              const showChord =
-                chordName &&
-                !fromTie &&
-                (chordName !== (previous?.chordLabel ?? previous?.chord) ||
-                  source.chordShape !== previous?.chordShape)
+              const showChord = chordName && changes[j]
               const next = bar[j + 1] && steps[bar[j + 1].attack]
               const linkNote =
                 original &&
@@ -223,6 +247,7 @@ export function RhythmicTab({
               const layout = {
                 flex: spacing?.widths[j] ?? span,
                 '--span': original ? 1 : span,
+                '--diagram-shift': shifts[j] ? shifts[j] + 'px' : undefined,
                 '--center': original ? 'var(--anchor, 14px)' : 50 / span + '%',
                 '--stem-string': Math.min(...notes.map((p) => p.string)),
                 '--max-string': Math.max(...notes.map((p) => p.string)),

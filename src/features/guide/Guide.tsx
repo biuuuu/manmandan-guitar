@@ -1,3 +1,5 @@
+import { usePhone } from '../../hooks/usePhone'
+import { Sheet } from '../../components/mobile/Sheet'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Accordion, Button, Chip, Kbd, Modal as HeroModal, Switch as HeroSwitch } from '@heroui/react'
 import { Check, Lightbulb, BookOpen, Target, ChevronRight } from 'lucide-react'
@@ -28,6 +30,17 @@ export function Modal({
   close: () => void
   title: string
 }) {
+  const phone = usePhone()
+  if (phone)
+    return (
+      <Sheet
+        title={title}
+        close={close}
+        className={layout === 'tuner' ? 'tuning-overlay' : layout === 'notation' ? 'notation-help' : ''}
+      >
+        {children}
+      </Sheet>
+    )
   return (
     <HeroModal.Backdrop
       variant="blur"
@@ -247,6 +260,7 @@ const concepts = [
   },
 ]
 export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: Position[]) => void }) {
+  const phone = usePhone()
   const [examplePoint, showExample] = useState(0)
   const demo = useExamples()
   const [a, b, c, d, e, f, g, h] = ['53', '40', '42', '43', '30', '32', '20', '21'].map((n) => ({
@@ -263,8 +277,8 @@ export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: P
         </div>
       </div>
       <Accordion
-        allowsMultipleExpanded
-        defaultExpandedKeys={[concepts[0].title]}
+        allowsMultipleExpanded={!phone}
+        defaultExpandedKeys={phone ? [] : [concepts[0].title]}
         variant="surface"
         hideSeparator
         className="guide-index flex flex-col"

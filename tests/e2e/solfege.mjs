@@ -307,12 +307,14 @@ try {
   for (const w of widths) {
     await page.setViewportSize({ width: w, height: 844 })
     await fits('音阶')
-    // 除了检查整页宽度，还要保证六个模式都可见，切换时不会挤成第三行。
+    // 手机通过选择面板切换练习，桌面保留一行六项。
+    if (w <= 675) await click('切换唱名练习')
     const rows = await at('.sol-menu button').evaluateAll((buttons) =>
       buttons.filter((button) => button.offsetHeight >= 44).map((button) => button.offsetTop),
     )
     assert.equal(rows.length, 6)
-    assert.equal(new Set(rows).size, w <= 640 ? 2 : 1)
+    assert.equal(new Set(rows).size, w <= 675 ? 6 : 1)
+    if (w <= 675) await click('关闭')
     if (w === 390) {
       await snap('solfege-phone')
       await click('看六线谱')
@@ -322,8 +324,10 @@ try {
     assert.equal(await at('.sol-tab .beat').count(), 15)
     await fits('往返谱')
     await click('上行')
+    if (w <= 675) await click('切换唱名练习')
     await click('听音记忆')
-    assert.equal(await at('.sol-menu [aria-pressed=true]').innerText(), '听音记忆')
+    if (w <= 675) await click('切换唱名练习')
+    assert.equal(await at('.sol-menu [aria-pressed=true]').getAttribute('aria-label'), '听音记忆')
     await fits('记忆')
     await click('音阶跟练')
   }

@@ -1,3 +1,5 @@
+import { usePhone } from '../../hooks/usePhone'
+import { Sheet } from '../../components/mobile/Sheet'
 import { SearchField } from '@heroui/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, BookMarked, Check, ChevronDown, Star } from 'lucide-react'
@@ -48,6 +50,8 @@ function PracticeDetails({
   touch,
 }: Pick<StudyProps, 'study' | 'touch'> & { player: Player; lesson: Lesson }) {
   const { chord } = study
+  const phone = usePhone()
+  const [concise, toggle] = useState(false)
   const pattern = study.chordMode === '分解和弦'
   const info = catalog[chord]
   const { tones, omitted, spellings, fingers } = info
@@ -62,56 +66,71 @@ function PracticeDetails({
   const active = player.preview?.pos.string ?? shown?.string
   return (
     <section className="card book-panel" aria-label={chord + ' 和弦按法和试听'}>
-      <div className="book-shape">
-        <h2>
-          <strong>{nameStyle(chord)}</strong>
-          <span>{info.label}</span>
-          <small>
-            <span>组成音</span>
-            {tones.map((t) => t.text).join(' · ')}
-          </small>
-          <em>{info.barre ? '需要横按' : '不用横按'}</em>
-        </h2>
-        <div className="book-diagram">
-          <Diagram name={chord} active={active} markStart />
-          <div className="book-fingers">
-            {fingers.map((f) => (
-              <div
-                key={f.finger}
-                className={
-                  active && info.notes.find((n) => n.string === active)?.finger === f.finger ? 'playing' : ''
-                }
-              >
-                <b>{f.finger}</b>
-                <strong>{left[f.finger]}</strong>
-                <span>{f.where}</span>
+      {phone && (
+        <button className="phone-link" onClick={() => toggle(!concise)}>
+          {concise ? chord + ' · 查看按法与试听' : '跟谱练习'}
+          <span>
+            {concise ? '展开' : '收起按法'}
+            <ChevronDown />
+          </span>
+        </button>
+      )}
+      {(!phone || !concise) && (
+        <>
+          <div className="book-shape">
+            <h2>
+              <strong>{nameStyle(chord)}</strong>
+              <span>{info.label}</span>
+              <small>
+                <span>组成音</span>
+                {tones.map((t) => t.text).join(' · ')}
+              </small>
+              <em>{info.barre ? '需要横按' : '不用横按'}</em>
+            </h2>
+            <div className="book-diagram">
+              <Diagram name={chord} active={active} markStart />
+              <div className="book-fingers">
+                {fingers.map((f) => (
+                  <div
+                    key={f.finger}
+                    className={
+                      active && info.notes.find((n) => n.string === active)?.finger === f.finger
+                        ? 'playing'
+                        : ''
+                    }
+                  >
+                    <b>{f.finger}</b>
+                    <strong>{left[f.finger]}</strong>
+                    <span>{f.where}</span>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <p className="book-legend">
+              <b>◎ 根音</b>
+              <strong className="start-key">▲ 起拨</strong>
+              <span>左起 6 弦</span>
+              <span>○ 空弦</span>
+              <span>× 不拨</span>
+              <span>数字是指号</span>
+            </p>
+            {spellings.length > 1 && (
+              <p className="book-alias">
+                也写作 {nameStyle(spellings.find((n) => n !== chord)!)}，可以用同一按法。
+              </p>
+            )}
+            {omitted.length > 0 && <p className="book-alias">这个常用按法省略了五音 {omitted[0].text}。</p>}
           </div>
-        </div>
-        <p className="book-legend">
-          <b>◎ 根音</b>
-          <strong className="start-key">▲ 起拨</strong>
-          <span>左起 6 弦</span>
-          <span>○ 空弦</span>
-          <span>× 不拨</span>
-          <span>数字是指号</span>
-        </p>
-        {spellings.length > 1 && (
-          <p className="book-alias">
-            也写作 {nameStyle(spellings.find((n) => n !== chord)!)}，可以用同一按法。
-          </p>
-        )}
-        {omitted.length > 0 && <p className="book-alias">这个常用按法省略了五音 {omitted[0].text}。</p>}
-      </div>
-      <ChordSounds
-        name={chord}
-        player={player}
-        touch={touch}
-        check={!pattern}
-        step={shown}
-        hint={pattern ? lesson.intro : undefined}
-      />
+          <ChordSounds
+            name={chord}
+            player={player}
+            touch={touch}
+            check={!pattern}
+            step={shown}
+            hint={pattern ? lesson.intro : undefined}
+          />
+        </>
+      )}
     </section>
   )
 }
@@ -122,6 +141,7 @@ export function ChordBook(props: StudyProps) {
   const switching = chordMode === '和弦转换'
   const strumming = chordMode === '扫弦练习'
   const pattern = chordMode === '分解和弦'
+  const phone = usePhone()
   const [criteria, setCriteria] = useState(defaults)
   const { query, filter, root, type } = criteria
   const [open, expand] = useState(false)
@@ -163,10 +183,12 @@ export function ChordBook(props: StudyProps) {
   }
   useEffect(() => {
     const mq = matchMedia('(max-width: 900px)')
-    const close = () => expand(false)
+    const close = () => {
+      if (!phone) expand(false)
+    }
     mq.addEventListener('change', close)
     return () => mq.removeEventListener('change', close)
-  }, [])
+  }, [phone])
   useEffect(() => {
     // 只滚动目录和快捷条，恢复上次练习时不挪动整页，也不打断用户查看六线谱。
     function reveal(node: Element) {
@@ -186,9 +208,127 @@ export function ChordBook(props: StudyProps) {
     return () => observer.disconnect()
   }, [chord, open, criteria])
 
+  const directory = (
+    <div hidden={!open} id="book-directory" className={'book-directory' + (open ? ' expanded' : '')}>
+      <SearchField
+        value={query}
+        onChange={(value) => refine({ query: value })}
+        aria-label="搜索和弦"
+        className="w-full"
+      >
+        <SearchField.Group className="bg-surface border-border h-10 rounded-[11px] border shadow-none">
+          <SearchField.SearchIcon className="text-muted" />
+          <SearchField.Input
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="搜索和弦，如 Am、Fmaj7、Bb"
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return
+              if (e.key === 'Enter' && matches.length) {
+                pick(matches[0])
+                e.currentTarget.blur()
+              }
+              if (e.key === 'Escape' && !query) {
+                expand(false)
+              }
+            }}
+          />
+          <SearchField.ClearButton aria-label="清除搜索" />
+        </SearchField.Group>
+      </SearchField>
+      <div className="book-tabs" role="group" aria-label="范围">
+        {filters.map((f) => (
+          <button
+            key={f}
+            aria-pressed={filter === f}
+            onClick={() => refine({ filter: f })}
+            aria-label={f === '我的收藏' ? f + (favorites.length ? ' ' + favorites.length : '') : f}
+            title={f}
+          >
+            {f === '我的收藏' ? (
+              <>
+                <Star />
+                {favorites.length || '收藏'}
+              </>
+            ) : (
+              f
+            )}
+          </button>
+        ))}
+      </div>
+      <div className="book-filters">
+        <AppSelect
+          label="按根音筛选"
+          value={root}
+          onChange={(next) => refine({ root: next })}
+          options={[
+            { value: '', label: '全部根音' },
+            ...roots.map((r, i) => ({ value: String(i), label: r })),
+          ]}
+        />
+        <AppSelect
+          label="按和弦类型筛选"
+          value={type}
+          onChange={(next) => refine({ type: next })}
+          options={[
+            { value: 'all', label: '全部类型' },
+            ...qualityKeys.map((k) => ({ value: k, label: families[k].label + (k ? ' · ' + k : '') })),
+          ]}
+        />
+      </div>
+      <div className="book-grid" ref={grid} role="group" aria-label="选择和弦">
+        {matches.map((name) => {
+          const c = catalog[name]
+          const learned = done.some((id) => id === 'chord-' + name || id.startsWith('chord-' + name + '-'))
+          const favorite = favorites.includes(name)
+          const label = (favorite ? '取消收藏 ' : '收藏 ') + name
+          return (
+            <div className={'book-tile card' + (chord === name ? ' chosen' : '')} key={name}>
+              <button
+                className="book-pick"
+                aria-label={'查看 ' + name + ' 和弦'}
+                aria-pressed={chord === name}
+                onClick={() => pick(name)}
+              >
+                <strong>{nameStyle(name)}</strong>
+                <Diagram name={name} markStart={!switching && !strumming} />
+                <span>
+                  {learned && <Check aria-label="已练习掌握" />}
+                  {c.label}
+                  {c.barre && <small>横按</small>}
+                </span>
+              </button>
+              <button
+                className="book-star"
+                aria-label={label}
+                aria-pressed={favorite}
+                title={label}
+                onClick={() => toggle(name)}
+              >
+                <Star />
+              </button>
+            </div>
+          )
+        })}
+      </div>
+      {!matches.length && (
+        <div className="book-empty card" role="status">
+          <h2>{filter === '我的收藏' && !favorites.length ? '还没有收藏' : '没有匹配的和弦'}</h2>
+          <p>
+            {filter === '我的收藏' && !favorites.length
+              ? '点图上的星标，收藏常练的和弦。'
+              : '换个和弦名，或清除筛选。'}
+          </p>
+          <button className="mark" onClick={() => refine(defaults)}>
+            查看全部和弦
+          </button>
+        </div>
+      )}
+    </div>
+  )
   return (
     <div
-      className={'book-page' + (open ? ' browsing' : '')}
+      className={'book-page' + (open && !phone ? ' browsing' : '')}
       onKeyDown={(e) => {
         if (e.key === 'Escape') expand(false)
       }}
@@ -233,126 +373,20 @@ export function ChordBook(props: StudyProps) {
             </button>
           ))}
         </div>
-        <div hidden={!open} id="book-directory" className={'book-directory' + (open ? ' expanded' : '')}>
-          <SearchField
-            value={query}
-            onChange={(value) => refine({ query: value })}
-            aria-label="搜索和弦"
-            className="w-full"
-          >
-            <SearchField.Group className="bg-surface border-border h-10 rounded-[11px] border shadow-none">
-              <SearchField.SearchIcon className="text-muted" />
-              <SearchField.Input
-                autoComplete="off"
-                spellCheck={false}
-                placeholder="搜索和弦，如 Am、Fmaj7、Bb"
-                onKeyDown={(e) => {
-                  if (e.nativeEvent.isComposing) return
-                  if (e.key === 'Enter' && matches.length) {
-                    pick(matches[0])
-                    e.currentTarget.blur()
-                  }
-                  if (e.key === 'Escape' && !query) {
-                    expand(false)
-                  }
-                }}
-              />
-              <SearchField.ClearButton aria-label="清除搜索" />
-            </SearchField.Group>
-          </SearchField>
-          <div className="book-tabs" role="group" aria-label="范围">
-            {filters.map((f) => (
-              <button
-                key={f}
-                aria-pressed={filter === f}
-                onClick={() => refine({ filter: f })}
-                aria-label={f === '我的收藏' ? f + (favorites.length ? ' ' + favorites.length : '') : f}
-                title={f}
-              >
-                {f === '我的收藏' ? (
-                  <>
-                    <Star />
-                    {favorites.length || '收藏'}
-                  </>
-                ) : (
-                  f
+        {phone
+          ? open && (
+              <Sheet title="选择和弦" close={() => expand(false)} className="phone-chords">
+                {filtered && (
+                  <button className="text-action" onClick={() => refine(defaults)}>
+                    重置筛选
+                  </button>
                 )}
-              </button>
-            ))}
-          </div>
-          <div className="book-filters">
-            <AppSelect
-              label="按根音筛选"
-              value={root}
-              onChange={(next) => refine({ root: next })}
-              options={[
-                { value: '', label: '全部根音' },
-                ...roots.map((r, i) => ({ value: String(i), label: r })),
-              ]}
-            />
-            <AppSelect
-              label="按和弦类型筛选"
-              value={type}
-              onChange={(next) => refine({ type: next })}
-              options={[
-                { value: 'all', label: '全部类型' },
-                ...qualityKeys.map((k) => ({ value: k, label: families[k].label + (k ? ' · ' + k : '') })),
-              ]}
-            />
-          </div>
-          <div className="book-grid" ref={grid} role="group" aria-label="选择和弦">
-            {matches.map((name) => {
-              const c = catalog[name]
-              const learned = done.some(
-                (id) => id === 'chord-' + name || id.startsWith('chord-' + name + '-'),
-              )
-              const favorite = favorites.includes(name)
-              const label = (favorite ? '取消收藏 ' : '收藏 ') + name
-              return (
-                <div className={'book-tile card' + (chord === name ? ' chosen' : '')} key={name}>
-                  <button
-                    className="book-pick"
-                    aria-label={'查看 ' + name + ' 和弦'}
-                    aria-pressed={chord === name}
-                    onClick={() => pick(name)}
-                  >
-                    <strong>{nameStyle(name)}</strong>
-                    <Diagram name={name} markStart={!switching && !strumming} />
-                    <span>
-                      {learned && <Check aria-label="已练习掌握" />}
-                      {c.label}
-                      {c.barre && <small>横按</small>}
-                    </span>
-                  </button>
-                  <button
-                    className="book-star"
-                    aria-label={label}
-                    aria-pressed={favorite}
-                    title={label}
-                    onClick={() => toggle(name)}
-                  >
-                    <Star />
-                  </button>
-                </div>
-              )
-            })}
-          </div>
-          {!matches.length && (
-            <div className="book-empty card" role="status">
-              <h2>{filter === '我的收藏' && !favorites.length ? '还没有收藏' : '没有匹配的和弦'}</h2>
-              <p>
-                {filter === '我的收藏' && !favorites.length
-                  ? '点图上的星标，收藏常练的和弦。'
-                  : '换个和弦名，或清除筛选。'}
-              </p>
-              <button className="mark" onClick={() => refine(defaults)}>
-                查看全部和弦
-              </button>
-            </div>
-          )}
-        </div>
+                {directory}
+              </Sheet>
+            )
+          : directory}
       </section>
-      <div className="book-practice" hidden={open}>
+      <div className="book-practice" hidden={!phone && open}>
         <div className="book-practice-head">
           <h2>和弦练习</h2>
           <Tabs label="和弦练法" items={chordModes} value={chordMode} set={selectMode} />
