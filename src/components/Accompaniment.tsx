@@ -116,7 +116,15 @@ export function BeatPanel({
   )
 }
 
-export function Accompaniment({ close, standalone = false }: { close?: () => void; standalone?: boolean }) {
+export function Accompaniment({
+  close,
+  standalone = false,
+  collapsible = false,
+}: {
+  close?: () => void
+  standalone?: boolean
+  collapsible?: boolean
+}) {
   const { mix, setMix, setMetro, prefs } = useMix()
   function choose(style: Groove) {
     setMix({ style, enabled: true, backingVolume: mix.backingVolume || defaultMix.backingVolume })
@@ -125,16 +133,8 @@ export function Accompaniment({ close, standalone = false }: { close?: () => voi
       setMetro({ meter: style === '华尔兹' ? '3/4' : '6/8' })
     }
   }
-  return (
-    <section className="backing" aria-label="节奏伴奏">
-      <MixTitle
-        name="伴奏"
-        enabled={mix.enabled}
-        toggle={() =>
-          setMix({ enabled: !mix.enabled, backingVolume: mix.backingVolume || defaultMix.backingVolume })
-        }
-        close={close}
-      />
+  const options = (
+    <>
       <div className="groove-grid" role="group" aria-label="伴奏风格">
         {grooves.map((style) => (
           <button key={style} aria-pressed={style === mix.style} onClick={() => choose(style)}>
@@ -159,6 +159,31 @@ export function Accompaniment({ close, standalone = false }: { close?: () => voi
           value={mix.backingVolume}
           change={(backingVolume) => setMix({ backingVolume, enabled: true })}
         />
+      )}
+    </>
+  )
+  return (
+    <section className="backing" aria-label="节奏伴奏">
+      <MixTitle
+        name="伴奏"
+        enabled={mix.enabled}
+        toggle={() =>
+          setMix({ enabled: !mix.enabled, backingVolume: mix.backingVolume || defaultMix.backingVolume })
+        }
+        close={close}
+      />
+      {collapsible ? (
+        <details className="desk-backing">
+          <summary>
+            <span>
+              {mix.style} · {mix.backingVolume}%
+            </span>
+            <span>音色与音量</span>
+          </summary>
+          {options}
+        </details>
+      ) : (
+        options
       )}
     </section>
   )

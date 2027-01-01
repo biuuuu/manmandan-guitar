@@ -59,20 +59,10 @@ function Favorite({ song, study, change }: Pick<StudyProps, 'study' | 'change'> 
 }
 
 function SongDesk({ item, ...props }: StudyProps & { item: Entry }) {
-  const phone = usePhone()
   const layer = layerOf(item, props.study)
   const lesson = useMemo(() => arrange(item.song, layer), [item, layer])
   return (
     <main className="study-layout song-desk">
-      {!phone && (
-        <div className="lesson-line">
-          <button onClick={() => props.go('library')}>
-            <ChevronLeft />
-            返回曲库
-          </button>
-          <Favorite {...props} song={item.song} />
-        </div>
-      )}
       <Deck
         shortcut={<Favorite {...props} song={item.song} />}
         key={item.song.id}

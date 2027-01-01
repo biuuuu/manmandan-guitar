@@ -15,6 +15,7 @@ import {
   Play,
   RotateCcw,
   CircleCheck,
+  Info,
 } from 'lucide-react'
 import { Board } from '../../components/Board'
 import { Score } from '../../components/Score'
@@ -100,6 +101,7 @@ export function Deck(
   const pageBars = song ? prefs.tabPageSize : 2
   // 全谱只切换当前曲目的显示范围，保留分页偏好和播放器的整曲坐标。
   const [fullScore, setFullScore] = useState(false)
+  const [showIntro, setShowIntro] = useState(false)
   const [heldPage, holdPage] = useState<number | null>(null)
   const speedKey = song?.id ?? lesson.id
   const tempo = props.tempos[speedKey] ?? lesson.tempo
@@ -324,12 +326,34 @@ export function Deck(
         chordHeader(player)
       ) : (
         <div className="deck-title">
-          <div>
-            <h1>{lesson.title}</h1>
-            <p>{song?.meta.description ?? lesson.intro}</p>
-          </div>
+          {song && !phone ? (
+            <div className="song-heading">
+              <button className="song-back" aria-label="返回曲库" onClick={() => props.go('library')}>
+                <ChevronLeft /> 曲库
+              </button>
+              <h1>{lesson.title}</h1>
+              {props.shortcut}
+              <button
+                className="song-info"
+                title="曲谱说明"
+                aria-label="曲谱说明"
+                aria-expanded={showIntro}
+                onClick={() => setShowIntro(!showIntro)}
+              >
+                <Info />
+              </button>
+            </div>
+          ) : (
+            <div>
+              <h1>{lesson.title}</h1>
+              <p>{song?.meta.description ?? lesson.intro}</p>
+            </div>
+          )}
           <WaitBar compact lesson={practiceLesson} player={player} />
           <Stamp {...props} id={lesson.id} />
+          {song && !phone && showIntro && (
+            <p className="song-intro">{song.meta.description ?? lesson.intro}</p>
+          )}
         </div>
       )}
       {song && hasLayers(song) && (
@@ -520,11 +544,9 @@ export function Deck(
                   <button
                     type="button"
                     aria-pressed={fullScore}
-                    title="连续查看全部小节"
-                    onClick={() => {
-                      setCustomRange(null)
-                      setFullScore(!fullScore)
-                    }}
+                    title="切换全谱与分段练习（G）"
+                    aria-keyshortcuts="G"
+                    onClick={() => switchScore(!fullScore)}
                   >
                     全谱
                   </button>
@@ -541,7 +563,9 @@ export function Deck(
                   aria-pressed={isolated}
                   onChange={() => focus(!isolated)}
                 >
-                  <Repeat />
+                  <Repeat>
+                    <title>{loopLabel}</title>
+                  </Repeat>
                   <span>{loopLabel}</span>
                 </ToggleButton>
               )}

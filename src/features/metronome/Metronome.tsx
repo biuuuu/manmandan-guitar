@@ -500,7 +500,7 @@ export function Metronome({
       />
       {!phone && (
         <>
-          <Accompaniment standalone />
+          <Accompaniment standalone collapsible />
           {volumeOptions}
         </>
       )}

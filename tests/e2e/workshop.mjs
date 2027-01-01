@@ -1,4 +1,4 @@
-import { startPage, actions, unexpectedRequest } from './session.mjs'
+import { startPage, actions, resize, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -211,7 +211,7 @@ try {
   await expectBars('1–6', 6)
   await click('进阶')
   await expectBars('1–6', 6)
-  await page.setViewportSize({ width: 320, height: 844 })
+  await resize(page, 320)
   await sizes('6 小节进阶谱')
   // 等待 ResizeObserver 完成桌面双列到手机单列的重排，避免读取刚卸载的小节。
   await page.waitForFunction(() => {
@@ -313,8 +313,8 @@ try {
   await page.evaluate(() => window.resolveMic())
   await ended()
   for (let i = 0; i < 7; i++) {
-    if (i) await at('.guidebook [data-slot="accordion-trigger"]').nth(i).click()
-    const quiz = at('.guidebook [data-slot="accordion-item"]').nth(i)
+    if (i) await at('.guide-nav button').nth(i).click()
+    const quiz = at('.desk-guide article')
     const demo = quiz.locator('.try-audio button')
     if (await demo.count()) await demo.first().click()
     await quiz.locator('.answers button').nth([0, 2, 1, 1, 0, 0, 2][i]).click()
@@ -347,7 +347,7 @@ try {
   assert.ok(Math.abs(beats[2].when - beats[0].when - 120 / 180 - 120 / 182) < 0.004)
   assert.ok(Math.abs(beats[3].when - beats[2].when - 60 / 184) < 0.004)
   for (const width of [320, 365, 390, 430, 675, 680, 768, 860, 900, 930, 1024, 1200, 1366]) {
-    await page.setViewportSize({ width, height: 844 })
+    await resize(page, width)
     for (const item of ['节拍器', '练习曲库', '基本功练习', '和弦库', '快速调音', '乐理手册']) {
       await click(item)
       if (item === '练习曲库') {

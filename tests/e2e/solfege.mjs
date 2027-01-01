@@ -1,4 +1,4 @@
-import { startPage, actions, unexpectedRequest } from './session.mjs'
+import { startPage, actions, resize, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
@@ -305,7 +305,7 @@ try {
     1121, 1280, 1316, 1366, 1451, 1540,
   ]
   for (const w of widths) {
-    await page.setViewportSize({ width: w, height: 844 })
+    await resize(page, w)
     await fits('音阶')
     // 手机通过选择面板切换练习，桌面保留一行六项。
     if (w <= 675) await click('切换唱名练习')

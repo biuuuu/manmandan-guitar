@@ -182,6 +182,7 @@ try {
   // 4. 独立节拍器：选华尔兹自动切 3/4，选 6/8 抒情自动切 6/8。
   await page.getByRole('button', { name: /工具/ }).click()
   await page.getByRole('button', { name: '节拍器' }).click()
+  await page.locator('.desk-backing summary').click()
   await page.getByRole('button', { name: '华尔兹' }).click()
   assert.equal(
     await page.getByRole('button', { name: '3/4', exact: true }).getAttribute('aria-pressed'),

@@ -157,7 +157,7 @@ try {
     .click()
   assert.match(await page.locator('.explorer-info').innerText(), /找到了/)
   await click('乐理手册')
-  await page.locator('.guidebook [data-slot="accordion-trigger"]').nth(2).click()
+  await page.locator('.guide-nav button').nth(2).click()
   await screenshot('book')
   await page.locator('.scale-row button').first().click()
   await click('我的片段')

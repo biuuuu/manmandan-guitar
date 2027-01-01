@@ -1,8 +1,8 @@
-import { usePhone } from '../../hooks/usePhone'
+import { createTabView, usePhone } from '../../hooks/usePhone'
 import { Sheet } from '../../components/mobile/Sheet'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Accordion, Button, Chip, Kbd, Modal as HeroModal, Switch as HeroSwitch } from '@heroui/react'
-import { Check, Lightbulb, BookOpen, Target, ChevronRight } from 'lucide-react'
+import { Check, Lightbulb, BookOpen, Target, ChevronRight, Search } from 'lucide-react'
 import { audio, type TimbreStatus } from '../../lib/audio'
 import { loc, pitch, type Lesson, type Position } from '../../lib/music'
 import { type Prefs } from '../../hooks/player'
@@ -259,6 +259,8 @@ const concepts = [
     link: 5,
   },
 ]
+const useGuideView = createTabView({ query: '', topic: 0 })
+
 export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: Position[]) => void }) {
   const phone = usePhone()
   const [examplePoint, showExample] = useState(0)
@@ -267,6 +269,109 @@ export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: P
     string: +n[0],
     fret: +n[1],
   }))
+  const [{ query, topic }, setView] = useGuideView()
+  // 按原下标关联示例和练习题，过滤目录后仍播放对应章节的示范。
+  const results = concepts
+    .map((item, i) => ({ item, i }))
+    .filter(({ item }) =>
+      [item.tag, item.title, ...item.content].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+    )
+  const current = results.find(({ i }) => i === topic) ?? results[0]
+  const content = (item: (typeof concepts)[number], i: number) => (
+    <>
+      {i === 0 && (
+        <div className="guide-example">
+          <span>第 1 课 · 点数字试听</span>
+          <Tablature
+            lesson={lessons[0]}
+            cursor={examplePoint}
+            peek={null}
+            seek={(n) => {
+              demo.stop()
+              showExample(n)
+              sound(lessons[0].steps[n].notes)
+            }}
+          />
+        </div>
+      )}
+      {item.content.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+      {i === 2 && (
+        <div className="scale-row">
+          {[a, b, c, d, e, f, g, h].map((pos) => (
+            <button
+              key={loc(pos)}
+              onClick={() => {
+                demo.stop()
+                sound([pos])
+              }}
+            >
+              <b>{pitch(pos).full}</b>
+              <span>{pitch(pos).syllable}</span>
+              <NumberNote note={pos} />
+            </button>
+          ))}
+        </div>
+      )}
+      <TheoryQuiz index={i} play={(n) => demo.play(i, n)} />
+      {demo.error && <p>{demo.error}</p>}
+      <button className="text-action" onClick={() => go(item.link)}>
+        <Check />
+        去练第 {item.link + 1} 课<ChevronRight />
+      </button>
+    </>
+  )
+  if (!phone) {
+    return (
+      <main className="guidebook desk-guide">
+        <aside>
+          <h1>乐理手册</h1>
+          <label className="catalogue-search">
+            <Search />
+            <input
+              type="search"
+              aria-label="搜索乐理"
+              placeholder="搜标题或正文"
+              value={query}
+              onChange={(e) => {
+                demo.stop()
+                setView({ query: e.target.value, topic })
+              }}
+            />
+          </label>
+          <nav className="guide-nav" aria-label="乐理目录">
+            {results.map(({ item, i }) => (
+              <button
+                key={item.title}
+                aria-current={current?.i === i ? 'page' : undefined}
+                onClick={() => {
+                  demo.stop()
+                  setView({ query, topic: i })
+                  window.scrollTo(0, 0)
+                }}
+              >
+                <span>{item.tag}</span> {item.title}
+              </button>
+            ))}
+          </nav>
+        </aside>
+        {current ? (
+          <article className="guide-topic" key={current.i}>
+            <h2>{current.item.title}</h2>
+            <div className="detail">{content(current.item, current.i)}</div>
+          </article>
+        ) : (
+          <div className="guide-empty" role="status">
+            <p>没有找到相关章节</p>
+            <button className="text-action" onClick={() => setView({ query: '', topic })}>
+              查看全部章节
+            </button>
+          </div>
+        )}
+      </main>
+    )
+  }
   return (
     <div className="guidebook">
       <div className="page-intro">
@@ -277,8 +382,8 @@ export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: P
         </div>
       </div>
       <Accordion
-        allowsMultipleExpanded={!phone}
-        defaultExpandedKeys={phone ? [] : [concepts[0].title]}
+        allowsMultipleExpanded={false}
+        defaultExpandedKeys={[]}
         variant="surface"
         hideSeparator
         className="guide-index flex flex-col"
@@ -296,49 +401,7 @@ export function Guidebook({ go, sound }: { go: (i: number) => void; sound: (p: P
               </Accordion.Trigger>
             </Accordion.Heading>
             <Accordion.Panel>
-              <Accordion.Body className="detail p-0 pb-5">
-                {i === 0 && (
-                  <div className="guide-example">
-                    <span>第 1 课 · 点数字试听</span>
-                    <Tablature
-                      lesson={lessons[0]}
-                      cursor={examplePoint}
-                      peek={null}
-                      seek={(n) => {
-                        demo.stop()
-                        showExample(n)
-                        sound(lessons[0].steps[n].notes)
-                      }}
-                    />
-                  </div>
-                )}
-                {item.content.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                {i === 2 && (
-                  <div className="scale-row">
-                    {[a, b, c, d, e, f, g, h].map((pos) => (
-                      <button
-                        key={loc(pos)}
-                        onClick={() => {
-                          demo.stop()
-                          sound([pos])
-                        }}
-                      >
-                        <b>{pitch(pos).full}</b>
-                        <span>{pitch(pos).syllable}</span>
-                        <NumberNote note={pos} />
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <TheoryQuiz index={i} play={(n) => demo.play(i, n)} />
-                {demo.error && <p>{demo.error}</p>}
-                <button className="text-action" onClick={() => go(item.link)}>
-                  <Check />
-                  去练第 {item.link + 1} 课<ChevronRight />
-                </button>
-              </Accordion.Body>
+              <Accordion.Body className="detail p-0 pb-5">{content(item, i)}</Accordion.Body>
             </Accordion.Panel>
           </Accordion.Item>
         ))}

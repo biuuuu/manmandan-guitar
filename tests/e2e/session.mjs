@@ -18,6 +18,13 @@ export async function startPage(page) {
   await page.locator('nav').waitFor()
 }
 
+// matchMedia 的通知在视口变化后才到达，等新导航和谱面容器完成布局再量宽度。
+export async function resize(page, width, height = 844) {
+  await page.setViewportSize({ width, height })
+  await page.locator(width <= 675 ? '.phone-mode' : '.site-head').waitFor({ state: 'attached' })
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+}
+
 export const actions = (page) => async (name) => {
   const button = (label) => page.getByRole('button', { name: label, exact: true }).first()
   // 子页只有返回按钮。先退回来源栏目，再走实际的底部导航。

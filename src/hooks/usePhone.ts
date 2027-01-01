@@ -18,16 +18,16 @@ export const usePhone = media(
   '(max-width: 675px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)',
 )
 export const useLandscape = media('(orientation: landscape) and (max-height: 540px)')
+export const useWideChords = media('(min-width: 1024px)')
 
-// 只在本次使用期间记住手机栏目的搜索和筛选，切走后可以卸载页面、停止试听。
+// 只记住本次打开网页期间的列表条件，切走后仍卸载页面并停止试听。
 export function createTabView<T extends object>(initial: T) {
   let saved = initial
   return function useTabView() {
-    const phone = usePhone()
-    const [value, setValue] = useState(() => (phone ? saved : initial))
+    const [value, setValue] = useState(() => saved)
     useEffect(() => {
-      if (phone) saved = value
-    }, [phone, value])
+      saved = value
+    }, [value])
     return [value, setValue] as const
   }
 }

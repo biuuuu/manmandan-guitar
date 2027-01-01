@@ -1,4 +1,4 @@
-import { startPage, actions } from './session.mjs'
+import { startPage, actions, resize } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -107,7 +107,7 @@ try {
   await page.waitForSelector('.arp-steps [aria-current]')
   await snap('metro-desktop', true)
   for (const width of [320, 375, 390, 430, 680, 710, 768, 900, 940, 1024, 1280, 1440]) {
-    await page.setViewportSize({ width, height: 844 })
+    await resize(page, width)
     const size = await page.evaluate(() => document.documentElement.scrollWidth)
     assert.ok(size <= width, width + 'px 横向溢出 ' + size)
     if (width === 390) await snap('metro-phone', true)

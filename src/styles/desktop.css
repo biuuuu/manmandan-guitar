@@ -1,0 +1,714 @@
+/* 横屏手机也可能很宽，用实际挂载的电脑导航划分布局。 */
+body:has(.site-head) {
+  --body-width: min(93vw, clamp(1200px, 80vw, 1560px));
+  --room-width: var(--body-width);
+  --site-height: clamp(54px, 7.4dvh, 68px);
+  --dock: clamp(64px, 8.8dvh, 80px);
+
+  .transport.play-dock {
+    padding-inline: calc((100% - var(--body-width)) / 2);
+  }
+  .site-row .sections {
+    gap: clamp(24px, 3vw, 56px);
+  }
+  .catalogue {
+    max-width: clamp(1080px, 69vw, 1320px);
+  }
+  .song-columns {
+    position: sticky;
+    top: calc(var(--site-height) + 1px);
+    z-index: 3;
+    background: var(--paper);
+  }
+  .song-row {
+    scroll-margin-top: calc(var(--site-height) + 45px);
+  }
+  .song-version:has(.song-option:is(:hover, :focus-visible)) {
+    background: var(--light);
+  }
+
+  /* 将返回、歌名、收藏和练习模式放在同一行，说明需要时展开。 */
+  .song-heading,
+  .song-back,
+  .song-info,
+  .desk-keys,
+  .desk-keys span {
+    display: flex;
+    align-items: center;
+  }
+  .song-heading {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .song-heading h1 {
+    font-size: clamp(22px, 1.8vw, 30px);
+    line-height: 1.35;
+  }
+  .song-heading .star-song,
+  .song-info {
+    width: 36px;
+    height: 38px;
+    justify-content: center;
+    color: var(--gray);
+  }
+  .song-info svg,
+  .song-heading .star-song svg {
+    width: 18px;
+    height: 18px;
+  }
+  .song-heading .star-song[aria-pressed='true'],
+  .song-info[aria-expanded='true'],
+  .song-back:hover,
+  .song-info:hover {
+    color: var(--copper);
+  }
+  .song-back {
+    color: var(--soft-ink);
+    font-size: 14px;
+    gap: 4px;
+    height: 38px;
+    margin-right: 10px;
+  }
+  .song-back::after {
+    content: '';
+    height: 20px;
+    width: 1px;
+    background: var(--line-strong);
+    margin-left: 10px;
+  }
+  .song-desk .deck-title {
+    gap: 6px 16px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .song-intro {
+    flex-basis: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .song-desk .layer-strip {
+    justify-content: flex-start;
+    gap: 8px 20px;
+  }
+  .song-desk .layer-strip > span {
+    margin: 0;
+  }
+  /* 多弦齐拨时高亮要装得下数字，也要让相邻弦之间留出缝隙。 */
+  .original-tab .staff:has(.tab-mark + .tab-mark) {
+    min-height: 84px;
+  }
+  .original-tab .beat:has(.tab-mark + .tab-mark) .tab-number:not([data-harmonic]) {
+    height: min(18.5%, 20px);
+    font-size: clamp(14px, 1.95dvh, 17px);
+    border-radius: 4px;
+  }
+  @container score (min-width: 741px) and (max-width: 1060px) {
+    .song-desk .score-actions .help span {
+      display: none;
+    }
+    .song-desk .score-workspace:not(.expanded) > .card-heading,
+    .song-desk .phrase-controls {
+      column-gap: 8px;
+    }
+    .song-desk .phrase-controls .tabs button {
+      padding-inline: 7px;
+    }
+  }
+  @container score (min-width: 741px) and (max-width: 925px) {
+    .song-desk .phrase-loop span {
+      display: none;
+    }
+    .song-desk .phrase-loop {
+      min-width: 36px;
+      padding-inline: 6px;
+    }
+  }
+  .desk-keys {
+    gap: 8px 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--soft-ink);
+    margin-block: 12px;
+  }
+  .desk-keys span {
+    gap: 5px;
+  }
+  .score-workspace:not(:focus-within) .score-actions > .help,
+  .score-workspace .readout-actions,
+  .score-workspace .score-title .score-modes {
+    transition: opacity 0.18s;
+  }
+  /* 播放时保留音符、速度、翻页、循环和暂停入口，淡出的辅助操作不占用新的空间。 */
+  .score-workspace[data-quiet]:not(:has(:focus-visible))
+    :is(.score-actions > .help:last-child, .readout-actions, .score-title .score-modes) {
+    opacity: 0;
+  }
+  .score-workspace[data-quiet] :is(.score-actions, .readout-actions, .score-title):hover * {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .score-workspace :is(.score-actions .help, .readout-actions, .score-modes) {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .desk-lesson-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 4px 0 14px;
+    }
+    .desk-lesson-head .lesson-line,
+    .desk-lesson-head .lesson-head {
+      display: contents;
+    }
+    .desk-lesson-head .lesson-line > button:last-child {
+      order: 1;
+      color: var(--gray);
+    }
+    .desk-lesson-head h1 {
+      font-size: clamp(22px, 1.9vw, 30px);
+      margin-right: auto;
+    }
+    .lesson-room,
+    .study-layout.song-desk {
+      padding-top: clamp(10px, 1.6dvh, 22px);
+    }
+    .song-desk .capo-guide {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-block: 6px;
+    }
+    .song-desk .capo-heading {
+      gap: 16px;
+    }
+    .song-desk .capo-guide details[open] {
+      width: 100%;
+    }
+    .song-desk .capo-guide details:not([open]) {
+      margin-left: auto;
+    }
+    .score-workspace .playing-board.card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 18px;
+      row-gap: 0;
+    }
+    .playing-board > .card-heading {
+      max-width: min(55vw, 730px);
+      justify-content: flex-end;
+      gap: 6px 14px;
+      padding-block: 5px;
+    }
+    .playing-board > .card-heading .tabs {
+      margin-left: 0;
+    }
+    .playing-board > :not(.finger-readout, .card-heading),
+    .playing-board.folded .finger-readout {
+      grid-column: 1/-1;
+    }
+    .playing-board .finger-readout {
+      gap: 4px 14px;
+      min-height: 48px;
+      padding: 4px 0;
+    }
+    .playing-board .finger-readout .text-action {
+      margin-left: 0;
+      color: var(--gray);
+    }
+    .playing-board .finger-position strong {
+      font-size: 19px;
+    }
+    .playing-board .instrument {
+      margin: 4px 0 0;
+    }
+    .song-desk .deck .playing-board {
+      --board-h: clamp(138px, 19dvh, 216px);
+    }
+    .song-desk .rhythm-readout {
+      margin-bottom: 6px;
+    }
+    .song-desk .full-score .score-grid {
+      max-width: none;
+    }
+  }
+  @media (max-height: 800px) and (min-width: 960px) {
+    .song-desk .deck-title,
+    .song-desk .layer-strip {
+      margin-bottom: 5px;
+    }
+    .song-desk .layer-strip > div {
+      padding: 2px;
+    }
+    .song-desk .layer-strip button {
+      height: 32px;
+    }
+    .song-desk .score-workspace:not(.expanded) > .card-heading {
+      min-height: 38px;
+    }
+    .song-desk .playing-board .instrument {
+      margin-top: 2px;
+    }
+    .song-desk .deck .playing-board {
+      --board-h: clamp(130px, 17.5dvh, 140px);
+    }
+    .playing-board .fret-numbers {
+      margin-bottom: 5px;
+    }
+    .lesson-room .under {
+      margin-top: 14px;
+      padding: 10px 0;
+    }
+  }
+}
+
+/* 目录独立滚动，练习区和底部播放键保持原位。较窄的桌面改用可换行的快捷条。 */
+body:has(.site-head) {
+  .book-page:not(.side-directory) .book-quick {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .book-page:not(.side-directory) .book-quick button {
+    min-width: 46px;
+    font-size: 14px;
+    height: 34px;
+  }
+  .side-directory {
+    display: grid;
+    grid-template-columns: clamp(256px, 22vw, 344px) minmax(0, 1fr);
+    gap: clamp(18px, 2vw, 36px);
+    max-width: none;
+    margin-top: clamp(10px, 1.7dvh, 22px);
+  }
+  .side-directory .book-library {
+    position: sticky;
+    top: calc(var(--site-height) + 14px);
+    height: calc(100dvh - var(--site-height) - var(--dock) - 36px);
+    margin: 0;
+    padding-right: clamp(14px, 1.5vw, 26px);
+    border-right: 1px solid var(--line);
+  }
+  .side-directory .book-top {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .side-directory .book-top h1 {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .side-directory .book-top small {
+    font-size: 13px;
+    padding: 2px 4px;
+  }
+  .side-directory .book-top .text-action {
+    margin: 0;
+    font-size: 13px;
+  }
+  .side-directory .book-expand {
+    height: 34px;
+    min-height: 34px;
+    padding: 0 8px;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .side-directory .book-expand[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .side-directory .book-quick:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    padding: 2px;
+    gap: 7px;
+    scrollbar-width: thin;
+    border: none;
+    overscroll-behavior: contain;
+  }
+  .side-directory .book-quick[hidden] {
+    display: none;
+  }
+  .side-directory .book-quick button {
+    display: grid;
+    text-align: left;
+    justify-content: start;
+    align-content: center;
+    gap: 0;
+    line-height: 1.35;
+    height: clamp(50px, 7.1dvh, 72px);
+    padding-inline: 12px;
+    font-size: 17px;
+    border-radius: 6px;
+  }
+  .side-directory .book-quick button::after {
+    content: attr(data-quality);
+    font-size: 12px;
+    font-weight: 450;
+    color: var(--gray);
+  }
+  .side-directory .book-quick button:not([aria-pressed='true']) {
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .side-directory .book-quick button:not([aria-pressed='true']):hover {
+    border-color: var(--copper-rim);
+  }
+  .side-directory .book-quick button[aria-pressed='true'] {
+    background: var(--tint);
+    color: var(--copper);
+    box-shadow: inset 0 0 0 1.5px var(--copper-line);
+  }
+  .side-directory .book-quick button[aria-pressed='true']::after {
+    color: inherit;
+  }
+  .side-directory .book-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .side-directory .book-tabs button {
+    flex: auto;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  .side-directory .book-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .side-directory .book-grid {
+    overflow: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 6px;
+  }
+  .side-directory .book-pick {
+    padding-inline: 4px;
+  }
+  .side-directory .book-pick strong {
+    font-size: 15px;
+  }
+  .side-directory .book-practice {
+    min-width: 0;
+  }
+  .side-directory .book-practice-head {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .side-directory .book-panel {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 10px;
+  }
+  .side-directory .chord-sounds {
+    padding-left: 14px;
+  }
+  .side-directory .book-actions .mark {
+    padding-inline: 4px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .side-directory .book-legend {
+    gap: 2px 8px;
+  }
+  .side-directory .book-diagram {
+    gap: 8px;
+  }
+  .side-directory .book-diagram .chord-diagram {
+    width: clamp(100px, 9vw, 146px);
+  }
+  .side-directory .book-shape h2 {
+    gap: 5px 10px;
+    flex-wrap: wrap;
+  }
+  .side-directory .score-workspace:not(.expanded) > .score-grid:not(.rhythmic) {
+    margin-block: 34px 42px;
+  }
+  .side-directory .score-workspace:not(.expanded) {
+    margin-top: 4px;
+  }
+  .side-directory .root-row {
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  @media (max-height: 825px) {
+    .side-directory .book-practice-head {
+      margin-bottom: 4px;
+    }
+    .side-directory .book-panel {
+      padding-block: 7px;
+    }
+    .side-directory .book-instruction {
+      margin: 3px 0 5px;
+    }
+    .side-directory .book-strings button {
+      height: 50px;
+    }
+    .side-directory .book-actions .mark {
+      height: 35px;
+    }
+    .side-directory .score-workspace:not(.expanded) > .score-grid:not(.rhythmic) {
+      margin-block: 28px 38px;
+    }
+    .side-directory .score-workspace:not(.expanded) .score-grid:not(.rhythmic) .staff {
+      height: clamp(72px, 10dvh, 84px);
+    }
+    .side-directory .playing-board {
+      --board-h: clamp(126px, 17dvh, 142px);
+    }
+  }
+}
+
+/* 和弦的留指图例较长，放在标注方式下一行，给左侧的当前音留足宽度。 */
+@container score (min-width:620px) and (max-width:1150px) {
+  body:has(.site-head) .playing-board > .card-heading:has(.grip-key) {
+    max-width: 350px;
+    gap: 2px 8px;
+  }
+  body:has(.site-head) .playing-board .grip-key {
+    order: 1;
+    justify-content: flex-end;
+    gap: 2px 10px;
+    font-size: 12px;
+  }
+  body:has(.site-head) .playing-board .finger-readout {
+    gap: 2px 10px;
+    font-size: 14px;
+  }
+}
+.desk-guide {
+  display: grid;
+  grid-template-columns: clamp(256px, 24vw, 338px) minmax(0, 1fr);
+  gap: clamp(24px, 3.2vw, 56px);
+  max-width: 1240px;
+  align-items: start;
+}
+.desk-guide aside {
+  position: sticky;
+  top: calc(var(--site-height) + 16px);
+  max-height: calc(100dvh - var(--site-height) - 36px);
+  overflow: auto;
+  padding-right: clamp(14px, 1.8vw, 26px);
+  border-right: 1px solid var(--line);
+}
+.desk-guide h1 {
+  font-size: 24px;
+}
+.desk-guide .catalogue-search {
+  width: 100%;
+  margin: 16px 0;
+}
+.guide-nav {
+  display: grid;
+  gap: 4px;
+}
+.guide-nav button {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  padding: 12px 10px;
+  line-height: 1.6;
+}
+.guide-nav button span {
+  flex: none;
+  font-size: 13px;
+  color: var(--gray);
+}
+.guide-nav button:hover {
+  background: var(--light);
+}
+.guide-nav button[aria-current] {
+  background: var(--tint);
+  color: var(--copper);
+  font-weight: 600;
+}
+.guide-nav button[aria-current] span {
+  color: inherit;
+}
+.desk-guide .guide-topic {
+  border: none;
+  min-width: 0;
+}
+.desk-guide .guide-topic h2 {
+  font-size: clamp(21px, 1.8vw, 27px);
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+.desk-guide .detail {
+  font-size: 16px;
+  color: var(--ink);
+}
+.guide-empty {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 12vh;
+}
+@media (max-width: 960px) {
+  .desk-guide {
+    display: block;
+  }
+  .desk-guide aside {
+    position: static;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    margin-bottom: 22px;
+  }
+  .desk-guide .guide-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk-guide .guide-nav button {
+    padding: 8px;
+  }
+}
+
+/* 节拍器左边始终可调速度和打拍，右边展开伴奏或提速时不推走播放键。 */
+body:has(.site-head) {
+  .desk-backing summary {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    gap: 10px;
+    color: var(--soft-ink);
+    font-size: 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .desk-backing summary span + span {
+    margin-left: auto;
+    color: var(--copper);
+  }
+  .desk-backing summary::after {
+    content: '＋';
+    color: var(--copper);
+  }
+  .desk-backing[open] summary::after {
+    content: '−';
+  }
+  @media (min-width: 960px) {
+    .metronome {
+      display: grid;
+      width: min(var(--body-width), 1200px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr;
+      align-items: start;
+      column-gap: clamp(26px, 4vw, 70px);
+      margin-block: clamp(14px, 2.4dvh, 32px) 24px;
+    }
+    .metronome .page-intro {
+      grid-column: 1/-1;
+      margin-bottom: 16px;
+    }
+    .metronome .page-intro > div {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .metronome .metro-layout {
+      display: contents;
+    }
+    .metronome .metro-main {
+      grid-row: 2/5;
+      position: sticky;
+      top: calc(var(--site-height) + 16px);
+    }
+    .metronome .metro-face {
+      padding-top: 10px;
+    }
+    .metronome .pendulum {
+      height: clamp(84px, 14dvh, 158px);
+    }
+    .metronome .metro-body {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 10px 7% 18px;
+      gap: clamp(8px, 1.5vh, 20px);
+    }
+    .metronome .metro-settings {
+      padding: 0;
+    }
+    .metro-settings .metro-choice {
+      margin-top: 12px;
+    }
+    .metro-choice h3 {
+      margin-bottom: 6px;
+    }
+    .metro-choice p {
+      margin-top: 4px;
+    }
+    .metro-settings .setting {
+      padding-block: 10px;
+    }
+    .metro-settings .backing {
+      padding: 6px 0;
+    }
+    .metro-settings .volume-setting {
+      padding-top: 4px;
+    }
+    .metro-settings .volume-setting + p {
+      margin: 0;
+    }
+    .metronome .advanced-tempo {
+      margin-top: 12px;
+    }
+    .metronome .advanced-tempo summary {
+      padding-block: 12px;
+    }
+    .metronome .trainer-options {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .trainer-options > div + div {
+      padding-left: 0;
+      border: 0;
+    }
+    .metronome .arp {
+      margin: 0;
+      padding: 12px 0 0;
+    }
+    .metronome .arp p {
+      margin-bottom: 8px;
+    }
+    .metronome .arp-steps {
+      gap: 5px;
+    }
+    .metronome .arp-steps > div {
+      margin-right: 0;
+    }
+    .metronome .arp-steps span {
+      display: none;
+    }
+  }
+  @media (max-height: 650px) {
+    .metronome .metro-main {
+      position: static;
+    }
+  }
+  @media (min-width: 1024px) and (max-height: 800px) {
+    .side-directory .playing-board .card-heading {
+      padding-block: 1px;
+    }
+    .side-directory .playing-board .instrument {
+      margin-top: 0;
+    }
+    .side-directory .book-practice-head {
+      margin-bottom: 3px;
+    }
+    .side-directory .score-workspace:not(.expanded) {
+      margin-top: 0;
+    }
+    .side-directory .book-panel {
+      padding-block: 4px;
+    }
+    .side-directory .score-workspace:not(.expanded) > .card-heading {
+      min-height: 36px;
+    }
+  }
+}

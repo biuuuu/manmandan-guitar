@@ -41,6 +41,7 @@ export function RhythmicTab({
   showLyrics,
   onShowLyrics,
   wideExpanded = false,
+  desktopFull = false,
   scoreWidth = 0,
   firstBar = 1,
 }: ScoreOptions &
@@ -49,6 +50,7 @@ export function RhythmicTab({
     showLyrics?: boolean
     onShowLyrics?: (visible: boolean) => void
     wideExpanded?: boolean
+    desktopFull?: boolean
     scoreWidth?: number
     firstBar?: number
   }) {
@@ -99,8 +101,10 @@ export function RhythmicTab({
     active.toTie &&
     symbols.filter((n) => n.attack === active.attack).reduce((sum, n) => sum + n.span, 0) / division
   // 放大后按实际可用的谱宽重新分行，确保手机上每个小节完整显示。
-  const twoPerRow = scoreWidth >= 720 && (!!lesson.twoBarsPerRow || wideExpanded)
-  const staffWidth = Math.max(120, ((scoreWidth || 360) - (scoreWidth < 660 ? 42 : 58)) / (twoPerRow ? 2 : 1))
+  // 大屏看全谱时每行最多四小节。遇到密集节奏整首统一回退，避免谱行宽窄交替。
+  const spacious = desktopFull && scoreWidth >= 1440 && bars.every(({ notes }) => notes.length <= 10)
+  const perRow = spacious ? 4 : scoreWidth >= 720 && (lesson.twoBarsPerRow || wideExpanded) ? 2 : 1
+  const staffWidth = Math.max(120, ((scoreWidth || 360) - (scoreWidth < 660 ? 42 : 58)) / perRow)
   const renderBar = useCallback(
     (b: number, cursor: number) => {
       const { notes: bar, start, end, beats } = bars[b]
@@ -501,15 +505,6 @@ export function RhythmicTab({
     !peek && cursor >= bar.start && cursor < bar.end
       ? renderBar(i, cursor)
       : (idleBars[i] ?? renderBar(i, -1))
-  const barRows: { bar: (typeof bars)[number]; index: number }[][] = []
-  if (original) {
-    const step = twoPerRow ? 2 : 1
-    for (let i = 0; i < bars.length; i += step) {
-      const pair = [{ bar: bars[i], index: i }]
-      if (step === 2 && bars[i + 1]) pair.push({ bar: bars[i + 1], index: i + 1 })
-      barRows.push(pair)
-    }
-  }
   return (
     <>
       <div
@@ -527,9 +522,15 @@ export function RhythmicTab({
         }
       >
         {original
-          ? barRows.map((row, ri) => (
-              <div className={'original-row' + (twoPerRow ? ' two-per-row' : '')} key={ri}>
-                {row.map(({ bar, index }) => renderMeasure(bar, index))}
+          ? Array.from({ length: Math.ceil(bars.length / perRow) }, (_, ri) => (
+              <div
+                className="original-row"
+                key={ri}
+                style={{ gridTemplateColumns: `repeat(${perRow},minmax(0,1fr))` }}
+              >
+                {bars
+                  .slice(ri * perRow, (ri + 1) * perRow)
+                  .map((bar, i) => renderMeasure(bar, ri * perRow + i))}
               </div>
             ))
           : bars.map(renderMeasure)}

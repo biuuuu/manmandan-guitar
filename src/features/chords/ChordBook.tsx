@@ -1,4 +1,4 @@
-import { createTabView, usePhone } from '../../hooks/usePhone'
+import { createTabView, usePhone, useWideChords } from '../../hooks/usePhone'
 import { Sheet } from '../../components/mobile/Sheet'
 import { SearchField } from '@heroui/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -147,6 +147,10 @@ export function ChordBook(props: StudyProps & { directoryOnly: boolean }) {
   const { query, filter, root, type } = criteria
   const [picker, expand] = useState(false)
   const open = directoryOnly || picker
+  const wide = useWideChords()
+  // 桌面侧栏可以边查边练。只有覆盖练习区的目录才需要暂停播放器。
+  const sidebar = wide && !phone
+  const covered = open && !sidebar
   const grid = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const matches = useMemo(() => results(criteria, favorites), [criteria, favorites])
@@ -352,7 +356,7 @@ export function ChordBook(props: StudyProps & { directoryOnly: boolean }) {
   }
   return (
     <div
-      className={'book-page' + (open && !phone ? ' browsing' : '')}
+      className={'book-page' + (sidebar ? ' side-directory' : covered && !phone ? ' browsing' : '')}
       onKeyDown={(e) => {
         if (e.key === 'Escape') expand(false)
       }}
@@ -382,10 +386,12 @@ export function ChordBook(props: StudyProps & { directoryOnly: boolean }) {
             <ChevronDown />
           </button>
         </div>
-        <div className="book-quick" role="group" aria-label="常用和弦" ref={strip}>
+        <div className="book-quick" role="group" aria-label="常用和弦" ref={strip} hidden={sidebar && open}>
           {quick.map((name) => (
             <button
               className="quick-choice"
+              data-quality={catalog[name].label}
+              aria-label={nameStyle(name)}
               key={name}
               aria-pressed={name === chord}
               onClick={() => {
@@ -410,7 +416,7 @@ export function ChordBook(props: StudyProps & { directoryOnly: boolean }) {
             )
           : directory}
       </section>
-      <div className="book-practice" hidden={!phone && open}>
+      <div className="book-practice" hidden={!phone && covered}>
         <div className="book-practice-head">
           <h2>和弦练习</h2>
           <Tabs label="和弦练法" items={chordModes} value={chordMode} set={selectMode} />
@@ -427,16 +433,16 @@ export function ChordBook(props: StudyProps & { directoryOnly: boolean }) {
         {switching ? (
           <Transitions
             {...props}
-            blocked={props.blocked || open}
+            blocked={props.blocked || covered}
             key={chord + second + study.beats}
             selectFirst={pick}
           />
         ) : strumming ? (
-          <Strumming {...props} blocked={props.blocked || open} key={lesson.id} lesson={lesson} />
+          <Strumming {...props} blocked={props.blocked || covered} key={lesson.id} lesson={lesson} />
         ) : (
           <Deck
             {...props}
-            blocked={props.blocked || open}
+            blocked={props.blocked || covered}
             key={lesson.id}
             lesson={lesson}
             chordHeader={(player) => (

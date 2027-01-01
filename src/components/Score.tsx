@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
   useEffect,
+  useEffectEvent,
   type ReactNode,
   type CSSProperties,
 } from 'react'
@@ -242,12 +243,20 @@ export function Score({
       const bottom = ref.current?.getBoundingClientRect().top ?? window.innerHeight
       const rect = bar.getBoundingClientRect()
       const start = bar.querySelector('.tab-chord')?.getBoundingClientRect().top ?? rect.top - 26
-      if (!force && start >= top && rect.bottom + 60 < bottom) return
+      if (!force && start >= top && rect.bottom + 60 < bottom) {
+        // 笔记本上偶尔只差几行就能同时看清谱和指板。只补足被底栏遮住的部分，始终优先保留当前谱行。
+        if (playing && !phone && !fullScore && !expanded) {
+          const board = card.querySelector('.playing-board .instrument')?.getBoundingClientRect()
+          const shift = board ? board.bottom + 12 - bottom : 0
+          if (shift >= 1 && start - shift >= top + 6) window.scrollBy({ top: shift })
+        }
+        return
+      }
       const delta = (rect.top + rect.bottom - top - bottom) / 2
       if (expanded) card.scrollBy({ top: delta })
       else window.scrollBy({ top: delta })
     },
-    [expanded, fullScore, phone],
+    [expanded, fullScore, phone, playing],
   )
   function locate() {
     resume()
@@ -289,6 +298,60 @@ export function Score({
   const scoreWidth = expanded || phone ? cardWidth / zoom : cardWidth
   const wideExpanded = scoreWidth >= 1020
   const speed = (n: number) => setTempo(clampBpm(n))
+  const [quiet, setQuiet] = useState(false)
+  useEffect(() => {
+    if (phone || !running || popup) return
+    // 不移动谱面或按钮，停止操作后只淡出辅助项，鼠标和键盘都能立即唤回。
+    let timer: number
+    function wake() {
+      setQuiet(false)
+      clearTimeout(timer)
+      timer = window.setTimeout(() => setQuiet(true), 3000)
+    }
+    wake()
+    window.addEventListener('pointermove', wake)
+    window.addEventListener('keydown', wake)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('pointermove', wake)
+      window.removeEventListener('keydown', wake)
+    }
+  }, [phone, running, popup])
+  // 曲谱快捷键读取当前速度与分页状态，编辑输入框和操作弹层时交还键盘。
+  const shortcut = useEffectEvent((e: KeyboardEvent) => {
+    if (
+      e.defaultPrevented ||
+      e.isComposing ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey ||
+      !cardRef.current?.offsetWidth ||
+      (e.target instanceof Element &&
+        e.target.closest('input,select,textarea,[contenteditable=true],[role=slider]')) ||
+      document.querySelector(
+        '[role=dialog],[role=listbox],.section-list,.bar-picker-panel,[data-chord-preview]',
+      )
+    )
+      return
+    const key = e.key.toLowerCase()
+    if (popup && (key !== 'l' || popup !== 'loop')) return
+    if (key === '-' || key === '=' || key === '+') speed(tempo + (key === '-' ? -5 : 5))
+    else if (e.repeat) return
+    else if (key === 'f') focusScore()
+    else if (key === 'l') setPopup(popup === 'loop' ? null : 'loop')
+    else if (key === 'g' && room?.showFull) {
+      if (fullScore) room.segment?.()
+      else room.showFull()
+    } else if (key === '?') help()
+    else return
+    e.preventDefault()
+  })
+  useEffect(() => {
+    if (phone) return
+    const onKey = (event: KeyboardEvent) => shortcut(event)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [phone])
   const style = tabStyleFor(lesson, prefs.tabStyle)
   // 短课的循环范围放在谱面工具行，避免开启循环后把最下方琴弦挤到底栏后面。
   const inlineRange = !phone && !extra && !expanded
@@ -319,6 +382,7 @@ export function Score({
         showLyrics={showLyrics}
         onShowLyrics={setShowLyrics}
         wideExpanded={wideExpanded}
+        desktopFull={fullScore && !phone}
         scoreWidth={scoreWidth}
         firstBar={firstBar}
       />
@@ -365,6 +429,7 @@ export function Score({
           (wideExpanded ? ' wide-expanded' : '')
         }
         data-notation={style}
+        data-quiet={(!phone && quiet && running && !popup) || undefined}
         data-compact={(phone && scoreWidth > 0 && scoreWidth < 265) || undefined}
         style={expanded || phone ? ({ '--score-zoom': zoom } as CSSProperties) : undefined}
       >
@@ -435,16 +500,20 @@ export function Score({
                 className="help"
                 aria-label={expanded ? '退出放大' : '放大线谱'}
                 aria-pressed={expanded}
-                title={expanded ? '退出放大（Esc）' : '放大线谱'}
-                onClick={() => {
-                  if (!expanded) setZoom(1)
-                  setExpanded(!expanded)
-                }}
+                title={expanded ? '退出专注（Esc）' : '专注（F）'}
+                aria-keyshortcuts="F"
+                onClick={() => focusScore()}
               >
                 {expanded ? <Minimize2 /> : <Maximize2 />}
                 <span>{expanded ? '退出专注' : '专注'}</span>
               </button>
-              <button className="help" aria-label="怎么看谱" onClick={help}>
+              <button
+                className="help"
+                aria-label="怎么看谱"
+                title="怎么看谱与快捷键（?）"
+                aria-keyshortcuts="?"
+                onClick={help}
+              >
                 <CircleHelp />
                 <span>怎么看谱</span>
               </button>
@@ -498,7 +567,12 @@ export function Score({
               <>
                 <div className="speed-block">
                   <div className="stepper">
-                    <button aria-label="减慢 5 BPM" onClick={() => speed(tempo - 5)} disabled={tempo <= 30}>
+                    <button
+                      aria-label="减慢 5 BPM"
+                      title="减慢 5 BPM（−）"
+                      onClick={() => speed(tempo - 5)}
+                      disabled={tempo <= 30}
+                    >
                       <Minus />
                     </button>
                     <button
@@ -509,7 +583,12 @@ export function Score({
                     >
                       {player.effectiveTempo} <span>BPM</span>
                     </button>
-                    <button aria-label="加快 5 BPM" onClick={() => speed(tempo + 5)} disabled={tempo >= 140}>
+                    <button
+                      aria-label="加快 5 BPM"
+                      title="加快 5 BPM（+）"
+                      onClick={() => speed(tempo + 5)}
+                      disabled={tempo >= 140}
+                    >
                       <Plus />
                     </button>
                   </div>
@@ -555,7 +634,8 @@ export function Score({
                   <button
                     className="tool"
                     aria-label="循环播放"
-                    title={loop ? '循环 ' + rangeLabel : '循环播放'}
+                    aria-keyshortcuts="L"
+                    title={(loop ? '循环 ' + rangeLabel : '循环播放') + '（L）'}
                     aria-pressed={!!loop || prefs.loop}
                     aria-expanded={popup === 'loop'}
                     onClick={() => setPopup(popup === 'loop' ? null : 'loop')}

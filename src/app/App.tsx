@@ -74,18 +74,18 @@ const reportToast = (text: string) => {
   if (text) toast(text, { timeout: 2600 })
 }
 
+// 切换到电脑布局时，手机栏目沿用同一地址。工具菜单先显示节拍器，调音只留顶栏入口。
+const desktopPage: Partial<Record<Page, Page>> = {
+  home: 'practice',
+  tools: 'metronome',
+  chordPractice: 'chords',
+}
+
 export function App() {
   const [location, navigate] = useLocation()
   const phone = usePhone()
   const routePage = pageFromLocation(location)
-  // 保留电脑端 / 的课堂入口。手机使用独立课程地址，旋转屏幕时仍留在原来的练习中。
-  const page = phone
-    ? routePage
-    : routePage === 'home'
-      ? 'practice'
-      : routePage === 'chordPractice'
-        ? 'chords'
-        : routePage
+  const page = phone ? routePage : (desktopPage[routePage] ?? routePage)
   useLastRoom(page, phone)
   const index = usePracticeStore((s) => s.saved.index)
   const done = usePracticeStore((s) => s.saved.done)
@@ -165,7 +165,7 @@ export function App() {
     ) {
       navigate(location, { replace: true, state: { ...entry, phoneFrom: previous } })
     }
-    window.scrollTo(0, phone ? (tabScroll.current[page] ?? 0) : 0)
+    window.scrollTo(0, tabScroll.current[page] ?? 0)
   }, [page, phone, location, navigate])
 
   useEffect(() => {
@@ -192,12 +192,23 @@ export function App() {
     }
     setMetroRunning(false)
     pause()
-    if (phone && !phoneParent[page]) tabScroll.current[page] = window.scrollY
-    // 切栏目只替换当前地址。进入详情才新增一条记录，导航栏返回时直接退这一层。
-    if (!phone) navigate(pathByPage[n])
-    else if (!phoneParent[n]) navigate(pathByPage[n], { replace: true })
-    else navigate(pathByPage[n], { state: { phoneFrom: page } })
+    if (page === 'library' || (phone && !phoneParent[page])) tabScroll.current[page] = window.scrollY
     show(null)
+    if (phone) {
+      // 手机切栏目只替换当前地址，进入详情才增加历史记录。
+      if (!phoneParent[n]) navigate(pathByPage[n], { replace: true })
+      else navigate(pathByPage[n], { state: { phoneFrom: page } })
+      return
+    }
+    // 电脑保留普通浏览历史。仅从曲库进入的详情可直接回退，外部链接打开时就地返回曲库。
+    if (n === 'library' && (page === 'song' || page === 'clips')) {
+      const entry = window.history.state
+      if (entry?.fromLibrary || entry?.phoneFrom === 'library') window.history.back()
+      else navigate(pathByPage.library, { replace: true })
+      return
+    }
+    const fromLibrary = page === 'library' && (n === 'song' || n === 'clips')
+    navigate(pathByPage[n], { state: fromLibrary ? { fromLibrary: true } : null })
   }
   function mark() {
     if (doneHere) {
@@ -343,6 +354,28 @@ export function App() {
             </li>
           )}
         </ol>
+        {!phone && page !== 'solfege' && (
+          <div className="desk-keys">
+            <span>
+              <Kbd>F</Kbd> 专注
+            </span>
+            <span>
+              <Kbd>L</Kbd> 循环设置
+            </span>
+            <span>
+              <Kbd>−</Kbd>
+              <Kbd>+</Kbd> 调速
+            </span>
+            {page === 'song' && (
+              <span>
+                <Kbd>G</Kbd> 全谱 / 分段
+              </span>
+            )}
+            <span>
+              <Kbd>?</Kbd> 看谱帮助
+            </span>
+          </div>
+        )}
         {page !== 'solfege' && (
           <p className="hint">
             点底栏的循环图标，选起止小节和提速方式。
@@ -453,7 +486,7 @@ export function App() {
         <main className="lesson-room">
           <div className="practice">
             {!phone && (
-              <>
+              <div className="desk-lesson-head">
                 <div className="lesson-line">
                   <button className="choose-course" onClick={() => open('route')} aria-haspopup="dialog">
                     <List />
@@ -470,7 +503,7 @@ export function App() {
                   <h1>{lesson.title}</h1>
                   <WaitBar compact lesson={lesson} player={player} />
                 </div>
-              </>
+              </div>
             )}
             <Score
               room={{

@@ -1,4 +1,4 @@
-import { startPage, actions, unexpectedRequest } from './session.mjs'
+import { startPage, actions, resize, unexpectedRequest } from './session.mjs'
 import { screenPath } from './screenshots.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
@@ -25,7 +25,12 @@ const pick = async (i) => {
 }
 const mode = () => at('.score-card').getAttribute('data-notation')
 const selected = () => at('.beat.selected').getAttribute('data-beat')
-const size = (width) => page.setViewportSize({ width, height: 844 })
+const size = async (width) => {
+  await resize(page, width)
+  // 同一个 /chords 在手机上是目录，从当前和弦进入练习后才有谱面。
+  if (await at('.phone-mode[data-page="chords"]').count()) await click('进入和弦练习')
+  await at('.score-card').waitFor()
+}
 const snap = async (name, selector = '.score-card') => {
   await page.mouse.move(1, 1)
   await page.waitForTimeout(180)
