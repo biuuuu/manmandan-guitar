@@ -10,11 +10,10 @@ body:has(.phone-mode) {
 body:has(.phone-tabs) #root {
   padding-bottom: calc(84px + var(--safe));
 }
-body:has(.play-dock) .phone-tabs {
-  display: none;
+body:has(.phone-head):not(:has(.phone-tabs, .play-dock)) #root {
+  padding-bottom: var(--safe);
 }
 .phone-head,
-.phone-tabs,
 .phone-home {
   max-width: 760px;
   margin: auto;
@@ -989,6 +988,16 @@ body:has(.phone-mode) .book-quick .quick-choice {
 body:has(.phone-mode) .book-actions button {
   min-height: 44px;
 }
+.phone-chords.book-page {
+  width: var(--body-width);
+  margin-bottom: 0;
+}
+.phone-chords .book-top .text-action {
+  margin-left: auto;
+  height: 44px;
+  gap: 4px;
+  color: var(--copper);
+}
 .phone-chords .book-directory.expanded {
   display: flex;
   flex-direction: column;
@@ -1002,23 +1011,35 @@ body:has(.phone-mode) .book-actions button {
 .phone-chords .book-grid {
   max-height: none;
   overflow: visible;
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
 }
 .phone-chords .book-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr 1fr 1.2fr;
   gap: 5px;
 }
 .phone-chords .book-tabs button {
   min-height: 40px;
-  padding: 0 10px;
+  min-width: 0;
+  padding: 0 2px;
 }
 .phone-chords .book-filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .phone-chords .book-filters > div {
-  min-width: 104px;
+  min-width: 0;
+}
+.phone-chords .book-filters button {
+  min-height: 42px;
+}
+.phone-chords .book-pick span {
+  font-size: 12px;
+}
+.phone-chords .book-star {
+  inset: 0 0 auto auto;
+  width: 40px;
+  height: 40px;
 }
 .phone-metro {
   display: grid;

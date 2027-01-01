@@ -1,4 +1,4 @@
-import { usePhone } from '../../hooks/usePhone'
+import { createTabView, usePhone } from '../../hooks/usePhone'
 import { Sheet } from '../../components/mobile/Sheet'
 import {
   ChevronDown,
@@ -32,6 +32,8 @@ import {
   type LibraryView,
 } from './catalogue'
 import lakeside from './lakeside.svg'
+
+const useLibraryView = createTabView(defaultView)
 
 function layerOf(item: Entry, study: Study) {
   const { song, index } = item
@@ -365,7 +367,7 @@ function SongGroup({
 export function Library({ playing, ...props }: StudyProps & { playing: boolean }) {
   const { study, go, change, blocked } = props
   const { mix } = useMix()
-  const [view, setView] = useState(defaultView)
+  const [view, setView] = useLibraryView()
   const [preview, setPreview] = useState<Entry>()
   const origin = useRef<{ id: string; top: number; y: number } | null>(null)
   const tools = useRef<HTMLDivElement>(null)

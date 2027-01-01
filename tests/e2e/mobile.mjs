@@ -32,6 +32,87 @@ const fits = async (label) => {
   )
   assert.deepEqual(result, [], label)
 }
+
+async function checkNavigation() {
+  // history.length 包含可前进的记录，当前位置才能判断“返回”是否真的退了一层。
+  const depth = async () => (await cdp.send('Page.getNavigationHistory')).currentIndex
+  const root = await depth()
+  const tab = async (name) => {
+    await at('.phone-tabs').getByRole('button', { name, exact: true }).tap()
+    await at('.phone-tabs button[aria-current=page]').filter({ hasText: name }).waitFor()
+    assert.equal(await depth(), root, name + ' 应平级切换')
+    assert.equal(await at('[aria-label=返回上级],.play-dock').count(), 0)
+  }
+  const child = async (entry, parent) => {
+    await tap(entry)
+    const back = at('.phone-head button[aria-label=返回上级]')
+    await back.waitFor()
+    assert.equal(await back.innerText(), parent)
+    assert.equal(await at('.phone-tabs').count(), 0)
+    assert.equal(await depth(), root + 1)
+    await fits(entry)
+  }
+  const returned = async (name) => {
+    await at('.phone-tabs button[aria-current=page]').filter({ hasText: name }).waitFor()
+    assert.equal(await depth(), root)
+  }
+  for (const name of ['曲库', '和弦', '练习', '工具', '曲库']) await tab(name)
+  await at('.song-option').first().waitFor()
+  await page.evaluate(() => scrollTo(0, 360))
+  await tab('工具')
+  await tab('曲库')
+  assert.equal(await page.evaluate(() => scrollY), 360)
+  await tab('曲库')
+  assert.equal(await page.evaluate(() => scrollY), 0)
+  const search = page.getByLabel('搜索曲目')
+  await search.fill('小星星')
+  await tab('和弦')
+  await tab('曲库')
+  assert.equal(await search.inputValue(), '小星星')
+  await search.clear()
+  for (const [name, entry] of [
+    ['曲库', '我的片段'],
+    ['工具', '节拍器'],
+    ['工具', '乐理手册'],
+    ['工具', '指板探索'],
+    ['练习', '指板探索'],
+    ['练习', '唱名练习'],
+    ['和弦', '查看 Am 和弦'],
+  ]) {
+    await tab(name)
+    await child(entry, name)
+    if (entry === '指板探索' && name === '工具') {
+      await page.reload()
+      await at('.explore').waitFor()
+      await page.goBack()
+      await returned(name)
+      await page.goForward()
+      await at('.explore').waitFor()
+      assert.equal(await at('[aria-label=返回上级]').innerText(), name)
+      // 返回后换栏目，再前进到同一个指板，按钮文字要与实际的返回位置一致。
+      await tap('返回上级')
+      await returned(name)
+      await tab('曲库')
+      await page.goForward()
+      await at('.explore').waitFor()
+      assert.equal(await at('[aria-label=返回上级]').innerText(), '曲库')
+      await tap('返回上级')
+      await returned('曲库')
+      continue
+    }
+    if (name === '和弦') {
+      for (const mode of ['分解和弦', '扫弦练习', '和弦转换', '逐弦检查']) {
+        await tap(mode)
+        assert.equal(await at('.phone-tabs').count(), 0)
+        assert.equal(await depth(), root + 1)
+      }
+    }
+    await tap('返回上级')
+    await returned(name)
+  }
+  await tab('练习')
+  console.log('四个栏目平级切换、保留位置和搜索、全部子页返回、刷新和前进后退通过')
+}
 try {
   // 在隔离的触屏上下文中记录常亮锁的申请和释放，禁止访问真实麦克风。
   await page.addInitScript(() => {
@@ -56,6 +137,7 @@ try {
   await startPage(page)
   assert.deepEqual(await at('.phone-tabs button').allTextContents(), ['练习', '曲库', '和弦', '工具'])
   await snap('home')
+  await checkNavigation()
   await tap('课程目录')
   await at('.lesson').first().tap()
   await tap('更多练习设置')
@@ -140,7 +222,8 @@ try {
   await tap('练习')
   await at('.phone-resume').tap()
   await at('.song-desk').waitFor()
-  await tap('返回曲库')
+  await tap('返回练习')
+  await tap('曲库')
   // 最窄视口放到最大时也保留每个和弦图独立的点击区域。
   await at('[data-song="xiangwozheyangderen"]').tap()
   await tap('更多练习设置')

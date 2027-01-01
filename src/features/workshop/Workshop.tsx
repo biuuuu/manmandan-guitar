@@ -451,8 +451,6 @@ export function Deck(
           isChord
             ? undefined
             : {
-                returnLabel: song ? '曲库' : '练习',
-                back: () => props.go(song ? 'library' : 'home'),
                 info: heading,
                 shortcut: props.shortcut,
                 listening: (player.mic.active || player.mic.error || player.completed) && (

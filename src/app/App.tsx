@@ -3,9 +3,9 @@ import { usePhone, useLastRoom } from '../hooks/usePhone'
 import { MixContext } from '../components/MixContext'
 import { Mixer, Accompaniment } from '../components/Accompaniment'
 import { Navigation } from './Navigation'
-import { pathByPage, pageFromLocation, type Page } from './routes'
+import { pathByPage, pageFromLocation, phoneParent, type Page } from './routes'
 import { Alert, Button, Kbd, ProgressBar, Toast, toast } from '@heroui/react'
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'wouter'
 import {
   ArrowRight,
@@ -79,8 +79,14 @@ export function App() {
   const phone = usePhone()
   const routePage = pageFromLocation(location)
   // 保留电脑端 / 的课堂入口。手机使用独立课程地址，旋转屏幕时仍留在原来的练习中。
-  const page = !phone && routePage === 'home' ? 'practice' : routePage
-  useLastRoom(page)
+  const page = phone
+    ? routePage
+    : routePage === 'home'
+      ? 'practice'
+      : routePage === 'chordPractice'
+        ? 'chords'
+        : routePage
+  useLastRoom(page, phone)
   const index = usePracticeStore((s) => s.saved.index)
   const done = usePracticeStore((s) => s.saved.done)
   const prefs = usePracticeStore((s) => s.saved.prefs)
@@ -141,8 +147,26 @@ export function App() {
     pause()
     show(tunerLink ? 'tune' : null)
     if (tunerLink) navigate(pathByPage.home, { replace: true })
-    window.scrollTo(0, 0)
   }, [page, pause, location, navigate])
+
+  // 只在换页时恢复浏览位置。跨过手机断点或旋转屏幕不应将当前列表拉回顶部。
+  const tabScroll = useRef<Partial<Record<Page, number>>>({})
+  useLayoutEffect(() => {
+    const previous = prevPage.current
+    if (previous === page) return
+    // 子页退回后切换栏目，再用浏览器“前进”进入旧子页时，上一级已被替换。
+    const entry = window.history.state
+    if (
+      phone &&
+      !phoneParent[previous] &&
+      phoneParent[page] &&
+      entry?.phoneFrom &&
+      entry.phoneFrom !== previous
+    ) {
+      navigate(location, { replace: true, state: { ...entry, phoneFrom: previous } })
+    }
+    window.scrollTo(0, phone ? (tabScroll.current[page] ?? 0) : 0)
+  }, [page, phone, location, navigate])
 
   useEffect(() => {
     // 只累计实际播放或刚进行过拨弦操作的时间，切后台或阅读说明时暂停。
@@ -154,19 +178,26 @@ export function App() {
   }, [active, modal, tickClock])
 
   const select = (n: number) => {
-    pause()
     save({ index: n })
-    navigate(pathByPage.practice)
+    if (page !== 'practice') return goPage('practice')
+    pause()
+    if (!phone && routePage === 'home') navigate(pathByPage.practice)
     show(null)
     window.scrollTo(0, 0)
   }
-  const goPage = (n: Page) => {
-    if (page === n) return
+  function goPage(n: Page) {
+    if (page === n) {
+      if (phone && !phoneParent[n]) window.scrollTo(0, 0)
+      return
+    }
     setMetroRunning(false)
     pause()
-    navigate(pathByPage[n])
+    if (phone && !phoneParent[page]) tabScroll.current[page] = window.scrollY
+    // 切栏目只替换当前地址。进入详情才新增一条记录，导航栏返回时直接退这一层。
+    if (!phone) navigate(pathByPage[n])
+    else if (!phoneParent[n]) navigate(pathByPage[n], { replace: true })
+    else navigate(pathByPage[n], { state: { phoneFrom: page } })
     show(null)
-    window.scrollTo(0, 0)
   }
   function mark() {
     if (doneHere) {
@@ -296,7 +327,7 @@ export function App() {
             线上数字表示品位，0 是空弦。有固定手形的练习可选「和弦 × 谱」，左手按上方和弦，右手拨 ×
             标出的弦。和弦图上方的 × 则表示那根弦不弹。
           </li>
-          {(page === 'song' || page === 'practice' || page === 'chords') && (
+          {['song', 'practice', 'chords', 'chordPractice'].includes(page) && (
             <li>
               指板上的橙点是当前音，绿点是可以留在原位的手指。橙点带绿圈时，弹完也可以继续按住。换和弦或弹空弦时，跟着新提示调整手形。
               「指法」中的 1 到 4 依次代表食指、中指、无名指和小指。标明「数字为品位」时按品号找音。
@@ -443,8 +474,6 @@ export function App() {
             )}
             <Score
               room={{
-                back: () => goPage('home'),
-                returnLabel: '练习',
                 shortcut: (
                   <button aria-label="课程目录" onClick={() => open('route')}>
                     <List />
@@ -552,8 +581,8 @@ export function App() {
         </Suspense>
       ) : page === 'training' ? (
         <Fundamentals {...studyProps} />
-      ) : page === 'chords' ? (
-        <ChordBook {...studyProps} />
+      ) : page === 'chords' || page === 'chordPractice' ? (
+        <ChordBook key={page} {...studyProps} directoryOnly={phone && page === 'chords'} />
       ) : page === 'metronome' ? (
         <Metronome
           options={metronome}

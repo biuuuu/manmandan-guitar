@@ -429,6 +429,7 @@ try {
   ]) {
     await page.setViewportSize({ width, height: 844 })
     await fits('和弦库')
+    if (width <= 675 && (await btn('进入和弦练习').isVisible())) await click('进入和弦练习')
     if (width <= 900) {
       await click('Am')
       if (width === 390) await snap('chord-mobile')

@@ -20,7 +20,7 @@ export async function startPage(page) {
 
 export const actions = (page) => async (name) => {
   const button = (label) => page.getByRole('button', { name: label, exact: true }).first()
-  // 手机跟练时主导航由播放器替代，先回到来源页再切换底部栏目。
+  // 子页只有返回按钮。先退回来源栏目，再走实际的底部导航。
   const phone = page.viewportSize()?.width <= 675
   const dest = {
     练习室: '练习',
@@ -40,7 +40,11 @@ export const actions = (page) => async (name) => {
       await page.locator('.phone-title > button, .phone-head > button[aria-label="返回上级"]').first().click()
     }
     await page.locator('.phone-tabs').getByRole('button', { name: dest, exact: true }).click()
-    if (['练习曲库', '和弦库'].includes(name)) return
+    if (name === '练习曲库') return
+    if (name === '和弦库') {
+      await button('进入和弦练习').click()
+      return
+    }
     if (name === '练习室') {
       await button('课程目录').click()
       await page.locator('.lesson[aria-current=step]').click()

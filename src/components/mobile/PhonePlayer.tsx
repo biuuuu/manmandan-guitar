@@ -25,10 +25,9 @@ import { LoopPanel } from '../LoopPanel'
 import type { Player } from '../../hooks/player'
 import type { Lesson } from '../../lib/music'
 import { tabStyleFor } from '../../lib/notation'
+import { usePhoneBack } from '../../hooks/usePhone'
 
 export type PhoneRoom = {
-  returnLabel: string
-  back: () => void
   info: ReactNode
   shortcut?: ReactNode
   pager?: ReactNode
@@ -64,6 +63,7 @@ export function PhoneHeading({
   stepBy,
 }: HeadingProps) {
   const [more, show] = useState(false)
+  const parent = usePhoneBack()
   const { prefs, setPrefs } = useMix()
   const hasLyrics = !!lesson.vocalLyrics?.length || lesson.steps.some((s) => s.lyric)
   const simple = tabStyleFor(lesson, prefs.tabStyle) === '入门' && !lesson.barBeats
@@ -75,10 +75,10 @@ export function PhoneHeading({
             <Minimize2 />
             退出
           </button>
-        ) : room ? (
-          <button onClick={room.back} aria-label={'返回' + room.returnLabel}>
+        ) : room && parent ? (
+          <button onClick={parent.back} aria-label={'返回' + parent.label}>
             <ChevronLeft />
-            {room.returnLabel}
+            {parent.label}
           </button>
         ) : (
           <button onClick={() => focus()} aria-label="放大线谱">

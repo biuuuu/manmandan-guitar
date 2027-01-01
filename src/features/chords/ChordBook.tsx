@@ -1,8 +1,8 @@
-import { usePhone } from '../../hooks/usePhone'
+import { createTabView, usePhone } from '../../hooks/usePhone'
 import { Sheet } from '../../components/mobile/Sheet'
 import { SearchField } from '@heroui/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftRight, BookMarked, Check, ChevronDown, Star } from 'lucide-react'
+import { ArrowLeftRight, BookMarked, Check, ChevronDown, ChevronRight, Star } from 'lucide-react'
 import { AppSelect } from '../../components/ui/AppSelect'
 import { Tabs } from '../../components/Board'
 import { Diagram } from '../../components/ChordDiagram'
@@ -27,6 +27,7 @@ import type { Player } from '../../hooks/player'
 const filters = ['全部', '新手常用', '不用横按', '横按', '我的收藏'] as const
 type Filter = (typeof filters)[number]
 const defaults = { query: '', filter: '全部' as Filter, root: '', type: 'all' }
+const useChordView = createTabView(defaults)
 function results({ query, filter, root, type }: typeof defaults, favorites: ShapeName[]) {
   return searchChords(
     query,
@@ -135,16 +136,17 @@ function PracticeDetails({
   )
 }
 
-export function ChordBook(props: StudyProps) {
-  const { study, change } = props
+export function ChordBook(props: StudyProps & { directoryOnly: boolean }) {
+  const { study, change, directoryOnly } = props
   const { chord, favorites, done, second, chordMode } = study
   const switching = chordMode === '和弦转换'
   const strumming = chordMode === '扫弦练习'
   const pattern = chordMode === '分解和弦'
   const phone = usePhone()
-  const [criteria, setCriteria] = useState(defaults)
+  const [criteria, setCriteria] = useChordView()
   const { query, filter, root, type } = criteria
-  const [open, expand] = useState(false)
+  const [picker, expand] = useState(false)
+  const open = directoryOnly || picker
   const grid = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const matches = useMemo(() => results(criteria, favorites), [criteria, favorites])
@@ -165,7 +167,9 @@ export function ChordBook(props: StudyProps) {
     // 目录负责选起始和弦。若点中目标和弦就交换两者，不会出现相同手形互换。
     change({ chord: name, second: switching && name === second ? chord : second })
     if (!matches.includes(name)) setCriteria(defaults)
-    if (open) {
+    if (directoryOnly) {
+      props.go('chordPractice')
+    } else if (open) {
       expand(false)
       window.scrollTo(0, 0)
     }
@@ -206,7 +210,7 @@ export function ChordBook(props: StudyProps) {
       if (node) observer.observe(node)
     }
     return () => observer.disconnect()
-  }, [chord, open, criteria])
+  }, [chord, open, criteria, directoryOnly])
 
   const directory = (
     <div hidden={!open} id="book-directory" className={'book-directory' + (open ? ' expanded' : '')}>
@@ -221,7 +225,7 @@ export function ChordBook(props: StudyProps) {
           <SearchField.Input
             autoComplete="off"
             spellCheck={false}
-            placeholder="搜索和弦，如 Am、Fmaj7、Bb"
+            placeholder={phone ? '搜索和弦，如 Am、Fmaj7' : '搜索和弦，如 Am、Fmaj7、Bb'}
             onKeyDown={(e) => {
               if (e.nativeEvent.isComposing) return
               if (e.key === 'Enter' && matches.length) {
@@ -326,6 +330,26 @@ export function ChordBook(props: StudyProps) {
       )}
     </div>
   )
+  // 一级和弦库只负责查找和收藏，点选后才挂载练习播放器，切换练法时底栏不会跳变。
+  if (directoryOnly) {
+    return (
+      <main className="book-page phone-chords">
+        <div className="book-top">
+          <h1>
+            和弦库{' '}
+            <small>
+              {filtered ? matches.length + ' / ' : ''}
+              {chordNames.length}
+            </small>
+          </h1>
+          <button className="text-action" aria-label="进入和弦练习" onClick={() => props.go('chordPractice')}>
+            练习 {nameStyle(chord)} <ChevronRight />
+          </button>
+        </div>
+        {directory}
+      </main>
+    )
+  }
   return (
     <div
       className={'book-page' + (open && !phone ? ' browsing' : '')}

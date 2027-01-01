@@ -1,4 +1,4 @@
-import { lastKey } from '../hooks/usePhone'
+import { lastKey, usePhoneBack } from '../hooks/usePhone'
 import {
   AudioLines,
   BookOpen,
@@ -19,15 +19,15 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Brand } from '../components/Art'
 import { lessons } from '../lib/music'
 import { drills } from '../lib/repertoire'
-import type { Page } from './routes'
+import { phoneLabels, type Page } from './routes'
 import { usePracticeStore } from './store'
 import { fmt } from './storage'
 
 const tabs = [
-  ['home', '练习', Guitar],
-  ['library', '曲库', Library],
-  ['chords', '和弦', Shapes],
-  ['tools', '工具', SlidersHorizontal],
+  ['home', Guitar],
+  ['library', Library],
+  ['chords', Shapes],
+  ['tools', SlidersHorizontal],
 ] as const
 const practice = [
   ['route', '课程目录', BookOpen],
@@ -48,23 +48,14 @@ type Props = {
   page: Page
 }
 export function PhoneNav({ page, go, open, clock }: Props) {
-  const tab =
-    page === 'clips'
-      ? 'library'
-      : page === 'metronome' || page === 'guide'
-        ? 'tools'
-        : page === 'solfege' || page === 'explore'
-          ? 'home'
-          : page
-  const sub = page !== tab
-  const back = sub || page === 'chords'
+  const parent = usePhoneBack()
   return (
     <>
       <header className="phone-head">
-        {back ? (
-          <button aria-label="返回上级" onClick={() => go(sub ? tab : 'home')}>
+        {parent ? (
+          <button aria-label="返回上级" onClick={parent.back}>
             <ChevronLeft />
-            {tabs.find(([key]) => key === (sub ? tab : 'home'))?.[1]}
+            {parent.label}
           </button>
         ) : (
           <strong>
@@ -77,14 +68,16 @@ export function PhoneNav({ page, go, open, clock }: Props) {
           <Settings />
         </button>
       </header>
-      <nav className="phone-tabs" aria-label="主导航">
-        {tabs.map(([id, label, Icon]) => (
-          <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>
-            <Icon />
-            {label}
-          </button>
-        ))}
-      </nav>
+      {!parent && (
+        <nav className="phone-tabs" aria-label="主导航">
+          {tabs.map(([id, Icon]) => (
+            <button key={id} aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
+              <Icon />
+              {phoneLabels[id]}
+            </button>
+          ))}
+        </nav>
+      )}
     </>
   )
 }
@@ -119,7 +112,7 @@ export function PhoneHome({ page, open, go }: Props) {
       : recent === 'training'
         ? (['training', '基本功', drills[study.drill]?.title] as const)
         : recent === 'chords'
-          ? (['chords', '和弦', study.chord + ' · ' + study.chordMode] as const)
+          ? (['chordPractice', '和弦', study.chord + ' · ' + study.chordMode] as const)
           : recent === 'solfege'
             ? (['solfege', '听唱', '唱名练习'] as const)
             : recent === 'clips' && clips[clipIndex]

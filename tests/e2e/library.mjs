@@ -95,6 +95,8 @@ try {
   console.log('分版本收藏、原位续练、试听切换与进度隔离通过')
   for (const width of [1280, 880, 390, 320]) {
     await page.setViewportSize({ width, height: 700 })
+    // 等到对应的导航真正挂载，避免拿电脑列表的位置和手机返回后的位置做比较。
+    await page.locator(width <= 675 ? '.phone-tabs' : '.site-head').waitFor()
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
     const target = option('xiangwozheyangderen')
     const top = (await target.boundingBox()).y
