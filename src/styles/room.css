@@ -1,6 +1,7 @@
 /* 练习室、曲库和工具共用同一套纸面、墨色与播放器语义。 */
 :root {
   --radius: 9px;
+  --site-height: 64px;
   --body-width: min(1200px, 90vw);
   --room-width: min(1200px, 90vw);
   --dock: clamp(72px, 9.5dvh, 86px);
@@ -63,7 +64,7 @@ h2 {
   width: var(--body-width);
   margin: auto;
   gap: clamp(42px, 6vw, 88px);
-  height: 64px;
+  height: var(--site-height);
 }
 .site-row .wordmark {
   color: #4d2216;
@@ -755,11 +756,11 @@ h2 {
 }
 @media (max-width: 900px) {
   :root {
+    --site-height: 58px;
     --body-width: 93vw;
     --room-width: 92vw;
   }
   .site-row {
-    height: 58px;
     gap: 5vw;
   }
   .head-actions .time {
@@ -781,6 +782,7 @@ h2 {
 }
 @media (max-width: 675px) {
   :root {
+    --site-height: 54px;
     --body-width: calc(100% - 24px);
     --room-width: calc(100% - 32px);
     --board-h: 158px;
@@ -789,7 +791,6 @@ h2 {
   .site-row {
     gap: 0;
     justify-content: space-between;
-    height: 54px;
   }
   .site-row .wordmark {
     min-height: 44px;
@@ -1061,10 +1062,8 @@ h2 {
 }
 @media (max-height: 740px) and (max-width: 675px) {
   :root {
+    --site-height: 48px;
     --dock: 62px;
-  }
-  .site-row {
-    height: 48px;
   }
   .lesson-head .listen-mode > div button {
     height: 35px;
@@ -1156,4 +1155,38 @@ h2 {
   .card-heading .range-status .range-short {
     display: inline;
   }
+}
+
+/* 手动翻谱后，恢复按钮跟着底栏，谱面和播放键都留在原处。 */
+.score-workspace.manual-scroll::after {
+  content: '';
+  display: block;
+  height: 52px;
+}
+.play-dock .resume-follow {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--player);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 20px;
+  box-shadow: 0 2px 10px #201b1826;
+}
+.play-dock .resume-follow svg {
+  width: 17px;
+  height: 17px;
+}
+.play-dock .resume-follow span {
+  padding-left: 8px;
+  border-left: 1px solid #ffffff55;
+  font-size: 12px;
 }

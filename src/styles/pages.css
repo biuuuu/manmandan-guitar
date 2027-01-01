@@ -557,3 +557,146 @@ body:has(.book-page.browsing) .play-dock {
     min-height: 36px;
   }
 }
+
+/* 全谱下保留翻页和定位入口，专注时滚动容器切换成谱面本身。 */
+.song-desk .score-workspace.full-score > .card-heading {
+  position: sticky;
+  top: calc(var(--site-height) + 1px);
+  z-index: 6;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding-block: 6px;
+}
+.song-desk .score-workspace.expanded.full-score {
+  padding-top: 0;
+}
+.song-desk .score-workspace.expanded.full-score > .card-heading {
+  top: 0;
+}
+.song-desk .locate-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--action);
+}
+.locate-bar svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 675px) {
+  .song-desk .deck-title:not(:has(.listen-mode)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .song-desk .deck-title:not(:has(.listen-mode)) > div:first-child {
+    display: contents;
+  }
+  .song-desk .deck-title:not(:has(.listen-mode)) p {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+@container score (max-width: 740px) {
+  .song-desk .score-workspace > .card-heading:has(.phrase-controls) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px 0;
+    align-items: center;
+  }
+  .song-desk .score-workspace .phrase-controls,
+  .song-desk .score-workspace .score-actions {
+    display: contents;
+  }
+  .song-desk .score-workspace .focus-title {
+    grid-column: 1/6;
+    width: auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .song-desk .score-workspace .score-zoom {
+    grid-column: 6/-1;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .song-desk .score-workspace .score-title {
+    grid-column: 1/5;
+  }
+  .song-desk .score-workspace .score-title h2 {
+    display: none;
+  }
+  .song-desk .phrase-controls > .score-modes {
+    grid-column: 5/-1;
+    justify-self: end;
+  }
+  .song-desk .phrase-navigation {
+    grid-column: 1/8;
+    justify-self: start;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .song-desk .phrase-controls .phrase-trigger {
+    padding-inline: 3px;
+    min-height: 36px;
+  }
+  .song-desk .phrase-controls .phrase-loop,
+  .song-desk .locate-bar {
+    grid-column: 8/10;
+    justify-self: center;
+    width: 38px;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0;
+  }
+  .song-desk .phrase-loop span,
+  .song-desk .locate-bar span,
+  .song-desk .score-actions .help span {
+    display: none;
+  }
+  .song-desk .full-score .phrase-navigation {
+    grid-column: 1/6;
+  }
+  .song-desk .full-score .locate-bar {
+    grid-column: 6/10;
+    width: auto;
+    justify-self: end;
+    margin-right: 8px;
+  }
+  .song-desk .full-score .locate-bar span {
+    display: inline;
+  }
+  .song-desk .score-workspace .score-actions .help {
+    grid-column: 10/12;
+    justify-self: start;
+    width: 36px;
+    min-width: 0;
+  }
+  .song-desk .score-workspace .score-actions .help:last-child {
+    grid-column: 12/-1;
+    justify-self: end;
+  }
+}
+@container score (max-width: 380px) {
+  /* 短屏滚到页尾时，时值或指法换行不应带动上方琴谱。 */
+  .song-desk .rhythm-readout {
+    display: grid;
+    min-height: 52px;
+  }
+  .song-desk .finger-readout {
+    min-height: 66px;
+  }
+  .song-desk .score-workspace .tabs button {
+    font-size: 12px;
+    min-width: 34px;
+    padding-inline: 5px;
+  }
+  .song-desk .phrase-trigger small {
+    display: none;
+  }
+}

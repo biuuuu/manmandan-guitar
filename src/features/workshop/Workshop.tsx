@@ -89,6 +89,9 @@ export function Deck(
     [lesson, originalCapo, usesCapo],
   )
   const pageBars = song ? prefs.tabPageSize : 2
+  // 全谱只切换当前曲目的显示范围，保留分页偏好和播放器的整曲坐标。
+  const [fullScore, setFullScore] = useState(false)
+  const [heldPage, holdPage] = useState<number | null>(null)
   const speedKey = song?.id ?? lesson.id
   const tempo = props.tempos[speedKey] ?? lesson.tempo
   const player = usePlayer(practiceLesson, tempo, prefs, report, (song ? 'song:' : 'study:') + speedKey)
@@ -99,20 +102,31 @@ export function Deck(
     0,
     measures.findIndex((m) => cursor < m.end),
   )
+  // 手动翻谱只固定可见范围；换页、暂停或点谱时仍使用真实播放进度。
+  const viewBar = !fullScore && heldPage && (player.running || player.mic.active) ? heldPage - 1 : currentBar
   const activeRange =
     customRange &&
     customRange.last <= measures.length &&
-    currentBar >= customRange.first - 1 &&
-    currentBar < customRange.last
+    viewBar >= customRange.first - 1 &&
+    viewBar < customRange.last
       ? customRange
       : null
-  const phrase = Math.floor(currentBar / pageBars)
-  const firstBar = activeRange ? activeRange.first - 1 : phrase * pageBars
+  const phrase = Math.floor(viewBar / pageBars)
+  const firstBar = fullScore ? 0 : activeRange ? activeRange.first - 1 : phrase * pageBars
   const startBar = firstBar + 1
-  const endBar = activeRange ? activeRange.last : Math.min(firstBar + pageBars, measures.length)
+  const endBar = fullScore
+    ? measures.length
+    : activeRange
+      ? activeRange.last
+      : Math.min(firstBar + pageBars, measures.length)
   const barCount = endBar - firstBar
   const offset = measures[firstBar]?.start ?? 0
   const isolated = loop?.first === startBar && loop.last === endBar
+  const loopLabel = isolated
+    ? '取消单句循环'
+    : barCount === 2
+      ? '循环这两小节'
+      : '循环这 ' + barCount + ' 小节'
   const sections = useMemo(() => {
     const list: { label: string; bar: number }[] = []
     measures.forEach((m, i) => {
@@ -128,19 +142,25 @@ export function Deck(
   }, [measures, practiceLesson.steps])
   // 只切分显示内容。音频时钟、循环起止和持久化始终使用整曲坐标。
   const visible = useMemo(
-    () => sliceLesson(practiceLesson, measures, firstBar, endBar),
-    [practiceLesson, measures, firstBar, endBar],
+    () => (fullScore ? practiceLesson : sliceLesson(practiceLesson, measures, firstBar, endBar)),
+    [practiceLesson, measures, firstBar, endBar, fullScore],
   )
   const grips = useMemo(() => (song ? songGrips(practiceLesson.steps) : []), [song, practiceLesson.steps])
+  // 全谱仍按当前练习页提示指法，避免把整首曲子的所有品位堆到指板上。
+  const boardStart = fullScore ? measures[phrase * pageBars].start : offset
+  const boardEnd = fullScore
+    ? measures[Math.min((phrase + 1) * pageBars, measures.length) - 1].end
+    : measures[endBar - 1].end
   const { pageMarks, maxFret } = useMemo(() => {
     // 原谱会将长音拆成多个播放格。每个弦位只标一次，并忽略休止格。
     const positions = new Map<string, Position>()
     let maxFret = 5
-    for (const [i, step] of visible.steps.entries()) {
+    for (let i = boardStart; i < boardEnd; i++) {
+      const step = practiceLesson.steps[i]
       if (step.rest) continue
       // 伴奏手形有时比本页旋律更高，换拍时也保持同样的指板宽度。
-      const grip = grips[offset + i]
-      if (grip && (i === 0 || grip !== grips[offset + i - 1])) {
+      const grip = grips[i]
+      if (grip && (i === boardStart || grip !== grips[i - 1])) {
         for (const p of grip.positions) maxFret = Math.max(maxFret, p.fret)
       }
       for (const pos of step.notes) {
@@ -150,7 +170,7 @@ export function Deck(
       }
     }
     return { pageMarks: [...positions.values()], maxFret }
-  }, [visible, grips, offset])
+  }, [practiceLesson.steps, grips, boardStart, boardEnd])
   const step = practiceLesson.steps[cursor]
   const grip = peek || player.preview ? undefined : grips[cursor]
   const shape = song || step?.rest ? undefined : step?.chord
@@ -177,13 +197,14 @@ export function Deck(
   }
   function resizePage(tabPageSize: TabPageSize) {
     setCustomRange(null)
+    setFullScore(false)
     setPrefs({ ...prefs, tabPageSize })
   }
   function go(n: number) {
     setCustomRange(null)
     const target = Math.max(0, Math.min(n * pageBars, measures.length - 1))
     const last = Math.min(target + pageBars, measures.length)
-    if (loop && isolated) {
+    if (!fullScore && loop && isolated) {
       player.chooseLoop({ ...loop, first: target + 1, last })
     } else seek(measures[target].start, false)
   }
@@ -202,6 +223,7 @@ export function Deck(
   function selectRange(first: number, last: number, loopRange = false) {
     const a = Math.max(1, Math.min(first, last))
     const b = Math.min(measures.length, Math.max(first, last))
+    setFullScore(false)
     setCustomRange({ first: a, last: b })
     if (loopRange) {
       player.chooseLoop({
@@ -359,6 +381,8 @@ export function Deck(
       )}
       <Score
         firstBar={startBar}
+        fullScore={fullScore}
+        holdPage={holdPage}
         board={
           <Board
             collapsible
@@ -396,55 +420,74 @@ export function Deck(
                       key={size}
                       size="sm"
                       variant="ghost"
-                      isSelected={!activeRange && size === prefs.tabPageSize}
-                      aria-pressed={!activeRange && size === prefs.tabPageSize}
+                      isSelected={!fullScore && !activeRange && size === prefs.tabPageSize}
+                      aria-pressed={!fullScore && !activeRange && size === prefs.tabPageSize}
                       onChange={() => resizePage(size)}
                     >
                       {size} 小节
                     </ToggleButton>
                   ))}
+                  <button
+                    type="button"
+                    aria-pressed={fullScore}
+                    title="连续查看全部小节"
+                    onClick={() => {
+                      setCustomRange(null)
+                      setFullScore(!fullScore)
+                    }}
+                  >
+                    全谱
+                  </button>
                 </div>
               </div>
               <div className="phrase-navigation">
-                <button
-                  className="tool"
-                  aria-label="上一句"
-                  disabled={firstBar === 0}
-                  onClick={() => stepPage(-1)}
-                >
-                  <ChevronLeft />
-                </button>
+                {!fullScore && (
+                  <button
+                    className="tool"
+                    aria-label="上一句"
+                    disabled={firstBar === 0}
+                    onClick={() => stepPage(-1)}
+                  >
+                    <ChevronLeft />
+                  </button>
+                )}
                 <BarPicker
-                  startBar={startBar}
-                  endBar={endBar}
+                  startBar={fullScore ? currentBar + 1 : startBar}
+                  endBar={fullScore ? currentBar + 1 : endBar}
                   totalBars={measures.length}
                   pageBars={pageBars}
                   currentPage={phrase}
                   customActive={!!activeRange}
                   sections={sections}
                   onSelectPage={go}
+                  onJump={fullScore ? (bar) => seek(measures[bar - 1].start, false) : undefined}
                   onSelectRange={selectRange}
                 />
-                <button
-                  className="tool"
-                  aria-label="下一句"
-                  disabled={endBar >= measures.length}
-                  onClick={() => stepPage(1)}
-                >
-                  <ChevronRight />
-                </button>
+                {!fullScore && (
+                  <button
+                    className="tool"
+                    aria-label="下一句"
+                    disabled={endBar >= measures.length}
+                    onClick={() => stepPage(1)}
+                  >
+                    <ChevronRight />
+                  </button>
+                )}
               </div>
-              <ToggleButton
-                size="sm"
-                variant="ghost"
-                className="pill"
-                isSelected={isolated}
-                aria-pressed={isolated}
-                onChange={() => focus(!isolated)}
-              >
-                <Repeat />
-                {isolated ? '取消单句循环' : barCount === 2 ? '循环这两小节' : '循环这 ' + barCount + ' 小节'}
-              </ToggleButton>
+              {!fullScore && (
+                <ToggleButton
+                  size="sm"
+                  variant="ghost"
+                  className="pill phrase-loop"
+                  aria-label={loopLabel}
+                  isSelected={isolated}
+                  aria-pressed={isolated}
+                  onChange={() => focus(!isolated)}
+                >
+                  <Repeat />
+                  <span>{loopLabel}</span>
+                </ToggleButton>
+              )}
             </div>
           )
         }

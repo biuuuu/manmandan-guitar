@@ -1,4 +1,4 @@
-import { equal, shapes, type Lesson } from './music.ts'
+import { equal, shapes, type Lesson, type VocalLyric } from './music.ts'
 import { measureRanges, scoreLengths } from './tablature.ts'
 
 export type TabStyle = '入门' | '进阶' | '和弦 × 谱'
@@ -203,4 +203,44 @@ export function notate(lesson: Timing) {
     }
   }
   return bars
+}
+
+// 先给最短的音留出一个品号的宽度，再按时值分配余下空间。只改变谱面排版，
+// 独立歌词轨也通过同一组间距映射，避免紧凑排版后歌词和起音错位。
+export function fitMeasure(notes: NotatedNote[], width: number) {
+  const widths: number[] = []
+  let available = width
+  let ticks = notes.reduce((sum, n) => sum + n.span, 0)
+  const minimum = Math.min(24, width / notes.length)
+  const order = notes.map((_, i) => i).sort((a, b) => notes[a].span - notes[b].span)
+  for (const i of order) {
+    const span = notes[i].span
+    widths[i] = Math.max(minimum, (available * span) / ticks)
+    ticks -= span
+    available -= widths[i]
+  }
+  function position(at: number) {
+    let x = 0
+    for (const [i, note] of notes.entries()) {
+      if (at < note.span) return (x + (widths[i] * at) / note.span) / width
+      x += widths[i]
+      at -= note.span
+    }
+    return 1
+  }
+  const anchor = Math.min(14, ...widths.map((w) => w / 2))
+  // 歌词有独立节奏。先为后续文字预留空间，再从左到右尽量贴近实际起音点。
+  function lyricCenters(items: VocalLyric[]) {
+    const sizes = items.map(({ text }) => text.length * (width < 300 ? 11 : 13) + 1)
+    let remaining = sizes.reduce((sum, n) => sum + n, 0)
+    let edge = 0
+    return items.map(({ at }, i) => {
+      const half = sizes[i] / 2
+      const center = Math.min(width - remaining + half, Math.max(edge + half, anchor + position(at) * width))
+      remaining -= sizes[i]
+      edge = center + half
+      return center / width
+    })
+  }
+  return { widths, anchor, digit: Math.max(11, minimum - 5), lyricCenters }
 }

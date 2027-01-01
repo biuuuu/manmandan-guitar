@@ -5,6 +5,7 @@ import { LoopPanel } from './LoopPanel'
 import { useCallback, useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
 import {
   CircleHelp,
+  LocateFixed,
   Drum,
   Maximize2,
   Minimize2,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react'
 import { clampBpm, loc, pitch, strings, type Lesson } from '../lib/music'
 import { type Player, type Prefs } from '../hooks/player'
+import { useManualScroll } from '../hooks/useManualScroll'
 import { MetronomeIcon } from './Art'
 import { RhythmicTab, ScoreModes } from './RhythmicTab'
 import { AppSlider } from './ui/AppSlider'
@@ -31,6 +33,8 @@ type ScoreProps = {
   extra?: ReactNode
   board?: ReactNode
   firstBar?: number
+  fullScore?: boolean
+  holdPage?: (first: number | null) => void
   lesson: Lesson
   advance?: (direction: number) => void
   player: Player
@@ -53,13 +57,15 @@ export function Score({
   extra,
   board,
   firstBar = 1,
+  fullScore = false,
+  holdPage,
 }: ScoreProps) {
   const { running, cursor, count, seek, toggle, peek } = player
   const { mix, metro } = useMix()
   const click = useScoreClick()
   const [popup, setPopup] = useState<'bpm' | 'volume' | 'loop' | 'click' | 'backing' | null>(null)
   const [expanded, setExpanded] = useState(false)
-  const [zoom, setZoom] = useState<1 | 1.2 | 1.4>(1.2)
+  const [zoom, setZoom] = useState<1 | 1.2 | 1.4>(1)
   const [cardWidth, setCardWidth] = useState(0)
   // 播放器会随谱页长度变换位置。歌词开关放在外层，避免翻页时重新开启。
   const [showLyrics, setShowLyrics] = useState(true)
@@ -161,16 +167,52 @@ export function Score({
       bar.classList.toggle('loop-muted', !!loop && (n < loop.first || n > loop.last))
     })
   }, [firstBar, loop, lesson, prefs.tabStyle, expanded, cardWidth, zoom])
+  const playing = running || player.mic.active
+  const { manual, resume } = useManualScroll(playing)
   useEffect(() => {
-    // 多行谱只在当前小节离开可见区域时翻动，不干扰用户手动看谱。
-    if (!running && !player.mic.active) return
-    const bar = cardRef.current?.querySelector<HTMLElement>('.beat.selected')?.closest('.bar')
-    if (!bar) return
-    const rect = bar.getBoundingClientRect()
-    if (rect.bottom > window.innerHeight - 105 || rect.top < 65)
-      bar.scrollIntoView({ block: 'center', inline: 'nearest' })
-  }, [cursor, running, player.mic.active, firstBar])
-  const wideExpanded = cardWidth > 0 && (expanded ? cardWidth / zoom : cardWidth) >= 1020
+    // 分页模式下同时锁定正在读的这一页。播放器仍然按整首曲子的坐标前进。
+    holdPage?.(manual && !fullScore ? firstBar : null)
+  }, [manual, fullScore, firstBar, holdPage])
+  const followBar = useCallback(
+    (force = false) => {
+      const card = cardRef.current
+      const bar = card?.querySelector<HTMLElement>('.beat.selected')?.closest('.bar')
+      if (!bar || !card) return
+      // 只沿纵轴跟随，给顶部工具栏、和弦图及底部播放器都留出位置。
+      const head = card.querySelector('.card-heading')!
+      const nav = expanded ? 0 : (document.querySelector('.site-head')?.getBoundingClientRect().height ?? 0)
+      const top = nav + (fullScore ? head.getBoundingClientRect().height : 0)
+      const bottom = ref.current?.getBoundingClientRect().top ?? window.innerHeight
+      const rect = bar.getBoundingClientRect()
+      const start = bar.querySelector('.tab-chord')?.getBoundingClientRect().top ?? rect.top - 26
+      if (!force && start >= top && rect.bottom + 60 < bottom) return
+      const delta = (rect.top + rect.bottom - top - bottom) / 2
+      if (expanded) card.scrollBy({ top: delta })
+      else window.scrollBy({ top: delta })
+    },
+    [expanded, fullScore],
+  )
+  function locate() {
+    resume()
+    followBar(true)
+  }
+  // 分页时游标相对当前页，播放器的 measures 则从曲首计数。跨小节再定位，避免逐拍抢滚动。
+  const songCursor = cursor + (measures[firstBar - 1]?.start ?? 0)
+  const measure = measures.findIndex((m) => songCursor < m.end)
+  const previousView = useRef({ measure, fullScore, expanded, zoom })
+  useEffect(() => {
+    const prev = previousView.current
+    previousView.current = { measure, fullScore, expanded, zoom }
+    // 自由翻谱时点暂停，屏幕应留在原处。只对主动切换视图或跳转小节重新定位。
+    const moved =
+      prev.fullScore !== fullScore ||
+      (fullScore && (prev.measure !== measure || prev.expanded !== expanded || prev.zoom !== zoom))
+    if (manual || (!playing && !moved)) return
+    const frame = requestAnimationFrame(() => followBar())
+    return () => cancelAnimationFrame(frame)
+  }, [measure, fullScore, expanded, playing, manual, firstBar, followBar, zoom, cardWidth])
+  const scoreWidth = expanded ? cardWidth / zoom : cardWidth
+  const wideExpanded = scoreWidth >= 1020
   const speed = (n: number) => setTempo(clampBpm(n))
   const style = tabStyleFor(lesson, prefs.tabStyle)
   // 短课的循环范围放在谱面工具行，避免开启循环后把最下方琴弦挤到底栏后面。
@@ -202,6 +244,8 @@ export function Score({
         showLyrics={showLyrics}
         onShowLyrics={setShowLyrics}
         wideExpanded={wideExpanded}
+        scoreWidth={scoreWidth}
+        firstBar={firstBar}
       />
     )
   return (
@@ -233,6 +277,8 @@ export function Score({
         }}
         className={
           'card score-card score-workspace' +
+          (fullScore ? ' full-score' : '') +
+          (manual ? ' manual-scroll' : '') +
           (expanded ? ' expanded' : '') +
           (wideExpanded ? ' wide-expanded' : '')
         }
@@ -255,6 +301,15 @@ export function Score({
             <ScoreModes lesson={lesson} prefs={prefs} setPrefs={setPrefs} />
           </div>
           {extra}
+          {fullScore &&
+            (manual ? (
+              <span className="locate-bar">自由翻谱</span>
+            ) : (
+              <button className="locate-bar" aria-label="定位当前小节" title="定位当前小节" onClick={locate}>
+                <LocateFixed />
+                <span>定位当前</span>
+              </button>
+            ))}
           {inlineRange && rangeStatus}
           <div className="score-actions">
             {expanded && (
@@ -271,7 +326,10 @@ export function Score({
               aria-label={expanded ? '退出放大' : '放大线谱'}
               aria-pressed={expanded}
               title={expanded ? '退出放大（Esc）' : '放大线谱'}
-              onClick={() => setExpanded(!expanded)}
+              onClick={() => {
+                if (!expanded) setZoom(1)
+                setExpanded(!expanded)
+              }}
             >
               {expanded ? <Minimize2 /> : <Maximize2 />}
               <span>{expanded ? '退出专注' : '专注'}</span>
@@ -293,6 +351,12 @@ export function Score({
             role="group"
             aria-label="跟练控制"
           >
+            {manual && playing && !popup && (
+              <button className="resume-follow" onClick={locate} aria-label="跟随播放">
+                <LocateFixed /> 跟随播放
+                {measure >= 0 && <span>第 {measure + 1} 小节</span>}
+              </button>
+            )}
             <div className="speed-block">
               <div className="stepper">
                 <button aria-label="减慢 5 BPM" onClick={() => speed(tempo - 5)} disabled={tempo <= 30}>

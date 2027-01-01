@@ -213,8 +213,14 @@ try {
   await expectBars('1–6', 6)
   await page.setViewportSize({ width: 320, height: 844 })
   await sizes('6 小节进阶谱')
-  const bars = at('.score-grid .bar')
-  assert.ok((await bars.last().boundingBox()).y > (await bars.first().boundingBox()).y)
+  // 等待 ResizeObserver 完成桌面双列到手机单列的重排，避免读取刚卸载的小节。
+  await page.waitForFunction(() => {
+    const bars = [...document.querySelectorAll('.score-grid .bar')]
+    return (
+      bars.length === 6 &&
+      bars.every((bar, i) => !i || bar.getBoundingClientRect().top > bars[i - 1].getBoundingClientRect().top)
+    )
+  })
   await page.setViewportSize({ width: 1366, height: 875 })
   await click('入门')
   await pageLength(2).click()

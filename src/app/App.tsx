@@ -27,6 +27,7 @@ import { ClipStudio } from '../features/clips/Clip'
 import { clipLesson } from '../features/clips/clipModel'
 import { Explore } from '../features/explore/Explore'
 import { Guide, Guidebook, Modal, Settings } from '../features/guide/Guide'
+import { LibraryLoading } from '../features/library/LibraryLoading'
 import { Metronome } from '../features/metronome/Metronome'
 import { Solfege } from '../features/solfege/SolfegePage'
 import { Tuner, WaitBar } from '../features/tuner/Tuner'
@@ -493,7 +494,7 @@ export function App() {
           </div>
         </main>
       ) : page === 'library' || page === 'song' ? (
-        <Suspense fallback={<main role="status">正在加载曲库…</main>}>
+        <Suspense fallback={<LibraryLoading song={page === 'song'} recent={study.recentSongs.length > 0} />}>
           <Library {...studyProps} playing={page === 'song'} />
         </Suspense>
       ) : page === 'training' ? (

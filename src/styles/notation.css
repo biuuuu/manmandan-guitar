@@ -44,7 +44,7 @@
   box-shadow: 0 24px 64px #201e2238;
 }
 .score-card.expanded > .score-grid {
-  zoom: var(--score-zoom, 1.2);
+  zoom: var(--score-zoom, 1);
 }
 /* 宽屏（普通与专注模式，有效宽度 ÷ 缩放 ≥ 1020px）下密排曲目与原谱统一 50%/50% 两小节同行。 */
 .study-layout .score-card.wide-expanded .score-grid.dense,
@@ -897,43 +897,80 @@
   }
 }
 
-/* 原谱一行一小节。上下为和弦图、三连音括号和歌词各留一行，窄屏只横向滚动谱面。 */
-.study-layout .score-grid.rhythmic.original-tab,
-.study-layout .score-grid.rhythmic.original-tab.long,
-.study-layout .score-grid.rhythmic.original-tab.long.with-chord,
-.study-layout .score-grid.rhythmic.original-tab.long.with-chord.with-lyrics,
-.study-layout .score-grid.rhythmic.original-tab:has(> .bar:nth-child(3)) {
+/* 和弦图和歌词按所在行预留高度。谱宽由容器决定，短音的留白由 fitMeasure 分配。 */
+.study-layout .score-card .score-grid.rhythmic.original-tab {
+  --score-digit: 17px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 154px;
-  overflow-x: auto;
-  margin-top: 8px;
-  margin-bottom: 14px;
-  padding-top: 98px;
-  padding-bottom: 68px;
-}
-.study-layout .score-grid.rhythmic.original-tab:has(.tab-section),
-.study-layout .score-grid.rhythmic.original-tab.long.with-chord:has(.tab-section),
-.study-layout .score-grid.rhythmic.original-tab.long.with-chord.with-lyrics:has(.tab-section) {
-  padding-top: 112px;
+  gap: 0;
+  margin: 4px 3px 8px 0;
 }
 .study-layout .score-grid.rhythmic.original-tab .tab-label {
   display: flex;
 }
-.study-layout .score-grid.rhythmic.original-tab.captioned.with-lyrics,
-.study-layout .score-grid.rhythmic.original-tab.long.with-chord.captioned.with-lyrics {
-  row-gap: 176px;
-  padding-bottom: 78px;
+.original-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding-top: 32px;
+  padding-bottom: calc(var(--depth) + 13px);
 }
-.original-tab {
-  --anchor: 14px;
+.original-row:has(.chord-name, .tab-section) {
+  padding-top: 62px;
 }
-.original-tab .bar .staff {
-  min-width: var(--min-staff-w, calc(var(--event-count) * 32px));
+.original-row:has(.tab-chord) {
+  padding-top: 90px;
+}
+.original-row:has(.tab-chord):has(.tab-section) {
+  padding-top: 110px;
+}
+.original-row:has(.tab-lyric, .beat-label) {
+  padding-bottom: calc(var(--depth) + 34px);
+}
+.original-tab.captioned .original-row:has(.tab-lyric) {
+  padding-bottom: calc(var(--depth) + 54px);
+}
+.original-row:has(.tab-tuplet) {
+  margin-bottom: 14px;
+}
+.measure-number {
+  position: absolute;
+  top: -24px;
+  left: calc(0px - var(--prefix));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray);
+}
+.original-row .bar + .bar .measure-number {
+  display: none;
+}
+/* 最后一个音的延音线止于小节线，附点和泛音标记也要给右边界留白。 */
+.original-tab .beat:last-of-type .tab-tie {
+  width: calc(100% - var(--center) - 7px);
+}
+.original-tab .beat:last-of-type .tab-dot {
+  left: min(calc(var(--center) + var(--dot-gap)), calc(100% - 5px));
+}
+.original-tab .beat .tab-number[data-harmonic] {
+  font-size: 12px;
+  letter-spacing: -0.5px;
+  width: 30px;
+  transform: translateY(-50%) scaleX(0.78);
+  border-radius: 5px;
+}
+.original-tab .beat:has(.tab-mark + .tab-mark) .tab-number {
+  height: min(17%, calc(var(--digit) + 2px));
+  line-height: 1;
+}
+.original-tab .beat:last-of-type .tab-chord {
+  left: min(var(--center), calc(100% - 24px));
 }
 @media (max-width: 675px) {
-  .original-tab {
-    --anchor: 12px;
+  .study-layout .score-card .score-grid.rhythmic.original-tab .staff {
+    height: clamp(88px, 11.5svh, 100px);
+  }
+  .study-layout .score-card .score-grid.rhythmic.original-tab {
+    --score-digit: 15px;
   }
 }
 .original-tab .beat:has(.chord-name:not(.tab-chord)) .tab-section {
@@ -982,9 +1019,6 @@
   .score-grid.rhythmic.has-diagrams.long.with-chord.captioned.with-lyrics {
     row-gap: 168px;
   }
-}
-.original-row {
-  display: contents;
 }
 /* 整首统一两小节同行时固定 50%/50% 平分；行内变拍为第二小节的拍号留出间距，窄屏统一回落为一小节一行。 */
 @container score (min-width: 720px) {

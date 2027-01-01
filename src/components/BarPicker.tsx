@@ -17,6 +17,7 @@ type Props = {
   customActive: boolean
   sections: BarSection[]
   onSelectPage: (pageIndex: number) => void
+  onJump?: (bar: number) => void
   onSelectRange: (first: number, last: number, loopRange?: boolean) => void
 }
 
@@ -30,6 +31,7 @@ export function BarPicker({
   customActive,
   sections,
   onSelectPage,
+  onJump,
   onSelectRange,
 }: Props) {
   const [open, setOpen] = useState(false)
@@ -122,7 +124,8 @@ export function BarPicker({
                           type="button"
                           className={'bar-picker-chip' + (active ? ' active' : '')}
                           onClick={() => {
-                            onSelectPage(targetPage)
+                            if (onJump) onJump(s.bar)
+                            else onSelectPage(targetPage)
                             setOpen(false)
                           }}
                         >

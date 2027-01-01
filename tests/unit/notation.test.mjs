@@ -4,7 +4,7 @@ import { lessons, shapes } from '../../src/lib/music.ts'
 import { arrange, chordLesson, drills } from '../../src/lib/repertoire.ts'
 import { songs } from '../../src/data/scores/index.ts'
 import { scaleLesson, ranges, directions } from '../../src/lib/solfege.ts'
-import { canUseCrosses, notate, tabStyleFor, values } from '../../src/lib/notation.ts'
+import { canUseCrosses, fitMeasure, notate, tabStyleFor, values } from '../../src/lib/notation.ts'
 
 const chords = Object.keys(shapes).flatMap((name) => [chordLesson(name, false), chordLesson(name, true)])
 const scales = ranges.flatMap((range) => directions.map((dir) => scaleLesson(range, dir)))
@@ -121,4 +121,20 @@ test('仅能用给定和弦手形弹出的音才可用 × 省略品号', () => {
     assert.equal(tabStyleFor(l, '和弦 × 谱'), '进阶')
     assert.equal(tabStyleFor(l, '入门'), '入门')
   }
+})
+
+test('窄屏按小节分配谱宽，短音和独立歌词有空间且不改变时值', () => {
+  const notes = [{ span: 48 }, { span: 24 }, { span: 12 }, { span: 6 }, { span: 3 }, { span: 3 }]
+  for (const width of [160, 248, 320, 768]) {
+    const { widths, lyricCenters } = fitMeasure(notes, width)
+    assert.ok(Math.abs(widths.reduce((sum, n) => sum + n, 0) - width) < 1e-6)
+    assert.ok(widths.every((n) => n >= 24))
+    assert.ok(widths[0] >= widths[1] && widths[1] >= widths[2])
+    const centers = lyricCenters([0, 24, 48, 84, 90, 93].map((at) => ({ at, text: '字' })))
+    assert.ok(centers.every((x, i) => x > 0 && x < 1 && (!i || (x - centers[i - 1]) * width > 10)))
+  }
+  assert.deepEqual(
+    notes.map((n) => n.span),
+    [48, 24, 12, 6, 3, 3],
+  )
 })
