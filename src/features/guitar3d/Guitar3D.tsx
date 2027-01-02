@@ -117,8 +117,8 @@ function Stage({
   )
 }
 
-type Props = { player: Player; close: () => void }
-export function Guitar3D({ player, close }: Props) {
+type Props = { player: Player; close: () => void; collapse?: () => void }
+export function Guitar3D({ player, close, collapse }: Props) {
   const { lesson, rate, setRate, peek, preview } = player
   const [view, setView] = useState<View>('左手')
   const [opacity, setOpacity] = useState(0.65)
@@ -135,6 +135,8 @@ export function Guitar3D({ player, close }: Props) {
   const [studyRate, changeStudyRate] = useState(0.75)
   const elapsed = useRef(0)
   const panel = useRef<HTMLDialogElement>(null)
+  const optionsRef = useRef<HTMLDivElement>(null)
+  const sheetDrag = useRef<number | null>(null)
   const storage = 'manmandan:fingers:v1:' + lesson.id
   const [correction, correct] = useState(() => ({ storage, values: readOverrides(storage) }))
   const overrides = useMemo(
@@ -179,6 +181,17 @@ export function Guitar3D({ player, close }: Props) {
     dialog.showModal()
     return () => dialog.close()
   }, [large])
+  // 点设置面板外区域即可收起，但保留点击「显示与指号」按钮自身的开关行为。
+  useEffect(() => {
+    if (!options) return
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target
+      if (target instanceof Element && target.closest('.g3-options, .g3-settings-btn')) return
+      setOptions(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [options])
   useEffect(() => {
     if (!moving || !demo) return
     let last = performance.now(),
@@ -261,6 +274,7 @@ export function Guitar3D({ player, close }: Props) {
     !previewPose &&
     !shown.step.rest &&
     shown.step.notes.filter((p) => p.fret && !p.unknownFret && !p.harmonic)
+  const transparency = Math.round(100 * (1 - opacity))
   const caption = study || (player.count ? '预备 · ' + player.count : action(shown))
   const label = large ? '退出全屏' : '放大 3D 指法'
   const held = shown.fingers
@@ -301,14 +315,11 @@ export function Guitar3D({ player, close }: Props) {
       aria-label="3D 指法"
       onCancel={(e) => {
         e.preventDefault()
-        setLarge(false)
+        if (options) setOptions(false)
+        else setLarge(false)
       }}
     >
       <div className="g3-top">
-        <button className="g3-back" onClick={close} aria-label="返回平面指板">
-          <X />
-          <span>平面指板</span>
-        </button>
         <div className="g3-views" role="group" aria-label="观察视角">
           {views.map((name) => (
             <button
@@ -324,70 +335,28 @@ export function Guitar3D({ player, close }: Props) {
           ))}
         </div>
         <button
-          className="g3-icon"
+          className="g3-settings-btn"
           title="显示与指号"
           aria-label="显示与指号"
           aria-expanded={options}
           onClick={() => setOptions(!options)}
         >
           <Settings2 />
+          <span>显示</span>
         </button>
         <button className="g3-icon" title={label} aria-label={label} onClick={() => setLarge(!large)}>
           {large ? <Minimize2 /> : <Expand />}
         </button>
+        <button className="g3-back" onClick={close} aria-label="返回平面指板">
+          <X />
+          <span>平面指板</span>
+        </button>
+        {collapse && !large && (
+          <button className="text-action g3-collapse" aria-expanded onClick={collapse}>
+            收起指板
+          </button>
+        )}
       </div>
-      {options && (
-        <div className="g3-options">
-          <div className="g3-key">
-            <span>当前音</span>
-            <span>留指</span>
-            <span>下一步</span>
-          </div>
-          <label>
-            手掌透明度
-            <input
-              type="range"
-              aria-label="手掌透明度"
-              min="0"
-              max="100"
-              value={Math.round(100 * (1 - opacity))}
-              onChange={(e) => setOpacity(1 - Number(e.target.value) / 100)}
-            />
-          </label>
-          <label>
-            <input type="checkbox" checked={guides} onChange={(e) => setGuides(e.target.checked)} />
-            指号和品位
-          </label>
-          <label>
-            <input type="checkbox" checked={anticipate} onChange={(e) => setAnticipate(e.target.checked)} />
-            下一步预告
-          </label>
-          {view === '左手' && (
-            <label className="g3-inset">
-              <input type="checkbox" checked={inset} onChange={(e) => setInset(e.target.checked)} />
-              右手小窗
-            </label>
-          )}
-          {editable &&
-            editable.map((p) => (
-              <label key={p.string}>
-                {loc(p)}
-                <select
-                  aria-label={loc(p) + '的左手指号'}
-                  value={overrides[keyFor(shown.start, p)] ?? 0}
-                  onChange={(e) => changeFinger(p, Number(e.target.value))}
-                >
-                  <option value={0}>默认指法</option>
-                  {left.slice(1).map((name, i) => (
-                    <option key={i} value={i + 1}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-        </div>
-      )}
       <div className="g3-space">
         <Stage
           moment={moment}
@@ -395,6 +364,105 @@ export function Guitar3D({ player, close }: Props) {
           zoom={zoom}
           capo={study ? 0 : (lesson.capo ?? 0)}
         />
+        {options && (
+          <>
+            <div className="g3-options-scrim" aria-hidden />
+            <div ref={optionsRef} className="g3-options" role="dialog" aria-label="显示与指号设置">
+              <div
+                className="g3-options-head"
+                onPointerDown={(e) => {
+                  if ((e.target as Element).closest('button')) return
+                  sheetDrag.current = e.clientY
+                  e.currentTarget.setPointerCapture(e.pointerId)
+                }}
+                onPointerMove={(e) => {
+                  if (sheetDrag.current !== null && optionsRef.current)
+                    optionsRef.current.style.translate =
+                      '0 ' + Math.max(0, e.clientY - sheetDrag.current) + 'px'
+                }}
+                onPointerUp={(e) => {
+                  if (sheetDrag.current !== null && e.clientY - sheetDrag.current > 48) setOptions(false)
+                  sheetDrag.current = null
+                  if (optionsRef.current) optionsRef.current.style.translate = ''
+                }}
+                onPointerCancel={() => {
+                  sheetDrag.current = null
+                  if (optionsRef.current) optionsRef.current.style.translate = ''
+                }}
+              >
+                <span className="g3-sheet-grip" aria-hidden />
+                <strong>显示与指号</strong>
+                <button className="g3-options-done" onClick={() => setOptions(false)}>
+                  完成
+                </button>
+              </div>
+              <div className="g3-options-body">
+                <div className="g3-key">
+                  <span>当前音</span>
+                  <span>留指</span>
+                  <span>下一步</span>
+                </div>
+                <div className="g3-slider-row">
+                  <div className="g3-slider-head">
+                    <span>手掌透明度</span>
+                    <em>{transparency}%</em>
+                  </div>
+                  <input
+                    type="range"
+                    aria-label="手掌透明度"
+                    min="0"
+                    max="100"
+                    value={transparency}
+                    style={{ '--pct': transparency + '%' } as React.CSSProperties}
+                    onChange={(e) => setOpacity(1 - Number(e.target.value) / 100)}
+                  />
+                </div>
+                <div className="g3-switches">
+                  <label className="g3-switch-row">
+                    <span>指号和品位</span>
+                    <input type="checkbox" checked={guides} onChange={(e) => setGuides(e.target.checked)} />
+                  </label>
+                  <label className="g3-switch-row">
+                    <span>下一步预告</span>
+                    <input
+                      type="checkbox"
+                      checked={anticipate}
+                      onChange={(e) => setAnticipate(e.target.checked)}
+                    />
+                  </label>
+                  {view === '左手' && (
+                    <label className="g3-switch-row g3-inset">
+                      <span>右手小窗</span>
+                      <input type="checkbox" checked={inset} onChange={(e) => setInset(e.target.checked)} />
+                    </label>
+                  )}
+                </div>
+                {editable && editable.length > 0 && (
+                  <div className="g3-fingering-group">
+                    <span className="g3-group-title">当前音左手指号</span>
+                    {editable.map((p) => (
+                      <label key={p.string} className="g3-select-row">
+                        <span>{loc(p)}</span>
+                        <select
+                          aria-label={loc(p) + '的左手指号'}
+                          value={overrides[keyFor(shown.start, p)] ?? 0}
+                          onChange={(e) => changeFinger(p, Number(e.target.value))}
+                        >
+                          <option value={0}>默认指法</option>
+                          {left.slice(1).map((name, i) => (
+                            <option key={i} value={i + 1}>
+                              {name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        )}
         <div className="g3-camera">
           <button title="拉近" aria-label="拉近镜头" onClick={() => setZoom((x) => x + 1)}>
             <Plus />

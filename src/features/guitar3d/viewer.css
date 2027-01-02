@@ -98,17 +98,48 @@
   gap: 4px;
 }
 .g3-top .g3-back {
-  padding-left: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-weight: 600;
   color: var(--copper);
+  background: var(--tint);
+  border: 1px solid var(--line);
+}
+.g3-top .g3-back:hover {
+  border-color: var(--copper-rim, var(--line));
+}
+.g3 .g3-collapse {
+  min-height: 32px;
+  padding: 4px 0;
+  margin-left: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray);
+}
+.g3 .g3-collapse:hover {
+  color: var(--copper);
+  background: transparent;
 }
 .g3-views {
-  margin-inline: auto;
+  margin-right: auto;
   gap: 3px;
 }
+.g3 .g3-settings-btn {
+  padding: 4px 10px;
+  min-height: 32px;
+  font-weight: 550;
+  color: var(--soft-ink);
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.g3 .g3-settings-btn:hover {
+  border-color: var(--copper-rim, var(--line));
+}
 .g3-views button[aria-pressed='true'],
-.g3-icon[aria-expanded='true'] {
+.g3 .g3-settings-btn[aria-expanded='true'] {
   background: var(--tint);
   color: var(--copper);
+  border-color: var(--copper-rim, var(--line));
   font-weight: 650;
 }
 .g3-space {
@@ -238,19 +269,216 @@
 .g3 .g3-play:hover {
   color: white;
 }
+/* 桌面端在舞台右上角悬浮磨砂设置卡片，不挤压 3D 画面，调节时可实时观察琴弦与手势。 */
+.g3-options-scrim {
+  display: none;
+}
 .g3-options {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  width: min(276px, calc(100% - 16px));
+  max-height: calc(100% - 54px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #f3efe6;
+  background: rgba(10, 20, 34, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 239, 207, 0.22);
+  box-shadow: 0 12px 32px rgba(2, 8, 18, 0.48);
+  font-size: 13px;
+}
+.g3-options-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(255, 239, 207, 0.12);
+}
+.g3-options-head strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: #fff6e6;
+}
+.g3-sheet-grip {
+  display: none;
+}
+.g3 .g3-options-done {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffdfad;
+  border-radius: 6px;
+}
+.g3 .g3-options-done:hover {
+  background: rgba(255, 223, 173, 0.14);
+}
+.g3-options-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 7px;
+  padding: 8px 14px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.g3-key {
   justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  font-size: 13px;
-  border-top: 1px solid var(--line);
-  padding-block: 8px;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 239, 207, 0.1);
+  font-size: 12px;
+  color: #c8d4e0;
 }
-.g3-options input {
-  accent-color: var(--copper);
+.g3-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.g3-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #e9eef3;
+}
+.g3-slider-head em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #ffdfad;
+}
+.g3-options input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.g3-options input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e9be7c var(--pct, 35%), rgba(255, 244, 224, 0.2) var(--pct, 35%));
+}
+.g3-options input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 244, 224, 0.2);
+}
+.g3-options input[type='range']::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #e9be7c;
+}
+.g3-options input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #ffefd0;
+  border: 2px solid #8c5e2d;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.g3-options input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffefd0;
+  border: 2px solid #8c5e2d;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.g3-switches {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 239, 207, 0.1);
+  padding-top: 4px;
+}
+.g3-options .g3-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 31px;
+  padding: 1px 0;
+  color: #edf1f5;
+  cursor: pointer;
+}
+.g3-switch-row input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 244, 224, 0.18);
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+  margin: 0;
+}
+.g3-switch-row input[type='checkbox']::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f5f1e9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease;
+}
+.g3-switch-row input[type='checkbox']:checked {
+  background: #c89152;
+  border-color: #e4b678;
+}
+.g3-switch-row input[type='checkbox']:checked::before {
+  transform: translateX(16px);
+}
+.g3-fingering-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 239, 207, 0.1);
+}
+.g3-group-title {
+  font-size: 12px;
+  color: #b7c6d4;
+}
+.g3-options .g3-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  color: #edf1f5;
+  gap: 10px;
 }
 .g3-options select {
-  min-height: 30px;
+  min-height: 32px;
+  padding: 2px 10px;
+  color: #fff5e3;
+  background: rgba(255, 245, 227, 0.1);
+  border: 1px solid rgba(255, 239, 207, 0.24);
+  border-radius: 7px;
+  color-scheme: dark;
 }
 .g3[data-wide='true'] .g3-explain,
 .g3[data-wide='true'] .g3-controls {
@@ -271,6 +499,13 @@
   }
 }
 @container (max-width: 610px) {
+  .g3 .g3-settings-btn {
+    width: 36px;
+    padding: 0;
+  }
+  .g3 .g3-settings-btn span {
+    display: none;
+  }
   .g3-top {
     justify-content: space-between;
     gap: 2px;
@@ -288,7 +523,7 @@
     font-size: 12px;
   }
   .g3-top .g3-back {
-    margin-right: auto;
+    margin-left: auto;
   }
   .g3-controls {
     display: flex;
@@ -325,6 +560,114 @@
   }
   .g3-next {
     margin: 0;
+  }
+}
+/* 手机端改为底部抽屉，大触控热区、可下拉关闭，上方 3D 吉他仍完整可见。 */
+@media (max-width: 675px) {
+  .g3-options-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    background: rgba(4, 10, 18, 0.24);
+    pointer-events: none;
+  }
+  .g3-options {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: auto;
+    right: 0;
+    z-index: 40;
+    width: 100%;
+    max-height: 56dvh;
+    border-radius: 18px 18px 0 0;
+    border-bottom: none;
+    background: rgba(11, 21, 35, 0.96);
+    box-shadow: 0 -10px 34px rgba(2, 8, 18, 0.5);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    touch-action: pan-y;
+    animation: g3-sheet-up 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .g3-options-head {
+    position: relative;
+    padding: 16px 20px 10px;
+    touch-action: none;
+  }
+  .g3-options-head strong {
+    font-size: 15px;
+  }
+  .g3-sheet-grip {
+    display: block;
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: rgba(255, 244, 224, 0.32);
+  }
+  .g3 .g3-options-done {
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+  .g3-options-body {
+    gap: 10px;
+    padding: 12px 20px 10px;
+    font-size: 15px;
+  }
+  .g3-slider-head {
+    font-size: 15px;
+  }
+  .g3-slider-head em {
+    font-size: 13px;
+  }
+  .g3-options input[type='range'] {
+    height: 30px;
+  }
+  .g3-options input[type='range']::-webkit-slider-runnable-track {
+    height: 6px;
+  }
+  .g3-options input[type='range']::-moz-range-track,
+  .g3-options input[type='range']::-moz-range-progress {
+    height: 6px;
+  }
+  .g3-options input[type='range']::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+  }
+  .g3-options input[type='range']::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  .g3-options .g3-switch-row,
+  .g3-options .g3-select-row {
+    min-height: 46px;
+  }
+  .g3-switch-row input[type='checkbox'] {
+    width: 46px;
+    height: 26px;
+  }
+  .g3-switch-row input[type='checkbox']::before {
+    width: 20px;
+    height: 20px;
+  }
+  .g3-switch-row input[type='checkbox']:checked::before {
+    transform: translateX(20px);
+  }
+  .g3-options select {
+    min-height: 38px;
+    font-size: 14px;
+  }
+}
+@keyframes g3-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 @media (max-height: 510px) {

@@ -12,7 +12,15 @@ export function Open3D({ open }: { open: () => void }) {
     </button>
   )
 }
-export function Viewer3D({ player, close }: { player: Player; close: () => void }) {
+export function Viewer3D({
+  player,
+  close,
+  collapse,
+}: {
+  player: Player
+  close: () => void
+  collapse?: () => void
+}) {
   return (
     <Suspense
       fallback={
@@ -21,7 +29,7 @@ export function Viewer3D({ player, close }: { player: Player; close: () => void 
         </div>
       }
     >
-      <Viewer player={player} close={close} />
+      <Viewer player={player} close={close} collapse={collapse} />
     </Suspense>
   )
 }

@@ -180,7 +180,11 @@ export function Board({
   if (three && player && !folded)
     return (
       <section className={'card board-card' + (collapsible ? ' playing-board' : '')}>
-        <Viewer3D player={player} close={() => show3D(false)} />
+        <Viewer3D
+          player={player}
+          close={() => show3D(false)}
+          collapse={collapsible && phoneBoard === undefined ? toggleBoard : undefined}
+        />
       </section>
     )
   const high = notes[0]
