@@ -34,6 +34,17 @@ function action(p: Pose) {
   if (step.notes.length > 1) return '同时拨弦'
   return step.notes[0] ? loc(step.notes[0]) : ''
 }
+const effectsKey = 'manmandan:3d:effects'
+function readEffects() {
+  try {
+    const value = localStorage.getItem(effectsKey)
+    if (value !== null) return value === 'on'
+  } catch {
+    // 隐私模式仍可按系统偏好设置本次默认值。
+  }
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 function readOverrides(key: string): Overrides {
   try {
     const value = JSON.parse(localStorage.getItem(key) ?? '{}')
@@ -122,6 +133,7 @@ export function Guitar3D({ player, close, collapse }: Props) {
   const { lesson, rate, setRate, peek, preview } = player
   const [view, setView] = useState<View>('左手')
   const [opacity, setOpacity] = useState(0.65)
+  const [effects, setEffects] = useState(readEffects)
   const [guides, setGuides] = useState(true)
   const [inset, setInset] = useState(true)
   const [anticipate, setAnticipate] = useState(true)
@@ -360,7 +372,7 @@ export function Guitar3D({ player, close, collapse }: Props) {
       <div className="g3-space">
         <Stage
           moment={moment}
-          settings={{ view, opacity, guides, anticipate, inset, reset }}
+          settings={{ view, opacity, guides, anticipate, inset, reset, effects: effects && playing }}
           zoom={zoom}
           capo={study ? 0 : (lesson.capo ?? 0)}
         />
@@ -418,6 +430,22 @@ export function Guitar3D({ player, close, collapse }: Props) {
                   />
                 </div>
                 <div className="g3-switches">
+                  <label className="g3-switch-row">
+                    <span>弹奏特效</span>
+                    <input
+                      type="checkbox"
+                      checked={effects}
+                      onChange={(e) => {
+                        const on = e.target.checked
+                        setEffects(on)
+                        try {
+                          localStorage.setItem(effectsKey, on ? 'on' : 'off')
+                        } catch {
+                          // 存储不可用时，开关仍在当前页面生效。
+                        }
+                      }}
+                    />
+                  </label>
                   <label className="g3-switch-row">
                     <span>指号和品位</span>
                     <input type="checkbox" checked={guides} onChange={(e) => setGuides(e.target.checked)} />

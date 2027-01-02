@@ -135,8 +135,8 @@ export function instrument(root: T.Group, capo: number, textures?: WoodTextures,
     )
   }
   const binding = paint(0xb58d60, 0.16, 0.34)
-  const shellMark = shellInlay('dot')
-  const shellMoon = shellInlay('moon')
+  const leaves = shellInlay('leaves')
+  const flower = shellInlay('flower')
   ebony.roughness = 0.52
   ebony.envMapIntensity = 0.28
   function part(geo: T.BufferGeometry, mat: T.Material, x = 0, y = 0, z = 0, group = root) {
@@ -342,12 +342,15 @@ export function instrument(root: T.Group, capo: number, textures?: WoodTextures,
       mid = (x + fretX(n - 1)) / 2
     rod(new V(x, -width(x) + 0.86, 0.22), new V(x, width(x) - 0.86, 0.22), 1, fretMetal)
     if (inlayFrets.includes(n)) {
-      if (n === 12) {
-        part(new T.PlaneGeometry(14, 24), shellMoon, mid, 0, 0.05).castShadow = false
-      } else {
-        part(new T.PlaneGeometry(9, 6.2), shellMark, mid, 0, 0.05).castShadow = false
+      // 12 品正面和侧面都用双品记，从琴手视角也能认出八度位置。
+      const octave = n === 12
+      for (const side of octave ? [-1, 1] : [0]) {
+        const y = (side * (stringY(5, mid) + stringY(4, mid))) / 2
+        part(new T.PlaneGeometry(10, octave ? 10 : 14), octave ? flower : leaves, mid, y, 0.05).castShadow =
+          false
+        const x = mid + side * 3.5
+        rod(new V(x, width(x) - 0.15, -4.8), new V(x, width(x) + 0.36, -4.8), 1.22, pearl)
       }
-      rod(new V(mid, width(mid) - 0.15, -4.8), new V(mid, width(mid) + 0.36, -4.8), 1.22, pearl)
     }
   }
   box(1.5, 0, -2.7, 5, 46, 9, 1, bone)
@@ -461,6 +464,8 @@ export function instrument(root: T.Group, capo: number, textures?: WoodTextures,
     material.customProgramCacheKey = () => (s > 3 ? 'wound' : 'plain')
     const count = 84
     const geo = new T.CylinderGeometry(gauge, gauge, 1, 7, count, true)
+    // 保留发声段的中心线，光带直接复用这些坐标，推弦和拨弦振动时不会与琴弦错开。
+    const centerline = new Float32Array((count - 24 + 1) * 3)
     const points = geo.attributes.position
     const origins = new Float32Array(points.array)
     const normals = geo.attributes.normal
@@ -486,12 +491,19 @@ export function instrument(root: T.Group, capo: number, textures?: WoodTextures,
         const vibrate = k <= 24 ? 0 : amplitude * Math.sin(Math.PI * f) * Math.sin(phase + f * 5)
         const y = stringY(s, x) + displacement * (k <= 24 ? f : 1 - f) + vibrate
         const h = k <= 24 ? T.MathUtils.lerp(stringZ(0), z, f) : T.MathUtils.lerp(z, stringZ(saddle), f)
+        if (k >= 24) {
+          const i = (k - 24) * 3
+          centerline[i] = x
+          centerline[i + 1] = y
+          centerline[i + 2] = h
+        }
         for (let j = 0; j < 8; j++) {
           const id = k * 8 + j
           points.setXYZ(id, x, y + origins[id * 3], h + origins[id * 3 + 2])
         }
       }
       points.needsUpdate = true
+      return centerline
     }
   })
   return {

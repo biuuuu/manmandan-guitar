@@ -278,18 +278,58 @@ export function tortoise() {
   })
 }
 
-// 与琴头月牙呼应的定制星月贝母品记：常规品用纤细四角星芒，12 品用弯月星芒，色调柔和不抢指号。
-export function shellInlay(variant: 'dot' | 'moon' | 'head' = 'dot') {
-  const width = variant === 'head' ? 68 : variant === 'moon' ? 14 : 9
-  const height = variant === 'head' ? 38 : variant === 'moon' ? 24 : 6.2
-  const { c, map } = panel(width, height, -width / 2, -height / 2, variant === 'head' ? 12 : 48)
+// 贝母两半的色带沿叶脉错开，同一枚镶片里同时保留暖白和青绿的反光。
+function petal(c: Pen, length: number, width: number, jade: boolean) {
+  const colors = jade
+    ? ['#527d7c', '#9fd6bd', '#e6f2d4', '#78b8af', '#c9e6dc']
+    : ['#b88a47', '#f6dda3', '#fff6db', '#c0ced0', '#f8f1d0']
+  for (const side of [-1, 1]) {
+    const color = c.createLinearGradient(0, 0, side * width, length)
+    colors.forEach((tone, i) => color.addColorStop(side === 1 ? i / 4 : 1 - i / 4, tone))
+    c.fillStyle = color
+    c.beginPath()
+    c.moveTo(0, 0)
+    c.bezierCurveTo(side * width, length * 0.26, side * width, length * 0.54, 0, length)
+    c.quadraticCurveTo(-0.16 * width, length * 0.52, 0, 0)
+    c.fill()
+  }
+}
+
+function fretInlay(c: Pen, flower: boolean) {
+  if (flower) {
+    for (let i = 0; i < 8; i++) {
+      c.rotate(Math.PI / 4)
+      petal(c, i % 2 ? 3.75 : 4.46, 1.29, i % 2 === 0)
+    }
+  } else {
+    // 两枚叶片顺着木纹略微错开，中心的圆点落在三、四弦之间。
+    for (const jade of [true, false]) {
+      c.save()
+      c.rotate((jade ? 0 : Math.PI) + 0.38)
+      c.translate(0, 0.68)
+      petal(c, 5.74, 2.03, jade)
+      c.restore()
+    }
+  }
+  const bead = c.createRadialGradient(-0.35, 0.42, 0.06, 0, 0, 1.15)
+  bead.addColorStop(0, '#fffad0')
+  bead.addColorStop(0.57, '#f4c46e')
+  bead.addColorStop(1, '#94602b')
+  c.fillStyle = bead
+  c.beginPath()
+  c.arc(0, 0, 1.08, 0, Math.PI * 2)
+  c.fill()
+}
+
+export function shellInlay(variant: 'leaves' | 'flower' | 'head') {
+  const width = variant === 'head' ? 68 : 10
+  const height = variant === 'head' ? 38 : variant === 'leaves' ? 14 : 10
+  const { c, map } = panel(width, height, -width / 2, -height / 2, variant === 'head' ? 12 : 24)
   map.repeat.set(1, 1)
   map.offset.set(0, 0)
-  function star(x: number, y: number, a: number, b: number, tint = false) {
+  function star(x: number, y: number, a: number, b: number) {
     const color = c.createLinearGradient(x - a, y - b, x + a, y + b)
-    const ramp = tint
-      ? ['#a99b82', '#d7cbb4', '#e3dac8', '#bfc6be', '#d4c9b2', '#9e927c']
-      : ['#bdb7a6', '#e0dacb', '#ece6d8', '#cdd3cb', '#e2dccd', '#b8b2a2']
+    const ramp = ['#bdb7a6', '#e0dacb', '#ece6d8', '#cdd3cb', '#e2dccd', '#b8b2a2']
     ramp.forEach((tone, i) => color.addColorStop(i / 5, tone))
     c.fillStyle = color
     c.beginPath()
@@ -319,23 +359,8 @@ export function shellInlay(variant: 'dot' | 'moon' | 'head' = 'dot') {
     star(12, 3, 6, 5)
     star(1, -3, 3, 2)
     star(-19, 0, 7, 3.8)
-  } else if (variant === 'moon') {
-    // 12 品主徽记：上下对称的双弯月轻拥一颗中心星芒，与琴头星月主题一脉相承。
-    // 两个内切挖空圆留足间距，避免互相擦除。
-    crescent(0, 5.4, 4.6, 1.9, 0.5, 4.0)
-    crescent(0, -5.4, 4.6, -1.9, -0.5, 4.0)
-    star(0, 0, 3.6, 2.5, true)
   } else {
-    // 纤细菱星镶嵌：细长两翼带优雅内凹弧线，外缘微留暗金镶缝，内里淡香槟珠光。
-    c.strokeStyle = 'rgba(28, 19, 13, 0.72)'
-    c.lineWidth = 0.28
-    star(0, 0, 3.9, 2.45, true)
-    c.stroke()
-    // 中心点缀极小的暖金细棱，近看更有首饰级设计细节。
-    c.beginPath()
-    c.arc(0, 0, 0.45, 0, Math.PI * 2)
-    c.fillStyle = '#e7ddc8'
-    c.fill()
+    fretInlay(c, variant === 'flower')
   }
   return new T.MeshStandardMaterial({
     map,

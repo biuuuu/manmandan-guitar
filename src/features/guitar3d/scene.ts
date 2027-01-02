@@ -3,7 +3,17 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { instrument, stringZ, inlayFrets } from './instrument'
 import { handSurface, v, type Rig } from './hand'
-import { blendRig, landing, leftHand, rightHand, smooth, type Moment } from './motion'
+import {
+  blendRig,
+  landing,
+  leftHand,
+  rightHand,
+  smooth,
+  slideTrail,
+  stringStrike,
+  type Moment,
+} from './motion'
+import { createResonance } from './resonance'
 import { fretX, stringY } from './plan'
 import spruceUrl from './spruce.webp'
 import rosewoodUrl from './rosewood.webp'
@@ -14,6 +24,7 @@ export type Settings = {
   view: View
   opacity: number
   guides: boolean
+  effects: boolean
   anticipate: boolean
   inset: boolean
   reset: number
@@ -64,6 +75,7 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
   const { wires, dispose: disposeGuitar } = instrument(guitar, capo, { spruceUrl, rosewoodUrl }, () => {
     dirty = true
   })
+  const lights = createResonance(scene)
   const drawLeft = handSurface(scene),
     drawRight = handSurface(scene)
   let w = 0,
@@ -299,26 +311,40 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
     drawLeft(a.rig, settings.opacity)
     drawRight(b.rig, settings.opacity)
     const sounding = pose.step.rest || pose.step.hold ? [] : pose.step.notes
+    const lit = playing && settings.effects && pose.step.action !== 'mute' && pose.step.action !== 'tap'
+    lights.begin(lit ? m : undefined, a.anchor)
     wires.forEach((update, index) => {
       const s = index + 1
-      const hit = sounding.some((p) => p.string === s && !p.unknownFret)
+      const strike = stringStrike(m, s)
+      const hit = !!strike && (!playing || strike.age >= 0)
       const contact = a.stops.filter((f) => f.last <= s && f.first >= s).sort((p, q) => p.x - q.x)[0]
       const x = contact?.x ?? fretX(capo)
       const d = contact && hit ? a.bend : 0
-      const age =
-        seconds -
-        Math.max(
-          0,
-          pose.plucks.findIndex((p) => p.string === s),
-        ) *
-          pose.gap
+      const age = strike?.age ?? 0
       // 连奏沿用前一音的余振，断音迅速止振，不再出现重复拨弦的振幅。
       const damping = pose.step.staccato ? 32 : 6
       const amplitude = pose.linkedStrings.includes(s) ? 0.36 : 1.45
       const vib =
         playing && hit && age >= 0 && pose.step.action !== 'mute' ? Math.exp(-age * damping) * amplitude : 0
-      update(x, d, vib, hit, seconds * 73 + s, !!contact?.harmonic || pose.step.action === 'mute')
+      const line = update(
+        x,
+        d,
+        vib,
+        hit,
+        seconds * 73 + s,
+        !!contact?.harmonic || pose.step.action === 'mute',
+      )
+      if (!lit || !hit || !strike) return
+      const open = sounding.some((p) => p.string === s && p.fret === 0)
+      // 换把时指尖已离开，不要把失去按弦点的音重新画成空弦。
+      if (!contact && !open) return
+      lights.pulse(s, line, age, strike.pickX, open, !!contact?.harmonic)
+      if (contact) {
+        const trail = slideTrail(m, s, capo, x)
+        if (trail) lights.slide(s, trail.from, x, trail.power)
+      }
     })
+    lights.flush()
     renderer.render(scene, camera)
     ctx.clearRect(0, 0, w, h)
     ctx.textAlign = 'center'

@@ -17,9 +17,12 @@ export type Moment = {
   playing: boolean
 }
 const fingerOffsets = [0, 27, 9, -10, -27]
-export function landing(p: Contact, capo: number, pose: Pose) {
+function landingX(p: Contact, capo: number) {
   const width = fretX(capo + p.fret - 1) - fretX(capo + p.fret)
-  const x = pressX(p, capo) + p.offset * Math.min(1, width / 26)
+  return pressX(p, capo) + p.offset * Math.min(1, width / 26)
+}
+export function landing(p: Contact, capo: number, pose: Pose) {
+  const x = landingX(p, capo)
   const pressure = pose.step.action === 'mute' ? 1.6 : 0
   return v(x, stringY(p.string, x), p.harmonic ? stringZ(x) + 6.1 : 7.8 + pressure)
 }
@@ -151,12 +154,45 @@ function pinky(origin: Joint, lateral: Joint, ring: Joint[]) {
 }
 
 const pickingX = [-477, -514, -530, -545]
+export const sweepX = pickingX[1]
 const rightOrder = ['p', 'i', 'm', 'a']
-function stroke(p: Pose) {
+const pickOffset = (p: Pose) => (p.step.action === 'palm' ? -71 : 0)
+export function stroke(p: Pose) {
   // 未写扫向的五、六弦齐响以快速下扫示意，避免把数根同响低音弦同时分给一根拇指。
   const fullChord = p.plucks.length > 4 && !p.gap && p.step.action !== 'tap'
   return fullChord || !!p.step.stroke || p.step.technique === 'strum' || p.step.technique === 'roll'
 }
+// 光效、弦振动和手势共享过弦时刻。连奏只激发左手落点，空挥和未实际扫到的弦不触发。
+export function stringStrike(m: Moment, string: number) {
+  const { pose, seconds, duration } = m
+  const { step } = pose
+  if (step.rest || step.hold || !step.notes.some((p) => p.string === string && !p.unknownFret)) return
+  if (pose.linkedStrings.includes(string)) return { age: seconds }
+  const i = pose.plucks.findIndex((p) => p.string === string)
+  if (i < 0) return
+  if (step.action === 'tremolo') {
+    const k = Math.min(2, Math.floor(3 * m.phase))
+    return { age: seconds - (k * duration) / 3, pickX: pickingX[3 - k] }
+  }
+  const finger = stroke(pose) ? 1 : rightOrder.indexOf(pose.plucks[i].code)
+  return { age: seconds - i * pose.gap, pickX: pickingX[finger] + pickOffset(pose) }
+}
+
+// 滑音尚在移动时从本拍起点画到当前指腹，落稳后用上一拍起点淡出。两根弦各算各的。
+export function slideTrail(m: Moment, string: number, capo: number, x: number) {
+  const { pose, next } = m
+  const source = next?.link === 'slide' && next.linkedStrings.includes(string) ? pose.fingers : undefined
+  const previous = pose.linkedStrings.includes(string) ? pose.slideFrom : undefined
+  const match = (f: Contact) => f.active && string <= f.string && string >= f.to
+  const origin = source?.find(match)
+  if (origin) {
+    const from = landingX(origin, capo)
+    if (Math.abs(x - from) > 0.3) return { from, power: 1 }
+  }
+  const tail = previous?.find(match)
+  if (tail && m.seconds < 0.33) return { from: landingX(tail, capo), power: 1 - smooth(m.seconds / 0.33) }
+}
+
 // 先给每根右手手指定一个自然休息位，再按实际过弦时刻计算触弦、收指和回位。
 function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
   const { action } = pose.step
@@ -165,7 +201,7 @@ function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
     rolling = pose.step.technique === 'roll'
   const palm = action === 'palm',
     slap = action === 'tap'
-  const x = palm ? -603 : -532
+  const x = -532 + pickOffset(pose)
   const first = pose.plucks[0]?.string ?? (direction === 1 ? 6 : 1)
   const last = pose.plucks.at(-1)?.string ?? (direction === 1 ? 1 : 6)
   const sweepDuration = Math.max(0.08, (pose.plucks.length - 1) * pose.gap + 0.04)

@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { fingering, fretX, keyFor, pressX, studies } from '../../src/features/guitar3d/plan.ts'
-import { blendRig, leftHand, rightHand } from '../../src/features/guitar3d/motion.ts'
+import { Scene } from 'three'
+import { createResonance } from '../../src/features/guitar3d/resonance.ts'
+import {
+  blendRig,
+  leftHand,
+  rightHand,
+  stringStrike,
+  slideTrail,
+} from '../../src/features/guitar3d/motion.ts'
 import { bodyRim, boardEnd } from '../../src/features/guitar3d/instrument.ts'
 import { shapes, lessons } from '../../src/lib/music.ts'
 import { arrange, strumLesson, drills } from '../../src/lib/repertoire.ts'
@@ -293,4 +301,80 @@ test('C 和弦放开二弦时，拇指贴住颈背，换把和横按不拉伸左
     assert.ok(Math.hypot(pad.y, pad.z + 7) > 23)
     if (frame === 60) assert.ok(pad.y < -34)
   }
+})
+
+test('弹奏特效跟随实际过弦顺序，轮指分三次，击勾弦不在右手重复闪光', () => {
+  const [down, up] = posesFor('上下扫弦')
+  assert.ok(stringStrike(moment(down, up), 6).age === 0)
+  assert.ok(stringStrike(moment(down, up), 1).age < 0)
+  assert.ok(stringStrike(moment(up, down), 1).age === 0)
+  assert.equal(stringStrike(moment(up, down), 6), undefined)
+  const [arp] = posesFor('琶音')
+  for (const [i, { string }] of arp.plucks.entries()) {
+    const t = arp.gap * i
+    assert.equal(stringStrike(moment(arp, arp, t), string).age, 0)
+  }
+  const [tremolo] = posesFor('轮指')
+  const points = [0, 1 / 3, 2 / 3].map((t) => stringStrike(moment(tremolo, tremolo, t), 1))
+  assert.equal(new Set(points.map((p) => p.pickX)).size, 3)
+  assert.ok(points.every((p) => p.age === 0))
+  const [first, hammer, pull] = posesFor('击弦与勾弦')
+  assert.ok(stringStrike(moment(first, hammer), 2).pickX)
+  assert.equal(stringStrike(moment(hammer, pull), 2).pickX, undefined)
+  assert.equal(stringStrike(moment(pull), 2).pickX, undefined)
+  for (const step of [
+    { rest: true },
+    { hold: true, stroke: 'up' },
+    { notes: [{ string: 3, fret: 0, unknownFret: true }] },
+  ]) {
+    const [pose] = fingering([{ notes: [{ string: 3, fret: 0 }], ...step }]).poses
+    assert.equal(stringStrike(moment(pose), 3), undefined)
+  }
+})
+
+test('双弦滑音上行和下行各有两条轨迹，跨拍落稳后淡出，变调夹不影响对齐', () => {
+  const poses = posesFor('双弦滑音')
+  for (const capo of [0, 3])
+    for (const [i, pose] of poses.slice(0, 2).entries()) {
+      const next = poses[i + 1]
+      const start = leftHand(moment(pose, next), capo)
+      const mid = moment(pose, next, 0.85)
+      const stops = leftHand(mid, capo).stops
+      assert.equal(stops.length, 2)
+      for (const { first, x } of stops) {
+        const from = start.stops.find((p) => p.first === first).x
+        assert.deepEqual(slideTrail(mid, first, capo, x), { from, power: 1 })
+        assert.equal(Math.sign(x - from), i ? 1 : -1)
+        const landed = leftHand(moment(next), capo).stops.find((p) => p.first === first).x
+        const tail = slideTrail(moment(next, undefined, 0.12), first, capo, landed)
+        assert.equal(tail.from, from)
+        assert.ok(tail.power > 0 && tail.power < 1)
+        assert.equal(slideTrail(moment(next, undefined, 0.4), first, capo, landed), undefined)
+      }
+    }
+})
+
+test('特效网格复用，跳谱、休止与关闭时不残留上一拍的光', () => {
+  const scene = new Scene()
+  const lights = createResonance(scene)
+  const mesh = scene.getObjectByName('string-resonance')
+  const [a, b, c] = posesFor('按弦与留指')
+  const line = new Float32Array([-32, -11, 1.5, -40, -11, 1.6])
+  const emit = () => {
+    lights.begin(moment(a, b, 0.12), -40)
+    lights.pulse(2, line, 0.12, -530, false, false)
+    lights.flush()
+    assert.equal(mesh.visible, true)
+    const { geometry } = mesh
+    assert.ok(geometry.drawRange.count > 0 && geometry.drawRange.count <= geometry.index.count)
+    assert.ok(geometry.attributes.position.array.every(Number.isFinite))
+  }
+  const [rest] = fingering([{ notes: [], rest: true }]).poses
+  for (const frame of [undefined, moment(c), moment(rest)]) {
+    emit()
+    lights.begin(frame, -40)
+    lights.flush()
+    assert.equal(mesh.visible, false)
+  }
+  assert.equal(scene.children.length, 1)
 })

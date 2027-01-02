@@ -8,6 +8,7 @@ try {
     const phone = width <= 675
     const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: phone, hasTouch: phone })
     page.setDefaultTimeout(10000)
+    await page.emulateMedia({ reducedMotion: width === 320 ? 'reduce' : 'no-preference' })
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {
@@ -61,6 +62,10 @@ try {
       )
     await fits()
     await click('显示与指号')
+    // 首次进入尊重系统的减少动态效果偏好，手动选择后在重开时保持。
+    const effects = viewer.getByLabel('弹奏特效')
+    assert.equal(await effects.isChecked(), width !== 320)
+    await effects.setChecked(true)
     const inset = viewer.getByLabel('右手小窗')
     assert.equal(await inset.isVisible(), !phone)
     if (!phone) {
@@ -91,6 +96,10 @@ try {
     }
     await click('拉近镜头')
     await click('复位镜头')
+    await study.selectOption('双弦滑音')
+    await click('显示与指号')
+    await effects.uncheck()
+    await click('完成')
     await study.selectOption('击弦与勾弦')
     await speed.selectOption('0.25')
     await click('暂停演示')
@@ -112,6 +121,7 @@ try {
     await click('3D 指法')
     assert.equal(await speed.inputValue(), '1')
     await click('显示与指号')
+    assert.equal(await effects.isChecked(), false)
     assert.equal(await edit.inputValue(), '2')
     await click('返回平面指板')
     assert.deepEqual(errors, [])

@@ -19,6 +19,7 @@ export type Pose = {
   plucks: { string: number; code: string }[]
   gap: number
   link?: 'hammer' | 'pull' | 'slide'
+  slideFrom?: Contact[]
   linkedStrings: number[]
   partial: boolean
   home: number
@@ -189,6 +190,8 @@ export function fingering(steps: StudyStep[], overrides: Overrides = {}, exact =
       partial,
       home,
       link,
+      // 保留上一拍的实际指位。指腹错位量在全曲排指完成后才确定，落点和光轨需要共用它。
+      slideFrom: link === 'slide' ? prev?.fingers : undefined,
       linkedStrings,
     }
     poses.push(pose)
@@ -278,6 +281,16 @@ export const studies: Record<string, { steps: StudyStep[]; guide: string; right?
       single(3, 3, 2),
     ],
     guide: '保持指尖与琴弦接触，手腕带动手指滑动。',
+  },
+  双弦滑音: {
+    steps: [4, 8, 4].map((fret, i) => ({
+      notes: [
+        { string: 4, fret, finger: 2 },
+        { string: 3, fret, finger: 3 },
+      ],
+      technique: i < 2 ? 'slide' : undefined,
+    })),
+    guide: '同时拨响 4 弦和 3 弦，两指一起从 4 品滑到 8 品，再滑回来。',
   },
   换把: {
     steps: [single(2, 2, 1), single(2, 4, 3), single(2, 7, 1), single(2, 9, 3)],
