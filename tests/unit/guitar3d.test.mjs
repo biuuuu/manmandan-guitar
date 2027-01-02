@@ -181,3 +181,50 @@ test('双音滑行时两指都贴弦，右手只拨同拍新加入的弦', () =>
     )
   }
 })
+
+test('休止时右手保持放松，单独拨低音不会带动其他手指收指', () => {
+  const [rest] = fingering([{ notes: [], rest: true }]).poses
+  const relaxed = rightHand(moment(rest, rest)).rig.digits
+  for (const phase of [0.05, 0.12, 0.4, 0.9]) {
+    const { rig, tips } = rightHand(moment(rest, rest, phase))
+    assert.deepEqual(tips, [])
+    for (const [i, joint] of rig.digits.flat().entries())
+      assert.ok(joint.distanceTo(relaxed.flat()[i]) < 0.01)
+  }
+  const [bass] = posesFor('分解和弦')
+  const { rig, tips } = rightHand(moment(bass, bass, 0.12))
+  assert.deepEqual(
+    tips.map((t) => t.code),
+    ['p'],
+  )
+  for (const i of [1, 2, 3]) assert.ok(rig.digits[i][3].distanceTo(relaxed[i][3]) < 0.01)
+})
+
+test('右手拨弦与回位时保持指骨长度，末节不反折，小指始终离弦', () => {
+  // 逐帧覆盖收指峰值和换动作的过渡段，仅检查起止帧会漏掉中间的翻折。
+  const lengths = [
+    [39, 23, 16],
+    [43, 26, 17],
+    [40, 24, 16],
+    [33, 19, 14],
+  ]
+  for (const name of Object.keys(studies)) {
+    const poses = posesFor(name)
+    for (const [i, pose] of poses.entries()) {
+      const next = poses[(i + 1) % poses.length]
+      for (let frame = 0; frame < 60; frame++) {
+        const { rig } = rightHand(moment(pose, next, frame / 60))
+        const at = name + ' 第 ' + i + ' 步，第 ' + frame + ' 帧'
+        assert.ok(rig.digits[4][3].z > 12, at)
+        for (const [k, points] of rig.digits.slice(1).entries()) {
+          const bones = points.slice(1).map((p, j) => p.clone().sub(points[j]))
+          for (const [j, bone] of bones.entries())
+            assert.ok(Math.abs(bone.length() - lengths[k][j]) < 0.01, at)
+          const [a, b, c] = bones
+          assert.ok(b.angleTo(c) < Math.PI * 0.4, at)
+          assert.ok(a.clone().cross(b).dot(b.clone().cross(c)) >= 0, at)
+        }
+      }
+    }
+  }
+})

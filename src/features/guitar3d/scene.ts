@@ -228,8 +228,8 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
       const t = smooth((now - jumpTime) / 235)
       if (t >= 1 || playing) before = undefined
       else {
-        blendRig(before.left, a.rig, t)
-        blendRig(before.right, b.rig, t)
+        blendRig(before.left, a.rig, t, 'left')
+        blendRig(before.right, b.rig, t, 'right')
       }
     }
     current = { left: a.rig, right: b.rig }

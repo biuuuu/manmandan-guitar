@@ -1,4 +1,4 @@
-import { v, solveFinger, type Joint, type Rig } from './hand.ts'
+import { v, solveFinger, pickingFinger, restingPinky, type Joint, type Rig } from './hand.ts'
 import { fretX, pressX, stringY, type Pose, type Contact } from './plan.ts'
 import { stringZ } from './instrument.ts'
 
@@ -130,8 +130,12 @@ export function leftHand(m: Moment, capo: number) {
   return { rig: { origin, along, lateral, digits }, stops, bend, anchor, seconds }
 }
 
-const pickingX = [-477, -514, -530, -545, -562]
-const rightOrder = ['p', 'i', 'm', 'a', 'x']
+function pinky(origin: Joint, lateral: Joint, ring: Joint[]) {
+  return restingPinky(origin.clone().addScaledVector(lateral, fingerOffsets[4]), lateral, ring)
+}
+
+const pickingX = [-477, -514, -530, -545]
+const rightOrder = ['p', 'i', 'm', 'a']
 function stroke(p: Pose) {
   // 未写扫向的五、六弦齐响以快速下扫示意，避免把数根同响低音弦同时分给一根拇指。
   const fullChord = p.plucks.length > 4 && !p.gap && p.step.action !== 'tap'
@@ -156,7 +160,7 @@ function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
   const angle = 0.47 + (sweeping ? 0.29 * direction * (0.5 - sweepProgress) : 0)
   const along = v(Math.sin(angle), -Math.cos(angle), 0),
     lateral = v(Math.cos(angle), Math.sin(angle), 0)
-  const recoil = playing ? Math.sin(Math.PI * limit(seconds / 0.27)) : 0
+  const recoil = playing && (pose.plucks.length || slap) ? Math.sin(Math.PI * limit(seconds / 0.27)) : 0
   const origin = v(x - 11, 23 + recoil * 2, 49 + (palm ? -22 : 0))
   if (sweeping) {
     origin.y += sweep * 0.83
@@ -165,12 +169,12 @@ function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
   if (slap) origin.z -= 16 * (1 - recoil)
   const digits: Joint[][] = []
   const tips: { code: string; tip: Joint; string: number; intensity: number }[] = []
-  for (let i = 0; i <= 4; i++) {
+  for (let i = 0; i < rightOrder.length; i++) {
     const code = rightOrder[i]
     const targets = pose.plucks.flatMap((p, k) =>
       p.code === code ? [{ s: p.string, at: k * pose.gap }] : [],
     )
-    const home = [5, 3, 2, 1, 1][i]
+    const home = [5, 3, 2, 1][i]
     if (action === 'tremolo') {
       targets.length = 0
       if (i > 0 && i < 4) targets.push({ s: 1, at: ((3 - i) * duration) / 3 })
@@ -183,7 +187,9 @@ function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
     }
     const start = targets[0]?.at ?? 0
     const age = seconds - (targets.at(-1)?.at ?? 0)
-    const progress = playing ? limit(age / Math.min(0.24, duration * 0.68)) : 0
+    // 只有真正拨过弦的手指才收指。休止和其他手指拨弦时保持预备姿势。
+    const progress =
+      playing && targets.length && !slap && !sweeping ? limit(age / Math.min(0.24, duration * 0.68)) : 0
     const lift = Math.sin(progress * Math.PI)
     let active = targets.length > 0 && (!playing || seconds >= start)
     const targetX = pickingX[i] + x + 532
@@ -191,10 +197,6 @@ function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
     const rest = active ? 0 : targets.length ? 8 * (1 - smooth(1 + (seconds - start) / 0.095)) : 8
     tip.z += rest + lift * 11 + smooth(progress) * 7
     tip.y += (i === 0 ? -1 : 1) * lift * 10
-    if (i === 4) {
-      tip.y -= 5
-      tip.z += 18
-    }
     if (sweeping) {
       // 每次空挥与实扫共用手腕轨迹，只让指尖离弦。轮扫按无名指、中指、食指依次展开。
       const startTime = (3 - i) * 0.038
@@ -237,11 +239,11 @@ function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
       ])
     } else {
       const base = origin.clone().addScaledVector(lateral, fingerOffsets[i])
-      base.z += i === 4 ? -6 : 0
-      digits.push(solveFinger(base, tip, v(0.14, 0.2 + lift * 0.42, -1), i, v(0.15, -1, 0.28)))
+      digits.push(pickingFinger(base, tip, i))
     }
     if (active) tips.push({ tip, string: s, code, intensity: playing ? 1 - progress : 1 })
   }
+  digits.push(pinky(origin, lateral, digits[3]))
   return { rig: { origin, along, lateral, digits }, tips }
 }
 
@@ -253,21 +255,33 @@ export function rightHand(m: Moment) {
   if (playing && next && seconds > duration - span) {
     const ready = pick(next, 0, duration, true)
     const t = smooth((duration - seconds) / span)
-    blendRig(ready.rig, now.rig, t)
+    blendRig(ready.rig, now.rig, t, 'right')
   }
   return now
 }
 // 点谱跳转时也从上一个已显示的手形抬指过渡，避免忽然换成另一只手。
-export function blendRig(old: Rig, rig: Rig, t: number) {
+export function blendRig(old: Rig, rig: Rig, t: number, hand: 'left' | 'right') {
   rig.origin.lerp(old.origin, 1 - t)
   rig.along.lerp(old.along, 1 - t).normalize()
   rig.lateral.lerp(old.lateral, 1 - t).normalize()
-  rig.digits.forEach((digit, i) =>
-    digit.forEach((p, j) => {
-      const last = old.digits[i][j]
-      const lift = i > 0 && j > 0 ? Math.min(9, last.distanceTo(p) * 0.32) * Math.sin(Math.PI * t) : 0
-      p.lerp(last, 1 - t)
-      p.z += lift
-    }),
-  )
+  const moveJoint = (p: Joint, last: Joint, lift: boolean) => {
+    const height = lift ? Math.min(9, last.distanceTo(p) * 0.32) * Math.sin(Math.PI * t) : 0
+    p.lerp(last, 1 - t)
+    p.z += height
+  }
+  rig.digits.forEach((digit, i) => {
+    // 右手换动作时只插值手掌和指尖。直接混合各个关节会让指骨在过渡中变短。
+    if (hand === 'right' && i > 0) {
+      if (i === 4) {
+        rig.digits[i] = pinky(rig.origin, rig.lateral, rig.digits[3])
+        return
+      }
+      const base = rig.origin.clone().addScaledVector(rig.lateral, fingerOffsets[i])
+      const tip = digit[3]
+      moveJoint(tip, old.digits[i][3], true)
+      rig.digits[i] = pickingFinger(base, tip, i)
+      return
+    }
+    digit.forEach((p, j) => moveJoint(p, old.digits[i][j], i > 0 && j > 0))
+  })
 }

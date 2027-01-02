@@ -10,12 +10,19 @@ export interface Rig {
   digits: Joint[][]
 }
 const front = v(0, 0, 1)
+// 指根到指尖的三段骨长，左右手共用，单位为毫米。
+const lengths = [
+  [34, 25, 20],
+  [39, 23, 16],
+  [43, 26, 17],
+  [40, 24, 16],
+  [33, 19, 14],
+]
+
 // 三节指骨。固定指腹接触点与末节方向，再求指根和末节之间的指间关节，
 // 取朝手背弯曲的解，避免指尖换弦时整根手指反向折叠。
 export function solveFinger(base: Joint, end: Joint, distal: Joint, finger: number, pole = front) {
-  const first = [34, 39, 43, 40, 33][finger],
-    middle = [25, 23, 26, 24, 19][finger],
-    last = [20, 16, 17, 16, 14][finger]
+  const [first, middle, last] = lengths[finger]
   const dip = end.clone().addScaledVector(distal.clone().normalize(), -last)
   const axis = dip.clone().sub(base)
   const distance = Math.max(0.001, axis.length())
@@ -27,6 +34,66 @@ export function solveFinger(base: Joint, end: Joint, distal: Joint, finger: numb
     .addScaledVector(axis, Math.min(distance, radius))
     .addScaledVector(normal, Math.sqrt(Math.max(4, first * first - radius * radius)))
   return [base, pip, dip, end]
+}
+
+// 右手以同一弯曲平面串起三段指骨。末节随中节一起弯，避免收指时末节单独翻转。
+export function pickingFinger(base: Joint, tip: Joint, finger: number) {
+  const [a, b, c] = lengths[finger]
+  const axis = tip.clone().sub(base)
+  const distanceSq = axis.lengthSq()
+  axis.normalize()
+  const outside = v(0, axis.z, -axis.y).normalize()
+  // 用三段骨长和指根到目标的距离反求弯曲量。指节角度有上限，越界时保留自然手形。
+  const ratio = 0.6
+  let low = 0,
+    high = 1.88
+  for (let step = 0; step < 14; step++) {
+    const angle = (low + high) / 2
+    const reachSq =
+      a * a +
+      b * b +
+      c * c +
+      2 * (a * b * Math.cos(angle) + b * c * Math.cos(angle * ratio) + a * c * Math.cos(angle * (1 + ratio)))
+    if (reachSq > distanceSq) low = angle
+    else high = angle
+  }
+  const bend = (low + high) / 2
+  const curl = bend * (1 + ratio)
+  const tilt = Math.atan2(
+    b * Math.sin(bend) + c * Math.sin(curl),
+    a + b * Math.cos(bend) + c * Math.cos(curl),
+  )
+  const next = (p: Joint, length: number, angle: number) =>
+    p
+      .clone()
+      .addScaledVector(axis, length * Math.cos(angle))
+      .addScaledVector(outside, length * Math.sin(angle))
+  const pip = next(base, a, tilt)
+  const dip = next(pip, b, tilt - bend)
+  // 标注与骨架持有同一个指尖坐标，触及活动范围上限时也能跟紧指腹。
+  tip.copy(next(dip, c, tilt - curl))
+  return [base, pip, dip, tip]
+}
+
+// 小指不承担拨弦。由掌骨往外逐节旋转，随无名指轻收，压低掌根时多留出离弦空间。
+export function restingPinky(base: Joint, lateral: Joint, ring: Joint[]) {
+  base.z -= 3
+  const follow = T.MathUtils.smoothstep(ring[3].y - ring[0].y, -47, -26)
+  const pitch = -0.24 - 0.48 * T.MathUtils.smoothstep(46 - base.z, 0, 22)
+  const middle = pitch + 1.45 + 0.15 * follow
+  const yaw = 0.12 + (Math.atan2(lateral.y, lateral.x) - 0.47) * 0.45
+  const forward = v(Math.sin(yaw), -Math.cos(yaw), 0)
+  const joints = [base]
+  for (const [i, angle] of [pitch, middle, middle + 0.73 + 0.08 * follow].entries()) {
+    const length = lengths[4][i]
+    joints.push(
+      joints[i]
+        .clone()
+        .addScaledVector(forward, length * Math.cos(angle))
+        .addScaledVector(front, -length * Math.sin(angle)),
+    )
+  }
+  return joints
 }
 
 type Ring = [Joint, Joint, Joint, number, number, number?]
