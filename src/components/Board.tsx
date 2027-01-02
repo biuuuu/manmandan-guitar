@@ -2,6 +2,8 @@ import { ToggleButton } from '@heroui/react'
 import { catalog, nameStyle, stringName } from '../lib/chords'
 import type { ChordGrip } from '../lib/fretting'
 import { Hands } from './Hands'
+import { Open3D, Viewer3D } from '../features/guitar3d/Toggle3D'
+import type { Player } from '../hooks/player'
 import { useState, useEffect, useRef, memo, type CSSProperties } from 'react'
 import { Guitar, Hand, Music2, AudioLines, CornerUpLeft } from 'lucide-react'
 import {
@@ -124,6 +126,8 @@ type Props = {
   showFrets?: boolean
   collapsible?: boolean
   phoneBoard?: boolean
+  expandBoard?: () => void
+  player?: Player
 }
 export function Board({
   notes,
@@ -143,8 +147,13 @@ export function Board({
   showFrets,
   collapsible = false,
   phoneBoard,
+  expandBoard,
+  player,
 }: Props) {
+  // 分享练习视图时可直接打开 3D，不改写平时使用的指板偏好。
+  const [three, show3D] = useState(() => new URLSearchParams(window.location.search).get('view') === '3d')
   const [localFolded, fold] = useState(() => {
+    if (three) return false
     try {
       return collapsible && localStorage.getItem('manmandan:folded') === '1'
     } catch {
@@ -160,7 +169,20 @@ export function Board({
       /* 无存储权限时保持本页选择。 */
     }
   }
+  function open3D() {
+    if (folded) {
+      if (expandBoard) expandBoard()
+      else toggleBoard()
+    }
+    show3D(true)
+  }
   const [hands, showHands] = useState(false)
+  if (three && player && !folded)
+    return (
+      <section className={'card board-card' + (collapsible ? ' playing-board' : '')}>
+        <Viewer3D player={player} close={() => show3D(false)} />
+      </section>
+    )
   const high = notes[0]
   const low = notes.length === 2 ? notes[1] : undefined
   const hasUnknownFret = notes.some((note) => note.unknownFret)
@@ -287,6 +309,7 @@ export function Board({
               自然泛音：轻触第 12 品品丝正上方，不要按下，拨弦后松手。试听模拟音高，音色与实琴泛音不同。
             </span>
           )}
+          {player && <Open3D open={open3D} />}
           {phoneBoard === undefined && (
             <button className="text-action" aria-expanded={!folded} onClick={toggleBoard}>
               {folded ? '展开指板' : '收起指板'}
@@ -302,6 +325,7 @@ export function Board({
               互动指板{chord && <span className="chord-tag">{chord}</span>}
               {!!capo && <span className="chord-tag">夹第 {capo} 品</span>}
             </h2>
+            {player && !collapsible && <Open3D open={open3D} />}
             {!showFrets && (
               <button
                 className="text-action hand-switch"

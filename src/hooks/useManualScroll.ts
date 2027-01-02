@@ -8,7 +8,7 @@ export function useManualScroll(playing: boolean) {
     const canScrollScore = (event: Event) => {
       if (
         event.target instanceof Element &&
-        event.target.closest('.bubble, [role="dialog"], [role="listbox"]')
+        event.target.closest('.bubble, .g3, [role="dialog"], [role="listbox"]')
       )
         return false
       const surface = document.querySelector('.score-workspace.expanded') ?? document.documentElement

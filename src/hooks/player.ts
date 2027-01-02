@@ -44,6 +44,15 @@ export function usePlayer(
   const [preview, setPreview] = useState<ChordPreview | null>(null)
   const previewFrame = useRef(0)
   const [running, setRunning] = useState(false)
+  // 慢放系数只属于当前播放器，保留用户设定的基准 BPM 和每轮提速逻辑。
+  const [rate, setRate] = useState(1)
+  const visualClock = useRef({ at: 0, index: -1, span: 0 })
+  const sampleClock = useCallback((index: number) => {
+    const point = visualClock.current
+    return point.index === index && point.span
+      ? Math.max(0, Math.min(1, (audio.now - point.at) / point.span))
+      : 0
+  }, [])
   const { steps, division, barBeats, beatsPerBar: meter } = lesson
   const measures = useMemo(
     () => measureRanges({ steps, division, barBeats, beatsPerBar: meter }),
@@ -224,7 +233,7 @@ export function usePlayer(
     glideSeconds?: number,
   ) {
     const attack = articulation({ notes, stroke, technique }, !!barStarts)
-    audio.pluck(attack.notes, time, attack.stroke, attack.gap, capo, staccato, links, glideSeconds)
+    audio.pluck(attack.notes, time, attack.stroke, attack.gap / rate, capo, staccato, links, glideSeconds)
   }
   function sound(
     notes: Position[],
@@ -268,7 +277,7 @@ export function usePlayer(
         ? {
             notes: steps[after].notes.filter((p) => links.some((l) => l.string === p.string)),
             links,
-            delay: Math.max(0.08, (after - next) * duration(bpm, division)),
+            delay: Math.max(0.08, (after - next) * duration(bpm * rate, division)),
           }
         : undefined
       sound(steps[next].notes, steps[next].stroke, steps[next].technique, steps[next].staccato, previewNext)
@@ -328,7 +337,14 @@ export function usePlayer(
     let fermataScale = 1
     let end = false
     let frame = 0
-    const queue: { at: number; index: number; count: number; round: number; fullLap: boolean }[] = []
+    const queue: {
+      at: number
+      index: number
+      count: number
+      round: number
+      fullLap: boolean
+      scale: number
+    }[] = []
     // 只提前 90 ms 排音。调整速度、暂停或切课时可以立刻取消尚未到达的音。
     function tick() {
       const now = audio.now
@@ -338,8 +354,8 @@ export function usePlayer(
         const options = currentPrefs()
         if (beats > 0) {
           audio.click(beats === 4, next)
-          queue.push({ at: next, index: i, count: beats, round, fullLap })
-          next += 60 / practiceTempo(bpm, round, loop)
+          queue.push({ at: next, index: i, count: beats, round, fullLap, scale: 1 })
+          next += 60 / (practiceTempo(bpm, round, loop) * rate)
           beats--
         } else {
           if (i >= stopIndex) {
@@ -376,7 +392,8 @@ export function usePlayer(
                   while (prev > startIndex && steps[prev].hold) prev--
                   if (prev >= startIndex) {
                     links = legatoLinks(steps[prev], steps[i])
-                    glideSeconds = (i - prev) * duration(practiceTempo(bpm, round, loop), division) * 0.45
+                    glideSeconds =
+                      (i - prev) * duration(practiceTempo(bpm, round, loop) * rate, division) * 0.45
                   }
                 }
                 scheduleStep(
@@ -389,12 +406,12 @@ export function usePlayer(
                   glideSeconds,
                 )
               }
-              queue.push({ at: next, index: i, count: 0, round, fullLap })
+              queue.push({ at: next, index: i, count: 0, round, fullLap, scale: fermataScale })
             }
             // 休止、延音也照常走鼓点。原谱每拍 24 格时仅在偶数格排鼓。
             const slot = (withinBeat * ticksPerBeat) / grid
             if (Number.isInteger(slot)) audio.drumTick(beat, slot, barLength, false, next)
-            next += duration(practiceTempo(bpm, round, loop), grid) * fermataScale
+            next += duration(practiceTempo(bpm, round, loop) * rate, grid) * fermataScale
             if (++part === stride) {
               part = 0
               if (fermataLeft > 0) fermataLeft--
@@ -409,6 +426,12 @@ export function usePlayer(
         clock.lead = item.count > 0
         clock.round = item.round
         clock.fullLap = item.fullLap
+        // 只在音频真正到达这一格时更新，不把提前排程的 90ms 算入动作。
+        visualClock.current = {
+          at: item.at,
+          index: item.index,
+          span: item.count ? 0 : duration(practiceTempo(bpm, item.round, loop) * rate, division) * item.scale,
+        }
         showCursor(item.index)
         setCount(item.count)
         setLaps(item.round)
@@ -425,7 +448,7 @@ export function usePlayer(
       cancelAnimationFrame(frame)
       if (!clock.finished) audio.stop()
     }
-  }, [running, steps, bpm, division, beatMap, capo, loop, startIndex, stopIndex, setLaps])
+  }, [running, steps, bpm, rate, division, beatMap, capo, loop, startIndex, stopIndex, setLaps])
   const pauseWhenHidden = useEffectEvent(pause)
   useEffect(() => {
     const clock = state.current
@@ -447,7 +470,12 @@ export function usePlayer(
     chooseLoop,
     startIndex,
     stopIndex,
-    effectiveTempo: practiceTempo(bpm, laps, loop),
+    lesson,
+    sampleClock,
+    rate,
+    setRate,
+    repeatScore: prefs.loop,
+    effectiveTempo: Math.round(practiceTempo(bpm, laps, loop) * rate * 100) / 100,
     muted: prefs.volume === 0,
     preview,
     previewChord,

@@ -510,6 +510,7 @@ export function Deck(
         holdPage={holdPage}
         board={
           <Board
+            player={player}
             collapsible
             mode={mode}
             setMode={setMode}
@@ -789,6 +790,7 @@ export function Transitions(props: StudyProps & { selectFirst: (name: ShapeName)
         <small>第一拍轻轻下扫一次，最后一拍准备换手形。节拍会一直循环。已跟练 {player.laps} 轮。</small>
       </section>
       <Board
+        player={player}
         notes={peek ? [peek] : shapes[current]}
         marks={shapes[current]}
         chord={current}

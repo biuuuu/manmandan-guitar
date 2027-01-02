@@ -475,8 +475,14 @@ body:has(.site-head) {
     font-size: 12px;
   }
   body:has(.site-head) .playing-board .finger-readout {
-    gap: 2px 10px;
+    gap: 2px 8px;
     font-size: 14px;
+  }
+  /* 在侧栏旁给收起指板留出同一行，短屏不能把第六弦挤到底栏后面。 */
+  body:has(.site-head) .playing-board .finger-readout .open-guitar3d {
+    gap: 3px;
+    padding-inline: 5px;
+    font-size: 12px;
   }
 }
 .desk-guide {
@@ -711,4 +717,51 @@ body:has(.site-head) {
       min-height: 36px;
     }
   }
+}
+
+/* 3D 入口与平面指板共用播放位置，折叠指板时仍可直接进入。 */
+button.open-guitar3d {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--copper);
+  background: var(--tint);
+  border: 1px solid #874b2c2b;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.open-guitar3d svg {
+  width: 16px;
+  height: 16px;
+}
+button.open-guitar3d:hover {
+  border-color: var(--copper-rim);
+}
+.finger-readout .open-guitar3d {
+  margin-left: auto;
+}
+.g3-wait {
+  grid-column: 1/-1;
+  padding: 32px 0;
+  text-align: center;
+  color: var(--gray);
+}
+@media (max-width: 675px) {
+  .playing-board .finger-readout:has(.open-guitar3d) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .playing-board .finger-readout:has(.open-guitar3d) > span {
+    order: 1;
+  }
+}
+.phone-score.immersive .playing-board:has(.g3) {
+  display: block;
 }

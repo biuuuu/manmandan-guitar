@@ -979,7 +979,7 @@ kbd {
   color: var(--action);
 }
 /* 弹层用原生 dialog 管理焦点，窄屏上可独立滚动。 */
-body:has(dialog[open]) {
+body:has(dialog:modal) {
   overflow: hidden;
 }
 dialog {

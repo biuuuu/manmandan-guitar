@@ -246,6 +246,7 @@ export function ClipStudio({
         </div>
       )}
       <Board
+        player={steps.length && !editing ? player : undefined}
         mode={mode}
         setMode={setMode}
         notes={active}

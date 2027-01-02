@@ -327,6 +327,7 @@ function Scale(props: SingingProps) {
         )}
       </section>
       <Board
+        player={player}
         notes={[current]}
         marks={scale.map((d) => d.pos)}
         mode={mode}

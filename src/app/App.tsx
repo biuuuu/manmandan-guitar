@@ -533,6 +533,7 @@ export function App() {
               }}
               board={
                 <Board
+                  player={player}
                   collapsible
                   notes={peek ? [peek] : step.notes}
                   marks={

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Open3D, Viewer3D } from '../guitar3d/Toggle3D'
 import { Button } from '@heroui/react'
 import { ArrowDown, ArrowUp, AudioLines, Pause, Play, RotateCcw, Volume2 } from 'lucide-react'
 import { MetronomeIcon } from '../../components/Art'
@@ -74,6 +76,7 @@ function StrokePicture({ step, active }: { step: Step; active?: number }) {
 }
 
 export function Strumming(props: StudyProps & { lesson: Lesson }) {
+  const [show3D, setShow3D] = useState(false)
   const { study, change, lesson, prefs, tempos, saveTempo, report, touch } = props
   const { chord, strumPattern, strumClick } = study
   const bpm = tempos.strumming ?? lesson.tempo
@@ -141,6 +144,13 @@ export function Strumming(props: StudyProps & { lesson: Lesson }) {
           下扫从粗弦扫向细弦。上扫从细弦往回扫，刚开始轻轻带过 1、2、3 弦就好。
         </p>
       </section>
+      <div className="my-2.5">
+        {show3D ? (
+          <Viewer3D player={player} close={() => setShow3D(false)} />
+        ) : (
+          <Open3D open={() => setShow3D(true)} />
+        )}
+      </div>
       <section className="card mt-3.5 p-[clamp(12px,2.8cqw,23px)]" aria-label="跟拍扫弦">
         <div className="strum-heading flex flex-wrap items-center justify-between gap-2.5">
           <h2 className="@max-[420px]:text-[16px]">

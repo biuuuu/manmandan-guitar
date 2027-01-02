@@ -45,7 +45,7 @@ import { tabStyleFor } from '../lib/notation'
 
 type ScoreProps = {
   extra?: ReactNode
-  board?: ReactElement<{ phoneBoard?: boolean }>
+  board?: ReactElement<{ phoneBoard?: boolean; expandBoard?: () => void }>
   room?: PhoneRoom
   firstBar?: number
   fullScore?: boolean
@@ -79,6 +79,7 @@ export function Score({
   const phone = usePhone()
   const landscape = useLandscape()
   const [fingers, showFingers] = useState(() => {
+    if (new URLSearchParams(window.location.search).get('view') === '3d') return true
     try {
       const value = localStorage.getItem('manmandan:phone-fingers')
       return value === null ? !room?.pager || window.innerHeight >= 760 : value === '1'
@@ -241,6 +242,9 @@ export function Score({
       const nav = expanded ? 0 : (document.querySelector('.site-head')?.getBoundingClientRect().height ?? 0)
       const top = nav + (phone || fullScore ? head.getBoundingClientRect().height : 0)
       const bottom = ref.current?.getBoundingClientRect().top ?? window.innerHeight
+      // 观察手势时保留镜头位置。用户主动点回当前小节时仍可恢复跟谱。
+      const viewer = card.querySelector('.g3-stage')?.getBoundingClientRect()
+      if (!force && viewer && Math.min(viewer.bottom, bottom) - Math.max(viewer.top, top) > 80) return
       const rect = bar.getBoundingClientRect()
       const start = bar.querySelector('.tab-chord')?.getBoundingClientRect().top ?? rect.top - 26
       if (!force && start >= top && rect.bottom + 60 < bottom) {
@@ -266,15 +270,11 @@ export function Score({
   const songCursor = cursor + (measures[firstBar - 1]?.start ?? 0)
   const measure = measures.findIndex((m) => songCursor < m.end)
   const showBoard = fingers && !fullScore && !expanded
-  function toggleBoard() {
-    const next = !showBoard
+  function setBoard(next: boolean) {
     if (next) {
       if (fullScore) room?.segment?.()
       if (expanded) setZoom(1)
       setExpanded(false)
-      requestAnimationFrame(() =>
-        cardRef.current?.querySelector('.playing-board')?.scrollIntoView({ block: 'nearest' }),
-      )
     }
     showFingers(next)
     try {
@@ -282,6 +282,13 @@ export function Score({
     } catch {
       /* 仅保存本次偏好。 */
     }
+  }
+  function toggleBoard() {
+    setBoard(!showBoard)
+    if (!showBoard)
+      requestAnimationFrame(() =>
+        cardRef.current?.querySelector('.playing-board')?.scrollIntoView({ block: 'nearest' }),
+      )
   }
   const previousView = useRef({ measure, fullScore, expanded, zoom })
   useEffect(() => {
@@ -522,7 +529,9 @@ export function Score({
         )}
         {!phone && !inlineRange && rangeStatus}
         {tab}
-        {phone && board ? cloneElement(board, { phoneBoard: showBoard }) : board}
+        {phone && board
+          ? cloneElement(board, { phoneBoard: showBoard, expandBoard: () => setBoard(true) })
+          : board}
         {/* 底栏脱离谱面的滚动与缩放容器，翻页或切换指板不会移动播放键。 */}
         {createPortal(
           <div
