@@ -1117,10 +1117,10 @@ h2 {
 .song-desk .score-grid.long.with-lyrics:not(.rhythmic) {
   row-gap: 90px;
 }
-.song-desk .score-grid.rhythmic.with-lyrics {
+.song-desk .score-grid.rhythmic.with-lyrics:not(.original-tab) {
   row-gap: 94px;
 }
-.song-desk .score-grid.rhythmic.with-lyrics.captioned {
+.song-desk .score-grid.rhythmic.with-lyrics.captioned:not(.original-tab) {
   row-gap: 112px;
 }
 

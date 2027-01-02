@@ -809,20 +809,20 @@
     font-size: 19px;
     padding-inline: 0 5px;
   }
-  .score-grid.rhythmic.long,
+  .score-grid.rhythmic.long:not(.original-tab),
   .sol-tab .score-grid.rhythmic.long {
     row-gap: 55px;
   }
-  .score-grid.rhythmic.long.with-chord,
-  .score-grid.rhythmic.long.captioned,
+  .score-grid.rhythmic.long.with-chord:not(.original-tab),
+  .score-grid.rhythmic.long.captioned:not(.original-tab),
   .sol-tab .score-grid.rhythmic.long.captioned {
     row-gap: 74px;
   }
-  .score-grid.rhythmic.long.with-chord.captioned,
-  .score-grid.rhythmic.long.with-chord.with-lyrics {
+  .score-grid.rhythmic.long.with-chord.captioned:not(.original-tab),
+  .score-grid.rhythmic.long.with-chord.with-lyrics:not(.original-tab) {
     row-gap: 94px;
   }
-  .score-grid.rhythmic.long.with-chord.captioned.with-lyrics {
+  .score-grid.rhythmic.long.with-chord.captioned.with-lyrics:not(.original-tab) {
     row-gap: 114px;
   }
   .rhythm-readout {
@@ -1020,17 +1020,17 @@
   }
 }
 @media (max-width: 675px) {
-  .score-grid.rhythmic.has-diagrams.long,
-  .score-grid.rhythmic.has-diagrams.long.with-chord {
+  .score-grid.rhythmic.has-diagrams.long:not(.original-tab),
+  .score-grid.rhythmic.has-diagrams.long.with-chord:not(.original-tab) {
     row-gap: 126px;
   }
-  .score-grid.rhythmic.has-diagrams.long.captioned,
-  .score-grid.rhythmic.has-diagrams.long.with-lyrics,
-  .score-grid.rhythmic.has-diagrams.long.with-chord.with-lyrics,
-  .score-grid.rhythmic.has-diagrams.long.with-chord.captioned {
+  .score-grid.rhythmic.has-diagrams.long.captioned:not(.original-tab),
+  .score-grid.rhythmic.has-diagrams.long.with-lyrics:not(.original-tab),
+  .score-grid.rhythmic.has-diagrams.long.with-chord.with-lyrics:not(.original-tab),
+  .score-grid.rhythmic.has-diagrams.long.with-chord.captioned:not(.original-tab) {
     row-gap: 146px;
   }
-  .score-grid.rhythmic.has-diagrams.long.with-chord.captioned.with-lyrics {
+  .score-grid.rhythmic.has-diagrams.long.with-chord.captioned.with-lyrics:not(.original-tab) {
     row-gap: 168px;
   }
 }
@@ -1261,4 +1261,172 @@
 }
 .original-tab.tab-without-stems {
   --depth: 8px;
+}
+
+/* 谱面大小预设（紧凑 / 标准 / 大号）：同时调整弦距、字号与上下留白，避免留白过度浪费屏幕。 */
+.rhythm-readout .readout-actions {
+  align-items: center;
+}
+.rhythm-readout .score-zoom {
+  background: var(--light);
+  padding: 2px;
+}
+.rhythm-readout .score-zoom button {
+  height: 24px;
+  padding: 0 7px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.study-layout .score-card[data-density='compact'] .score-grid.rhythmic.original-tab {
+  --score-digit: 14px;
+  --digit: 13px;
+  --depth: 16px;
+}
+.study-layout .score-card[data-density='compact'] .score-grid.rhythmic.original-tab .staff {
+  height: 70px;
+}
+.study-layout .score-card[data-density='compact'] .original-tab .tab-chord {
+  bottom: calc(100% + 14px);
+}
+.study-layout .score-card[data-density='compact'] .original-tab .tab-chord svg {
+  width: 34px;
+}
+.study-layout .score-card[data-density='compact'] .original-row {
+  padding-top: 22px;
+  padding-bottom: calc(var(--depth) + 10px);
+}
+.study-layout .score-card[data-density='compact'] .original-row:has(.chord-name, .tab-section) {
+  padding-top: 48px;
+}
+.study-layout .score-card[data-density='compact'] .original-row:has(.tab-chord) {
+  padding-top: 82px;
+}
+.study-layout .score-card[data-density='compact'] .original-row:has(.tab-chord):has(.tab-section) {
+  padding-top: 102px;
+}
+.study-layout .score-card[data-density='compact'] .original-row:has(.tab-lyric, .beat-label) {
+  padding-bottom: calc(var(--depth) + 28px);
+}
+.study-layout .score-card[data-density='compact'] .original-tab.captioned .original-row:has(.tab-lyric) {
+  padding-bottom: calc(var(--depth) + 44px);
+}
+.study-layout .score-card[data-density='compact'] .original-tab .beat:has(.tab-chord) .tab-section {
+  top: -96px;
+}
+.study-layout
+  .score-card[data-density='compact']
+  .original-tab
+  .beat:has(.chord-name:not(.tab-chord))
+  .tab-section {
+  top: -46px;
+}
+.study-layout .score-card[data-density='compact'] .score-grid:not(.original-tab) .staff {
+  height: 76px;
+}
+
+.study-layout .score-card[data-density='large'] .score-grid.rhythmic.original-tab {
+  --score-digit: 18px;
+  --digit: 17px;
+  --depth: 22px;
+}
+.study-layout .score-card[data-density='large'] .score-grid.rhythmic.original-tab .staff {
+  height: 112px;
+}
+.study-layout .score-card[data-density='large'] .original-row:has(.tab-chord) {
+  padding-top: 96px;
+}
+.study-layout .score-card[data-density='large'] .original-row:has(.tab-chord):has(.tab-section) {
+  padding-top: 116px;
+}
+.study-layout .score-card[data-density='large'] .score-grid:not(.original-tab) .staff {
+  height: 114px;
+}
+
+@media (max-width: 675px) {
+  /* 手机默认标准档也适当收紧弦距与和弦图留白，避免一屏仅能看到两小节。 */
+  .study-layout .score-card[data-density='standard'] .score-grid.rhythmic.original-tab {
+    --score-digit: 14.5px;
+    --depth: 19px;
+  }
+  .study-layout .score-card[data-density='standard'] .score-grid.rhythmic.original-tab .staff {
+    height: clamp(72px, 10svh, 80px);
+  }
+  .study-layout .score-card[data-density='standard'] .original-tab .tab-chord {
+    bottom: calc(100% + 16px);
+  }
+  .study-layout .score-card[data-density='standard'] .original-row:has(.tab-chord) {
+    padding-top: 80px;
+  }
+  .study-layout .score-card[data-density='standard'] .original-row:has(.tab-chord):has(.tab-section) {
+    padding-top: 98px;
+  }
+  .study-layout .score-card[data-density='standard'] .original-row:has(.tab-lyric, .beat-label) {
+    padding-bottom: calc(var(--depth) + 28px);
+  }
+  .study-layout .score-card[data-density='standard'] .original-tab.captioned .original-row:has(.tab-lyric) {
+    padding-bottom: calc(var(--depth) + 46px);
+  }
+  .study-layout .score-card[data-density='standard'] .original-tab .beat:has(.tab-chord) .tab-section {
+    top: -92px;
+  }
+
+  .study-layout .score-card[data-density='compact'] .score-grid.rhythmic.original-tab {
+    --score-digit: 13.5px;
+    --digit: 13px;
+    --depth: 15px;
+  }
+  .study-layout .score-card[data-density='compact'] .score-grid.rhythmic.original-tab .staff {
+    height: 62px;
+  }
+  .study-layout .score-card[data-density='compact'] .original-tab .tab-chord {
+    bottom: calc(100% + 12px);
+  }
+  .study-layout .score-card[data-density='compact'] .original-tab .tab-chord svg {
+    width: 30px;
+  }
+  .study-layout .score-card[data-density='compact'] .original-row {
+    padding-top: 20px;
+    padding-bottom: calc(var(--depth) + 8px);
+  }
+  .study-layout .score-card[data-density='compact'] .original-row:has(.chord-name, .tab-section) {
+    padding-top: 42px;
+  }
+  .study-layout .score-card[data-density='compact'] .original-row:has(.tab-chord) {
+    padding-top: 72px;
+  }
+  .study-layout .score-card[data-density='compact'] .original-row:has(.tab-chord):has(.tab-section) {
+    padding-top: 88px;
+  }
+  .study-layout .score-card[data-density='compact'] .original-row:has(.tab-lyric, .beat-label) {
+    padding-bottom: calc(var(--depth) + 28px);
+  }
+  .study-layout .score-card[data-density='compact'] .original-tab.captioned .original-row:has(.tab-lyric) {
+    padding-bottom: calc(var(--depth) + 44px);
+  }
+  .study-layout .score-card[data-density='compact'] .original-tab .beat:has(.tab-chord) .tab-section {
+    top: -86px;
+  }
+  .study-layout .score-card[data-density='compact'] .score-grid:not(.original-tab) .staff {
+    height: 64px;
+  }
+
+  .study-layout .score-card[data-density='large'] .score-grid.rhythmic.original-tab {
+    --score-digit: 16px;
+    --depth: 22px;
+  }
+  .study-layout .score-card[data-density='large'] .score-grid.rhythmic.original-tab .staff {
+    height: clamp(88px, 11.5svh, 100px);
+  }
+  .study-layout .score-card[data-density='large'] .original-tab .tab-chord {
+    bottom: calc(100% + 24px);
+  }
+  .study-layout .score-card[data-density='large'] .original-row:has(.tab-chord) {
+    padding-top: 90px;
+  }
+  .study-layout .score-card[data-density='large'] .original-row:has(.tab-chord):has(.tab-section) {
+    padding-top: 110px;
+  }
+  .study-layout .score-card[data-density='large'] .score-grid:not(.original-tab) .staff {
+    height: 98px;
+  }
 }

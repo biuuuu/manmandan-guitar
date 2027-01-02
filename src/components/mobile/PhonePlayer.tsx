@@ -24,7 +24,7 @@ import { ScoreModes } from '../RhythmicTab'
 import { LoopPanel } from '../LoopPanel'
 import type { Player } from '../../hooks/player'
 import type { Lesson } from '../../lib/music'
-import { tabStyleFor } from '../../lib/notation'
+import { tabDensities, tabDensityLabels, tabStyleFor } from '../../lib/notation'
 import { usePhoneBack } from '../../hooks/usePhone'
 
 export type PhoneRoom = {
@@ -114,14 +114,30 @@ export function PhoneHeading({
             {room?.pageSizes}
             <div>
               <b>谱面大小</b>
-              <div className="phone-choice" role="group" aria-label="放大倍数">
-                {([1, 1.2, 1.4] as const).map((n) => (
-                  <button key={n} aria-pressed={zoom === n} onClick={() => setZoom(n)}>
-                    {Math.round(n * 100)}%
+              <div className="phone-choice" role="group" aria-label="谱面大小">
+                {tabDensities.map((value) => (
+                  <button
+                    key={value}
+                    aria-pressed={prefs.tabDensity === value}
+                    onClick={() => setPrefs({ ...prefs, tabDensity: value })}
+                  >
+                    {tabDensityLabels[value]}
                   </button>
                 ))}
               </div>
             </div>
+            {expanded && (
+              <div>
+                <b>放大倍数</b>
+                <div className="phone-choice" role="group" aria-label="放大倍数">
+                  {([1, 1.2, 1.4] as const).map((n) => (
+                    <button key={n} aria-pressed={zoom === n} onClick={() => setZoom(n)}>
+                      {Math.round(n * 100)}%
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <div>
               <label>
                 <input

@@ -2,7 +2,7 @@ import { articulation, legatoLinks, type LegatoLink } from '../lib/articulation.
 import { usePracticePoint } from './usePracticePoint'
 import { practiceTempo, type LoopRange } from '../lib/practice'
 import { useCallback, useLayoutEffect, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import type { TabPageSize, TabStyle } from '../lib/notation'
+import type { TabDensity, TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { ticksPerBeat } from '../lib/groove'
 import { noteGate, repeatedMiss } from '../lib/listening'
@@ -14,6 +14,7 @@ export type Prefs = {
   tabStyle: TabStyle
   tabCounts: boolean
   tabPageSize: TabPageSize
+  tabDensity: TabDensity
   loop: boolean
   click: boolean
   lead: boolean
@@ -26,6 +27,7 @@ export const defaults: Prefs = {
   tabStyle: '入门',
   tabCounts: false,
   tabPageSize: 2,
+  tabDensity: 'standard',
   loop: false,
   click: false,
   lead: false,

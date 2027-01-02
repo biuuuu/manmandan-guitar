@@ -4,7 +4,7 @@ import { blankClip, type Clip } from '../features/clips/clipModel'
 import { chordModes, initialStudy } from '../features/workshop/workshopModel'
 import { defaults, type Prefs } from '../hooks/player'
 import { lessons, shapes, type ShapeName } from '../lib/music'
-import { tabPageSizes, type TabStyle } from '../lib/notation'
+import { tabDensities, tabPageSizes, type TabStyle } from '../lib/notation'
 import { strumPatterns, type StrumPattern } from '../lib/repertoire'
 import { grooves, defaultMix, type Mix } from '../lib/groove'
 import { clickSounds } from '../lib/click'
@@ -81,6 +81,7 @@ const prefsSchema = z.object({
   tabStyle: tabStyleSchema.catch(defaults.tabStyle),
   tabCounts: z.boolean().catch(defaults.tabCounts),
   tabPageSize: z.literal(tabPageSizes).catch(defaults.tabPageSize),
+  tabDensity: z.enum(tabDensities).catch(defaults.tabDensity),
   loop: z.boolean().catch(defaults.loop),
   click: z.boolean().catch(defaults.click),
   lead: z.boolean().catch(defaults.lead),

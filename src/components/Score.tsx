@@ -436,6 +436,7 @@ export function Score({
           (wideExpanded ? ' wide-expanded' : '')
         }
         data-notation={style}
+        data-density={prefs.tabDensity}
         data-quiet={(!phone && quiet && running && !popup) || undefined}
         data-compact={(phone && scoreWidth > 0 && scoreWidth < 265) || undefined}
         style={expanded || phone ? ({ '--score-zoom': zoom } as CSSProperties) : undefined}

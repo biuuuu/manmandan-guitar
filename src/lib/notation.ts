@@ -4,6 +4,13 @@ import { measureRanges, scoreLengths } from './tablature.ts'
 export type TabStyle = '入门' | '进阶' | '和弦 × 谱'
 export const tabPageSizes = [2, 4, 6] as const
 export type TabPageSize = (typeof tabPageSizes)[number]
+export const tabDensities = ['compact', 'standard', 'large'] as const
+export type TabDensity = (typeof tabDensities)[number]
+export const tabDensityLabels: Record<TabDensity, string> = {
+  compact: '紧凑',
+  standard: '标准',
+  large: '大号',
+}
 export const plainViews = ['入门', '进阶'] as const
 export const chordViews = [...plainViews, '和弦 × 谱'] as const
 

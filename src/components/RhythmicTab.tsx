@@ -12,6 +12,8 @@ import {
   fitMeasure,
   notate,
   plainViews,
+  tabDensities,
+  tabDensityLabels,
   tabStyleFor,
   values,
 } from '../lib/notation'
@@ -558,6 +560,17 @@ export function RhythmicTab({
         {crosses && <span>按住上方和弦，拨 × 所在的弦</span>}
         {!syllables && (
           <div className="readout-actions">
+            <div className="score-zoom" role="group" aria-label="谱面大小">
+              {tabDensities.map((value) => (
+                <button
+                  key={value}
+                  aria-pressed={prefs.tabDensity === value}
+                  onClick={() => setPrefs({ ...prefs, tabDensity: value })}
+                >
+                  {tabDensityLabels[value]}
+                </button>
+              ))}
+            </div>
             {(hasLyrics || original) && (
               <button aria-pressed={lyricsOn} onClick={() => (onShowLyrics ?? setLocalLyrics)(!lyricsOn)}>
                 {lyricsOn ? '隐藏歌词' : '显示歌词'}
