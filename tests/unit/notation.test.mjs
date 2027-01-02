@@ -4,7 +4,7 @@ import { lessons, shapes } from '../../src/lib/music.ts'
 import { arrange, chordLesson, drills } from '../../src/lib/repertoire.ts'
 import { songs } from '../../src/data/scores/index.ts'
 import { scaleLesson, ranges, directions } from '../../src/lib/solfege.ts'
-import { canUseCrosses, fitMeasure, notate, tabStyleFor, values } from '../../src/lib/notation.ts'
+import { canUseCrosses, crossMask, fitMeasure, notate, tabStyleFor, values } from '../../src/lib/notation.ts'
 
 const chords = Object.keys(shapes).flatMap((name) => [chordLesson(name, false), chordLesson(name, true)])
 const scales = ranges.flatMap((range) => directions.map((dir) => scaleLesson(range, dir)))
@@ -110,16 +110,54 @@ test('不足一小节的音阶和录入片段保留原长，不补造休止或�
     [2, 2, 2],
   )
 })
-test('仅能用给定和弦手形弹出的音才可用 × 省略品号', () => {
+test('仅能用给定和弦手形弹出的音才可用 × 省略品号，混排伴奏谱保留扫弦和技巧数字', () => {
   assert.ok(!canUseCrosses({ steps: [{ chord: 'C', notes: [{ string: 1, fret: 1 }] }] }))
   for (const l of [...chords, lessons[4], lessons[7]]) {
     assert.ok(canUseCrosses(l))
     assert.equal(tabStyleFor(l, '和弦 × 谱'), '和弦 × 谱')
+    assert.ok(crossMask(l).every((ok, i) => l.steps[i].hold || l.steps[i].rest || ok))
   }
-  for (const l of [...tunes, ...drills, ...scales, lessons[0], lessons[6]]) {
-    assert.ok(!canUseCrosses(l))
-    assert.equal(tabStyleFor(l, '和弦 × 谱'), '进阶')
-    assert.equal(tabStyleFor(l, '入门'), '入门')
+  const hua = arrange(
+    songs.find((s) => s.id === 'hua-zhao-lei'),
+    0,
+  )
+  assert.ok(canUseCrosses(hua))
+  assert.equal(tabStyleFor(hua, '和弦 × 谱'), '和弦 × 谱')
+  const huaMask = crossMask(hua)
+  // 第 1 小节分解音全在 C#m(x46654) 内；扫弦、滑音、勾弦及尾声琶音不转成 ×。
+  assert.ok(huaMask[0])
+  assert.ok(
+    hua.steps.every(
+      (s, i) =>
+        (!s.stroke && s.technique !== 'slide' && s.technique !== 'pull' && s.technique !== 'arp') ||
+        !huaMask[i],
+    ),
+  )
+  assert.ok(hua.steps.some((s) => s.staccato))
+
+  const plainSongs = new Set([
+    'star',
+    'joy',
+    'brother',
+    'huguangsheng',
+    'hong-zhijian-fingerstyle',
+    'dayu',
+    'laonanhai',
+    'yici-jiuhao',
+    'local-beautiful-myth',
+    'zhiduanqingchang',
+    'youhebuke',
+  ])
+  for (const l of [
+    ...tunes.filter((t) => plainSongs.has(t.id.replace(/-\d+$/, ''))),
+    ...drills,
+    ...scales,
+    lessons[0],
+    lessons[6],
+  ]) {
+    assert.ok(!canUseCrosses(l), l.id)
+    assert.equal(tabStyleFor(l, '和弦 × 谱'), '进阶', l.id)
+    assert.equal(tabStyleFor(l, '入门'), '入门', l.id)
   }
 })
 

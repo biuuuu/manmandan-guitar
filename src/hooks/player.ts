@@ -1,3 +1,4 @@
+import { articulation, legatoLinks, type LegatoLink } from '../lib/articulation.ts'
 import { usePracticePoint } from './usePracticePoint'
 import { practiceTempo, type LoopRange } from '../lib/practice'
 import { useCallback, useLayoutEffect, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
@@ -5,7 +6,7 @@ import type { TabPageSize, TabStyle } from '../lib/notation'
 import { audio } from '../lib/audio'
 import { ticksPerBeat } from '../lib/groove'
 import { noteGate, repeatedMiss } from '../lib/listening'
-import { measureBeatMap, measureRanges } from '../lib/tablature'
+import { measureBeatMap, measureRanges, scoreLengths } from '../lib/tablature'
 import { useInput } from './useInput'
 import { pitch, duration, type Lesson, type Position, type Step } from '../lib/music.ts'
 
@@ -218,30 +219,38 @@ export function usePlayer(
     time: number | undefined,
     stroke?: Step['stroke'],
     technique?: Step['technique'],
+    staccato?: boolean,
+    links?: LegatoLink[],
+    glideSeconds?: number,
   ) {
-    if (technique === 'arp' || technique === 'roll') {
-      const ordered = [...notes].sort((a, b) => b.string - a.string)
-      audio.pluck(ordered, time, undefined, technique === 'roll' ? 0.035 : 0.025, capo)
-    } else if (technique === 'strum') {
-      const ordered = [...notes].sort((a, b) => b.string - a.string)
-      audio.pluck(ordered, time, 'down', 0.015, capo)
-    } else if (barStarts && stroke) {
-      // 原谱指定了准确的扫弦范围和方向。按弦号排序后，按照谱上的全部弦发声。
-      const ordered = [...notes].sort((a, b) => (stroke === 'up' ? a.string - b.string : b.string - a.string))
-      audio.pluck(ordered, time, stroke, undefined, capo)
-    } else if (stroke === 'up' && notes.length > 1 && notes[0].string > notes.at(-1)!.string) {
-      const ordered = [...notes].filter((p) => p.string <= 4).reverse()
-      audio.pluck(ordered, time, 'up', 0.018, capo)
-    } else {
-      audio.pluck(notes, time, stroke, undefined, capo)
-    }
+    const attack = articulation({ notes, stroke, technique }, !!barStarts)
+    audio.pluck(attack.notes, time, attack.stroke, attack.gap, capo, staccato, links, glideSeconds)
   }
-  function sound(notes: Position[], stroke?: Step['stroke'], technique?: Step['technique']) {
+  function sound(
+    notes: Position[],
+    stroke?: Step['stroke'],
+    technique?: Step['technique'],
+    staccato?: boolean,
+    previewNext?: { notes: Position[]; links: LegatoLink[]; delay: number },
+  ) {
     const seq = state.current.seq
     audio
       .enable()
       .then(() => {
-        if (seq === state.current.seq) playStep(notes, undefined, stroke, technique)
+        if (seq !== state.current.seq) return
+        playStep(notes, undefined, stroke, technique, staccato)
+        if (previewNext) {
+          audio.pluck(
+            previewNext.notes,
+            audio.now + previewNext.delay,
+            undefined,
+            0,
+            capo,
+            false,
+            previewNext.links,
+            previewNext.delay * 0.45,
+          )
+        }
       })
       .catch(() => report('声音未开启，请检查浏览器的声音权限。'))
   }
@@ -251,8 +260,19 @@ export function usePlayer(
     const next = (index + steps.length) % steps.length
     if (loop && (next < startIndex || next >= stopIndex)) setLoop(null)
     jump(next)
-    if (listen && !steps[next].hold && !steps[next].rest)
-      sound(steps[next].notes, steps[next].stroke, steps[next].technique)
+    if (listen && !steps[next].hold && !steps[next].rest) {
+      let after = next + 1
+      while (after < steps.length && steps[after].hold) after++
+      const links = after < steps.length ? legatoLinks(steps[next], steps[after]) : []
+      const previewNext = links.length
+        ? {
+            notes: steps[after].notes.filter((p) => links.some((l) => l.string === p.string)),
+            links,
+            delay: Math.max(0.08, (after - next) * duration(bpm, division)),
+          }
+        : undefined
+      sound(steps[next].notes, steps[next].stroke, steps[next].technique, steps[next].staccato, previewNext)
+    }
   }
   function explore(pos: Position) {
     pause()
@@ -304,6 +324,8 @@ export function usePlayer(
       throw new Error(`不支持的每拍分格数 division=${division}（需整除或为 ${ticksPerBeat} 的倍数）`)
     }
     let part = 0
+    let fermataLeft = 0
+    let fermataScale = 1
     let end = false
     let frame = 0
     const queue: { at: number; index: number; count: number; round: number; fullLap: boolean }[] = []
@@ -323,6 +345,7 @@ export function usePlayer(
           if (i >= stopIndex) {
             if (loop || options.loop) {
               i = startIndex
+              fermataLeft = 0
               if (fullLap || !loop) round++
               fullLap = true
             } else end = true
@@ -331,17 +354,50 @@ export function usePlayer(
             const { beat, beats: barLength } = beatMap[Math.floor(i / division)]
             const withinBeat = (i % division) * stride + part
             if (part === 0) {
+              if (steps[i].fermata) {
+                const len = steps[i].writtenLength
+                let span = len ? scoreLengths[len] : 1
+                if (!len) {
+                  let k = i + 1
+                  while (k < steps.length && steps[k].hold) {
+                    span++
+                    k++
+                  }
+                }
+                fermataLeft = span
+              }
+              fermataScale = fermataLeft > 0 ? 1.65 : 1
               if (options.click && withinBeat === 0) audio.click(beat === 0, next)
-              if ((clock.demo || !options.muteNotes) && !steps[i].hold && !steps[i].rest)
-                scheduleStep(steps[i].notes, next, steps[i].stroke, steps[i].technique)
+              if ((clock.demo || !options.muteNotes) && !steps[i].hold && !steps[i].rest) {
+                let links: LegatoLink[] = []
+                let glideSeconds = 0.08
+                if (i > startIndex) {
+                  let prev = i - 1
+                  while (prev > startIndex && steps[prev].hold) prev--
+                  if (prev >= startIndex) {
+                    links = legatoLinks(steps[prev], steps[i])
+                    glideSeconds = (i - prev) * duration(practiceTempo(bpm, round, loop), division) * 0.45
+                  }
+                }
+                scheduleStep(
+                  steps[i].notes,
+                  next,
+                  steps[i].stroke,
+                  steps[i].technique,
+                  steps[i].staccato,
+                  links,
+                  glideSeconds,
+                )
+              }
               queue.push({ at: next, index: i, count: 0, round, fullLap })
             }
             // 休止、延音也照常走鼓点。原谱每拍 24 格时仅在偶数格排鼓。
             const slot = (withinBeat * ticksPerBeat) / grid
             if (Number.isInteger(slot)) audio.drumTick(beat, slot, barLength, false, next)
-            next += duration(practiceTempo(bpm, round, loop), grid)
+            next += duration(practiceTempo(bpm, round, loop), grid) * fermataScale
             if (++part === stride) {
               part = 0
+              if (fermataLeft > 0) fermataLeft--
               i++
             }
           }

@@ -22,6 +22,7 @@ export type Step = {
   kept?: Position[]
   startNote?: Position
   stroke?: 'down' | 'up'
+  staccato?: boolean
   technique?: Technique
   section?: string
   fermata?: boolean

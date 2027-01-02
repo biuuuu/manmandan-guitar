@@ -1,4 +1,4 @@
-import { equal, shapes, type Lesson, type VocalLyric } from './music.ts'
+import { equal, shapes, type Lesson, type Step, type VocalLyric } from './music.ts'
 import { measureRanges, scoreLengths } from './tablature.ts'
 
 export type TabStyle = '入门' | '进阶' | '和弦 × 谱'
@@ -6,15 +6,73 @@ export const tabPageSizes = [2, 4, 6] as const
 export type TabPageSize = (typeof tabPageSizes)[number]
 export const plainViews = ['入门', '进阶'] as const
 export const chordViews = [...plainViews, '和弦 × 谱'] as const
-// 只在和弦手形足以确定全部品位时省略数字，避免把和弦外的旋律音误读成伴奏音。
-export function canUseCrosses({ steps }: Lesson) {
-  return (
-    steps.length > 0 &&
-    steps.every(
-      ({ chord, notes, stroke }) =>
-        chord && !stroke && notes.every((p) => shapes[chord].some((q) => equal(p, q))),
-    )
-  )
+
+function parseChordShape(shape?: string) {
+  if (!shape || !/^[0-9xX]{6}$/.test(shape)) return undefined
+  return [...shape].flatMap((f, i) => (f === 'x' || f === 'X' ? [] : [{ string: 6 - i, fret: Number(f) }]))
+}
+
+function stepShapeNotes(step: Step) {
+  if (step.chordShape) return parseChordShape(step.chordShape)
+  if (step.chord && step.chord in shapes) return shapes[step.chord]
+  return undefined
+}
+
+function isSlurOrSlide(step?: Step) {
+  return step?.technique === 'slide' || step?.technique === 'hammer' || step?.technique === 'pull'
+}
+
+// 逐起音判断是否属于当前和弦手形内的普通分解拨弦。扫弦、琶音、滑音、击勾弦及其目标音保留品位数字。
+export function crossMask({ steps }: Pick<Lesson, 'steps'>): boolean[] {
+  const mask = Array<boolean>(steps.length).fill(false)
+  let activeShape: { string: number; fret: number }[] | undefined
+  let prevAttack: Step | undefined
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i]
+    if (step.hold) continue
+    const explicit = stepShapeNotes(step)
+    if (explicit) activeShape = explicit
+    const isTechTarget =
+      !!prevAttack &&
+      !prevAttack.rest &&
+      isSlurOrSlide(prevAttack) &&
+      step.notes.some((p) => prevAttack!.notes.some((q) => q.string === p.string && q.fret !== p.fret))
+    if (
+      !step.rest &&
+      activeShape &&
+      !step.stroke &&
+      step.technique !== 'strum' &&
+      step.technique !== 'arp' &&
+      !isSlurOrSlide(step) &&
+      !isTechTarget &&
+      step.notes.length > 0 &&
+      !step.notes.some((p) => p.unknownFret || p.harmonic) &&
+      step.notes.every((p) => activeShape!.some((q) => equal(p, q)))
+    ) {
+      mask[i] = true
+    }
+    if (!step.rest) prevAttack = step
+  }
+  return mask
+}
+
+// 纯和弦练习全曲可用 ×；含高把位横按与扫弦/技巧的弹唱伴奏在绝大多数分解拨弦都匹配和弦手形时也允许切换。
+export function canUseCrosses(lesson: Pick<Lesson, 'steps'>) {
+  const { steps } = lesson
+  if (!steps.length) return false
+  const mask = crossMask(lesson)
+  let totalPick = 0
+  let matchPick = 0
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i]
+    if (step.hold || step.rest || step.stroke || step.technique === 'strum' || step.technique === 'arp')
+      continue
+    totalPick++
+    if (mask[i]) matchPick++
+  }
+  if (!totalPick) return false
+  const pure = steps.every((s, i) => s.hold || s.rest || (!s.stroke && mask[i]))
+  return pure || (matchPick >= 4 && matchPick / totalPick >= 0.75)
 }
 export function tabStyleFor(lesson: Lesson, style: TabStyle): TabStyle {
   // 离开和弦练习后，保留进阶节奏，但必须写明每个音的品位。

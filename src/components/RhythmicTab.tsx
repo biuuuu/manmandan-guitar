@@ -3,10 +3,12 @@ import { Tabs } from './Board'
 import { AppTooltip, type TooltipTarget } from './ui/AppTooltip'
 import { ChordPreviewCard, TabChord, type ChordPreviewState } from './tab/ChordPreview'
 import { ArpWave, RestMark, Stem, StrumArrow, Tie } from './tab/TabSymbols'
+import { legatoLinks } from '../lib/articulation'
 import { loc, pitch, strings, type Lesson, type Step } from '../lib/music'
 import {
   canUseCrosses,
   chordViews,
+  crossMask,
   fitMeasure,
   notate,
   plainViews,
@@ -68,6 +70,7 @@ export function RhythmicTab({
   const original = !!lesson.barBeats
   const simple = original && prefs.tabStyle === '入门'
   const crosses = tabStyleFor(lesson, prefs.tabStyle) === '和弦 × 谱'
+  const crossMarks = useMemo(() => (crosses ? crossMask(lesson) : []), [crosses, lesson])
   const counts = prefs.tabCounts && !syllables
   const hasLyrics = steps.some((s) => !!s.lyric) || !!lesson.vocalLyrics?.length
   const [localLyrics, setLocalLyrics] = useState(true)
@@ -189,13 +192,7 @@ export function RhythmicTab({
               const chordName = source.chordLabel ?? chord
               const showChord = chordName && changes[j]
               const next = bar[j + 1] && steps[bar[j + 1].attack]
-              const linkNote =
-                original &&
-                !fromTie &&
-                (technique === 'slide' || technique === 'hammer' || technique === 'pull') &&
-                next
-                  ? notes.find((p) => next.notes.some((q) => q.string === p.string && q.fret !== p.fret))
-                  : undefined
+              const linkNotes = original && !fromTie && next ? legatoLinks(source, next) : []
               const techHint =
                 !fromTie && technique === 'arp'
                   ? '，琶音'
@@ -232,6 +229,7 @@ export function RhythmicTab({
                 value.name +
                 '，' +
                 value.beats +
+                (!fromTie && !isRest && source.staccato ? '，断音' : '') +
                 (lyricsOn && source.lyric ? '，歌词：' + source.lyric : '') +
                 (step.fermata ? '，延长音' : '')
               const tipTitle = isRest
@@ -245,6 +243,7 @@ export function RhythmicTab({
                 value.name +
                 ' · ' +
                 value.beats +
+                (!fromTie && !isRest && source.staccato ? ' · 断音' : '') +
                 (lyricsOn && source.lyric ? ' · 「' + source.lyric + '」' : '') +
                 (step.fermata ? ' · 延长音' : '')
               // 原谱只压缩留白，不改时值，统一锚定在起音点以对齐符杠与拍感。
@@ -293,6 +292,7 @@ export function RhythmicTab({
                       𝄐
                     </span>
                   )}
+                  {!fromTie && !isRest && source.staccato && <span aria-hidden className="tab-staccato" />}
                   {!fromTie && ((!isStrum && technique === 'arp') || technique === 'roll') && <ArpWave />}
                   {!fromTie && technique === 'strum' && (
                     <>
@@ -322,17 +322,26 @@ export function RhythmicTab({
                       轮扫
                     </span>
                   )}
-                  {linkNote && (
+                  {linkNotes.map((link) => (
                     <svg
+                      key={link.string}
                       aria-hidden
-                      className={'tab-connection' + (technique === 'slide' ? ' is-slide' : '')}
+                      className={'tab-connection' + (link.kind === 'slide' ? ' is-slide' : '')}
                       viewBox="0 0 100 10"
                       preserveAspectRatio="none"
-                      style={{ '--string': linkNote.string } as CSSProperties}
+                      style={{ '--string': link.string } as CSSProperties}
                     >
-                      <path d={technique === 'slide' ? 'M0 9 L100 1' : 'M0 9 Q50 -6 100 9'} />
+                      <path
+                        d={
+                          link.kind === 'slide'
+                            ? link.toFret < link.fromFret
+                              ? 'M0 1 L100 9'
+                              : 'M0 9 L100 1'
+                            : 'M0 9 Q50 -6 100 9'
+                        }
+                      />
                     </svg>
-                  )}
+                  ))}
                   <span className="beat-band" />
                   {!isRest && !simple && (
                     <Stem duration={duration} beam={beam} beam16={beam16} beam32={beam32} />
@@ -388,7 +397,7 @@ export function RhythmicTab({
                           data-harmonic={p.harmonic || undefined}
                           data-fret={p.unknownFret ? undefined : p.fret}
                         >
-                          {p.harmonic ? `<${p.fret}>` : crosses || p.unknownFret ? '×' : p.fret}
+                          {p.harmonic ? `<${p.fret}>` : crossMarks[attack] || p.unknownFret ? '×' : p.fret}
                         </span>
                         {(duration === 1.5 || duration === 3 || duration === 6) && (
                           <span aria-hidden className="tab-dot" />
@@ -484,7 +493,7 @@ export function RhythmicTab({
       complete,
       steps,
       lyricsOn,
-      crosses,
+      crossMarks,
       dismissTip,
       chordPreview,
       hoverChord,

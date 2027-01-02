@@ -248,6 +248,20 @@
   color: var(--ink);
   pointer-events: none;
 }
+.tab-staccato {
+  position: absolute;
+  top: -12px;
+  left: var(--center, 50%);
+  translate: -50% 0;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+}
+.beat.selected .tab-staccato {
+  background: #b44516;
+}
 .tab-arp,
 .tab-strum {
   position: absolute;

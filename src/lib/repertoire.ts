@@ -39,6 +39,7 @@ export function arrange(song: ScoreDoc, layerIndex: number): Lesson {
         ...(ev.kept?.length ? { kept: ev.kept.map((p) => ({ ...p })) } : {}),
         ...(ev.technique ? { technique: ev.technique } : {}),
         ...(ev.stroke ? { stroke: ev.stroke } : {}),
+        ...(ev.staccato ? { staccato: true } : {}),
         ...(ev.lyric ? { lyric: ev.lyric } : {}),
         ...(ev.fermata ? { fermata: true } : {}),
         ...(idx === 0 && measure.section ? { section: measure.section } : {}),

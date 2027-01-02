@@ -46,6 +46,7 @@ const scoreEventSchema = z
     kept: z.array(positionSchema).optional(),
     technique: z.enum(techniqueValues).optional(),
     stroke: z.enum(['down', 'up']).optional(),
+    staccato: z.boolean().optional(),
     lyric: z.string().optional(),
     fermata: z.boolean().optional(),
   })
@@ -55,6 +56,9 @@ const scoreEventSchema = z
     }
     if (!ev.rest && ev.notes.length === 0) {
       ctx.addIssue({ code: 'custom', path: ['notes'], message: '非休止事件至少需要一个音符' })
+    }
+    if (ev.rest && ev.staccato) {
+      ctx.addIssue({ code: 'custom', path: ['staccato'], message: '休止事件不能标记断音' })
     }
   })
 

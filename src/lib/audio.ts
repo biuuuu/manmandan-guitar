@@ -1,4 +1,5 @@
 import { CacheStorage, Soundfont, type NoteHandle } from 'smplr'
+import type { LegatoLink } from './articulation.ts'
 import { clickDrums, createClick, type ClickSound } from './click.ts'
 import { loadDrums } from './drums.ts'
 import { defaultMix, makeGroove, ticksPerBeat, type Mix, type Drum } from './groove.ts'
@@ -35,8 +36,24 @@ class GuitarAudio {
   private loadPromise?: Promise<void>
   private listeners = new Set<(status: TimbreStatus) => void>()
   cache = new Map<number, AudioBuffer>()
-  voices = new Map<number, { node: AudioBufferSourceNode; gain: GainNode; start: number }[]>()
-  sampleVoices = new Map<number, { handle: NoteHandle; start: number }[]>()
+  harmonicCache = new Map<number, AudioBuffer>()
+  legatoCache = new Map<number, AudioBuffer>()
+  voices = new Map<
+    number,
+    {
+      node: AudioBufferSourceNode
+      gain: GainNode
+      start: number
+      baseFret: number
+      rate: number
+      staccato: boolean
+      damped?: boolean
+    }[]
+  >()
+  sampleVoices = new Map<
+    number,
+    { handle: NoteHandle; start: number; baseFret: number; staccato: boolean }[]
+  >()
 
   private setStatus(status: TimbreStatus) {
     if (this.timbreStatus === status) return
@@ -191,8 +208,77 @@ class GuitarAudio {
     this.cache.set(id, buffer)
     return buffer
   }
+  private harmonicSample(pos: Position, capo = 0) {
+    const tone = pitch(pos, capo)
+    const id = tone.midi
+    const cached = this.harmonicCache.get(id)
+    if (cached) return cached
+    const ctx = this.ctx!
+    const rate = ctx.sampleRate
+    const buffer = ctx.createBuffer(1, Math.ceil(rate * 3.8), rate)
+    const data = buffer.getChannelData(0)
+    // 自然泛音接近纯净正弦钟声，保留极轻的高次泛音，去掉拨片摩擦音头。
+    const f = tone.frequency
+    const partials: [number, number, number][] = [
+      [1, 0.56, 1.05],
+      [2, 0.14, 2.1],
+      [3, 0.04, 3.3],
+    ]
+    for (const [h, amp, decayRate] of partials) {
+      const w = (2 * Math.PI * f * h) / rate
+      const decay = Math.exp(-decayRate / rate)
+      const k = 2 * decay * Math.cos(w)
+      let a = 0,
+        b = amp * Math.sin(w)
+      for (let i = 0; i < data.length; i++) {
+        data[i] += b
+        const next = k * b - decay * decay * a
+        a = b
+        b = next
+      }
+    }
+    for (let i = 0; i < data.length; i++) {
+      const t = i / rate
+      data[i] *= Math.min(1, t * 180, (data.length - i) / (0.15 * rate))
+    }
+    this.harmonicCache.set(id, buffer)
+    return buffer
+  }
+  private legatoSample(pos: Position, capo = 0) {
+    const tone = pitch(pos, capo)
+    const id = tone.midi
+    const cached = this.legatoCache.get(id)
+    if (cached) return cached
+    const ctx = this.ctx!
+    const rate = ctx.sampleRate
+    const buffer = ctx.createBuffer(1, Math.ceil(rate * 2.6), rate)
+    const data = buffer.getChannelData(0)
+    // 击勾弦余音已衰减时的柔和兜底：不加拨片噪声，保留较温润的起音。
+    const f = tone.frequency
+    for (let h = 1; h <= 12; h++) {
+      const w = (2 * Math.PI * f * h * Math.sqrt(1 + 0.000026 * h * h)) / rate
+      const decay = Math.exp(-(1.65 + f * 0.0015 + h * 0.6) / rate)
+      const k = 2 * decay * Math.cos(w)
+      let a = 0,
+        b = (0.3 * Math.sin(0.64 * h) * Math.sin(w)) / h ** 1.35
+      for (let i = 0; i < data.length; i++) {
+        data[i] += b
+        const next = k * b - decay * decay * a
+        a = b
+        b = next
+      }
+    }
+    for (let i = 0; i < data.length; i++) {
+      const t = i / rate
+      data[i] *= Math.min(1, t * 120, (data.length - i) / (0.12 * rate))
+    }
+    this.legatoCache.set(id, buffer)
+    return buffer
+  }
   private damp(key: number, time: number) {
-    for (const { node, gain, start } of this.voices.get(key) ?? []) {
+    for (const v of this.voices.get(key) ?? []) {
+      const { node, gain, start } = v
+      v.damped = true
       // 停止时直接撤销预排但尚未发声的点，避免切换页面后多响一下。
       if (start >= time) {
         node.stop(time)
@@ -208,7 +294,7 @@ class GuitarAudio {
     }
     this.sampleVoices.delete(key)
   }
-  private sound(key: number, buffer: AudioBuffer, time: number, level = 1) {
+  private sound(key: number, buffer: AudioBuffer, time: number, level = 1, staccato = false, baseFret = 0) {
     const ctx = this.ctx!
     const node = ctx.createBufferSource()
     node.buffer = buffer
@@ -218,24 +304,44 @@ class GuitarAudio {
     const bus = key === 0 ? this.clickOutput : key === -1 ? this.backingOutput : this.guitarOutput
     node.connect(gain).connect(bus!)
     const list = this.voices.get(key) ?? []
-    const voice = { node, gain, start: time }
+    const voice: {
+      node: AudioBufferSourceNode
+      gain: GainNode
+      start: number
+      baseFret: number
+      rate: number
+      staccato: boolean
+      damped?: boolean
+    } = { node, gain, start: time, baseFret, rate: 1, staccato }
     list.push(voice)
     this.voices.set(key, list)
     node.onended = () => {
-      list.splice(list.indexOf(voice), 1)
+      const idx = list.indexOf(voice)
+      if (idx >= 0) list.splice(idx, 1)
       gain.disconnect()
     }
     node.start(time)
+    if (staccato) {
+      gain.gain.setTargetAtTime(0, time + 0.065, 0.012)
+      node.stop(time + 0.13)
+    }
   }
-  private realPluck(note: Position, time: number, stroke?: Step['stroke'], capo = 0) {
+  private realPluck(
+    note: Position,
+    time: number,
+    stroke?: Step['stroke'],
+    capo = 0,
+    staccato = false,
+    velocityOverride?: number,
+  ) {
     const sampler = this.sampler!
-    const velocity = stroke === 'up' ? 68 : stroke === 'down' ? 96 : 112
+    const velocity = velocityOverride ?? (stroke === 'up' ? 68 : stroke === 'down' ? 96 : 112)
     const midi = pitch(note, capo).midi
     const handle = sampler.start({
       note: midi,
       time,
       velocity,
-      duration: 3.3,
+      duration: staccato ? 0.14 : 3.3,
       onEnded: () => {
         const list = this.sampleVoices.get(note.string)
         if (!list) return
@@ -243,22 +349,82 @@ class GuitarAudio {
         if (idx >= 0) list.splice(idx, 1)
       },
     })
+    if (staccato) handle.fadeTo(-100, 0.03, time + 0.075)
     const list = this.sampleVoices.get(note.string) ?? []
-    list.push({ handle, start: time })
+    list.push({ handle, start: time, baseFret: note.fret, staccato })
     this.sampleVoices.set(note.string, list)
   }
-  pluck(notes: Position[], time = this.now, stroke?: Step['stroke'], gap = stroke ? 0.018 : 0, capo = 0) {
+  private glide(link: LegatoLink, time: number, duration: number, capo = 0, useSampler = false) {
+    const maxAge = link.kind === 'slide' ? 1.4 : 0.65
+    if (useSampler) {
+      const list = this.sampleVoices.get(link.string)
+      const prev = list?.at(-1)
+      if (prev && !prev.staccato && time - prev.start <= maxAge) {
+        prev.handle.glideTo(link.toFret - prev.baseFret, duration, time)
+        return
+      }
+    } else {
+      const list = this.voices.get(link.string)
+      const prev = list ? [...list].reverse().find((v) => !v.damped) : undefined
+      if (prev && !prev.staccato && time - prev.start <= maxAge) {
+        const targetRate = 2 ** ((link.toFret - prev.baseFret) / 12)
+        const pr = prev.node.playbackRate
+        pr.cancelScheduledValues(time)
+        pr.setValueAtTime(prev.rate, time)
+        pr.exponentialRampToValueAtTime(targetRate, time + duration)
+        prev.rate = targetRate
+        return
+      }
+    }
+    // 起始音已衰减完或被断音收住时，退回轻柔连奏起音，确保目标音仍清楚可闻。
+    const target: Position = { string: link.string, fret: link.toFret }
+    this.damp(link.string, time)
+    if (useSampler) {
+      this.realPluck(target, time, undefined, capo, false, link.kind === 'hammer' ? 58 : 66)
+    } else {
+      this.sound(
+        link.string,
+        this.legatoSample(target, capo),
+        time,
+        link.kind === 'hammer' ? 0.5 : 0.62,
+        false,
+        link.toFret,
+      )
+    }
+  }
+  pluck(
+    notes: Position[],
+    time = this.now,
+    stroke?: Step['stroke'],
+    gap = stroke ? 0.018 : 0,
+    capo = 0,
+    staccato = false,
+    links: LegatoLink[] = [],
+    glideSeconds = 0.08,
+  ) {
     // 扫弦按右手经过琴弦的顺序依次发声，上扫更轻。指弹双音仍在同一时刻响起。
     const level = stroke === 'up' ? 0.5 : stroke === 'down' ? 0.8 : 1
     const useSampler = this.realGuitar && this.timbreStatus === 'ready' && !!this.sampler
+    const linkByString = new Map(links.map((link) => [link.string, link]))
     notes.forEach((n, i) => {
       // 原谱没有给出品位时保留节奏，但不能把占位值当成空弦发声。
       if (n.unknownFret) return
       const at = time + i * gap
+      const link = linkByString.get(n.string)
+      if (link && n.fret === link.toFret && !n.harmonic) {
+        const dur = link.kind === 'slide' ? Math.max(0.045, Math.min(0.14, glideSeconds)) : 0.013
+        this.glide(link, at, dur, capo, useSampler)
+        return
+      }
       // 一根弦重新拨响时消掉之前的余音，其他弦保留共鸣。
       this.damp(n.string, at)
-      if (useSampler) this.realPluck(n, at, stroke, capo)
-      else this.sound(n.string, this.sample(n, capo), at, level)
+      if (n.harmonic === 'natural') {
+        this.sound(n.string, this.harmonicSample(n, capo), at, level, staccato, n.fret)
+      } else if (useSampler) {
+        this.realPluck(n, at, stroke, capo, staccato)
+      } else {
+        this.sound(n.string, this.sample(n, capo), at, level, staccato, n.fret)
+      }
     })
   }
   click(accent: boolean, time: number, sub = false, sound = this.clickSound) {
