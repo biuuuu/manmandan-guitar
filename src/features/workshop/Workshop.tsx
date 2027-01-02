@@ -15,8 +15,10 @@ import {
   Play,
   RotateCcw,
   CircleCheck,
+  CircleHelp,
   Info,
 } from 'lucide-react'
+import { Modal } from '../guide/Guide'
 import { Board } from '../../components/Board'
 import { Score } from '../../components/Score'
 import { BarPicker } from '../../components/BarPicker'
@@ -102,6 +104,7 @@ export function Deck(
   // 全谱只切换当前曲目的显示范围，保留分页偏好和播放器的整曲坐标。
   const [fullScore, setFullScore] = useState(false)
   const [showIntro, setShowIntro] = useState(false)
+  const [showCapoHelp, setShowCapoHelp] = useState(false)
   const [heldPage, holdPage] = useState<number | null>(null)
   const speedKey = song?.id ?? lesson.id
   const tempo = props.tempos[speedKey] ?? lesson.tempo
@@ -396,21 +399,50 @@ export function Deck(
               </ToggleButton>
             </div>
           </div>
-          <details>
-            <summary>变调夹怎么用</summary>
-            {usesCapo ? (
-              <p>
-                先取下夹子做标准调弦。从琴头数第 {originalCapo}{' '}
-                格，在格内靠近琴身一侧的金属品丝旁，压住六根弦。
-                <b>把夹子当作 0 品</b>，谱上写 0 就直接拨，写 1 就按琴颈实际第 {originalCapo + 1} 品。
-              </p>
-            ) : (
-              <p>
-                取下变调夹，从琴头数品。<b>谱上写 1 就按第 1 品</b>，试听和跟练音高会比原谱低 {originalCapo}{' '}
-                个半音。
-              </p>
-            )}
-          </details>
+          <button
+            type="button"
+            className="text-action capo-help-btn"
+            aria-haspopup="dialog"
+            onClick={() => setShowCapoHelp(true)}
+          >
+            <CircleHelp />
+            变调夹怎么用
+          </button>
+          {showCapoHelp && (
+            <Modal title="变调夹怎么用" close={() => setShowCapoHelp(false)}>
+              <div className="capo-help-body">
+                <section className={'capo-help-card' + (usesCapo ? ' active' : '')}>
+                  <h3>
+                    夹第 {originalCapo} 品{usesCapo && <span>当前</span>}
+                  </h3>
+                  <ol>
+                    <li>先取下夹子，完成标准调弦。</li>
+                    <li>
+                      从琴头数第 <b>{originalCapo}</b> 格，在格内靠近琴身一侧的金属品丝旁压紧六根弦。
+                    </li>
+                    <li>
+                      <b>把夹子当作 0 品</b>，谱上写 0 就直接拨，写 1 就按琴颈实际第 {originalCapo + 1} 品。
+                    </li>
+                  </ol>
+                </section>
+                <section className={'capo-help-card' + (!usesCapo ? ' active' : '')}>
+                  <h3>不夹练习{!usesCapo && <span>当前</span>}</h3>
+                  <p>
+                    取下变调夹，从琴头数品。<b>谱上写 1 就按第 1 品</b>，试听和跟练音高会比原谱低{' '}
+                    {originalCapo} 个半音。
+                  </p>
+                </section>
+                <Button
+                  variant="primary"
+                  fullWidth
+                  className="mt-1 h-11 rounded-[12px] text-[14px] font-semibold"
+                  onPress={() => setShowCapoHelp(false)}
+                >
+                  知道了
+                </Button>
+              </div>
+            </Modal>
+          )}
         </section>
       )}
     </>

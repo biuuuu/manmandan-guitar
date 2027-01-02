@@ -62,6 +62,71 @@
   font-size: 13px;
   line-height: 1.65;
 }
+.capo-help-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 2px 6px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--action);
+  white-space: nowrap;
+}
+.capo-help-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.capo-help-btn:hover {
+  color: var(--copper);
+}
+.capo-help-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.capo-help-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--light);
+  color: var(--soft-ink);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.capo-help-card.active {
+  background: var(--tint);
+  border-color: var(--copper-rim, var(--line));
+  color: var(--ink);
+}
+.capo-help-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.capo-help-card h3 span {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--action);
+  background: #ffffffa8;
+}
+.capo-help-card ol {
+  margin: 0;
+  padding-left: 18px;
+  list-style: decimal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.capo-help-card p {
+  margin: 0;
+}
 .fret-numbers .capo-zero {
   color: var(--action);
   font-weight: 700;

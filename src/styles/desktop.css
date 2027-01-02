@@ -185,10 +185,7 @@ body:has(.site-head) {
     .song-desk .capo-heading {
       gap: 16px;
     }
-    .song-desk .capo-guide details[open] {
-      width: 100%;
-    }
-    .song-desk .capo-guide details:not([open]) {
+    .song-desk .capo-guide .capo-help-btn {
       margin-left: auto;
     }
     /* 信息行与图例行各自占满整行，避免「3D 指法」和「收起指板」折到指板正中。 */

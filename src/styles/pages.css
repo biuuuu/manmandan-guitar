@@ -64,7 +64,6 @@
   padding: 8px 0;
   border-radius: 0;
 }
-.capo-guide summary,
 .drill-picker summary {
   color: var(--action);
   font-size: 14px;
