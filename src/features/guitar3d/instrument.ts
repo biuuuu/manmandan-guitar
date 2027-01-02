@@ -6,6 +6,7 @@ import { fretX, stringY } from './plan.ts'
 const V = T.Vector3
 // 以琴枕中央为原点，单位毫米。琴头朝右，面板向 +Z，最上方是六弦。
 export const saddle = -648
+export const neckHalfWidth = (x: number) => 22.6 - x * 0.018
 export const stringZ = (x: number) => 1.95 - x * 0.006
 const wood = (base: number, light: number, grain: number, length: number) => {
   const canvas = document.createElement('canvas')
@@ -187,7 +188,7 @@ export function instrument(root: T.Group, capo: number) {
   box(-648, 0, 2.7, 3.6, 73, 5.4, 0.9, ivory).rotation.z = 0.045
   for (const s of [1, -1]) disk(-660, 62 * s, 1.8, 3.2, 1, pearl)
   // 品距遵循十二平均律，指板从琴枕向琴桥逐渐变宽。
-  const width = (x: number) => 22.6 - x * 0.018
+  const width = neckHalfWidth
   function taper(x1: number, x2: number, z: number, depth: number, mat: T.Material, bevel: number) {
     const shape = new T.Shape([
       new T.Vector2(x1, width(x1)),

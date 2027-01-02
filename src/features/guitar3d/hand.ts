@@ -11,7 +11,7 @@ export interface Rig {
 }
 const front = v(0, 0, 1)
 // 指根到指尖的三段骨长，左右手共用，单位为毫米。
-const lengths = [
+export const fingerLengths = [
   [34, 25, 20],
   [39, 23, 16],
   [43, 26, 17],
@@ -19,32 +19,17 @@ const lengths = [
   [33, 19, 14],
 ]
 
-// 三节指骨。固定指腹接触点与末节方向，再求指根和末节之间的指间关节，
-// 取朝手背弯曲的解，避免指尖换弦时整根手指反向折叠。
-export function solveFinger(base: Joint, end: Joint, distal: Joint, finger: number, pole = front) {
-  const [first, middle, last] = lengths[finger]
-  const dip = end.clone().addScaledVector(distal.clone().normalize(), -last)
-  const axis = dip.clone().sub(base)
-  const distance = Math.max(0.001, axis.length())
-  axis.normalize()
-  const radius = Math.max(0, (first * first - middle * middle + distance * distance) / (2 * distance))
-  const normal = pole.clone().addScaledVector(axis, -axis.dot(pole)).normalize()
-  const pip = base
-    .clone()
-    .addScaledVector(axis, Math.min(distance, radius))
-    .addScaledVector(normal, Math.sqrt(Math.max(4, first * first - radius * radius)))
-  return [base, pip, dip, end]
-}
-
-// 右手以同一弯曲平面串起三段指骨。末节随中节一起弯，避免收指时末节单独翻转。
-export function pickingFinger(base: Joint, tip: Joint, finger: number) {
-  const [a, b, c] = lengths[finger]
+// 两只手都让末节随中节在同一平面弯曲。左手从下方绕过琴颈，右手从上方拨弦，弯曲方向相反。
+export function curledFinger(base: Joint, tip: Joint, finger: number, hand: 'left' | 'right') {
+  const left = hand === 'left'
+  const [a, b, c] = fingerLengths[finger]
   const axis = tip.clone().sub(base)
   const distanceSq = axis.lengthSq()
   axis.normalize()
   const outside = v(0, axis.z, -axis.y).normalize()
+  if (left) outside.negate()
   // 用三段骨长和指根到目标的距离反求弯曲量。指节角度有上限，越界时保留自然手形。
-  const ratio = 0.6
+  const ratio = left ? 0.5 : 0.6
   let low = 0,
     high = 1.88
   for (let step = 0; step < 14; step++) {
@@ -70,9 +55,33 @@ export function pickingFinger(base: Joint, tip: Joint, finger: number) {
       .addScaledVector(outside, length * Math.sin(angle))
   const pip = next(base, a, tilt)
   const dip = next(pip, b, tilt - bend)
-  // 标注与骨架持有同一个指尖坐标，触及活动范围上限时也能跟紧指腹。
-  tip.copy(next(dip, c, tilt - curl))
+  const end = next(dip, c, tilt - curl)
+  if (left) {
+    // 按弦必须以谱面落点为准。接近活动极限时，由掌指关节微调位置，留指不跟着滑动。
+    const delta = tip.clone().sub(end)
+    base.add(delta)
+    pip.add(delta)
+    dip.add(delta)
+  } else {
+    // 右手标注与骨架共用一个指尖坐标，收指时标注紧跟指腹。
+    tip.copy(end)
+  }
   return [base, pip, dip, tip]
+}
+
+// 横按先让末节平贴弦组，再向掌根逐段展开。只混合方向，避免换按法时指骨伸缩。
+export function layAcross(bones: Joint[], finger: number, span: number, weight: number) {
+  const flat = T.MathUtils.clamp((span - 1) / 3, 0, 1)
+  const angles = [T.MathUtils.lerp(-0.53, 0.16, flat), T.MathUtils.lerp(0.94, 0.05, flat), 0.015]
+  const directions = angles.map((angle, i) =>
+    bones[i]
+      .clone()
+      .sub(bones[i + 1])
+      .normalize()
+      .lerp(v(0, -Math.cos(angle), Math.sin(angle)), weight)
+      .setLength(fingerLengths[finger][i]),
+  )
+  for (let i = 2; i >= 0; i--) bones[i].copy(bones[i + 1]).add(directions[i])
 }
 
 // 小指不承担拨弦。由掌骨往外逐节旋转，随无名指轻收，压低掌根时多留出离弦空间。
@@ -85,7 +94,7 @@ export function restingPinky(base: Joint, lateral: Joint, ring: Joint[]) {
   const forward = v(Math.sin(yaw), -Math.cos(yaw), 0)
   const joints = [base]
   for (const [i, angle] of [pitch, middle, middle + 0.73 + 0.08 * follow].entries()) {
-    const length = lengths[4][i]
+    const length = fingerLengths[4][i]
     joints.push(
       joints[i]
         .clone()
@@ -129,8 +138,8 @@ function loft(group: T.Group, mat: T.ShaderMaterial, rows: number, sides: number
         // 掌背在四根掌骨上有浅浅的起伏，靠腕部逐渐消失。
         const tendon = sides === 48 ? Math.cos(u * 0.34) * Math.max(0, Math.min(1, (i - 24) / 18)) * 0.85 : 0
         // 大鱼际只在左掌朝向观众的一侧隆起，指节与掌纹靠顶点色过渡。
-        const palmSide = sides === 48 && z.z < 0 && Math.sin(a) < 0
-        const thenar = palmSide ? Math.exp(-((u - 18) ** 2 / 180 + (i - 33) ** 2 / 49)) * 6 : 0
+        const palmSide = sides === 48 && z.z < 0 && Math.sin(a) > 0
+        const thenar = palmSide ? Math.exp(-((u - 19) ** 2 / 310 + (i - 38) ** 2 / 58)) * 13 : 0
         const y = Math.sin(a) * (h + tendon + thenar)
         xyz.setXYZ(
           k,
@@ -189,6 +198,7 @@ export function handSurface(root: T.Object3D) {
     ]
     const wristNormal = v().crossVectors(lateral, along).normalize()
     const sign = wristNormal.dot(front) > 0 ? 1 : -1
+    const left = sign > 0
     const contour = new T.CatmullRomCurve3(body.map(([o, w, h]) => v(o, w, h)))
     const centerline = new T.CatmullRomCurve3(
       body.map(([offset, , , drift, z]) =>
@@ -196,7 +206,7 @@ export function handSurface(root: T.Object3D) {
           .clone()
           .addScaledVector(along, offset)
           .addScaledVector(lateral, drift)
-          .addScaledVector(front, sign < 0 ? -z * 0.45 : z),
+          .addScaledVector(front, left ? z - 13 * T.MathUtils.smoothstep(-offset, 0, 55) : -z * 0.45),
       ),
     )
     palm(
@@ -213,13 +223,19 @@ export function handSurface(root: T.Object3D) {
       }),
     )
     rig.digits.forEach((points, index) => {
-      const radius = [8.85, 7.14, 7.28, 6.91, 6.12][index]
+      const leftThumb = left && index === 0
+      const radius = [leftThumb ? 9.45 : 8.85, 7.14, 7.28, 6.91, 6.12][index]
       // 把指根埋进掌骨，连接处随掌指关节一起弯曲，避免露出空心截面。
       const buried = points[0]
         .clone()
         .lerp(origin, index ? 0.17 : 0.62)
         .addScaledVector(along, index ? -33 : -15)
-      if (index) buried.z = origin.z - 7
+      if (index) buried.z = origin.z - (left ? 16 : 7)
+      if (leftThumb) {
+        // 拇指从掌内向外生长，沿虎口方向延伸出一块连续的鱼际肌。
+        buried.copy(origin).addScaledVector(along, -47).addScaledVector(lateral, 8)
+        buried.z -= 17
+      }
       // 在骨点两侧取样并平滑转角，关节弯曲时指背过渡连续，末节仍通过真实接触点。
       const joints = [buried, ...points]
       function center(u: number) {
@@ -253,12 +269,15 @@ export function handSurface(root: T.Object3D) {
         if (across.lengthSq() < 0.01) across = v().crossVectors(d, front).normalize()
         const side = v().crossVectors(d, across).normalize()
         const r = radius * (i < 0 ? [0.05, 0.47, 0.8, 1.02, 1.12, 1.17, 1.17, 1.14][i + 8] : sizes[i])
+        // 拇指掌骨的内侧向食指根部展开，越过掌指关节后恢复正常指围。
+        const web = leftThumb ? T.MathUtils.smoothstep(i, -8, -1) * (1 - T.MathUtils.smoothstep(i, 0, 9)) : 0
+        if (web) c.addScaledVector(front, web * 6)
         rings.push([
           c,
           across,
           side,
-          r,
-          r * (i < 9 ? 1.02 : 1.05),
+          r + web * 4,
+          r * (i < 9 ? 1.02 : 1.05) + web * 7,
           0.52 + 0.48 * T.MathUtils.smoothstep(i, 0, 19),
         ])
       }
@@ -277,7 +296,9 @@ export function handSurface(root: T.Object3D) {
           1,
         ])
       }
-      digits[index](rings, index === 0 ? (side.z < 0 ? -1 : 1) : -sign)
+      // 左拇指的指腹朝向琴颈，指甲朝向琴背；右手拇指的朝向相反。
+      const nail = index === 0 && side.z < 0 ? sign : -sign
+      digits[index](rings, nail)
     })
   }
 }

@@ -1,6 +1,6 @@
-import { v, solveFinger, pickingFinger, restingPinky, type Joint, type Rig } from './hand.ts'
+import { v, curledFinger, fingerLengths, layAcross, restingPinky, type Joint, type Rig } from './hand.ts'
 import { fretX, pressX, stringY, type Pose, type Contact } from './plan.ts'
-import { stringZ } from './instrument.ts'
+import { neckHalfWidth, stringZ } from './instrument.ts'
 
 export const limit = (t: number, min = 0, max = 1) => Math.min(max, Math.max(min, t))
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
@@ -40,6 +40,28 @@ function bendOffset(m: Moment) {
       return 0
   }
 }
+// 复用琴颈模型的三次贝塞尔截面。s=0 在颈背中央，-1 在靠近细弦的下缘。
+// 从曲面沿外法线抬高一个指腹厚度，换到高品时拇指绕过琴颈下沿，避开琴跟。
+function frettingThumb(origin: Joint) {
+  const anchor = origin.x - 6
+  const atHeel = smooth((-anchor - 307) / 49)
+  const onBody = smooth((-anchor - 355) / 44)
+  const x = lerp(limit(anchor + 19, -323, -14), anchor + 47, onBody)
+  const width = neckHalfWidth(x)
+  const s = lerp((origin.y + 52) * 0.01, -1, atHeel)
+  const normal = v(0, 33 * s, -1.5 * width * (1 - s * s)).normalize()
+  const pad = v(x, width * s * (1.5 - 0.5 * s * s), -23.5 + 16.5 * s * s + onBody * 7).addScaledVector(
+    normal,
+    7.4,
+  )
+  // 从指腹倒推末节、近节和掌骨，保持骨长，同时让掌骨根部收在掌心内。
+  const [metacarpal, proximal, distal] = fingerLengths[0]
+  const ip = pad.clone().add(v(7 - 14 * atHeel, -18, -5 + 12 * atHeel).setLength(distal))
+  const knuckle = ip.clone().add(v(5 - 19 * atHeel, -24, 4 + 7 * atHeel).setLength(proximal))
+  const base = knuckle.clone().add(v(-13 - 10 * atHeel, -26, 18 - 14 * atHeel).setLength(metacarpal))
+  return [base, knuckle, ip, pad]
+}
+
 export function leftHand(m: Moment, capo: number) {
   const { pose: a, phase, seconds, duration } = m,
     b = m.next ?? a
@@ -56,18 +78,16 @@ export function leftHand(m: Moment, capo: number) {
     lateral = v(1, angle, 0).normalize()
   const reach = (pose: Pose) => Math.max(1, ...pose.fingers.map((f) => f.string))
   const extension = lerp(reach(a), reach(b), shift)
-  // 越过琴颈接合处后手腕向琴面外侧绕开琴肩，拇指停在琴颈背面。
+  // 越过琴颈接合处后手腕向琴面外侧绕开琴肩，拇指沿颈背移向下缘。
   const heel = smooth((-anchor - 293) / 80)
   const origin = v(
     anchor + 6,
-    -66 + extension * 4.2,
+    -66 + extension * 3.4,
     8 + heel * 25 + Math.sin(t * Math.PI) * Math.min(3, travel * 0.16),
   )
   const digits: Joint[][] = []
   const stops: { x: number; y: number; finger: number; first: number; last: number; harmonic: boolean }[] = []
-  const thumbBase = origin.clone().add(v(20, -34, -13))
-  const support = Math.max(anchor, -311)
-  digits.push([thumbBase, v(support + 37, -42, -28), v(support + 29, -20, -37), v(support + 16, 4, -31)])
+  digits.push(frettingThumb(origin))
   const bend = bendOffset(m)
   for (let finger = 1; finger <= 4; finger++) {
     const old = find(a, finger),
@@ -113,15 +133,11 @@ export function leftHand(m: Moment, capo: number) {
     root.x += limit((tip.x - root.x) * 0.24, -8, 8)
     const barWeight = lerp(barre ? 1 : 0, next && next.to !== next.string ? 1 : 0, travelT)
     root.x = lerp(root.x, tip.x, barWeight)
-    const distal = v((tip.x - root.x) * 0.008, limit(0.48 + (tip.y - root.y - 43) * 0.014, 0.24, 0.82), -1)
-    const bones = solveFinger(root, tip, distal, finger, v([0, 0.06, 0.03, -0.05, -0.12][finger], 0, 1))
+    const bones = curledFinger(root, tip, finger, 'left')
     if (barWeight > 0) {
       // 横按时逐渐放平指腹。小横按只伸直第一指节，大横按才伸展近端关节。
       const near = old && barre ? old : next!
-      const y = stringY(near.to, tip.x)
-      const span = near.string - near.to
-      bones[1].lerp(v(tip.x, y - 4, tip.z + 1.45), barWeight * limit((span - 1) / 3))
-      bones[2].lerp(v(tip.x, tip.y - 14, tip.z + 0.25), barWeight)
+      layAcross(bones, finger, near.string - near.to, barWeight)
     }
     digits.push(bones)
     if (old && (stationary || linked || travelT < 0.5))
@@ -239,7 +255,7 @@ function pick(pose: Pose, seconds: number, duration: number, playing: boolean) {
       ])
     } else {
       const base = origin.clone().addScaledVector(lateral, fingerOffsets[i])
-      digits.push(pickingFinger(base, tip, i))
+      digits.push(curledFinger(base, tip, i, 'right'))
     }
     if (active) tips.push({ tip, string: s, code, intensity: playing ? 1 - progress : 1 })
   }
@@ -270,8 +286,24 @@ export function blendRig(old: Rig, rig: Rig, t: number, hand: 'left' | 'right') 
     p.z += height
   }
   rig.digits.forEach((digit, i) => {
+    // 点谱跨把位时，拇指沿琴颈表面走，避免用直线插值穿过接头。
+    if (hand === 'left') {
+      if (i === 0) {
+        rig.digits[0] = frettingThumb(rig.origin)
+        return
+      }
+      // 点谱时保留留指的接触点，沿指尖到指根还原每一节的长度。
+      digit.forEach((p, j) => moveJoint(p, old.digits[i][j], j > 0))
+      for (let j = 2; j >= 0; j--) {
+        digit[j]
+          .sub(digit[j + 1])
+          .setLength(fingerLengths[i][j])
+          .add(digit[j + 1])
+      }
+      return
+    }
     // 右手换动作时只插值手掌和指尖。直接混合各个关节会让指骨在过渡中变短。
-    if (hand === 'right' && i > 0) {
+    if (i > 0) {
       if (i === 4) {
         rig.digits[i] = pinky(rig.origin, rig.lateral, rig.digits[3])
         return
@@ -279,9 +311,9 @@ export function blendRig(old: Rig, rig: Rig, t: number, hand: 'left' | 'right') 
       const base = rig.origin.clone().addScaledVector(rig.lateral, fingerOffsets[i])
       const tip = digit[3]
       moveJoint(tip, old.digits[i][3], true)
-      rig.digits[i] = pickingFinger(base, tip, i)
+      rig.digits[i] = curledFinger(base, tip, i, 'right')
       return
     }
-    digit.forEach((p, j) => moveJoint(p, old.digits[i][j], i > 0 && j > 0))
+    digit.forEach((p, j) => moveJoint(p, old.digits[i][j], false))
   })
 }

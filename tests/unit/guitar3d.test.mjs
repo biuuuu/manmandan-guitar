@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { fingering, fretX, keyFor, pressX, studies } from '../../src/features/guitar3d/plan.ts'
-import { leftHand, rightHand } from '../../src/features/guitar3d/motion.ts'
+import { blendRig, leftHand, rightHand } from '../../src/features/guitar3d/motion.ts'
 import { shapes, lessons } from '../../src/lib/music.ts'
 import { arrange, strumLesson, drills } from '../../src/lib/repertoire.ts'
 import { songs } from '../../src/data/scores/index.ts'
@@ -226,5 +226,46 @@ test('右手拨弦与回位时保持指骨长度，末节不反折，小指始�
         }
       }
     }
+  }
+})
+
+test('C 和弦放开二弦时，拇指贴住颈背，换把和横按不拉伸左手指骨', () => {
+  const [open] = fingering([{ chord: 'C', notes: [{ string: 2, fret: 0 }] }]).poses
+  const left = leftHand(moment(open, open), 0)
+  const tip = left.rig.digits[0][3]
+  // 琴颈背弧中心约在 -24 mm，预留约 7 mm 的指腹厚度。
+  assert.ok(Math.abs(tip.z + 31) < 1 && Math.abs(tip.y) < 5)
+  assert.deepEqual(left.stops.map((s) => s.finger).sort(), [2, 3])
+  const lengths = [
+    [34, 25, 20],
+    [39, 23, 16],
+    [43, 26, 17],
+    [40, 24, 16],
+    [33, 19, 14],
+  ]
+  const check = (rig) => {
+    for (const [i, digit] of rig.digits.entries()) {
+      for (let j = 0; j < 3; j++)
+        assert.ok(Math.abs(digit[j].distanceTo(digit[j + 1]) - lengths[i][j]) < 0.01)
+    }
+  }
+  for (const name of ['按弦与留指', '小横按', '大横按', '滑音', '和弦转换', '换把']) {
+    const poses = posesFor(name)
+    for (const [i, p] of poses.entries()) {
+      for (let frame = 0; frame <= 40; frame++) {
+        const { rig } = leftHand(moment(p, poses[(i + 1) % poses.length], frame / 40), 0)
+        check(rig)
+      }
+    }
+  }
+  // 从低品直接点到琴身接合处，拇指必须绕开琴颈，不能穿过指板。
+  const [high] = fingering([{ notes: [{ string: 1, fret: 17, finger: 3 }] }]).poses
+  for (let frame = 0; frame <= 60; frame++) {
+    const { rig } = leftHand(moment(high, high), 0)
+    blendRig(left.rig, rig, frame / 60, 'left')
+    check(rig)
+    const pad = rig.digits[0][3]
+    assert.ok(Math.hypot(pad.y, pad.z + 7) > 23)
+    if (frame === 60) assert.ok(pad.y < -34)
   }
 })

@@ -312,6 +312,10 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
     if (settings.inset && view === '左手' && w >= 680) drawInset(a.rig, b.tips, settings.guides)
     if (settings.guides && !wide) {
       if (!right) {
+        // 指号是叠在画面上的二维标注。转向琴背时逐步淡出，避免盖住拇指和掌根。
+        const facing = (camera.position.z - focus.z) / camera.position.distanceTo(focus)
+        ctx.save()
+        ctx.globalAlpha = T.MathUtils.smoothstep(facing, 0.16, 0.42)
         if (view === '左手') stringNumbers()
         ctx.font = '600 ' + Math.min(15, Math.max(11, h * 0.036)) + 'px system-ui'
         let lastX = -100
@@ -326,6 +330,7 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
           ctx.fillText(String(f), sx, sy)
           lastX = sx
         }
+        ctx.globalAlpha = T.MathUtils.smoothstep(facing, 0.02, 0.23)
         if (settings.anticipate && next) {
           next.fingers
             .filter((p) => p.active && !pose.fingers.some((q) => q.fret === p.fret && q.string === p.string))
@@ -376,6 +381,7 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
             marker(sx, sy, p.unknownFret ? '?' : '0', true)
           }
         }
+        ctx.restore()
       }
       if (right)
         for (const { code, tip } of b.tips) {
