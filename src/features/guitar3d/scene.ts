@@ -5,6 +5,8 @@ import { instrument, stringZ, inlayFrets } from './instrument'
 import { handSurface, v, type Rig } from './hand'
 import { blendRig, landing, leftHand, rightHand, smooth, type Moment } from './motion'
 import { fretX, stringY } from './plan'
+import spruceUrl from './spruce.webp'
+import rosewoodUrl from './rosewood.webp'
 
 export const views = ['左手', '琴手视角', '指尖', '右手', '双手全景'] as const
 export type View = (typeof views)[number]
@@ -18,6 +20,9 @@ export type Settings = {
 }
 export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElement, capo: number) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' })
+  // 电影感色调映射让浅色原木的高光平滑过渡，避免亮部发白过曝。
+  renderer.toneMapping = T.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 0.96
   const ctx = labels.getContext('2d')!
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(19, 1, 1, 6000)
@@ -35,9 +40,10 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
   room.dispose()
   pmrem.dispose()
   scene.environment = reflection.texture
-  scene.environmentIntensity = 0.31
-  const light = new T.DirectionalLight(0xffeddb, 1.84)
-  light.position.set(-595, 385, 735)
+  scene.environmentIntensity = 0.62
+  // 主光改用更斜的侧前方角度，在琴面、琴桥与指板边缘拉出自然的明暗层次。
+  const light = new T.DirectionalLight(0xfff2df, 1.78)
+  light.position.set(-760, 520, 480)
   // 主光投影让抬指高度可见。把阴影贴图集中在琴弦和两个手掌的活动范围。
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFSoftShadowMap
@@ -48,17 +54,20 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
   light.shadow.mapSize.set(2048, 1024)
   light.shadow.normalBias = 0.34
   light.shadow.bias = -0.00014
-  const fill = new T.DirectionalLight(0xb3dafa, 0.45)
-  fill.position.set(240, -40, 180)
-  scene.add(light, fill, new T.HemisphereLight(0xfffaf3, 0xd4ae8d, 0.4))
+  // 冷青轮廓补光呼应玻璃花房环境色，柔和勾出缺角与琴头边缘。
+  const fill = new T.DirectionalLight(0x9bc7e6, 0.58)
+  fill.position.set(280, -240, 260)
+  scene.add(light, fill, new T.HemisphereLight(0xf6efe6, 0x3b261c, 0.38))
   const guitar = new T.Group()
   scene.add(guitar)
-  const wires = instrument(guitar, capo)
+  let dirty = true
+  const { wires, dispose: disposeGuitar } = instrument(guitar, capo, { spruceUrl, rosewoodUrl }, () => {
+    dirty = true
+  })
   const drawLeft = handSurface(scene),
     drawRight = handSurface(scene)
   let w = 0,
-    h = 0,
-    dirty = true
+    h = 0
   let view: View | undefined,
     reset = -1,
     initialDistance = 0,
@@ -322,17 +331,27 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
         ctx.save()
         ctx.globalAlpha = T.MathUtils.smoothstep(facing, 0.16, 0.42)
         if (view === '左手') stringNumbers()
-        ctx.font = '600 ' + Math.min(15, Math.max(11, h * 0.036)) + 'px system-ui'
+        const fretSize = Math.min(17, Math.max(12, h * 0.04))
+        const pillH = fretSize * 1.48
+        ctx.font = '700 ' + fretSize + 'px system-ui'
         let lastX = -100
         for (let f = 0; f <= 20 - capo; f++) {
           const x = f ? (fretX(capo + f) + fretX(capo + f - 1)) / 2 : fretX(capo) + 6
-          const [sx, sy] = project(v(x, (player ? -1 : 1) * (28 - x * 0.019), 0))
-          if (Math.abs(lastX - sx) < 19 || sx < 8 || sx > w - 8) continue
-          ctx.fillStyle = inlayFrets.includes(f + capo) ? '#ffe2a1' : '#fff4dd'
-          ctx.lineWidth = 3
-          ctx.strokeStyle = '#05111fca'
-          ctx.strokeText(String(f), sx, sy)
-          ctx.fillText(String(f), sx, sy)
+          const [sx, sy] = project(v(x, (player ? -1 : 1) * (29.5 - x * 0.019), 0))
+          if (Math.abs(lastX - sx) < 26 || sx < 14 || sx > w - 14) continue
+          const label = String(f)
+          const mark = inlayFrets.includes(f + capo)
+          const pillW = Math.max(pillH, ctx.measureText(label).width + fretSize * 0.85)
+          // 深色半透明小胶囊衬托品位数字，避免被花房藤蔓与树枝背景干扰。
+          ctx.beginPath()
+          ctx.roundRect(sx - pillW / 2, sy - pillH / 2, pillW, pillH, pillH / 2)
+          ctx.fillStyle = mark ? 'rgba(22, 18, 12, 0.82)' : 'rgba(8, 18, 30, 0.72)'
+          ctx.fill()
+          ctx.lineWidth = 1
+          ctx.strokeStyle = mark ? 'rgba(255, 222, 150, 0.65)' : 'rgba(255, 244, 221, 0.28)'
+          ctx.stroke()
+          ctx.fillStyle = mark ? '#ffe29e' : '#f7f2e8'
+          ctx.fillText(label, sx, sy + 0.5)
           lastX = sx
         }
         ctx.globalAlpha = T.MathUtils.smoothstep(facing, 0.02, 0.23)
@@ -411,6 +430,7 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
       controls.update()
     },
     dispose() {
+      disposeGuitar()
       observer.disconnect()
       controls.dispose()
       const materials = new Set<T.Material>()
@@ -421,7 +441,12 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
         }
       })
       for (const m of materials) {
-        if (m instanceof T.MeshStandardMaterial) m.map?.dispose()
+        if (m instanceof T.MeshStandardMaterial) {
+          m.map?.dispose()
+          m.roughnessMap?.dispose()
+          m.bumpMap?.dispose()
+          m.emissiveMap?.dispose()
+        }
         m.dispose()
       }
       light.shadow.dispose()

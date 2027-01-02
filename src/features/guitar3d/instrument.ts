@@ -1,14 +1,16 @@
-import { shellInlay, soundboard, tortoise } from './marquetry.ts'
+import { makeEbonyTexture, shellInlay, soundboard, tortoise } from './marquetry.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { fretX, stringY } from './plan.ts'
+
+export type WoodTextures = { spruceUrl?: string; rosewoodUrl?: string }
 
 const V = T.Vector3
 // 以琴枕中央为原点，单位毫米。琴头朝右，面板向 +Z，最上方是六弦。
 export const saddle = -648
 export const neckHalfWidth = (x: number) => 22.6 - x * 0.018
 export const stringZ = (x: number) => 1.95 - x * 0.006
-const wood = (base: number, light: number, grain: number, length: number, figured = false) => {
+const wood = (base: number, light: number, grain: number, length: number) => {
   const canvas = document.createElement('canvas')
   canvas.width = 1024
   canvas.height = 512
@@ -27,23 +29,18 @@ const wood = (base: number, light: number, grain: number, length: number, figure
     const sweep = Math.sin(x * 0.012) * 2 + Math.sin(x * 0.034) * 0.4
     for (let y = 0; y < 512; y++) {
       const w = y + sweep + Math.sin(x * 0.005 + y * 0.045) * 3 + noise(x * 0.013 + y * 0.03)
-      const f =
-        0.47 +
-        noise(w * 0.052) * 0.54 +
-        noise(w * 0.48) * 0.55 +
-        noise(w * 1.8) * 0.36 +
-        noise(w * 3.1 + x * 0.013) * 0.33 +
-        (rand() - 0.5) * 0.25
-      // 虎斑横跨顺纹，缓慢变化的相位让卷纹在中缝两侧展开，避免平行直条。
-      const curl = figured ? x + 7 * Math.sin(0.016 * y + 0.008 * x) + noise(y * 0.016 + x * 0.02) * 5 : 0
-      const value = figured
-        ? 0.55 +
-          (f - 0.47) * 0.51 +
-          noise(curl * 0.053) * 0.23 +
-          Math.sin(curl * 0.31 + noise(curl * 0.02) * 5) * 0.065
-        : f
+      const f = T.MathUtils.clamp(
+        0.5 +
+          noise(w * 0.052) * 0.42 +
+          noise(w * 0.48) * 0.34 +
+          noise(w * 1.8) * 0.18 +
+          noise(w * 3.1 + x * 0.013) * 0.14 +
+          (rand() - 0.5) * 0.1,
+        0,
+        1,
+      )
       const off = (y * 1024 + x) * 4
-      for (let k = 0; k < 3; k++) img.data[off + k] = a[k] + (b[k] - a[k]) * value
+      for (let k = 0; k < 3; k++) img.data[off + k] = a[k] + (b[k] - a[k]) * f
       img.data[off + 3] = 255
     }
   }
@@ -53,7 +50,7 @@ const wood = (base: number, light: number, grain: number, length: number, figure
   map.colorSpace = T.SRGBColorSpace
   map.repeat.set(1 / length, 1 / grain)
   map.anisotropy = 4
-  return new T.MeshStandardMaterial({ map, roughness: 0.47 })
+  return new T.MeshStandardMaterial({ map, roughness: 0.42 })
 }
 
 export const inlayFrets = [3, 5, 7, 9, 12, 15, 17, 19]
@@ -108,34 +105,40 @@ function sidePanel(edge: T.Vector2[]) {
 }
 export const boardEnd = fretX(20) - 9
 
-export function instrument(root: T.Group, capo: number) {
+export function instrument(root: T.Group, capo: number, textures?: WoodTextures, onReady?: () => void) {
   const paint = (color: number, metalness = 0, roughness = 0.46) =>
     new T.MeshStandardMaterial({ color, metalness, roughness })
-  const topWood = wood(0x703014, 0xfebd76, 385, 510, true),
-    rose = wood(0x170c0c, 0x783821, 123, 390),
-    ebony = wood(0x030206, 0x351d15, 74, 265)
-  const ivory = paint(0xffe8bf),
-    dark = paint(0x06030b),
-    gold = paint(0xd3994d, 0.78, 0.32),
-    steel = paint(0xede4d5, 0.74, 0.24),
-    pearl = paint(0xfff0cb, 0.35, 0.23)
-  gold.envMapIntensity = 1.5
-  steel.envMapIntensity = 1.8
-  const fretMetal = paint(0xe7cc9e, 0.84, 0.24)
+  // 熟化蜂蜜原木面板配深玫瑰木侧背与乌木指板；包边统一用温润木色，避免琴柄两侧出现刺眼白边。
+  const rose = wood(0x2d1711, 0x5c3222, 130, 420),
+    ebony = wood(0x0c090a, 0x221a18, 78, 280)
+  rose.roughness = 0.36
+  rose.envMapIntensity = 0.65
+  const bone = paint(0xd3be9d, 0, 0.38),
+    neckBind = paint(0x6e4b31, 0.06, 0.4),
+    bodyBind = paint(0x8e6440, 0.08, 0.36),
+    dark = paint(0x16100e, 0, 0.42),
+    gold = paint(0xcfa156, 0.84, 0.26),
+    steel = paint(0xe5dfd4, 0.84, 0.2),
+    pearl = paint(0xe3d8c4, 0.2, 0.24)
+  gold.envMapIntensity = 1.4
+  steel.envMapIntensity = 1.6
+  const fretMetal = paint(0xdfd7ca, 0.88, 0.22)
+  fretMetal.envMapIntensity = 1.5
   fretMetal.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
       `
-      float crest=1.-smoothstep(.03,.36,abs(normal.x+.17));
-      outgoingLight=outgoingLight*.79+vec3(.115,.09,.06)+vec3(.61,.56,.46)*crest;
+      float crest=1.-smoothstep(.04,.32,abs(normal.x+.15));
+      outgoingLight=outgoingLight*.92+vec3(.18,.16,.14)*crest;
       #include <opaque_fragment>
     `,
     )
   }
-  const binding = paint(0xd7b276, 0.48, 0.28)
-  const shellMark = shellInlay()
-  ebony.roughness = 0.78
-  ebony.envMapIntensity = 0.08
+  const binding = paint(0xb58d60, 0.16, 0.34)
+  const shellMark = shellInlay('dot')
+  const shellMoon = shellInlay('moon')
+  ebony.roughness = 0.52
+  ebony.envMapIntensity = 0.28
   function part(geo: T.BufferGeometry, mat: T.Material, x = 0, y = 0, z = 0, group = root) {
     const m = new T.Mesh(geo, mat)
     m.position.set(x, y, z)
@@ -186,19 +189,54 @@ export function instrument(root: T.Group, capo: number) {
   face.holes.push(hole)
   // 侧板、背板与音孔分开，斜视时可以看到箱体内腔。
   part(sidePanel(edge), rose)
-  const inside = new T.MeshBasicMaterial({ map: rose.map, color: 0x693e34 })
+  const inside = new T.MeshBasicMaterial({ map: rose.map, color: 0x7c5340 })
   part(sidePanel(inner.reverse()), inside)
   shell(body, -112, 3, rose, 0.94)
   for (const y of [-1.5, 1.5]) rod(new V(-856, y, -112.9), new V(-359, y, -112.9), 0.45, binding)
-  shell(face, -12, 4, soundboard(topWood, edge), 0.6)
-  topWood.dispose()
-  // 三块板和两道包边共用同一条样条曲线，缺角内侧也能保持连续的亮边。
+  const board = soundboard(edge)
+  shell(face, -12, 4, board.material, 0.6)
+  // 异步载入实拍木纹并派生粗糙度/凹凸/乌木贴图；卸载时不再回写已销毁材质。
+  let disposed = false
+  const loadImage = (url: string, apply: (img: HTMLImageElement) => void) => {
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = () => {
+      if (disposed) return
+      apply(img)
+      onReady?.()
+    }
+    img.src = url
+  }
+  if (textures?.spruceUrl) loadImage(textures.spruceUrl, (img) => board.applyImage(img))
+  if (textures?.rosewoodUrl)
+    loadImage(textures.rosewoodUrl, (img) => {
+      const oldRose = rose.map
+      const roseMap = new T.Texture(img)
+      roseMap.wrapS = roseMap.wrapT = T.MirroredRepeatWrapping
+      roseMap.colorSpace = T.SRGBColorSpace
+      roseMap.repeat.set(1 / 420, 1 / 130)
+      roseMap.anisotropy = 8
+      roseMap.needsUpdate = true
+      rose.map = roseMap
+      rose.color.setHex(0xd6b7a4)
+      rose.needsUpdate = true
+      inside.map = roseMap
+      inside.color.setHex(0x6e4736)
+      inside.needsUpdate = true
+      oldRose?.dispose()
+
+      const oldEbony = ebony.map
+      ebony.map = makeEbonyTexture(img)
+      ebony.needsUpdate = true
+      oldEbony?.dispose()
+    })
+  // 三块板和两道包边共用同一条样条曲线，统一用温润木色包边衔接侧板与面板。
   for (const [z, r, m] of [
-    [-9.3, 1.85, ivory],
-    [-11.5, 0.53, dark],
-    [-12.4, 0.48, binding],
-    [-109.8, 1.8, ivory],
-    [-107.3, 0.43, binding],
+    [-9.3, 1.45, bodyBind],
+    [-11.3, 0.48, dark],
+    [-12.2, 0.4, binding],
+    [-109.8, 1.4, bodyBind],
+    [-107.5, 0.38, binding],
   ] as const) {
     const line = new T.CatmullRomCurve3(
       edge.map((p) => new V(p.x, p.y, z)),
@@ -240,7 +278,7 @@ export function instrument(root: T.Group, capo: number) {
     top.setZ(i, top.getZ(i) * (1 - 0.53 * taper))
   }
   wings.geometry.computeVertexNormals()
-  box(-648, 0, 2.7, 3.6, 73, 5.4, 0.9, ivory).rotation.z = 0.045
+  box(-648, 0, 2.7, 3.6, 73, 5.4, 0.9, bone).rotation.z = 0.045
 
   // 品距遵循十二平均律，指板从琴枕向琴桥逐渐变宽。
   const width = neckHalfWidth
@@ -256,12 +294,12 @@ export function instrument(root: T.Group, capo: number) {
     shape.lineTo(0, -width(0))
     shape.closePath()
     shell(shape, -7, 6.7, ebony, 0.3)
-    // 包边沿指板尾部转弯，斜视时看不到被截断的两根线。
+    // 采用细窄的深木色包边自然过渡指板与琴颈，消除两侧生硬的亮白边条。
     const trim = shape
       .getPoints(12)
       .slice(0, -1)
       .map((p) => new V(p.x, p.y, -0.94))
-    part(new T.TubeGeometry(new T.CatmullRomCurve3(trim), 210, 1.05, 8, false), ivory)
+    part(new T.TubeGeometry(new T.CatmullRomCurve3(trim), 210, 0.58, 8, false), neckBind)
   }
   fingerboard()
   // 半椭圆琴颈，拇指支撑位置沿着背弧变化。
@@ -295,22 +333,24 @@ export function instrument(root: T.Group, capo: number) {
   }
   heel.computeVertexNormals()
   part(heel, rose)
-  disk(-363, 0, -103, 15, 1.8, ivory).scale.x = 1.18
+  disk(-363, 0, -103, 15, 1.8, bodyBind).scale.x = 1.18
   for (const s of [1, -1]) {
-    rod(new V(0, width(0) * s, -3), new V(boardEnd, width(boardEnd) * s, -3), 0.52, binding)
+    rod(new V(0, width(0) * s, -3), new V(boardEnd, width(boardEnd) * s, -3), 0.45, neckBind)
   }
   for (let n = 1; n <= 20; n++) {
     const x = fretX(n),
       mid = (x + fretX(n - 1)) / 2
     rod(new V(x, -width(x) + 0.86, 0.22), new V(x, width(x) - 0.86, 0.22), 1, fretMetal)
     if (inlayFrets.includes(n)) {
-      for (const y of n === 12 ? [-9, 9] : [0]) {
-        part(new T.PlaneGeometry(10, 6.2), shellMark, mid, y, 0.05).castShadow = false
+      if (n === 12) {
+        part(new T.PlaneGeometry(14, 24), shellMoon, mid, 0, 0.05).castShadow = false
+      } else {
+        part(new T.PlaneGeometry(9, 6.2), shellMark, mid, 0, 0.05).castShadow = false
       }
       rod(new V(mid, width(mid) - 0.15, -4.8), new V(mid, width(mid) + 0.36, -4.8), 1.22, pearl)
     }
   }
-  box(1.5, 0, -2.7, 5, 46, 9, 1, ivory)
+  box(1.5, 0, -2.7, 5, 46, 9, 1, bone)
   const head = new T.Group()
   root.add(head)
   head.rotation.y = 0.19
@@ -325,13 +365,13 @@ export function instrument(root: T.Group, capo: number) {
   crown.bezierCurveTo(25, -37, 31, -22, 0, -22)
   crown.closePath()
   shell(crown, -16, 13, rose, 1, head)
-  shell(crown, -2.8, 1.4, ivory, 0.3, head)
+  shell(crown, -2.2, 0.75, bodyBind, 0.2, head)
   shell(crown, -1.4, 1.1, ebony, 0.35, head)
   const trim = crown
     .getPoints(20)
     .slice(0, -1)
     .map((p) => new V(p.x, p.y, -0.55))
-  part(new T.TubeGeometry(new T.CatmullRomCurve3(trim), 175, 0.87, 8, false), ivory, 0, 0, 0, head)
+  part(new T.TubeGeometry(new T.CatmullRomCurve3(trim), 175, 0.55, 8, false), neckBind, 0, 0, 0, head)
   // 琴头有后仰角，绕弦和旋钮都按琴头局部坐标制作，弦在琴枕处折向各自的弦柱。
   head.updateMatrixWorld(true)
   const keyProfile = [
@@ -370,7 +410,7 @@ export function instrument(root: T.Group, capo: number) {
       part(new T.TubeGeometry(new T.CatmullRomCurve3(winding), 48, 0.44, 5, false), wire, 0, 0, 0, head)
     }
   }
-  part(new T.PlaneGeometry(68, 38), shellInlay(true), 122, 0, 0.15, head).castShadow = false
+  part(new T.PlaneGeometry(68, 38), shellInlay('head'), 122, 0, 0.15, head).castShadow = false
   // 弦枕后的钟形盖板和两枚螺钉贴在琴头饰面上。
   const cover = new T.Shape()
   cover.moveTo(6, -10)
@@ -393,14 +433,14 @@ export function instrument(root: T.Group, capo: number) {
     const s = i + 1
     const metal = s > 3 ? gold : steel
     const y = stringY(s, saddle)
-    const pin = part(new T.SphereGeometry(3.6, 20, 10), ivory, -664, y, 1.58)
+    const pin = part(new T.SphereGeometry(3.6, 20, 10), bone, -664, y, 1.58)
     pin.scale.z = 0.63
     disk(-664, y, 3.8, 1.55, 0.3, dark)
     rod(new V(-664, y, 2), new V(saddle, y, stringZ(saddle)), 0.48, metal)
     const gauge = [0.215, 0.249, 0.296, 0.445, 0.535, 0.63][i]
     // 缠丝沿琴弦自己的轴向采样，远景平滑淡出，避免细密的纹理随旋转闪烁。
     const material = metal.clone()
-    material.color.setHex(s > 3 ? 0xd5a469 : 0xc4c5ce)
+    material.color.setHex(s > 3 ? 0xd9aa6e : 0xd2d4dc)
     material.onBeforeCompile = (shader) => {
       shader.vertexShader =
         'varying float wireX;\n' +
@@ -454,5 +494,10 @@ export function instrument(root: T.Group, capo: number) {
       points.needsUpdate = true
     }
   })
-  return wires
+  return {
+    wires,
+    dispose() {
+      disposed = true
+    },
+  }
 }
