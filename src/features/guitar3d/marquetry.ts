@@ -1,188 +1,226 @@
 import * as T from 'three'
 
 type Pen = CanvasRenderingContext2D
-// 琴体贴图按毫米绘制。细金线、花瓣与木纹共用面板 UV，旋转到斜面时不会飘离琴身。
-function leaf(c: Pen, x: number, y: number, angle: number, length: number, width: number, cool: boolean) {
-  c.save()
-  c.translate(x, y)
-  c.rotate(angle)
-  const pearl = c.createLinearGradient(0, -width * 0.48, length, width * 0.65)
-  const colors = cool
-    ? ['#548886', '#a8e6cf', '#faf4d6', '#92b8b0', '#f5e3b1']
-    : ['#af7c3f', '#e7bc75', '#fff5c6', '#cba766', '#f7df9e']
-  colors.forEach((color, i) => pearl.addColorStop(i / 4, color))
-  c.beginPath()
-  c.moveTo(0, 0)
-  c.bezierCurveTo(0.38 * length, -width * 0.8, 0.56 * length, -width * 0.44, length, 0)
-  c.bezierCurveTo(0.7 * length, width * 0.15, 0.54 * length, width * 0.97, 0, 0)
-  c.fillStyle = pearl
-  c.fill()
-  c.beginPath()
-  c.moveTo(0, 0)
-  c.lineTo(length * 0.76, 0)
-  c.strokeStyle = '#77503a60'
-  c.lineWidth = width * 0.06
-  c.stroke()
-  c.restore()
-}
-function flower(c: Pen, x: number, y: number, r: number, turn: number) {
-  for (let i = 0; i < 6; i++)
-    leaf(c, x, y, turn + (i * Math.PI) / 3, r * (i % 2 ? 0.81 : 1), r * 0.45, i % 3 !== 2)
-  c.fillStyle = '#fff1ad'
-  c.beginPath()
-  c.arc(x, y, r * 0.145, 0, Math.PI * 2)
-  c.fill()
-}
-
-function spray(c: Pen) {
-  const branches = [
-    [285, 31, 245, 91, 180, 12, 93, 91],
-    [317, 54, 264, 133, 173, 78, 93, 91],
-    [270, 90, 219, 125, 159, 164, 93, 91],
-    [179, 58, 158, 56, 126, 35, 91, 56],
-    [218, 112, 198, 127, 194, 157, 147, 156],
-    [94, 91, 73, 86, 61, 64, 55, 44],
-    [94, 91, 81, 108, 67, 108, 59, 106],
-    [250, 64, 225, 49, 251, 34, 239, 25],
-    [152, 103, 143, 118, 122, 112, 116, 131],
-    [298, 71, 279, 104, 289, 120, 271, 129],
-  ]
-  branches.forEach(([x, y, a, b, d, e, u, v], i) => {
-    const curve = new T.CubicBezierCurve(
-      new T.Vector2(x, y),
-      new T.Vector2(a, b),
-      new T.Vector2(d, e),
-      new T.Vector2(u, v),
-    )
-    const gold = c.createLinearGradient(x, y, u, v)
-    gold.addColorStop(0, '#b1945b')
-    gold.addColorStop(0.4, '#f6e2a4')
-    gold.addColorStop(0.67, '#bea269')
-    gold.addColorStop(1, '#fff0b2')
-    c.strokeStyle = gold
-    c.lineWidth = i < 3 ? 0.96 : 0.57
-    c.beginPath()
-    c.moveTo(x, y)
-    c.bezierCurveTo(a, b, d, e, u, v)
-    c.stroke()
-    const n = i < 3 ? 6 : 2
-    for (let j = 0; j < n; j++) {
-      const t = (j + 0.5) / n,
-        p = curve.getPoint(t),
-        dir = curve.getTangent(t)
-      const scale = 1 + Math.sin(i * 7 + j * 3) * 0.22
-      leaf(
-        c,
-        p.x,
-        p.y,
-        dir.angle() + (j % 2 ? 1 : -1) * (0.4 + t * 0.3),
-        scale * (i < 3 ? 10 : 6),
-        scale * (i < 3 ? 3.2 : 2),
-        j % 3 === 0,
-      )
-    }
-    if (i > 2) flower(c, u, v, i % 2 ? 4.2 : 3, i)
-  })
-  flower(c, 93, 91, 19, 0.26)
-  flower(c, 156, 103, 9, 0.13)
-  flower(c, 268, 83, 7, 0.6)
-  flower(c, 200, 51, 5, 0.1)
-  for (let i = 0; i < 32; i++) {
-    const x = 86 + Math.sin(i * 6.82) * 85 + 86,
-      y = 96 + Math.cos(i * 3.85) * 49
-    c.fillStyle = i % 2 ? '#ffe798' : '#bddad6'
-    c.beginPath()
-    c.arc(x, y, 0.4 + (i % 4) * 0.2, 0, Math.PI * 2)
-    c.fill()
-  }
-}
-
-export function soundboard(material: T.MeshStandardMaterial) {
-  const grain = material.map!
+// 与几何体共用毫米坐标，贴花、包边、音孔在不同机位下都贴合木面。
+function panel(width: number, height: number, x: number, y: number, scale = 4) {
   const canvas = document.createElement('canvas')
-  canvas.width = 2064
-  canvas.height = 1640
+  canvas.width = width * scale
+  canvas.height = height * scale
   const c = canvas.getContext('2d')!
-  c.scale(4, 4)
-  c.translate(0, 205)
-  // 深蓝边缘过渡到琴桥附近的茶色木芯，透明漆下面仍保留细密的顺纹。
-  c.save()
-  c.translate(268, 0)
-  c.scale(1.32, 1)
-  const burst = c.createRadialGradient(34, 0, 6, 0, 0, 192)
-  ;['#a66741', '#854936', '#62372c', '#42242a', '#201826', '#081928', '#021324'].forEach((s, i) =>
-    burst.addColorStop([0, 0.22, 0.4, 0.55, 0.69, 0.87, 1][i], s),
-  )
-  c.fillStyle = burst
-  c.fillRect(-280, -210, 560, 420)
-  c.restore()
-  c.globalCompositeOperation = 'soft-light'
-  c.globalAlpha = 0.67
-  c.drawImage(grain.image, 0, -205, 516, 410)
-  c.globalCompositeOperation = 'source-over'
-  c.globalAlpha = 1
-  const tint = c.createLinearGradient(170, -200, 300, 200)
-  tint.addColorStop(0, '#53899746')
-  tint.addColorStop(0.5, '#54353912')
-  tint.addColorStop(1, '#00122e7a')
-  c.fillStyle = tint
-  c.fillRect(0, -205, 516, 410)
-  spray(c)
-  c.save()
-  c.scale(1, -1)
-  spray(c)
-  c.restore()
-  // 音孔边的嵌花和弦枕、指板分开，实际会被琴弦和指板遮挡。
-  for (const [radius, thick, col] of [
-    [61, 16, '#120f19'],
-    [52, 1, '#edcf8b'],
-    [54, 0.65, '#d9ab69'],
-    [66, 0.8, '#f8d493'],
-    [68, 0.5, '#d19e63'],
-    [72, 0.48, '#ad885d'],
-  ] as const) {
-    c.strokeStyle = col
-    c.lineWidth = thick
-    c.beginPath()
-    c.arc(344, 0, radius, 0, Math.PI * 2)
-    c.stroke()
-  }
-  for (let i = 0; i < 28; i++) {
-    const a = (i * Math.PI) / 14,
-      b = a + Math.PI / 28
-    flower(c, 344 + 60 * Math.cos(a), 60 * Math.sin(a), i % 2 ? 3.1 : 5.4, a)
-    leaf(c, 344 + 60 * Math.cos(b), 60 * Math.sin(b), b + 1.57, 3.2, 1.35, false)
-  }
+  c.scale(scale, -scale)
+  c.translate(-x, -y - height)
   const map = new T.CanvasTexture(canvas)
   map.colorSpace = T.SRGBColorSpace
-  map.repeat.set(1 / 516, 1 / 410)
-  map.offset.set(870 / 516, 0.5)
+  map.repeat.set(1 / width, 1 / height)
+  map.offset.set(-x / width, -y / height)
   map.anisotropy = 4
+  return { c, map }
+}
+
+// 让每片贝母的色带和接缝固定在木面，不随重新打开练习室变化。
+function abalone(c: Pen, r: number, thickness: number, count: number) {
+  const colors = ['#4c756e', '#d9d6a6', '#76ada0', '#f3eacc', '#8fc3ba', '#739699', '#b9d9b7', '#b7a693']
+  for (let i = 0; i < count; i++) {
+    const a = (i * 2 * Math.PI) / count
+    c.save()
+    c.rotate(a)
+    const length = (2 * Math.PI * r) / count
+    const gradient = c.createLinearGradient(r - 1, 0, r + 1, length)
+    for (let k = 0; k <= 5; k++) {
+      const id = Math.floor((1 + Math.sin(i * 35.5 + k * 2.34 + i * k)) * 3.99)
+      gradient.addColorStop(k / 5, colors[id])
+    }
+    c.strokeStyle = gradient
+    c.lineWidth = thickness
+    c.beginPath()
+    c.arc(0, 0, r, 0, (Math.PI * 2) / count - 0.002)
+    c.stroke()
+    c.restore()
+  }
+}
+
+function rosette(c: Pen) {
+  c.save()
+  c.translate(-526, 0)
+  for (const [radius, thick, color] of [
+    [50, 4, '#20100b'],
+    [51.2, 0.8, '#f8d596'],
+    [58.4, 9.4, '#1a1011'],
+    [54.8, 0.75, '#ffe0ad'],
+    [62, 0.75, '#ffe0ad'],
+    [58.4, 5.1, '#b99159'],
+    [58.4, 4.4, '#312117'],
+    [65.4, 1.85, '#2c140c'],
+    [65.4, 0.65, '#ffdb9c'],
+  ] as const) {
+    c.strokeStyle = color
+    c.lineWidth = thick
+    c.beginPath()
+    c.arc(0, 0, radius, 0, Math.PI * 2)
+    c.stroke()
+  }
+  abalone(c, 58.4, 3.8, 84)
+  c.restore()
+}
+
+export function soundboard(material: T.MeshStandardMaterial, edge: T.Vector2[]) {
+  const { c, map } = panel(516, 410, -870, -205)
+  const grain = material.map!
+  // 对拼面板从中缝展开，两侧共享纹理。细密横丝叠在起伏的虎斑纹上。
+  for (const sign of [1, -1]) {
+    c.save()
+    c.scale(1, sign)
+    c.drawImage(grain.image, -870, 0, 516, 206)
+    c.restore()
+  }
+  c.globalCompositeOperation = 'overlay'
+  const light = c.createLinearGradient(-720, 150, -510, -170)
+  light.addColorStop(0, '#eeaa8668')
+  light.addColorStop(0.5, '#ffbe7869')
+  light.addColorStop(1, '#74361a81')
+  c.fillStyle = light
+  c.fillRect(-870, -205, 516, 410)
+  c.globalCompositeOperation = 'source-over'
+  // 在低分辨率遮罩上沿外形逐层收窄茶色漆，凹入的缺角也有同样的渐变宽度。
+  const mask = document.createElement('canvas')
+  mask.width = 516
+  mask.height = 410
+  const shade = mask.getContext('2d')!
+  shade.translate(870, 205)
+  const line = new Path2D()
+  edge.forEach((p) => line.lineTo(p.x, p.y))
+  line.closePath()
+  shade.lineJoin = c.lineJoin = 'round'
+  for (let i = 60; i > 0; i--) {
+    const t = i / 60
+    shade.lineWidth = 200 * t
+    shade.strokeStyle = t > 0.55 ? '#8a250914' : t > 0.25 ? '#5110021b' : '#1c090721'
+    shade.globalAlpha = (1 - t) * 0.92
+    shade.stroke(line)
+  }
+  c.drawImage(mask, -870, -205, 516, 410)
+  for (const [w, col] of [
+    [12, '#220f09'],
+    [10.7, '#e4b974'],
+    [9.4, '#261813'],
+    [6.4, '#fbe3ae'],
+    [5.1, '#25201c'],
+    [3.6, '#ffe8c2'],
+  ] as const) {
+    c.strokeStyle = col
+    c.lineWidth = w
+    c.stroke(line)
+  }
+  rosette(c)
   grain.dispose()
   return new T.MeshPhysicalMaterial({
     map,
-    roughness: 0.42,
-    clearcoat: 0.21,
-    clearcoatRoughness: 0.32,
-    specularIntensity: 0.24,
+    roughness: 0.48,
+    clearcoat: 0.29,
+    clearcoatRoughness: 0.33,
+    specularIntensity: 0.23,
+  })
+}
+// 玳瑁护板由几层不同尺度的色块交叠。只在创建琴体时烘焙，播放期间不再计算噪声。
+export function tortoise() {
+  const { c, map } = panel(220, 110, -634, -118, 3)
+  let seed = 19
+  const field = Float32Array.from({ length: 4096 }, () => (seed = (seed * 16807) % 2147483647) / 2147483647)
+  const sample = (x: number, y: number) => field[(x + y * 64) & 4095]
+  function noise(x: number, y: number) {
+    const i = Math.floor(x),
+      j = Math.floor(y)
+    const u = T.MathUtils.smoothstep(x - i, 0, 1),
+      v = T.MathUtils.smoothstep(y - j, 0, 1)
+    return T.MathUtils.lerp(
+      T.MathUtils.lerp(sample(i, j), sample(i + 1, j), u),
+      T.MathUtils.lerp(sample(i, j + 1), sample(i + 1, j + 1), u),
+      v,
+    )
+  }
+  const img = c.createImageData(c.canvas.width, c.canvas.height)
+  for (let y = 0; y < img.height; y++)
+    for (let x = 0; x < img.width; x++) {
+      const u = x / 39 + noise(x / 13, y / 15) * 0.32
+      const v = y / 28 + noise(x / 23, y / 18) * 0.6
+      const n = noise(u, v) * 0.6 + noise(u * 2.7, v * 2.7) * 0.26 + noise(u * 6, v * 6) * 0.14
+      const t = T.MathUtils.smoothstep(n, 0.44, 0.92)
+      const i = (y * img.width + x) * 4
+      img.data[i] = 24 + t * 105
+      img.data[i + 1] = 12 + t * t * 53
+      img.data[i + 2] = 13 + t * 7
+      img.data[i + 3] = 255
+    }
+  c.putImageData(img, 0, 0)
+  return new T.MeshPhysicalMaterial({
+    map,
+    roughness: 0.43,
+    clearcoat: 0.25,
+    clearcoatRoughness: 0.3,
+    specularIntensity: 0.3,
   })
 }
 
-export function shellInlay() {
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 256
-  const c = canvas.getContext('2d')!
-  c.translate(128, 128)
-  c.fillStyle = '#130f19'
-  c.fillRect(-128, -128, 256, 256)
-  c.lineWidth = 5
-  c.strokeStyle = '#deb476'
-  c.beginPath()
-  c.arc(0, 0, 122, 0, 2 * Math.PI)
-  c.stroke()
-  flower(c, 0, 0, 112, 0.51)
-  const map = new T.CanvasTexture(canvas)
-  map.colorSpace = T.SRGBColorSpace
-  map.anisotropy = 4
-  return new T.MeshStandardMaterial({ map, emissiveMap: map, emissive: 0x8a9386, roughness: 0.3 })
+// 琴头月牙和指板的梭形品记使用同一组珠光色。实心区域写入深度，留白处仍露出乌木。
+export function shellInlay(head = false) {
+  const width = head ? 68 : 10,
+    height = head ? 38 : 6.2
+  const { c, map } = panel(width, height, -width / 2, -height / 2, head ? 10 : 30)
+  // 贴在 PlaneGeometry 上时使用标准的 0..1 UV。
+  map.repeat.set(1, 1)
+  map.offset.set(0, 0)
+  function star(x: number, y: number, a: number, b: number) {
+    const color = c.createLinearGradient(x - a, y - b, x + a, y + b)
+    const ramp = ['#728d92', '#d5eaca', '#fff3ca', '#a6cec7', '#fef9d8', '#8bafac']
+    ramp.forEach((tone, i) => color.addColorStop(i / 5, tone))
+    c.fillStyle = color
+    c.beginPath()
+    c.moveTo(x - a, y)
+    c.quadraticCurveTo(x - 0.2 * a, y - 0.16 * b, x, y - b)
+    c.quadraticCurveTo(x + 0.2 * a, y - 0.16 * b, x + a, y)
+    c.quadraticCurveTo(x + 0.2 * a, y + 0.16 * b, x, y + b)
+    c.quadraticCurveTo(x - 0.2 * a, y + 0.16 * b, x - a, y)
+    c.closePath()
+    c.fill()
+  }
+  if (head) {
+    const moon = c.createLinearGradient(14, -12, 24, 12)
+    ;['#e1af67', '#fff6d5', '#a2cfc1', '#fff9d6', '#f5bf72'].forEach((v, i) => moon.addColorStop(i / 4, v))
+    c.fillStyle = moon
+    c.beginPath()
+    c.arc(17, 0, 13, 0, Math.PI * 2)
+    c.fill()
+    c.globalCompositeOperation = 'destination-out'
+    c.beginPath()
+    c.arc(11, 3, 12, 0, Math.PI * 2)
+    c.fill()
+    c.globalCompositeOperation = 'source-over'
+    star(12, 3, 6, 5)
+    star(1, -3, 3, 2)
+    star(-19, 0, 7, 3.8)
+  } else {
+    for (const side of [-1, 1]) {
+      c.save()
+      c.scale(side, side)
+      const pearl = c.createLinearGradient(0, -2, 3.5, 2.8)
+      pearl.addColorStop(0, '#719f9c')
+      pearl.addColorStop(0.45, '#fff2ca')
+      pearl.addColorStop(1, '#a9d4c6')
+      c.fillStyle = pearl
+      c.beginPath()
+      c.moveTo(0.2, -2.96)
+      c.lineTo(4.9, 0)
+      c.lineTo(0.2, 2.96)
+      c.lineTo(1.03, 0)
+      c.fill()
+      c.restore()
+    }
+  }
+  return new T.MeshStandardMaterial({
+    map,
+    alphaTest: 0.34,
+    emissiveMap: map,
+    emissive: 0x787970,
+    roughness: 0.27,
+  })
 }

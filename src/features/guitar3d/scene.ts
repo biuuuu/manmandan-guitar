@@ -247,10 +247,11 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
             ? v(0.08, 1, 0.57)
             : v(0.1, 0.14, 1)
     const portrait = camera.aspect < 0.92
-    const minWidth = wide ? 1095 : right ? 162 : macro ? 118 : player ? 168 : portrait ? 142 : 174
+    // 手机全景由宽度决定镜头距离，给琴尾和琴头各留一段空隙。
+    const minWidth = wide ? 1125 : right ? 162 : macro ? 118 : player ? 168 : portrait ? 142 : 174
     const minHeight = wide ? 452 : right ? 164 : macro ? 78 : player ? 113 : 94
     const home = wide
-      ? v(-338, -45, -29)
+      ? v(-362, -45, -29)
       : right
         ? v(-538, 5, 18)
         : v(a.anchor, macro ? -7 : portrait ? -26 : player ? -6 : -10, 5)
@@ -275,6 +276,10 @@ export function createStudio(canvas: HTMLCanvasElement, labels: HTMLCanvasElemen
       camera.position.copy(direction.normalize().multiplyScalar(distance).add(home))
       controls.minDistance = initialDistance * 0.35
       controls.maxDistance = initialDistance * 2.4
+      // 全景中提高近裁面的距离，保留贴近木面的镶嵌细节。远裁面需容纳窄屏拉远后的整把琴。
+      camera.near = wide ? 30 : 1
+      camera.far = Math.max(6000, controls.maxDistance + 700)
+      camera.updateProjectionMatrix()
       controls.update()
     } else {
       focus.lerp(home, 1 - Math.exp(-delta / 75))

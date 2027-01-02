@@ -2,12 +2,37 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { fingering, fretX, keyFor, pressX, studies } from '../../src/features/guitar3d/plan.ts'
 import { blendRig, leftHand, rightHand } from '../../src/features/guitar3d/motion.ts'
+import { bodyRim, boardEnd } from '../../src/features/guitar3d/instrument.ts'
 import { shapes, lessons } from '../../src/lib/music.ts'
 import { arrange, strumLesson, drills } from '../../src/lib/repertoire.ts'
 import { songs } from '../../src/data/scores/index.ts'
 
 const posesFor = (name) => fingering(studies[name].steps).poses
 const moment = (pose, next, phase = 0) => ({ pose, next, phase, duration: 1, seconds: phase, playing: true })
+test('圆缺角只给高音弦一侧让位，内壁连续，指板托住第 20 品', () => {
+  const { edge, inner } = bodyRim()
+  // 用水平截线检查琴颈两侧的琴肩，防止缺角被镜像到低音弦侧。
+  function shoulder(y) {
+    const xs = []
+    for (const [i, p] of edge.entries()) {
+      const q = edge[(i + 1) % edge.length]
+      if (p.y > y !== q.y > y) xs.push(p.x + ((y - p.y) * (q.x - p.x)) / (q.y - p.y))
+    }
+    return Math.max(...xs)
+  }
+  assert.ok(shoulder(-64) < fretX(17))
+  assert.ok(shoulder(64) > shoulder(-64) + 30)
+  assert.ok(shoulder(-105) > shoulder(-64) + 40)
+  for (const [i, p] of edge.entries()) {
+    const next = (i + 1) % edge.length
+    const tangent = edge[next].clone().sub(p)
+    assert.ok(Math.abs(inner[i].distanceTo(p) - 4) < 1e-6)
+    assert.ok(tangent.cross(inner[i].clone().sub(p)) > 0)
+    assert.ok(tangent.dot(inner[next].clone().sub(inner[i])) > 0)
+  }
+  assert.ok(boardEnd < fretX(20) && boardEnd > -460)
+})
+
 test('延音格合并，空挥单独移动，有品位未明的音不虚构左手落点', () => {
   const first = { notes: [{ string: 1, fret: 1 }] }
   const { poses, byTick } = fingering([
