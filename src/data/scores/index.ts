@@ -18,6 +18,7 @@ import xiangwozheyangderen from './xiangwozheyangderen.json' with { type: 'json'
 import xiaoxingxingWangSulong from './xiaoxingxing-wang-sulong.json' with { type: 'json' }
 import hongzhijianFingerstyle from './hongzhijian-fingerstyle.json' with { type: 'json' }
 import hongzhijianAccompaniment from './hongzhijian-accompaniment.json' with { type: 'json' }
+import huaZhaolei from './hua-zhao-lei.json' with { type: 'json' }
 
 // 统一曲库入口（ScoreDoc v1）：新增曲谱只需放入符合 docs/score-format.md 的 JSON 并在下方导入追加。
 export const songs: ScoreDoc[] = [
@@ -40,6 +41,7 @@ export const songs: ScoreDoc[] = [
   xiaoxingxingWangSulong,
   hongzhijianFingerstyle,
   hongzhijianAccompaniment,
+  huaZhaolei,
 ] as unknown as ScoreDoc[]
 
 export type { ScoreDoc } from './schema.ts'
